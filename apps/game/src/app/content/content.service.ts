@@ -27,6 +27,8 @@ export class ContentService {
   readonly manifest = signal<ContentManifest | undefined>(undefined);
   readonly universe = signal<Universe | undefined>(undefined);
   readonly scenario = signal<Scenario | undefined>(undefined);
+  /** Folder of the loaded scenario under `content/`; audio and images in the content are relative to it. */
+  readonly scenarioDir = signal<string | undefined>(undefined);
   readonly issues = signal<Issue[]>([]);
   readonly loading = signal(false);
   readonly ready = computed(() => this.universe() !== undefined && this.scenario() !== undefined);
@@ -58,6 +60,7 @@ export class ContentService {
       this.issues.set([...universeResult.issues, ...scenarioResult.issues]);
       this.universe.set(universeResult.data);
       this.scenario.set(scenarioResult.data);
+      this.scenarioDir.set(scenarioEntry.dir);
     } finally {
       this.loading.set(false);
     }

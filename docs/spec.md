@@ -308,6 +308,11 @@ descriptions aloud.
   property of the universe (each world may have its own narrator).
 - The narrator is optional: subtitles always, audio can be turned off, the game
   must be complete without it.
+- Current state: the app plays the audio file a narration line references and,
+  when there is none or it is missing, falls back to the browser's speech
+  synthesis (Web Speech API) in the content language; the player picks the
+  voice, rate and volume in Settings. The pre-generated voice is still the
+  target for a release.
 - Open: choice of TTS provider and voice. To be researched with a focus on
   Czech quality, voice-style control, cost and licensing for a public project.
   Candidates include ElevenLabs, OpenAI TTS, Azure Speech, Google Cloud TTS
@@ -368,7 +373,8 @@ Status: the content pipeline, the Angular screens and the game core
 (investigation, checks, time, acts, dialogues, random events, skill growth,
 perks, traumas, turn-based combat, saves; see `docs/engine.md`) are in
 place, as is the main menu with continue, autosave, three manual slots and
-save export/import. Some items listed as out of MVP (skill growth, perks, dialogues, random events)
+save export/import, and the settings screen (content language, narrator voice
+via speech synthesis, saves). Some items listed as out of MVP (skill growth, perks, dialogues, random events)
 came for free with the data model and are already implemented.
 
 ### 9.2 Later stages (indicative order)
@@ -389,9 +395,9 @@ came for free with the data model and are already implemented.
 - Whether to introduce a second universe earlier so the core is not shaped
   around the Lovecraftian one. Recommendation: at least a minimal stub
   (5 skills, 2 resources) right after the MVP.
-- Main menu and save slots: built (continue, new game, autosave after every
-  action, three manual slots, export/import). Still open: the settings screen
-  with the narrator audio toggle; polish later.
+- Main menu, save slots and settings: built (continue, new game, autosave
+  after every action, three manual slots, export/import; settings with
+  language, narrator toggle, voice, rate, volume). Polish later.
 - Weight or slots in the inventory.
 - TTS provider and voice for the narrator, Czech quality (see 7.5).
 - Development pace (affects how much generality to build up front).

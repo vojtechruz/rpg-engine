@@ -2,7 +2,9 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TextPipe } from '../content/text.pipe';
 import { CombatView } from '../screens/combat-view';
+import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
+import { SettingsService } from '../settings/settings.service';
 
 /** Header with scenario, act goals, clock and navigation; the active screen renders below. */
 @Component({
@@ -31,9 +33,16 @@ import { GameSessionService } from '../session/game-session.service';
           <a routerLink="/play" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="btn">Location</a>
           <a routerLink="/play/map" routerLinkActive="active" class="btn">Map</a>
           <a routerLink="/play/party" routerLinkActive="active" class="btn">Party</a>
+          <button type="button" class="btn subtle" [class.active]="narrator.enabled()" (click)="toggleNarrator()" [title]="narrator.enabled() ? 'Narrator audio on' : 'Narrator audio off'">
+            Narrator {{ narrator.enabled() ? 'on' : 'off' }}
+          </button>
+          <a routerLink="/settings" class="btn subtle">Settings</a>
           <a routerLink="/" class="btn subtle">Menu</a>
         </nav>
       </header>
+      @if (narrator.current(); as line) {
+        <div class="narrator-bar"><span class="muted">Narrator</span> <em>“{{ line }}”</em> <button type="button" class="btn small subtle" (click)="narrator.stop()">stop</button></div>
+      }
       @if (session.error(); as error) {
         <div class="error-bar">{{ error }} <button type="button" class="btn small" (click)="session.error.set(undefined)">dismiss</button></div>
       }
@@ -62,10 +71,16 @@ import { GameSessionService } from '../session/game-session.service';
 })
 export class GameShell {
   protected readonly session = inject(GameSessionService);
+  protected readonly narrator = inject(NarratorService);
+  private readonly settings = inject(SettingsService);
   private readonly router = inject(Router);
 
   constructor() {
     if (!this.session.running()) void this.router.navigateByUrl('/');
+  }
+
+  protected toggleNarrator(): void {
+    this.settings.updateNarrator({ audio: !this.narrator.enabled() });
   }
 
   protected progress(): number {

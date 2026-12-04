@@ -35,6 +35,7 @@ import {
   type PartyMember,
 } from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
+import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
 import { AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
 /**
@@ -46,6 +47,7 @@ import { AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 export class GameSessionService {
   private readonly content = inject(ContentService);
   private readonly saves = inject(SaveService);
+  private readonly narrator = inject(NarratorService);
 
   readonly ctx = signal<EngineContext | undefined>(undefined);
   readonly state = signal<GameState | undefined>(undefined);
@@ -103,6 +105,7 @@ export class GameSessionService {
       this.ctx.set(ctx);
       this.state.set(result.state);
       this.lastEvents.set(result.events);
+      this.narrator.narrate(this.narration(result));
       this.error.set(undefined);
       void this.autosave();
       return true;
@@ -134,6 +137,7 @@ export class GameSessionService {
     this.ctx.set(ctx);
     this.state.set(structuredClone(record.state));
     this.lastEvents.set([]);
+    this.narrator.stop();
     this.error.set(undefined);
     return true;
   }
@@ -144,6 +148,17 @@ export class GameSessionService {
     const state = this.state();
     if (!ctx || !state) return false;
     return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state) });
+  }
+
+  /** What the narrator reads after an action: narration lines, and the ending text when the scenario just ended. */
+  private narration(result: ActionResult): NarrationLine[] {
+    const lines = narrationLines(result.events);
+    const endingId = result.state.ending;
+    if (endingId !== undefined && result.events.some((e) => e.kind === 'ending')) {
+      const ending = this.ctx()?.scenario.endings.find((e) => e.id === endingId);
+      if (ending) lines.push({ text: ending.text });
+    }
+    return lines;
   }
 
   private autosave(): Promise<boolean> {
@@ -170,6 +185,7 @@ export class GameSessionService {
       this.ctx.set(ctx);
       this.state.set(state);
       this.lastEvents.set([]);
+    this.narrator.stop();
       this.error.set(undefined);
       void this.autosave();
       return true;
@@ -183,6 +199,7 @@ export class GameSessionService {
     this.ctx.set(undefined);
     this.state.set(undefined);
     this.lastEvents.set([]);
+    this.narrator.stop();
   }
 
   travel(to: string): boolean {
@@ -349,6 +366,7 @@ export class GameSessionService {
       const result = fn(ctx, state);
       this.state.set(result.state);
       this.lastEvents.set(result.events);
+      this.narrator.narrate(this.narration(result));
       this.error.set(undefined);
       void this.autosave();
       return true;

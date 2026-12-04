@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { formatIssue } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
@@ -8,7 +8,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
 
 @Component({
   selector: 'app-main-menu',
-  imports: [TextPipe],
+  imports: [TextPipe, RouterLink],
   template: `
     <main class="menu">
       <section class="menu-left">
@@ -27,7 +27,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
         @if (session.running()) {
           <button class="btn big" type="button" (click)="resume()"><strong>Back to the game</strong><span class="muted">{{ session.clockText() }}</span></button>
         }
-        <button class="btn big" type="button" disabled>Settings</button>
+        <a routerLink="/settings" class="btn big"><strong>Settings</strong><span class="muted">language · narrator voice</span></a>
         <span class="muted small">v0.1 · saves are stored in this browser (IndexedDB) · autosave after every action</span>
       </section>
       <section class="menu-right stack gap">

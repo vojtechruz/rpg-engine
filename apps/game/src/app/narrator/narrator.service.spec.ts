@@ -1,0 +1,83 @@
+import { TestBed } from '@angular/core/testing';
+import type { LogEntry } from '@rpg-engine/core';
+import { SettingsService } from '../settings/settings.service';
+import { NarratorService, narrationLines } from './narrator.service';
+
+class FakeUtterance {
+  lang = '';
+  voice: unknown;
+  rate = 1;
+  volume = 1;
+  onend: (() => void) | undefined;
+  onerror: (() => void) | undefined;
+  constructor(readonly text: string) {}
+}
+
+const voices = [
+  { voiceURI: 'en-1', lang: 'en-US', name: 'English', default: true, localService: true },
+  { voiceURI: 'cs-1', lang: 'cs-CZ', name: 'Czech', default: false, localService: true },
+] as unknown as SpeechSynthesisVoice[];
+
+describe('NarratorService', () => {
+  const spoken: FakeUtterance[] = [];
+  let cancelled = 0;
+
+  beforeEach(() => {
+    spoken.length = 0;
+    cancelled = 0;
+    localStorage.clear();
+    Object.assign(globalThis, {
+      speechSynthesis: {
+        speak: (u: FakeUtterance) => spoken.push(u),
+        cancel: () => cancelled++,
+        getVoices: () => voices,
+        addEventListener: () => undefined,
+      },
+      SpeechSynthesisUtterance: FakeUtterance,
+    });
+  });
+
+  it('picks narration entries out of a log batch', () => {
+    const entries: LogEntry[] = [
+      { t: 0, kind: 'text', text: 'x' },
+      { t: 0, kind: 'narration', text: { cs: 'a' }, audio: 'audio/a.mp3' },
+      { t: 0, kind: 'narration', text: { cs: 'b' } },
+    ] as LogEntry[];
+    expect(narrationLines(entries)).toEqual([{ text: { cs: 'a' }, audio: 'audio/a.mp3' }, { text: { cs: 'b' } }]);
+  });
+
+  it('reads lines in order with the voice for the current language', async () => {
+    const narrator = TestBed.inject(NarratorService);
+    expect(narrator.supported).toBe(true);
+    expect(narrator.voiceFor('cs')?.voiceURI).toBe('cs-1');
+    narrator.narrate([{ text: { cs: 'První', en: 'First' } }, { text: { cs: 'Druhá' } }]);
+    await Promise.resolve();
+    expect(narrator.current()).toBe('První');
+    expect(spoken.map((u) => u.text)).toEqual(['První']);
+    expect(spoken[0]?.lang).toBe('cs-CZ');
+    spoken[0]?.onend?.();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(spoken.map((u) => u.text)).toEqual(['První', 'Druhá']);
+    expect(narrator.current()).toBe('Druhá');
+    spoken[1]?.onend?.();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(narrator.current()).toBeUndefined();
+  });
+
+  it('stays silent when audio is off and stops when it is turned off', async () => {
+    const settings = TestBed.inject(SettingsService);
+    const narrator = TestBed.inject(NarratorService);
+    narrator.say('Hello');
+    await Promise.resolve();
+    expect(spoken.length).toBe(1);
+    settings.updateNarrator({ audio: false });
+    TestBed.tick();
+    expect(cancelled).toBeGreaterThan(0);
+    expect(narrator.current()).toBeUndefined();
+    narrator.say('Again');
+    await Promise.resolve();
+    expect(spoken.length).toBe(1);
+  });
+});

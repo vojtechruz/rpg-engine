@@ -15,7 +15,7 @@ scenarios are plugged.
 ## Repository layout
 
 ```
-apps/game                 Angular application: menu with party pick, location, map, combat, party screens
+apps/game                 Angular application: menu with party pick and saves, settings, narrator, location, map, combat, party screens
 packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  example universe and campaign (YAML) plus generated manifest.json
@@ -59,7 +59,8 @@ The dev server runs at http://localhost:4200.
 - TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
-- No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import)
+- No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
+- Narrator: audio files shipped with the content play first, otherwise the browser's speech synthesis reads the line in the content language; subtitles always
 - AI-generated content, images and narration (text-to-speech) as separate tools
 
 ## Language

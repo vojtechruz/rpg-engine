@@ -40,6 +40,7 @@ p { margin: 0 0 8px; }
 .topbar {
   display: flex; align-items: center; gap: 24px; height: 56px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line);
   .clock { width: 260px; }
+  nav .btn { white-space: nowrap; }
   .bar { height: 8px; border: 1px solid var(--line); background: var(--panel); .fill { height: 100%; background: var(--fill); } }
 }
 .screen { padding: 16px; }
@@ -138,3 +139,10 @@ p { margin: 0 0 8px; }
 /* Saves */
 .slot { align-items: center; padding: 10px; border: 1px solid var(--line); &.empty { border-style: dashed; min-height: 60px; } }
 .thumb { width: 96px; height: 60px; border: 2px dashed var(--line); flex-shrink: 0; }
+
+/* Settings and narrator */
+.field { display: flex; align-items: center; justify-content: space-between; gap: 16px; > span:first-child { flex: 0 0 200px; } select, input[type="range"] { flex-grow: 1; max-width: 420px; } }
+select { min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
+input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+input[type="range"] { accent-color: var(--ink); }
+.narrator-bar { display: flex; align-items: center; gap: 8px; padding: 6px 20px; background: var(--panel); border-bottom: 1px dashed var(--line); font-size: 13px; }

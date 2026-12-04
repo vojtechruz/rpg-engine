@@ -11,5 +11,6 @@ export const routes: Routes = [
       { path: 'party', loadComponent: () => import('./screens/party-view').then((m) => m.PartyView) },
     ],
   },
+  { path: 'settings', loadComponent: () => import('./screens/settings-view').then((m) => m.SettingsView) },
   { path: '**', redirectTo: '' },
 ];
