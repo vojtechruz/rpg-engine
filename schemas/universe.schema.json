@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "name": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "description": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "defaultLanguage": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "languages": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "oddsDisplay": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "investigation": {
+              "default": "bands",
+              "$ref": "#/$defs/__schema3"
+            },
+            "combat": {
+              "default": "exact",
+              "$ref": "#/$defs/__schema3"
+            }
+          },
+          "additionalProperties": false
+        },
+        "oddsBands": {
+          "minItems": 3,
+          "maxItems": 5,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "showGlimpsedClues": {
+          "default": true,
+          "type": "boolean"
+        },
+        "skillGrowth": {
+          "default": true,
+          "type": "boolean"
+        },
+        "degrees": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "criticalDivisor": {
+              "default": 5,
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 9007199254740991
+            },
+            "partialMargin": {
+              "default": 10,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "fumbleFrom": {
+              "default": 96,
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "additionalProperties": false
+        },
+        "primaryResource": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "mentalResource": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "required": [
+        "primaryResource"
+      ],
+      "additionalProperties": false
+    },
+    "narrator": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema1"
+        },
+        "voice": {
+          "type": "string"
+        },
+        "style": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "defaultLanguage",
+    "languages",
+    "settings"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema2"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "__schema3": {
+      "type": "string",
+      "enum": [
+        "bands",
+        "exact",
+        "hidden"
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+import { z } from 'zod';
+import { Condition } from '../common/condition.js';
+import { Id, Percent } from '../common/ids.js';
+import { LanguageCode, LocalizedText } from '../common/text.js';
+import { Interaction } from '../scenario/interaction.js';
+import { Ability, Archetype, Attribute, Enemy, Item, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
+
+export const OddsDisplay = z.enum(['bands', 'exact', 'hidden']);
+
+/** Universe-level rules the core reads. Everything here has a sensible default. */
+export const UniverseSettings = z.strictObject({
+  oddsDisplay: z
+    .strictObject({ investigation: OddsDisplay.default('bands'), combat: OddsDisplay.default('exact') })
+    .prefault({}),
+  /** Labels of the odds bands, from worst to best. 3 to 5 entries. */
+  oddsBands: z.array(LocalizedText).min(3).max(5).optional(),
+  showGlimpsedClues: z.boolean().default(true),
+  skillGrowth: z.boolean().default(true),
+  degrees: z
+    .strictObject({
+      /** Critical success when roll <= target / criticalDivisor. */
+      criticalDivisor: z.number().int().min(2).default(5),
+      /** Partial success when roll <= target + partialMargin. */
+      partialMargin: z.number().int().min(0).default(10),
+      /** Fumble when roll >= fumbleFrom. */
+      fumbleFrom: Percent.default(96),
+    })
+    .prefault({}),
+  /** Resource used by default for weapon and enemy damage. */
+  primaryResource: Id,
+  /** Resource used for mental damage, if the universe has one. */
+  mentalResource: Id.optional(),
+});
+export type UniverseSettings = z.infer<typeof UniverseSettings>;
+
+export const Narrator = z.strictObject({
+  name: LocalizedText.optional(),
+  /** Free-form voice description for the TTS pipeline. */
+  voice: z.string().optional(),
+  style: z.string().optional(),
+});
+
+/** A random event drawn from the universe's deck (mythos-card equivalent). */
+export const RandomEvent = z.strictObject({
+  id: Id,
+  weight: z.number().int().min(1).default(1),
+  condition: Condition.optional(),
+  /** Where it can trigger. */
+  triggers: z.array(z.enum(['travel', 'time', 'rest'])).default(['travel']),
+  interaction: Interaction,
+});
+export type RandomEvent = z.infer<typeof RandomEvent>;
+
+/** The `universe.yaml` file. Entity lists live in sibling files and are merged by the loader. */
+export const UniverseManifest = z.strictObject({
+  id: Id,
+  name: LocalizedText,
+  description: LocalizedText.optional(),
+  defaultLanguage: LanguageCode,
+  languages: z.array(LanguageCode).min(1),
+  settings: UniverseSettings,
+  narrator: Narrator.optional(),
+});
+export type UniverseManifest = z.infer<typeof UniverseManifest>;
+
+/** The fully loaded universe: manifest plus all entity lists. */
+export const Universe = UniverseManifest.extend({
+  attributes: z.array(Attribute).min(1),
+  skillGroups: z.array(SkillGroup).default([]),
+  skills: z.array(Skill).min(1),
+  resources: z.array(Resource).min(1),
+  conditions: z.array(StatusCondition).default([]),
+  abilities: z.array(Ability).default([]),
+  perks: z.array(Perk).default([]),
+  items: z.array(Item).default([]),
+  enemies: z.array(Enemy).default([]),
+  archetypes: z.array(Archetype).default([]),
+  events: z.array(RandomEvent).default([]),
+});
+export type Universe = z.infer<typeof Universe>;
+
+/** File name -> schema for the optional entity files next to universe.yaml. */
+export const universeEntityFiles = {
+  'attributes.yaml': z.array(Attribute),
+  'skill-groups.yaml': z.array(SkillGroup),
+  'skills.yaml': z.array(Skill),
+  'resources.yaml': z.array(Resource),
+  'conditions.yaml': z.array(StatusCondition),
+  'abilities.yaml': z.array(Ability),
+  'perks.yaml': z.array(Perk),
+  'items.yaml': z.array(Item),
+  'enemies.yaml': z.array(Enemy),
+  'archetypes.yaml': z.array(Archetype),
+  'events.yaml': z.array(RandomEvent),
+} as const;
+
+export const universeFileToKey: Record<keyof typeof universeEntityFiles, keyof Universe> = {
+  'attributes.yaml': 'attributes',
+  'skill-groups.yaml': 'skillGroups',
+  'skills.yaml': 'skills',
+  'resources.yaml': 'resources',
+  'conditions.yaml': 'conditions',
+  'abilities.yaml': 'abilities',
+  'perks.yaml': 'perks',
+  'items.yaml': 'items',
+  'enemies.yaml': 'enemies',
+  'archetypes.yaml': 'archetypes',
+  'events.yaml': 'events',
+};

@@ -1,0 +1,10 @@
+id: missing-scholar
+universe: lovecraft
+name: { cs: "Pohřešovaný učenec", en: "The Missing Scholar" }
+summary:
+  cs: Profesor Wright zmizel. Jeho pracovna voní mořem, které je sto mil daleko.
+  en: Professor Wright has vanished. His study smells of a sea a hundred miles away.
+start: the-missing-scholar
+nodes:
+  - scenario: the-missing-scholar
+    # Later: branch to "the-old-harbor" (professor-alive) or "the-orders-archive" (knows-the-order).

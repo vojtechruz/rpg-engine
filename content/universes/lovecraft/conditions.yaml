@@ -1,0 +1,19 @@
+- id: shaken
+  name: { cs: "Otřesený", en: "Shaken" }
+  description: { cs: "Všechny testy −5 do odpočinku.", en: "All checks −5 until rest." }
+  duration: rest
+  modifiers: [{ skill: all, value: -5 }]
+- id: wounded
+  name: { cs: "Zraněný", en: "Wounded" }
+  duration: rest
+  modifiers: [{ skill: athletics, value: -10 }, { skill: dodge, value: -10 }]
+- id: old-wound
+  name: { cs: "Staré zranění", en: "Old wound" }
+  kind: trauma
+  duration: permanent
+  resourceMaxDelta: [{ resource: health, delta: -1 }]
+- id: nightmares
+  name: { cs: "Noční děsy", en: "Nightmares" }
+  kind: trauma
+  duration: permanent
+  resourceMaxDelta: [{ resource: sanity, delta: -1 }]

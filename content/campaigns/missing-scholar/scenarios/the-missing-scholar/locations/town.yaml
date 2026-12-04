@@ -1,0 +1,95 @@
+- id: university-library
+  kind: place
+  name: { cs: "Univerzitní knihovna", en: "University library" }
+  description:
+    cs: Zavřená sekce drží profesorův seznam četby. Zavírá v šest.
+    en: The restricted section holds the professor's reading list. Closes at six.
+  image: images/library.png
+  mapPosition: { x: 0.5, y: 0.45 }
+  exits:
+    - { to: professors-house, costMinutes: 20 }
+    - { to: police-station, costMinutes: 25 }
+    - { to: general-store, costMinutes: 15 }
+  clues:
+    - id: restricted-section
+      label: { cs: "Zavřená sekce", en: "Restricted section" }
+      position: { x: 0.3, y: 0.5 }
+      visibleIf: { not: { flag: library-closed } }
+      costMinutes: 120
+      interaction:
+        type: check
+        text: { cs: "Dvě hodiny mezi knihami, které by neměly existovat.", en: "Two hours among books that should not exist." }
+        check:
+          skill: library-use
+          outcomes:
+            success:
+              text: { cs: "Profesor si půjčoval totéž, co před ním tři lidé. Všichni tři zmizeli.", en: "The professor borrowed the same books as three people before him. All three vanished." }
+              effects:
+                - { type: setFlag, flag: reading-list }
+                - { type: progressGoal, goal: find-trail }
+            failure:
+              text: { cs: "Katalog je chaos. Dvě hodiny pryč.", en: "The catalogue is chaos. Two hours gone." }
+    - id: librarian
+      label: { cs: "Knihovnice", en: "The librarian" }
+      position: { x: 0.7, y: 0.55 }
+      visibleIf: { not: { flag: library-closed } }
+      interaction: { type: dialogue, dialogue: librarian }
+
+- id: police-station
+  kind: place
+  name: { cs: "Policejní stanice", en: "Police station" }
+  description:
+    cs: Seržant má tři zmizení za měsíc a jednoho muže. Není rád, že vás vidí.
+    en: The sergeant has three disappearances this month and one man. He is not glad to see you.
+  image: images/police-station.png
+  mapPosition: { x: 0.75, y: 0.25 }
+  exits:
+    - { to: professors-house, costMinutes: 35 }
+    - { to: university-library, costMinutes: 25 }
+    - { to: general-store, costMinutes: 20 }
+  clues:
+    - id: witness
+      label: { cs: "Svědek v cele", en: "The witness in the cell" }
+      position: { x: 0.6, y: 0.6 }
+      interaction: { type: dialogue, dialogue: witness }
+
+- id: general-store
+  kind: place
+  name: { cs: "Obchod se smíšeným zbožím", en: "General store" }
+  description:
+    cs: Prodává všechno a ptá se na nic.
+    en: Sells everything and asks nothing.
+  image: images/general-store.png
+  mapPosition: { x: 0.45, y: 0.75 }
+  exits:
+    - { to: professors-house, costMinutes: 15 }
+    - { to: university-library, costMinutes: 15 }
+    - { to: police-station, costMinutes: 20 }
+  clues:
+    - id: counter
+      label: { cs: "Pult", en: "Counter" }
+      position: { x: 0.5, y: 0.5 }
+      repeatable: true
+      costMinutes: 10
+      interaction:
+        type: choice
+        text: { cs: "Co to bude?", en: "What will it be?" }
+        options:
+          - id: bandages
+            label: { cs: "Obvazy", en: "Bandages" }
+            text: { cs: "Čisté, aspoň podle obalu.", en: "Clean, according to the wrapper at least." }
+            effects: [{ type: addItem, item: bandage, quantity: 2, who: party }]
+          - id: whisky
+            label: { cs: "Whisky", en: "Whisky" }
+            text: { cs: "Lék na všechno, co nelze vyléčit.", en: "A cure for everything that cannot be cured." }
+            effects: [{ type: addItem, item: whisky, who: party }]
+          - id: gossip
+            label: { cs: "Zeptat se na profesora", en: "Ask about the professor" }
+            check:
+              skill: persuasion
+              outcomes:
+                success:
+                  text: { cs: "Kupoval sůl. Pytle soli. A svíčky.", en: "He bought salt. Sacks of it. And candles." }
+                  effects: [{ type: setFlag, flag: salt-and-candles }]
+                failure:
+                  text: { cs: "Prodavač pokrčí rameny.", en: "The shopkeeper shrugs." }

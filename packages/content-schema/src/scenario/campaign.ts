@@ -1,0 +1,23 @@
+import { z } from 'zod';
+import { Condition } from '../common/condition.js';
+import { AssetPath, Id } from '../common/ids.js';
+import { LocalizedText } from '../common/text.js';
+
+export const CampaignNode = z.strictObject({
+  scenario: Id,
+  /** Branches evaluated after the scenario ends; first match wins; none means campaign end. */
+  next: z.array(z.strictObject({ condition: Condition.optional(), scenario: Id })).default([]),
+  /** Whether the party rests (resources restored) before this scenario. */
+  restBefore: z.boolean().default(true),
+});
+
+export const Campaign = z.strictObject({
+  id: Id,
+  universe: Id,
+  name: LocalizedText,
+  summary: LocalizedText,
+  cover: AssetPath.optional(),
+  start: Id,
+  nodes: z.array(CampaignNode).min(1),
+});
+export type Campaign = z.infer<typeof Campaign>;

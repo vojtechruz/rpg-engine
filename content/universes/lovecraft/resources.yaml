@@ -1,0 +1,12 @@
+- id: health
+  name: { cs: "Zdraví", en: "Health" }
+  defaultMax: 10
+  onDepleted: defeat
+  traumaCondition: old-wound
+  order: 1
+- id: sanity
+  name: { cs: "Rozum", en: "Sanity" }
+  defaultMax: 10
+  onDepleted: defeat
+  traumaCondition: nightmares
+  order: 2

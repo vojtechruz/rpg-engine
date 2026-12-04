@@ -1,0 +1,5 @@
+- id: steady-aim
+  name: { cs: "Pevná ruka", en: "Steady aim" }
+  description: { cs: "Příští výstřel +20. Stojí tah.", en: "Next shot +20. Costs the turn." }
+  usableIn: combat
+  effects: [{ type: addCondition, condition: shaken, who: actor }]

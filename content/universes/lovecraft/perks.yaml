@@ -1,0 +1,18 @@
+- id: bookworm
+  name: { cs: "Knihomol", en: "Bookworm" }
+  description: { cs: "Práce s knihovnou +10.", en: "Library use +10." }
+  requirement: { skill: library-use, gte: 101 }   # archetype-only perk, never earned
+  modifiers: [{ skill: library-use, value: 10 }]
+- id: seen-the-sign
+  name: { cs: "Viděl znamení", en: "Seen the Sign" }
+  description: { cs: "Okultismus +15 u symbolů Řádu.", en: "Occultism +15 on the Order's symbols." }
+  requirement: { flag: knows-the-order }
+  modifiers: [{ skill: occultism, value: 15, when: { flag: knows-the-order } }]
+- id: steady-hands
+  name: { cs: "Jisté ruce", en: "Steady hands" }
+  requirement: { skill: lockpicking, gte: 60, who: actor }
+  modifiers: [{ skill: lockpicking, value: 5 }]
+- id: hunter-of-men
+  name: { cs: "Lovec lidí", en: "Hunter of men" }
+  requirement: { counter: cultists-defeated, gte: 10 }
+  modifiers: [{ skill: melee, value: 5 }, { skill: firearms, value: 5 }]

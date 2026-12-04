@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "intro": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "enemies": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema2"
+      }
+    },
+    "mandatory": {
+      "default": false,
+      "type": "boolean"
+    },
+    "environment": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "value": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "required": [
+          "label",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "minutesPerRound": {
+      "default": 1,
+      "$ref": "#/$defs/__schema4"
+    },
+    "onVictory": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "onDefeat": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "onFlee": {
+      "$ref": "#/$defs/__schema5"
+    }
+  },
+  "required": [
+    "id",
+    "enemies"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "__schema2": {
+      "type": "object",
+      "properties": {
+        "enemy": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "count": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "enemy"
+      ],
+      "additionalProperties": false
+    },
+    "__schema3": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "__schema4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "__schema5": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "setFlag"
+              },
+              "flag": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "value": {
+                "default": true,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "type",
+              "flag"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "changeResource"
+              },
+              "resource": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "delta": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "who": {
+                "default": "actor",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "resource",
+              "delta"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "addItem"
+              },
+              "item": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "quantity": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "who": {
+                "default": "actor",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "item"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "removeItem"
+              },
+              "item": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "quantity": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "who": {
+                "default": "party",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "item"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "addCondition"
+              },
+              "condition": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "who": {
+                "default": "actor",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "condition"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "removeCondition"
+              },
+              "condition": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "who": {
+                "default": "actor",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "condition"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "incrementCounter"
+              },
+              "counter": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "by": {
+                "default": 1,
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "who": {
+                "default": "actor",
+                "$ref": "#/$defs/__schema6"
+              }
+            },
+            "required": [
+              "type",
+              "counter"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "passTime"
+              },
+              "minutes": {
+                "$ref": "#/$defs/__schema4"
+              }
+            },
+            "required": [
+              "type",
+              "minutes"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "revealClue"
+              },
+              "clue": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "state": {
+                "default": "noticed",
+                "type": "string",
+                "enum": [
+                  "glimpsed",
+                  "noticed"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "clue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "resolveClue"
+              },
+              "clue": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "clue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "progressGoal"
+              },
+              "goal": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "amount": {
+                "default": 1,
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "type",
+              "goal"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "moveTo"
+              },
+              "location": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "location"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "startCombat"
+              },
+              "combat": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "combat"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "startDialogue"
+              },
+              "dialogue": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "dialogue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "narrate"
+              },
+              "text": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "audio": {
+                "type": "string",
+                "pattern": "^[^/\\\\][^\\\\]*$"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "endScenario"
+              },
+              "ending": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "ending"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "script"
+              },
+              "script": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
+              },
+              "args": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "type",
+              "script"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "__schema6": {
+      "type": "string",
+      "enum": [
+        "actor",
+        "party",
+        "target"
+      ]
+    }
+  }
+}

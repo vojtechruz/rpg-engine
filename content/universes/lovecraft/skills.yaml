@@ -1,0 +1,12 @@
+- { id: spot, name: { cs: "Postřeh", en: "Spot" }, group: investigation, baseAttribute: perception }
+- { id: occultism, name: { cs: "Okultismus", en: "Occultism" }, group: investigation, baseAttribute: intellect }
+- { id: library-use, name: { cs: "Práce s knihovnou", en: "Library use" }, group: investigation, baseAttribute: intellect }
+- { id: lockpicking, name: { cs: "Páčení zámků", en: "Lockpicking" }, group: investigation, baseAttribute: agility }
+- { id: persuasion, name: { cs: "Přesvědčování", en: "Persuasion" }, group: social, baseAttribute: charisma }
+- { id: intimidation, name: { cs: "Zastrašování", en: "Intimidation" }, group: social, baseAttribute: strength }
+- { id: firearms, name: { cs: "Střelné zbraně", en: "Firearms" }, group: combat, baseAttribute: agility }
+- { id: melee, name: { cs: "Boj na blízko", en: "Melee" }, group: combat, baseAttribute: strength }
+- { id: dodge, name: { cs: "Úhyb", en: "Dodge" }, group: combat, baseAttribute: agility }
+- { id: stealth, name: { cs: "Plížení", en: "Stealth" }, group: other, baseAttribute: agility }
+- { id: medicine, name: { cs: "Medicína", en: "Medicine" }, group: other, baseAttribute: intellect }
+- { id: athletics, name: { cs: "Atletika", en: "Athletics" }, group: other, baseAttribute: strength }

@@ -1,0 +1,188 @@
+# Content model
+
+How universes, campaigns and scenarios are written, validated and loaded.
+The schemas live in `packages/content-schema` (Zod); this document explains the
+decisions behind them. Field-level detail is in the schema source and in the
+generated JSON Schema files under `schemas/`.
+
+## Decisions
+
+| Topic | Decision | Why |
+|---|---|---|
+| Authoring format | YAML, validated by Zod; JSON accepted too | Comments and multi-line text for humans, JSON for AI generation, one schema for both |
+| Logic in content | Declarative only: `Condition` and `Effect` data, no code | Generatable, validatable, replayable; the engine owns the rules |
+| Script hook | `{ script: id }` condition atom and `{ type: script }` effect, resolved against a registry of TypeScript functions in the universe package | Escape hatch without code in data; scripts return effects, never mutate state |
+| Localization | Inline: a text is a string (default language) or `{ cs: ..., en: ... }` | Text stays next to the data it describes |
+| Identifiers | `lower-case-with-dashes`, unique per entity type, referenced by id | Stable, readable, checkable |
+| Time | Whole minutes from scenario start; `startsAt` gives the clock | One number to compare and add |
+| Strictness | Every object is strict: unknown keys are errors | Catches typos in hand-written and generated content alike |
+| Defaults | Optional fields have defaults applied at parse time | Content stays short; the engine always sees complete objects |
+
+## Layers and files
+
+```
+content/
+  universes/<universe-id>/
+    universe.yaml        manifest: id, name, languages, settings, narrator
+    attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
+    conditions.yaml      abilities.yaml      perks.yaml       items.yaml
+    enemies.yaml         archetypes.yaml     events.yaml
+  campaigns/<campaign-id>/
+    campaign.yaml        graph of scenarios with branch conditions
+    scenarios/<scenario-id>/
+      scenario.yaml      acts, goals, deadlines, timed events, endings
+      locations/*.yaml   one place per file, with its rooms (a list or a single location)
+      dialogues/*.yaml   NPC dialogue trees
+      combats/*.yaml     encounter definitions
+      images/ audio/     generated assets, referenced by relative path
+```
+
+Entity files of a universe are optional; the loader merges the ones it finds
+into one `Universe` object. The same applies to the scenario sub-folders.
+
+## Core types shared by everything
+
+### Condition
+
+A boolean expression over the game state. Combinators `all`, `any`, `not`;
+atoms:
+
+| Atom | Reads | Options |
+|---|---|---|
+| `skill`, `attribute`, `resource`, `counter` | a numeric value | `gte`, `lte`, `eq`; `who`: `actor`, `party-best`, `party-any`, `party-all` |
+| `flag` | a story flag | `value` (default true) |
+| `item` | inventory | `who`: `actor` or `party`; `present` |
+| `hasCondition`, `perk` | character state | `who` |
+| `clue` | discovery state | `state`: `glimpsed`, `noticed`, `resolved` |
+| `time` | scenario clock | `before`, `after` in minutes |
+| `act` | current act | |
+| `script` | a registered script | `args` |
+
+```yaml
+condition:
+  all:
+    - { skill: occultism, gte: 50 }
+    - any:
+        - { flag: knows-the-order }
+        - { not: { item: lantern } }
+```
+
+### Effect
+
+The only way content changes state. Each effect has a `type` and is logged by
+the engine:
+
+`setFlag`, `changeResource`, `addItem`, `removeItem`, `addCondition`,
+`removeCondition`, `incrementCounter`, `passTime`, `revealClue`, `resolveClue`,
+`progressGoal`, `moveTo`, `startCombat`, `startDialogue`, `narrate`,
+`endScenario`, `script`.
+
+### Check
+
+A d100 skill test. Content gives the skill, situation-specific named
+modifiers and an outcome per degree of success (`critical`, `success`,
+`partial`, `failure`, `fumble`; `success` and `failure` are required, the rest
+fall back). The engine adds modifiers from conditions, items, perks and the
+environment and computes skill growth. `passive: true` means no visible roll
+and no time cost.
+
+### Interaction
+
+What a clue, event or NPC does when engaged: `describe` (flavor and effects),
+`check`, `choice` (options with condition, time cost, check or effects),
+`dialogue`, `combat`. Flat by design: longer flows chain through flags and
+revealed clues.
+
+## Scenario structure
+
+- **Scenario**: acts, timed events, endings, start location and time.
+- **Act**: available places, goals (`counter` advanced by `progressGoal`,
+  `flag`, `reach`), optional deadline with `onDeadline`, `onComplete`, and
+  `next` branches (first matching condition wins).
+- **Location**: `place` on the act map or `room` inside a place. Exits carry
+  time cost and conditions; a `lockedText` shows a locked exit instead of
+  hiding it. `onFirstEnter`, `onEnter`, `entryCheck`, narrator line.
+- **Clue**: position on the image, `visibleIf`, `notice` (passive check that
+  yields not noticed / glimpsed / noticed), `blocksProgress`, `repeatable`,
+  `costMinutes`, and its interaction.
+- **Dialogue**: nodes with options; an option may carry a check with `next`
+  and `nextOnFailure`.
+- **Combat**: enemies with counts, `mandatory`, environment modifiers,
+  minutes per round, `onVictory`, `onDefeat`, `onFlee`.
+- **Ending**: outcome (`success`, `partial`, `failure`), texts and
+  campaign-level effects.
+
+## Universe structure
+
+Attributes, skill groups, skills, resources (with `onDepleted` and a trauma
+condition), status conditions (modifiers, duration, resource max deltas),
+abilities, perks (`requirement` condition, modifiers, granted abilities),
+items (weapon, armor, consumable, tool, clue, misc; modifiers while equipped or
+carried; script hooks), enemies (attacks, armor, flee modifier, counters they
+feed, loot), archetypes (starting values, perks, items), random events (weighted
+deck with triggers and conditions) and settings:
+
+- `oddsDisplay` per context (`bands`, `exact`, `hidden`) and the band labels,
+- `showGlimpsedClues`, `skillGrowth`,
+- `degrees`: critical divisor, partial margin, fumble threshold,
+- `primaryResource`, `mentalResource`,
+- `narrator`: voice and style description for the TTS pipeline.
+
+## Validation layers
+
+1. **Shape**: Zod schemas, strict objects, defaults applied. Errors name the
+   file and path.
+2. **References**: every id used exists in the universe or scenario (skills,
+   items, locations, clues, goals, acts, endings, dialogues, combats, dialogue
+   nodes, enemies). Errors.
+3. **Lint**: playability rules as warnings. A clue with `blocksProgress` is a
+   `choice` with at least two options; every goal has an effect that can
+   complete it; rooms have a place as parent and acts list places only; the
+   start location is available in act one; every location is reachable from
+   the start; some effect ends the scenario.
+
+Run all three over the `content/` folder:
+
+```powershell
+npm run content:validate
+```
+
+Regenerate the JSON Schema files used as the contract for AI generation:
+
+```powershell
+npm run schema:json -w @rpg-engine/content-schema
+```
+
+## Script hooks
+
+Scripts are not part of the MVP, but the model is ready for them:
+
+- A universe package may register functions by id in a script registry, for
+  example `lantern.on-use`.
+- A script receives a read-only context (game state, actor, target, item,
+  seeded random) and returns a list of `Effect`s or, for a condition atom, a
+  boolean. It never mutates state directly, so the action log, replays and
+  determinism are preserved.
+- Content refers to scripts only by id; the loader will check the id against
+  the registry once universes ship code.
+
+## Example content
+
+`content/universes/lovecraft` is a minimal Lovecraftian universe and
+`content/campaigns/missing-scholar` a one-scenario campaign exercising every
+feature: two acts, places with rooms, a blocking clue with three solutions,
+glimpsed clues, dialogues with checks, a combat with three endings, timed
+events and a deadline. The tests in `packages/content-schema/test` load it and
+expect zero issues.
+
+## YAML notes
+
+Flow-style maps `{ cs: ..., en: ... }` need quotes around texts that contain a
+comma or a colon followed by a space. Block style avoids the problem for longer
+texts:
+
+```yaml
+text:
+  cs: "Znamení Řádu. A ne jen tak nějaké: svolávací."
+  en: The sign of the Order. And not just any one, a summoning.
+```

@@ -1,0 +1,23 @@
+- id: cultist
+  name: { cs: "Kultista", en: "Cultist" }
+  health: 9
+  attacks:
+    - { name: { cs: "Nůž", en: "Knife" }, chance: 40, damage: 2 }
+  countsAs: [cultists-defeated]
+  loot: [{ item: knife, chance: 50 }]
+- id: armed-cultist
+  name: { cs: "Ozbrojený kultista", en: "Armed cultist" }
+  health: 9
+  attacks:
+    - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4 }
+  countsAs: [cultists-defeated]
+- id: hound
+  name: { cs: "Pes Řádu", en: "Hound of the Order" }
+  description: { cs: "Něco mezi psem a tím, co nemá být.", en: "Something between a dog and what should not be." }
+  health: 15
+  armor: 1
+  attacks:
+    - { name: { cs: "Kousnutí", en: "Bite" }, chance: 55, damage: 3, inflicts: wounded }
+    - { name: { cs: "Vytí", en: "Howl" }, chance: 50, damage: 1, resource: sanity }
+  fleeModifier: -20
+  countsAs: [hounds-defeated]

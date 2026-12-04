@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "#/$defs/__schema0"
+      },
+      "name": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "description": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "portrait": {
+        "type": "string",
+        "pattern": "^[^/\\\\][^\\\\]*$"
+      },
+      "attributes": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "skills": {
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/__schema2"
+        }
+      },
+      "perks": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "abilities": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/__schema0"
+        }
+      },
+      "items": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "item": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "equipped": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "item"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "resources": {
+        "default": {},
+        "type": "object",
+        "propertyNames": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "additionalProperties": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "attributes",
+      "skills"
+    ],
+    "additionalProperties": false
+  },
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  }
+}

@@ -1,0 +1,45 @@
+id: witness
+npc:
+  name: { cs: "Opilý rybář", en: "Drunk fisherman" }
+  portrait: images/fisherman.png
+start: cell
+nodes:
+  - id: cell
+    text:
+      cs: Rybář v cele páchne solí a strachem. "Vy jste od nich? Ne... Vy ne. Vy nevíte nic."
+      en: The fisherman in the cell smells of salt and fear. "You one of them? No... Not you. You know nothing."
+    options:
+      - label: { cs: "Přesvědčit ho, že pomůžete", en: "Persuade him you can help" }
+        check:
+          skill: persuasion
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: confession
+        nextOnFailure: silence
+      - label: { cs: "Zastrašit ho", en: "Intimidate him" }
+        check:
+          skill: intimidation
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [{ type: setFlag, flag: witness-hostile }] }
+        next: confession
+        nextOnFailure: silence
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: confession
+    text:
+      cs: "Nosil jsem jim sůl. Do sklepa pod tím domem na kopci. Tohle je klíč. Nechte si ho, já už tam nejdu."
+      en: "I carried their salt. To the cellar under that house on the hill. This is the key. Keep it, I am not going back."
+    effects:
+      - { type: addItem, item: cellar-key }
+      - { type: setFlag, flag: knows-the-cellar }
+      - { type: progressGoal, goal: find-trail }
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: silence
+    text: { cs: "Otočí se ke zdi a už nepromluví.", en: "He turns to the wall and says nothing more." }
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end

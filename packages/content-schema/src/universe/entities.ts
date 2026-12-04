@@ -1,0 +1,147 @@
+import { z } from 'zod';
+import { Condition } from '../common/condition.js';
+import { Effects } from '../common/effect.js';
+import { AssetPath, Delta, Id, Percent, ScriptId } from '../common/ids.js';
+import { LocalizedText } from '../common/text.js';
+
+const Named = {
+  id: Id,
+  name: LocalizedText,
+  description: LocalizedText.optional(),
+};
+
+/** Base value a character has, e.g. Strength or Will. */
+export const Attribute = z.strictObject({
+  ...Named,
+  abbreviation: z.string().max(4).optional(),
+});
+export type Attribute = z.infer<typeof Attribute>;
+
+/** A tested value 0..100. `group` is only for display (Investigation, Combat...). */
+export const Skill = z.strictObject({
+  ...Named,
+  group: Id,
+  /** Attribute the starting value is derived from when an archetype does not set the skill. */
+  baseAttribute: Id.optional(),
+  /** Skills that cannot grow by use (e.g. derived or story skills). */
+  growsByUse: z.boolean().default(true),
+});
+export type Skill = z.infer<typeof Skill>;
+
+export const SkillGroup = z.strictObject({ ...Named, order: z.number().int().default(0) });
+export type SkillGroup = z.infer<typeof SkillGroup>;
+
+/** A consumable value such as health or sanity. */
+export const Resource = z.strictObject({
+  ...Named,
+  defaultMax: z.number().int().min(1),
+  /** What happens when it reaches zero. `defeat` triggers the soft-defeat rules. */
+  onDepleted: z.enum(['defeat', 'death', 'nothing']).default('defeat'),
+  /** Trauma condition applied on defeat caused by this resource. */
+  traumaCondition: Id.optional(),
+  /** Display order. */
+  order: z.number().int().default(0),
+});
+export type Resource = z.infer<typeof Resource>;
+
+/** Modifier granted by a condition, perk or item. `skill: all` applies to every check. */
+export const PassiveModifier = z.strictObject({
+  skill: z.union([Id, z.literal('all')]),
+  value: Delta,
+  /** Optional extra condition, e.g. only against certain enemies (via counter or flag). */
+  when: Condition.optional(),
+});
+export type PassiveModifier = z.infer<typeof PassiveModifier>;
+
+/** A temporary or permanent state of a character: wounded, shaken, a trauma. */
+export const StatusCondition = z.strictObject({
+  ...Named,
+  kind: z.enum(['condition', 'trauma']).default('condition'),
+  duration: z.enum(['scene', 'rest', 'scenario', 'permanent']).default('rest'),
+  modifiers: z.array(PassiveModifier).default([]),
+  /** Permanent change to a resource maximum, typical for traumas. */
+  resourceMaxDelta: z.array(z.strictObject({ resource: Id, delta: Delta })).default([]),
+});
+export type StatusCondition = z.infer<typeof StatusCondition>;
+
+/** An active action a character can take (spell, special attack). */
+export const Ability = z.strictObject({
+  ...Named,
+  cost: z.array(z.strictObject({ resource: Id, amount: z.number().int().min(0) })).default([]),
+  /** Usable in combat, outside combat, or both. */
+  usableIn: z.enum(['combat', 'exploration', 'both']).default('both'),
+  effects: Effects,
+  script: ScriptId.optional(),
+});
+export type Ability = z.infer<typeof Ability>;
+
+/** Permanent advantage gained when `requirement` becomes true. */
+export const Perk = z.strictObject({
+  ...Named,
+  requirement: Condition,
+  modifiers: z.array(PassiveModifier).default([]),
+  grantsAbilities: z.array(Id).default([]),
+  effects: Effects,
+  /** Hidden perks are not listed as locked in the character sheet. */
+  hidden: z.boolean().default(false),
+});
+export type Perk = z.infer<typeof Perk>;
+
+export const Item = z.strictObject({
+  ...Named,
+  kind: z.enum(['weapon', 'armor', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
+  image: AssetPath.optional(),
+  stackable: z.boolean().default(false),
+  weapon: z
+    .strictObject({
+      skill: Id,
+      damage: z.number().int().min(0),
+      ranged: z.boolean().default(false),
+      ammoMax: z.number().int().min(1).optional(),
+    })
+    .optional(),
+  armor: z.strictObject({ value: z.number().int().min(0) }).optional(),
+  consumable: z.strictObject({ effects: Effects, uses: z.number().int().min(1).default(1) }).optional(),
+  /** Modifiers while equipped or carried (`carried: true`). */
+  modifiers: z.array(PassiveModifier.extend({ carried: z.boolean().default(false) })).default([]),
+  scripts: z.strictObject({ onUse: ScriptId.optional(), onEquip: ScriptId.optional() }).default({}),
+});
+export type Item = z.infer<typeof Item>;
+
+export const EnemyAttack = z.strictObject({
+  name: LocalizedText,
+  /** Chance to hit before modifiers, as a percent. */
+  chance: Percent,
+  damage: z.number().int().min(0),
+  /** Resource damaged; defaults to the universe's primary resource. */
+  resource: Id.optional(),
+  /** Condition applied on hit. */
+  inflicts: Id.optional(),
+});
+
+export const Enemy = z.strictObject({
+  ...Named,
+  image: AssetPath.optional(),
+  health: z.number().int().min(1),
+  armor: z.number().int().min(0).default(0),
+  attacks: z.array(EnemyAttack).min(1),
+  /** Modifier applied to the party's flee check. Agile monsters are negative. */
+  fleeModifier: Delta.default(0),
+  /** Counters incremented on the party when this enemy is defeated. */
+  countsAs: z.array(Id).default([]),
+  loot: z.array(z.strictObject({ item: Id, chance: Percent.default(100) })).default([]),
+});
+export type Enemy = z.infer<typeof Enemy>;
+
+/** Predefined character build. */
+export const Archetype = z.strictObject({
+  ...Named,
+  portrait: AssetPath.optional(),
+  attributes: z.record(Id, Percent),
+  skills: z.record(Id, Percent),
+  perks: z.array(Id).default([]),
+  abilities: z.array(Id).default([]),
+  items: z.array(z.strictObject({ item: Id, equipped: z.boolean().default(false) })).default([]),
+  resources: z.record(Id, z.number().int().min(1)).default({}),
+});
+export type Archetype = z.infer<typeof Archetype>;

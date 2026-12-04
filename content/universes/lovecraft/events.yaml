@@ -1,0 +1,34 @@
+- id: fog-rolls-in
+  weight: 3
+  triggers: [travel]
+  interaction:
+    type: describe
+    text: { cs: "Od přístavu se valí mlha. Cesta trvá déle, než měla.", en: "Fog rolls in from the harbor. The walk takes longer than it should." }
+    effects: [{ type: passTime, minutes: 10 }]
+- id: followed
+  weight: 2
+  triggers: [travel]
+  condition: { flag: knows-the-order }
+  interaction:
+    type: choice
+    text: { cs: "Někdo vás sleduje. Stejný klobouk, tři ulice.", en: "Someone is following you. Same hat, three streets." }
+    options:
+      - id: confront
+        label: { cs: "Postavit se mu", en: "Confront him" }
+        check:
+          skill: intimidation
+          outcomes:
+            success: { text: { cs: "Zmizí v boční uličce.", en: "He vanishes into a side street." } }
+            failure:
+              text: { cs: "Zmizí, ale ne dřív, než si vás pořádně prohlédne.", en: "He vanishes, but not before he gets a good look at you." }
+              effects: [{ type: setFlag, flag: order-knows-party }]
+      - id: lose-him
+        label: { cs: "Setřást ho", en: "Lose him" }
+        costMinutes: 15
+        check:
+          skill: stealth
+          outcomes:
+            success: { text: { cs: "Po třech zatáčkách je pryč.", en: "Three turns later he is gone." } }
+            failure:
+              text: { cs: "Ztratili jste čas, ne jeho.", en: "You lost time, not him." }
+              effects: [{ type: setFlag, flag: order-knows-party }]

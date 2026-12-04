@@ -1,0 +1,29 @@
+- id: investigator
+  name: { cs: "Vyšetřovatelka", en: "Investigator" }
+  description: { cs: "Všimne si toho, co ostatní přehlédnou.", en: "Notices what others miss." }
+  attributes: { strength: 40, agility: 55, intellect: 70, will: 60, perception: 65, charisma: 50 }
+  skills: { spot: 55, occultism: 60, library-use: 55, lockpicking: 45, persuasion: 50, intimidation: 20, firearms: 50, melee: 30, dodge: 40, stealth: 35, medicine: 25, athletics: 30 }
+  perks: [bookworm]
+  abilities: [steady-aim]
+  items:
+    - { item: revolver, equipped: true }
+    - { item: wool-coat, equipped: true }
+    - { item: lockpick-set }
+    - { item: lantern }
+- id: fighter
+  name: { cs: "Bojovník", en: "Fighter" }
+  description: { cs: "Vrátil se z války a zjistil, že neskončila.", en: "Came back from the war and found it had not ended." }
+  attributes: { strength: 70, agility: 60, intellect: 40, will: 55, perception: 50, charisma: 40 }
+  skills: { spot: 40, occultism: 10, library-use: 15, lockpicking: 15, persuasion: 30, intimidation: 55, firearms: 55, melee: 60, dodge: 50, stealth: 30, medicine: 35, athletics: 60 }
+  items:
+    - { item: knife, equipped: true }
+    - { item: bandage }
+    - { item: bandage }
+  resources: { health: 12 }
+- id: mystic
+  name: { cs: "Mystička", en: "Mystic" }
+  description: { cs: "Čte, co by číst neměla.", en: "Reads what should not be read." }
+  attributes: { strength: 35, agility: 45, intellect: 65, will: 75, perception: 55, charisma: 55 }
+  skills: { spot: 45, occultism: 70, library-use: 60, lockpicking: 20, persuasion: 45, intimidation: 25, firearms: 30, melee: 25, dodge: 35, stealth: 40, medicine: 30, athletics: 25 }
+  items:
+    - { item: whisky }

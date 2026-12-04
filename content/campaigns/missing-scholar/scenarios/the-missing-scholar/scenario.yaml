@@ -1,0 +1,87 @@
+id: the-missing-scholar
+universe: lovecraft
+name: { cs: "Pohřešovaný učenec", en: "The Missing Scholar" }
+summary:
+  cs: Jeden den na to, abyste zjistili, kam profesor zmizel, než bude pozdě.
+  en: One day to find out where the professor went, before it is too late.
+startsAt: { day: 1, hour: 8 }
+startLocation: hallway
+partySize: { min: 1, max: 4 }
+
+acts:
+  - id: act-1
+    name: { cs: "Stopa", en: "The trail" }
+    intro:
+      text:
+        cs: Hospodyně vás pustila dovnitř a odešla. Profesor se nevrátil tři dny. Policie nemá čas.
+        en: The housekeeper let you in and left. The professor has not come home in three days. The police have no time.
+    locations: [professors-house, university-library, police-station, general-store]
+    goals:
+      - { type: counter, id: find-trail, label: { cs: "Najděte profesorovu stopu", en: "Find the professor's trail" }, required: 3 }
+    deadlineMinute: 960    # midnight
+    onDeadline: [{ type: endScenario, ending: too-late }]
+    onComplete: [{ type: setFlag, flag: trail-found }]
+    next: [{ act: act-2 }]
+
+  - id: act-2
+    name: { cs: "Sklep", en: "The cellar" }
+    intro:
+      text:
+        cs: Všechno vede zpátky do domu. Pod ním.
+        en: Everything leads back to the house. Beneath it.
+    locations: [professors-house, university-library, police-station, general-store]
+    goals:
+      - { type: flag, id: stop-the-ritual, label: { cs: "Zastavte, co se děje ve sklepě", en: "Stop what is happening in the cellar" }, flag: ritual-interrupted }
+    deadlineMinute: 960
+    onDeadline: [{ type: endScenario, ending: too-late }]
+    onComplete: [{ type: endScenario, ending: ritual-interrupted }]
+
+timedEvents:
+  - id: library-closes
+    atMinute: 600    # 18:00
+    effects: [{ type: setFlag, flag: library-closed }]
+  - id: ritual-begins
+    atMinute: 780    # 21:00
+    condition: { not: { flag: ritual-interrupted } }
+    text:
+      cs: Někde pod městem začíná zpěv. Cítíte ho v zubech.
+      en: Somewhere beneath the town a chant begins. You feel it in your teeth.
+    effects:
+      - { type: setFlag, flag: ritual-begun }
+      - { type: changeResource, resource: sanity, delta: -1, who: party }
+
+endings:
+  - id: ritual-interrupted
+    outcome: success
+    title: { cs: "Přerušený obřad", en: "The ritual interrupted" }
+    text:
+      cs: Zpěv utichl. Profesor je naživu, i když ne celý. Řád teď zná vaše jména.
+      en: The chant has stopped. The professor is alive, if not whole. The Order knows your names now.
+    effects:
+      - { type: setFlag, flag: professor-alive }
+      - { type: setFlag, flag: knows-the-order }
+  - id: hound-escaped
+    outcome: partial
+    title: { cs: "Pes utekl", en: "The hound escaped" }
+    text:
+      cs: Utekli jste. Pes taky. Profesor je někde u starého přístavu, pokud ještě žije.
+      en: You fled. So did the hound. The professor is somewhere near the old harbor, if he still lives.
+    effects:
+      - { type: setFlag, flag: professor-alive }
+      - { type: setFlag, flag: hound-escaped }
+  - id: too-late
+    outcome: failure
+    title: { cs: "Příliš pozdě", en: "Too late" }
+    text:
+      cs: O půlnoci zpěv skončil. Ráno našli ve sklepě jen sůl a mokré stopy.
+      en: At midnight the chant ended. In the morning they found only salt and wet footprints in the cellar.
+    effects: [{ type: setFlag, flag: professor-lost }]
+  - id: overwhelmed
+    outcome: failure
+    title: { cs: "Přemoženi", en: "Overwhelmed" }
+    text:
+      cs: Probrali jste se na břehu. Nikdo si nepamatuje, jak se tam dostal.
+      en: You woke on the shore. Nobody remembers how they got there.
+    effects:
+      - { type: setFlag, flag: professor-lost }
+      - { type: addCondition, condition: nightmares, who: party }

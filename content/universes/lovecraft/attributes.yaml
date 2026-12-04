@@ -1,0 +1,6 @@
+- { id: strength, name: { cs: "Síla", en: "Strength" }, abbreviation: STR }
+- { id: agility, name: { cs: "Obratnost", en: "Agility" }, abbreviation: AGI }
+- { id: intellect, name: { cs: "Intelekt", en: "Intellect" }, abbreviation: INT }
+- { id: will, name: { cs: "Vůle", en: "Will" }, abbreviation: WIL }
+- { id: perception, name: { cs: "Vnímání", en: "Perception" }, abbreviation: PER }
+- { id: charisma, name: { cs: "Charisma", en: "Charisma" }, abbreviation: CHA }

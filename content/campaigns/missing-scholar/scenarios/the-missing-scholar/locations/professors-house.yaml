@@ -1,0 +1,222 @@
+- id: professors-house
+  kind: place
+  name: { cs: "Profesorův dům", en: "Professor's house" }
+  description:
+    cs: Dvoupatrový dům na Miskatonic Hill. Okenice zavřené, i když je den.
+    en: A two-storey house on Miskatonic Hill. Shutters closed, though it is day.
+  image: images/professors-house.png
+  mapPosition: { x: 0.22, y: 0.3 }
+  exits:
+    - { to: hallway, costMinutes: 1, label: { cs: "Vejít dovnitř", en: "Go inside" } }
+    - { to: university-library, costMinutes: 20 }
+    - { to: police-station, costMinutes: 35 }
+    - { to: general-store, costMinutes: 15 }
+
+- id: hallway
+  parent: professors-house
+  name: { cs: "Chodba", en: "Hallway" }
+  description:
+    cs: Kabáty na věšáku, všechny zimní. Deštník, který nikdo nepoužil. Dveře do pracovny jsou pootevřené, dveře do sklepa zamčené.
+    en: Coats on the rack, all winter ones. An umbrella nobody has used. The study door is ajar, the cellar door locked.
+  image: images/hallway.png
+  narration:
+    text: { cs: "Dům dýchá pomalu. Jako něco, co spí.", en: "The house breathes slowly. Like something asleep." }
+    audio: audio/hallway-enter.mp3
+  exits:
+    - { to: professors-study, costMinutes: 1 }
+    - to: cellar
+      costMinutes: 2
+      condition: { flag: cellar-unlocked }
+      lockedText: { cs: "Dveře do sklepa jsou zamčené.", en: "The cellar door is locked." }
+    - { to: professors-house, costMinutes: 1, label: { cs: "Odejít z domu", en: "Leave the house" } }
+  clues:
+    - id: cellar-door
+      label: { cs: "Dveře do sklepa", en: "Cellar door" }
+      position: { x: 0.78, y: 0.55 }
+      visibleIf: { act: act-2 }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: Těžké dubové dveře. Zpoza nich je cítit sůl a něco, co sůl nepřekryje.
+          en: Heavy oak door. Salt behind it, and something the salt does not cover.
+        options:
+          - id: lockpick
+            label: { cs: "Vypáčit zámek", en: "Pick the lock" }
+            costMinutes: 10
+            check:
+              skill: lockpicking
+              modifiers: [{ label: { cs: "Starý těžký zámek", en: "Old heavy lock" }, value: -10 }]
+              outcomes:
+                success:
+                  text: { cs: "Zámek cvakne.", en: "The lock clicks." }
+                  effects: [{ type: setFlag, flag: cellar-unlocked }]
+                partial:
+                  text: { cs: "Zámek povolí, paklíč ne.", en: "The lock gives, the pick does not survive it." }
+                  effects:
+                    - { type: setFlag, flag: cellar-unlocked }
+                    - { type: removeItem, item: lockpick-set }
+                failure:
+                  text: { cs: "Zámek odolal.", en: "The lock holds." }
+          - id: force
+            label: { cs: "Vyrazit dveře", en: "Break the door down" }
+            hint: { cs: "Hluk. Dole uslyší, že přicházíte.", en: "Loud. They will hear you coming." }
+            costMinutes: 3
+            check:
+              skill: athletics
+              outcomes:
+                success:
+                  text: { cs: "Dřevo praskne. Zpěv dole na okamžik utichne.", en: "The wood splits. The chant below pauses for a moment." }
+                  effects:
+                    - { type: setFlag, flag: cellar-unlocked }
+                    - { type: setFlag, flag: cultists-alerted }
+                failure:
+                  text: { cs: "Dveře drží. Rameno ne.", en: "The door holds. Your shoulder does not." }
+                  effects: [{ type: changeResource, resource: health, delta: -1 }]
+          - id: key
+            label: { cs: "Použít klíč od sklepa", en: "Use the cellar key" }
+            condition: { item: cellar-key }
+            unavailableText: { cs: "Nemáte klíč.", en: "You do not have the key." }
+            text: { cs: "Klíč se otočí bez odporu. Někdo ho používá často.", en: "The key turns without resistance. Somebody uses it often." }
+            effects: [{ type: setFlag, flag: cellar-unlocked }]
+
+- id: professors-study
+  parent: professors-house
+  name: { cs: "Profesorova pracovna", en: "Professor's study" }
+  description:
+    cs: Papíry pokrývají každý povrch. Lampa je ještě teplá. Ve vzduchu je slabý pach slané vody, i když moře je sto mil daleko.
+    en: Papers cover every surface. The lamp is still warm. A faint smell of brine hangs in the air, though the sea is a hundred miles away.
+  image: images/professors-study.png
+  narration:
+    text: { cs: "Kdo odsud odešel, odešel ve spěchu.", en: "Whoever left this room, left in a hurry." }
+    audio: audio/study-enter.mp3
+  exits:
+    - { to: hallway, costMinutes: 1 }
+  clues:
+    - id: desk-drawer
+      label: { cs: "Zásuvka stolu", en: "Desk drawer" }
+      position: { x: 0.22, y: 0.57 }
+      notice:
+        skill: spot
+        difficulty: 10
+        glimpsedText: { cs: "Na stole je něco zvláštního, ale nevíte co.", en: "Something about the desk is odd, but you cannot say what." }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text: { cs: "Zamčená. Kolem zámku jsou čerstvé škrábance.", en: "Locked. Fresh scratches around the keyhole." }
+        options:
+          - id: lockpick
+            label: { cs: "Vypáčit zámek", en: "Pick the lock" }
+            costMinutes: 10
+            check:
+              skill: lockpicking
+              modifiers: [{ label: { cs: "Kvalitní zámek", en: "Good lock" }, value: -15 }]
+              outcomes:
+                success:
+                  text: { cs: "Zámek povolí. Uvnitř svazek dopisů převázaný rybářským vlascem.", en: "The lock gives. Inside, a bundle of letters tied with fishing line." }
+                  effects:
+                    - { type: addItem, item: professors-letters }
+                    - { type: progressGoal, goal: find-trail }
+                partial:
+                  text: { cs: "Zámek povolí, ale paklíč se zlomí uvnitř.", en: "The lock gives, but the pick snaps inside." }
+                  effects:
+                    - { type: addItem, item: professors-letters }
+                    - { type: removeItem, item: lockpick-set }
+                    - { type: progressGoal, goal: find-trail }
+                failure:
+                  text: { cs: "Zámek odolal.", en: "The lock holds." }
+                fumble:
+                  text: { cs: "Paklíč se zlomil v zámku. Teď už to půjde jen násilím.", en: "The pick breaks in the lock. Force is all that is left." }
+                  effects: [{ type: removeItem, item: lockpick-set }]
+          - id: force
+            label: { cs: "Rozbít násilím", en: "Force it open" }
+            hint: { cs: "Může poškodit obsah.", en: "May damage the contents." }
+            costMinutes: 2
+            check:
+              skill: athletics
+              outcomes:
+                success:
+                  text: { cs: "Dřevo praskne. Dopisy jsou potrhané, ale čitelné.", en: "The wood splits. The letters are torn but legible." }
+                  effects:
+                    - { type: addItem, item: professors-letters }
+                    - { type: progressGoal, goal: find-trail }
+                    - { type: setFlag, flag: study-vandalized }
+                failure:
+                  text: { cs: "Zásuvka drží.", en: "The drawer holds." }
+          - id: key
+            label: { cs: "Použít klíč", en: "Use a key" }
+            condition: { item: study-key }
+            unavailableText: { cs: "Žádný klíč nemáte.", en: "You have no key." }
+            text: { cs: "Klíč sedí.", en: "The key fits." }
+            effects:
+              - { type: addItem, item: professors-letters }
+              - { type: progressGoal, goal: find-trail }
+    - id: wall-symbol
+      label: { cs: "Znak na stěně", en: "Symbol on the wall" }
+      position: { x: 0.48, y: 0.14 }
+      notice:
+        skill: occultism
+        glimpsedText: { cs: "Za knihovnou je něco nakreslené. Čáry, které nedávají smysl.", en: "Something is drawn behind the bookcase. Lines that make no sense." }
+      interaction:
+        type: check
+        text: { cs: "Křídou, pečlivě, nedávno.", en: "In chalk, carefully, recently." }
+        check:
+          skill: occultism
+          outcomes:
+            critical:
+              text: { cs: "Znamení Řádu. A ne jen tak nějaké: svolávací.", en: "The sign of the Order. And not just any: a summoning." }
+              effects:
+                - { type: setFlag, flag: knows-the-order }
+                - { type: setFlag, flag: knows-the-ritual }
+                - { type: progressGoal, goal: find-trail }
+            success:
+              text: { cs: "Znamení Řádu. Profesor o něm psal. Nebo před ním varoval.", en: "The sign of the Order. The professor wrote about it. Or warned about it." }
+              effects:
+                - { type: setFlag, flag: knows-the-order }
+                - { type: progressGoal, goal: find-trail }
+            failure:
+              text: { cs: "Nic z toho neznáte. A to vás znervózňuje víc, než kdybyste znali.", en: "You recognize none of it. That unsettles you more than knowing would." }
+              effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+    - id: bookshelf
+      label: { cs: "Knihovna", en: "Bookshelf" }
+      position: { x: 0.68, y: 0.3 }
+      repeatable: true
+      interaction:
+        type: describe
+        text:
+          cs: Námořní mapy, slovníky mrtvých jazyků a tři police románů, které nikdo nečetl.
+          en: Nautical charts, dictionaries of dead languages and three shelves of novels nobody has read.
+    - id: window-view
+      label: { cs: "Pohled z okna", en: "View from the window" }
+      position: { x: 0.86, y: 0.42 }
+      visibleIf: { flag: knows-the-order }
+      interaction:
+        type: describe
+        text:
+          cs: Z okna je vidět rovnou na starý přístav. Někdo se odsud díval často; parapet je oprýskaný od loktů.
+          en: The window looks straight at the old harbor. Somebody watched from here often; the sill is worn by elbows.
+        effects: [{ type: setFlag, flag: harbor-connection }]
+
+- id: cellar
+  parent: professors-house
+  name: { cs: "Sklep", en: "Cellar" }
+  description:
+    cs: Schody vedou hlouběji, než by dům měl sahat. Stěny jsou vlhké. Dole svítí svíčky.
+    en: The stairs go deeper than the house should reach. The walls are damp. Candles burn below.
+  image: images/cellar.png
+  narration:
+    text: { cs: "Tady končí dům a začíná něco jiného.", en: "Here the house ends and something else begins." }
+    audio: audio/cellar-enter.mp3
+  onFirstEnter: [{ type: changeResource, resource: sanity, delta: -1, who: party }]
+  exits:
+    - { to: hallway, costMinutes: 2 }
+  clues:
+    - id: the-ritual
+      label: { cs: "Obřad", en: "The ritual" }
+      position: { x: 0.5, y: 0.6 }
+      interaction:
+        type: combat
+        text:
+          cs: Tři postavy v kápích kolem kruhu ze soli. Uprostřed leží profesor. Něco u jeho nohou zvedne hlavu.
+          en: Three hooded figures around a circle of salt. The professor lies in the middle. Something at his feet raises its head.
+        combat: cellar-ritual

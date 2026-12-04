@@ -1,0 +1,21 @@
+id: cellar-ritual
+intro:
+  cs: Kápě se otočí. Sůl zašustí. Pes vstane.
+  en: The hoods turn. The salt shifts. The hound rises.
+enemies:
+  - { enemy: cultist, count: 1 }
+  - { enemy: armed-cultist, count: 1 }
+  - { enemy: hound, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Tma", en: "Darkness" }, value: -25 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: ritual-interrupted }
+  - { type: addItem, item: order-medallion, who: party }
+  - { type: incrementCounter, counter: rituals-stopped, who: party }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
+onFlee:
+  - { type: setFlag, flag: hound-escaped }
+  - { type: endScenario, ending: hound-escaped }

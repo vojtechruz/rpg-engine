@@ -264,6 +264,10 @@ A rule for content authors and for the AI prompt:
   prompt.
 - Content is separate from code; a new scenario does not require a build.
 - Scenarios are written by hand first, so the schema is tuned on real content.
+- Logic in content is declarative (conditions and effects as data). An optional
+  script hook refers by id to TypeScript functions registered by the universe
+  package; scripts return effects and never mutate state. Not used in the MVP.
+- Details and decisions: `docs/content-model.md`.
 
 ### 7.2 AI generation ahead of time
 

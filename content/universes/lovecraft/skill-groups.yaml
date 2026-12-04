@@ -1,0 +1,4 @@
+- { id: investigation, name: { cs: "Vyšetřování", en: "Investigation" }, order: 1 }
+- { id: social, name: { cs: "Společenské", en: "Social" }, order: 2 }
+- { id: combat, name: { cs: "Boj", en: "Combat" }, order: 3 }
+- { id: other, name: { cs: "Ostatní", en: "Other" }, order: 4 }

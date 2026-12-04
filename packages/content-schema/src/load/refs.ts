@@ -1,0 +1,211 @@
+import type { Condition } from '../common/condition.js';
+import type { Effect } from '../common/effect.js';
+import type { Scenario } from '../scenario/scenario.js';
+import type { Universe } from '../universe/universe.js';
+import type { Issue } from './issues.js';
+import { collectScenarioNodes, collectUniverseNodes, conditionAtoms, type ContentNodes } from './walk.js';
+
+/** Id sets of everything that can be referenced. */
+export interface RefIndex {
+  attributes: Set<string>;
+  skills: Set<string>;
+  skillGroups: Set<string>;
+  resources: Set<string>;
+  conditions: Set<string>;
+  abilities: Set<string>;
+  perks: Set<string>;
+  items: Set<string>;
+  enemies: Set<string>;
+  archetypes: Set<string>;
+  events: Set<string>;
+  locations: Set<string>;
+  clues: Set<string>;
+  goals: Set<string>;
+  acts: Set<string>;
+  endings: Set<string>;
+  dialogues: Set<string>;
+  combats: Set<string>;
+}
+
+const ids = <T extends { id: string }>(xs: T[]): Set<string> => new Set(xs.map((x) => x.id));
+
+export function indexUniverse(u: Universe): RefIndex {
+  return {
+    attributes: ids(u.attributes),
+    skills: ids(u.skills),
+    skillGroups: ids(u.skillGroups),
+    resources: ids(u.resources),
+    conditions: ids(u.conditions),
+    abilities: ids(u.abilities),
+    perks: ids(u.perks),
+    items: ids(u.items),
+    enemies: ids(u.enemies),
+    archetypes: ids(u.archetypes),
+    events: ids(u.events),
+    locations: new Set(),
+    clues: new Set(),
+    goals: new Set(),
+    acts: new Set(),
+    endings: new Set(),
+    dialogues: new Set(),
+    combats: new Set(),
+  };
+}
+
+export function indexScenario(base: RefIndex, s: Scenario): RefIndex {
+  return {
+    ...base,
+    locations: ids(s.locations),
+    clues: new Set(s.locations.flatMap((l) => l.clues.map((c) => c.id))),
+    goals: new Set(s.acts.flatMap((a) => a.goals.map((g) => g.id))),
+    acts: ids(s.acts),
+    endings: ids(s.endings),
+    dialogues: ids(s.dialogues),
+    combats: ids(s.combats),
+  };
+}
+
+class Checker {
+  readonly issues: Issue[] = [];
+  constructor(
+    private readonly file: string,
+    private readonly idx: RefIndex,
+  ) {}
+
+  ref(path: string, kind: keyof RefIndex, id: string | undefined): void {
+    if (id === undefined) return;
+    if (!this.idx[kind].has(id)) {
+      this.issues.push({ level: 'error', file: this.file, path, message: `unknown ${kind.replace(/s$/, '')} "${id}"` });
+    }
+  }
+
+  skillOrAll(path: string, id: string): void {
+    if (id !== 'all') this.ref(path, 'skills', id);
+  }
+
+  condition(path: string, c: Condition): void {
+    for (const atom of conditionAtoms(c)) {
+      if ('skill' in atom) this.ref(path, 'skills', atom.skill);
+      else if ('attribute' in atom) this.ref(path, 'attributes', atom.attribute);
+      else if ('resource' in atom) this.ref(path, 'resources', atom.resource);
+      else if ('item' in atom) this.ref(path, 'items', atom.item);
+      else if ('hasCondition' in atom) this.ref(path, 'conditions', atom.hasCondition);
+      else if ('perk' in atom) this.ref(path, 'perks', atom.perk);
+      else if ('clue' in atom) this.ref(path, 'clues', atom.clue);
+      else if ('act' in atom) this.ref(path, 'acts', atom.act);
+    }
+  }
+
+  effect(path: string, e: Effect): void {
+    switch (e.type) {
+      case 'changeResource': this.ref(path, 'resources', e.resource); break;
+      case 'addItem':
+      case 'removeItem': this.ref(path, 'items', e.item); break;
+      case 'addCondition':
+      case 'removeCondition': this.ref(path, 'conditions', e.condition); break;
+      case 'revealClue':
+      case 'resolveClue': this.ref(path, 'clues', e.clue); break;
+      case 'progressGoal': this.ref(path, 'goals', e.goal); break;
+      case 'moveTo': this.ref(path, 'locations', e.location); break;
+      case 'startCombat': this.ref(path, 'combats', e.combat); break;
+      case 'startDialogue': this.ref(path, 'dialogues', e.dialogue); break;
+      case 'endScenario': this.ref(path, 'endings', e.ending); break;
+      default: break;
+    }
+  }
+
+  nodes(n: ContentNodes): void {
+    n.conditions.forEach((c) => this.condition(c.path, c.value));
+    n.effects.forEach((e) => this.effect(e.path, e.value));
+    n.checks.forEach((c) => this.ref(`${c.path}.skill`, 'skills', c.value.skill));
+  }
+}
+
+/** Checks that every id the universe refers to exists inside the universe. */
+export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
+  const idx = indexUniverse(u);
+  const ck = new Checker(file, idx);
+  ck.ref('settings.primaryResource', 'resources', u.settings.primaryResource);
+  ck.ref('settings.mentalResource', 'resources', u.settings.mentalResource);
+  u.skills.forEach((s, i) => {
+    if (u.skillGroups.length > 0) ck.ref(`skills[${i}].group`, 'skillGroups', s.group);
+    ck.ref(`skills[${i}].baseAttribute`, 'attributes', s.baseAttribute);
+  });
+  u.resources.forEach((r, i) => ck.ref(`resources[${i}].traumaCondition`, 'conditions', r.traumaCondition));
+  u.conditions.forEach((c, i) => {
+    c.modifiers.forEach((m, mi) => ck.skillOrAll(`conditions[${i}].modifiers[${mi}].skill`, m.skill));
+    c.resourceMaxDelta.forEach((d, di) => ck.ref(`conditions[${i}].resourceMaxDelta[${di}].resource`, 'resources', d.resource));
+  });
+  u.abilities.forEach((a, i) => a.cost.forEach((c, ci) => ck.ref(`abilities[${i}].cost[${ci}].resource`, 'resources', c.resource)));
+  u.perks.forEach((p, i) => {
+    p.modifiers.forEach((m, mi) => ck.skillOrAll(`perks[${i}].modifiers[${mi}].skill`, m.skill));
+    p.grantsAbilities.forEach((a, ai) => ck.ref(`perks[${i}].grantsAbilities[${ai}]`, 'abilities', a));
+  });
+  u.items.forEach((it, i) => {
+    ck.ref(`items[${i}].weapon.skill`, 'skills', it.weapon?.skill);
+    it.modifiers.forEach((m, mi) => ck.skillOrAll(`items[${i}].modifiers[${mi}].skill`, m.skill));
+  });
+  u.enemies.forEach((e, i) => {
+    e.attacks.forEach((a, ai) => {
+      ck.ref(`enemies[${i}].attacks[${ai}].resource`, 'resources', a.resource);
+      ck.ref(`enemies[${i}].attacks[${ai}].inflicts`, 'conditions', a.inflicts);
+    });
+    e.loot.forEach((l, li) => ck.ref(`enemies[${i}].loot[${li}].item`, 'items', l.item));
+  });
+  u.archetypes.forEach((a, i) => {
+    Object.keys(a.attributes).forEach((k) => ck.ref(`archetypes[${i}].attributes.${k}`, 'attributes', k));
+    Object.keys(a.skills).forEach((k) => ck.ref(`archetypes[${i}].skills.${k}`, 'skills', k));
+    Object.keys(a.resources).forEach((k) => ck.ref(`archetypes[${i}].resources.${k}`, 'resources', k));
+    a.perks.forEach((p, pi) => ck.ref(`archetypes[${i}].perks[${pi}]`, 'perks', p));
+    a.abilities.forEach((ab, ai) => ck.ref(`archetypes[${i}].abilities[${ai}]`, 'abilities', ab));
+    a.items.forEach((it, ii) => ck.ref(`archetypes[${i}].items[${ii}].item`, 'items', it.item));
+  });
+  ck.nodes(collectUniverseNodes(u));
+  return ck.issues;
+}
+
+/** Checks that every id the scenario refers to exists in the universe or the scenario. */
+export function validateScenarioRefs(u: Universe, s: Scenario, file = 'scenario'): Issue[] {
+  const idx = indexScenario(indexUniverse(u), s);
+  const ck = new Checker(file, idx);
+  if (s.universe !== u.id) {
+    ck.issues.push({ level: 'error', file, path: 'universe', message: `scenario targets universe "${s.universe}" but "${u.id}" was given` });
+  }
+  ck.ref('startLocation', 'locations', s.startLocation);
+  s.locations.forEach((l, i) => {
+    ck.ref(`locations[${i}].parent`, 'locations', l.parent);
+    l.exits.forEach((e, ei) => ck.ref(`locations[${i}].exits[${ei}].to`, 'locations', e.to));
+    l.clues.forEach((c, ci) => {
+      ck.ref(`locations[${i}].clues[${ci}].notice.skill`, 'skills', c.notice?.skill);
+      if (c.interaction.type === 'dialogue') ck.ref(`locations[${i}].clues[${ci}].interaction.dialogue`, 'dialogues', c.interaction.dialogue);
+      if (c.interaction.type === 'combat') ck.ref(`locations[${i}].clues[${ci}].interaction.combat`, 'combats', c.interaction.combat);
+    });
+  });
+  s.acts.forEach((a, i) => {
+    a.locations.forEach((l, li) => ck.ref(`acts[${i}].locations[${li}]`, 'locations', l));
+    a.goals.forEach((g, gi) => {
+      if (g.type === 'reach') ck.ref(`acts[${i}].goals[${gi}].location`, 'locations', g.location);
+    });
+    a.next.forEach((b, bi) => ck.ref(`acts[${i}].next[${bi}].act`, 'acts', b.act));
+  });
+  s.dialogues.forEach((d, i) => {
+    const nodeIds = new Set(d.nodes.map((n) => n.id));
+    const node = (path: string, id: string | undefined) => {
+      if (id !== undefined && id !== 'end' && !nodeIds.has(id)) {
+        ck.issues.push({ level: 'error', file, path, message: `unknown dialogue node "${id}"` });
+      }
+    };
+    node(`dialogues[${i}].start`, d.start);
+    d.nodes.forEach((n, ni) =>
+      n.options.forEach((o, oi) => {
+        node(`dialogues[${i}].nodes[${ni}].options[${oi}].next`, o.next);
+        node(`dialogues[${i}].nodes[${ni}].options[${oi}].nextOnFailure`, o.nextOnFailure);
+      }),
+    );
+  });
+  s.combats.forEach((c, i) => c.enemies.forEach((e, ei) => ck.ref(`combats[${i}].enemies[${ei}].enemy`, 'enemies', e.enemy)));
+  s.events.include.forEach((e, i) => ck.ref(`events.include[${i}]`, 'events', e));
+  s.events.exclude.forEach((e, i) => ck.ref(`events.exclude[${i}]`, 'events', e));
+  ck.nodes(collectScenarioNodes(s));
+  return ck.issues;
+}

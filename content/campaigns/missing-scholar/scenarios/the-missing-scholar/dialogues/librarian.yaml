@@ -1,0 +1,32 @@
+id: librarian
+npc:
+  name: { cs: "Slečna Hartová, knihovnice", en: "Miss Hart, librarian" }
+  portrait: images/librarian.png
+start: greeting
+nodes:
+  - id: greeting
+    text: { cs: "Profesor Wright? Nebyl tu týden. Což je u něj zvláštní.", en: "Professor Wright? Not here for a week. Which, for him, is strange." }
+    options:
+      - label: { cs: "Co si půjčoval naposledy?", en: "What did he borrow last?" }
+        check:
+          skill: persuasion
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: helpful
+        nextOnFailure: dismissive
+      - label: { cs: "Rozloučit se", en: "Say goodbye" }
+        next: end
+  - id: helpful
+    text: { cs: "Neměla bych... Ale vypadáte, že vám na něm záleží. Tady, jeho lístek.", en: "I should not... But you look like you care. Here, his slip." }
+    effects:
+      - { type: setFlag, flag: reading-list }
+      - { type: progressGoal, goal: find-trail }
+    options:
+      - label: { cs: "Děkuji", en: "Thank you" }
+        next: end
+  - id: dismissive
+    text: { cs: "Výpůjčky jsou soukromé. Dobrý den.", en: "Loans are private. Good day." }
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
