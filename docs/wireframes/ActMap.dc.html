@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Act map and fast travel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1f1f}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f4f4f2; font-family: Inter, system-ui, sans-serif; color: #1f1f1f; font-size: 14px; display: flex; flex-direction: column">
+
+  <header style="height: 56px; box-sizing: border-box; border-bottom: 1px solid #8a8a8a; background: #ffffff; display: flex; align-items: center; gap: 24px; padding: 0 20px">
+    <div style="display: flex; flex-direction: column">
+      <span style="font-size: 12px; color: #5c5c5c">Scenario</span>
+      <strong>The Missing Scholar · Act 1</strong>
+    </div>
+    <div style="display: flex; flex-direction: column; flex-grow: 1">
+      <span style="font-size: 12px; color: #5c5c5c">Act goal</span>
+      <span>Find the professor's trail · <strong>1 / 3 clues</strong></span>
+    </div>
+    <div style="display: flex; flex-direction: column; width: 240px">
+      <span style="font-size: 12px; color: #5c5c5c">Time · Day 1, 14:30 · 9 h 30 min left</span>
+      <div style="height: 8px; border: 1px solid #8a8a8a; background: #ffffff"><div style="width: 40%; height: 100%; background: #6a6a6a"></div></div>
+    </div>
+    <nav style="display: flex; gap: 8px">
+      <a href="Character.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid #1f1f1f; background: #ffffff; text-decoration: none">Party</a>
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #8a8a8a; background: #ffffff; font: inherit">Menu</button>
+    </nav>
+  </header>
+
+  <div style="display: flex; flex-grow: 1; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 0">
+
+    <section style="position: relative; width: 880px; border: 2px dashed #8a8a8a; background: #ffffff; box-sizing: border-box">
+      <span style="position: absolute; left: 12px; top: 10px; font-size: 12px; color: #5c5c5c">Map image: the town of Kingsport (generated later). Locations are placed on it as nodes.</span>
+
+      <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%" viewBox="0 0 880 696" preserveAspectRatio="none">
+        <line x1="240" y1="200" x2="470" y2="330" stroke="#8a8a8a" stroke-dasharray="6 6"></line>
+        <line x1="470" y1="330" x2="700" y2="190" stroke="#8a8a8a" stroke-dasharray="6 6"></line>
+        <line x1="470" y1="330" x2="420" y2="560" stroke="#8a8a8a" stroke-dasharray="6 6"></line>
+        <line x1="470" y1="330" x2="730" y2="520" stroke="#8a8a8a" stroke-dasharray="6 6"></line>
+        <line x1="240" y1="200" x2="420" y2="560" stroke="#8a8a8a" stroke-dasharray="6 6"></line>
+      </svg>
+
+      <div style="position: absolute; left: 150px; top: 150px; width: 180px; display: flex; flex-direction: column; gap: 4px">
+        <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 10px; border: 2px solid #1f1f1f; background: #1f1f1f; color: #ffffff; text-decoration: none; box-sizing: border-box"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #ffffff; flex-shrink: 0"></span><span><strong>Professor's house</strong><br><span style="font-size: 11px">you are here · 2 clues left</span></span></a>
+      </div>
+
+      <div style="position: absolute; left: 380px; top: 300px; width: 180px">
+        <button style="display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 10px; border: 2px solid #1f1f1f; background: #ffffff; font: inherit; text-align: left"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #1f1f1f; flex-shrink: 0"></span><span><strong>University library</strong><br><span style="font-size: 11px; color: #5c5c5c">20 min · open till 18:00</span></span></button>
+      </div>
+
+      <div style="position: absolute; left: 610px; top: 160px; width: 180px">
+        <button style="display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 10px; border: 2px solid #1f1f1f; background: #ffffff; font: inherit; text-align: left"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #1f1f1f; flex-shrink: 0"></span><span><strong>Police station</strong><br><span style="font-size: 11px; color: #5c5c5c">35 min · new: witness</span></span></button>
+      </div>
+
+      <div style="position: absolute; left: 330px; top: 530px; width: 180px">
+        <button style="display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 10px; border: 2px solid #1f1f1f; background: #ffffff; font: inherit; text-align: left"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px solid #1f1f1f; flex-shrink: 0"></span><span><strong>General store</strong><br><span style="font-size: 11px; color: #5c5c5c">15 min · shop</span></span></button>
+      </div>
+
+      <div style="position: absolute; left: 640px; top: 490px; width: 200px">
+        <button style="display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 10px; border: 2px dashed #8a8a8a; background: #ffffff; font: inherit; text-align: left; color: #5c5c5c"><span style="width: 24px; height: 24px; border-radius: 50%; border: 2px dashed #8a8a8a; flex-shrink: 0"></span><span><strong>Old harbor</strong><br><span style="font-size: 11px">unknown · needs a clue to unlock</span></span></button>
+      </div>
+
+      <div style="position: absolute; left: 12px; bottom: 12px; font-size: 12px; color: #5c5c5c; display: flex; gap: 16px">
+        <span>Dashed line = travel route (random event possible)</span>
+        <span>Filled node = current location</span>
+        <span>Dashed node = not yet discovered</span>
+      </div>
+    </section>
+
+    <aside style="flex-grow: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0">
+      <div style="border: 1px solid #1f1f1f; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><strong>University library</strong><span style="font-size: 12px; color: #5c5c5c">selected</span></div>
+        <div style="height: 110px; border: 2px dashed #8a8a8a; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5c5c5c">Location thumbnail</div>
+        <p style="margin: 0; line-height: 1.4">Restricted section holds the professor's reading list. Closes at 18:00.</p>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+          <span>Travel: 20 min on foot · arrive 14:50</span>
+          <span>Known activities: research (2 h), ask the librarian</span>
+        </div>
+        <button style="height: 44px; border: 1px solid #1f1f1f; background: #1f1f1f; color: #ffffff; font: inherit; font-weight: 600">Travel there · 20 min</button>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+        <strong>Today's schedule</strong>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+          <span>18:00 · Library closes</span>
+          <span>21:00 · Timed event (hidden until it happens)</span>
+          <span>24:00 · End of Day 1 · act deadline</span>
+        </div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+        <strong>Clues found</strong>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+          <span>✓ Wall symbol in the study: a sign of the Order</span>
+          <span>○ (2 more to advance the act)</span>
+        </div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+        <strong>Party</strong>
+        <div style="display: flex; gap: 8px">
+          <div style="width: 48px; height: 48px; border: 2px dashed #8a8a8a"></div>
+          <div style="width: 48px; height: 48px; border: 2px dashed #8a8a8a"></div>
+        </div>
+        <span style="font-size: 12px; color: #3a3a3a">Petra 8/10 · 6/10 · Marek 12/12 · 9/10</span>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

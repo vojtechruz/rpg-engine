@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skill check dialog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1f1f}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #d9d9d6; font-family: Inter, system-ui, sans-serif; color: #1f1f1f; font-size: 14px; display: flex; align-items: center; justify-content: center; position: relative">
+
+  <span style="position: absolute; left: 20px; top: 16px; font-size: 12px; color: #3a3a3a">Modal over the location screen (dimmed behind). Two states shown side by side: before the roll and after the roll.</span>
+
+  <div style="display: flex; gap: 40px">
+
+    <section aria-label="Skill check, before the roll" style="width: 560px; background: #ffffff; border: 2px solid #1f1f1f; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <strong style="font-size: 18px">Pick the lock · Desk drawer</strong>
+        <span style="font-size: 12px; color: #5c5c5c">state A: before the roll</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; color: #5c5c5c">Who attempts it (best skill preselected)</span>
+        <div style="display: flex; gap: 8px">
+          <button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border: 2px solid #1f1f1f; background: #1f1f1f; color: #ffffff; font: inherit"><span style="width: 28px; height: 28px; border: 2px dashed #ffffff"></span><span>Petra · Lockpicking <strong>45</strong></span></button>
+          <button style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; border: 2px solid #8a8a8a; background: #ffffff; font: inherit"><span style="width: 28px; height: 28px; border: 2px dashed #8a8a8a"></span><span>Marek · Lockpicking <strong>15</strong></span></button>
+        </div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; color: #5c5c5c">Breakdown</span>
+        <div style="display: flex; justify-content: space-between"><span>Lockpicking (Petra)</span><strong>50</strong></div>
+        <div style="display: flex; justify-content: space-between; color: #3a3a3a"><span>Lock quality: good</span><span>−15</span></div>
+        <div style="display: flex; justify-content: space-between; color: #3a3a3a"><span>Darkness</span><span>−10</span></div>
+        <div style="display: flex; justify-content: space-between; color: #3a3a3a"><span>Lockpick set (item)</span><span>+15</span></div>
+        <div style="display: flex; justify-content: space-between; color: #3a3a3a"><span>Shaken (condition)</span><span>−5</span></div>
+        <div style="display: flex; justify-content: space-between; border-top: 1px solid #1f1f1f; padding-top: 6px; font-size: 16px"><strong>Target: roll 35 or less on d100</strong><strong>35%</strong></div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; font-size: 12px; color: #3a3a3a">
+        <span>Critical ≤ 7 · Success ≤ 35 · Partial 36–45 · Failure 46–95 · Fumble ≥ 96</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+        <span>Costs 10 min. On a fumble the lockpick breaks.</span>
+        <span>Petra will gain Lockpicking experience whatever the result.</span>
+      </div>
+
+      <div style="display: flex; gap: 8px; margin-top: 4px">
+        <button style="flex-grow: 1; height: 48px; border: 2px solid #1f1f1f; background: #1f1f1f; color: #ffffff; font: inherit; font-weight: 600; font-size: 16px">Roll</button>
+        <a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 48px; padding: 0 16px; border: 1px solid #8a8a8a; text-decoration: none">Cancel</a>
+      </div>
+    </section>
+
+    <section aria-label="Skill check, after the roll" style="width: 560px; background: #ffffff; border: 2px solid #1f1f1f; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline">
+        <strong style="font-size: 18px">Pick the lock · Desk drawer</strong>
+        <span style="font-size: 12px; color: #5c5c5c">state B: after the roll</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 20px; border: 1px solid #8a8a8a; padding: 14px">
+        <div style="width: 96px; height: 96px; border: 3px solid #1f1f1f; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 600; flex-shrink: 0">41</div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <strong style="font-size: 20px">Partial success</strong>
+          <span style="color: #3a3a3a">Rolled 41 against 35. Within 10 of the target.</span>
+          <div style="height: 10px; border: 1px solid #8a8a8a; position: relative; width: 380px">
+            <div style="position: absolute; left: 0; top: 0; height: 100%; width: 35%; background: #6a6a6a"></div>
+            <div style="position: absolute; left: 35%; top: 0; height: 100%; width: 10%; background: #b5b5b5"></div>
+            <div style="position: absolute; left: 41%; top: -6px; width: 2px; height: 22px; background: #1f1f1f"></div>
+          </div>
+          <span style="font-size: 11px; color: #5c5c5c">Bar: success zone, partial zone, roll marker</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <p style="margin: 0; line-height: 1.45">The lock gives way, but the pick snaps inside the mechanism. The drawer opens an inch; you can reach the papers, but not the box at the back.</p>
+        <div style="display: flex; gap: 8px; align-items: flex-start; border-top: 1px dashed #b0b0b0; padding-top: 8px">
+          <svg role="img" aria-label="Narrator" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f1f1f" stroke-width="2"><path d="M4 10v4h4l5 4V6L8 10H4z"></path><path d="M16 9a4 4 0 0 1 0 6"></path></svg>
+          <em style="color: #3a3a3a">Narrator: "Half a victory. In this town, that is more than most get."</em>
+        </div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+        <span style="color: #5c5c5c">Consequences</span>
+        <span>+ Item: Professor's letters (clue 2/3)</span>
+        <span>− Item: Lockpick set</span>
+        <span>+ Petra: Lockpicking experience (partial)</span>
+        <span>Time 14:30 → 14:40</span>
+      </div>
+
+      <a href="Main.dc.html" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; border: 2px solid #1f1f1f; background: #1f1f1f; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px">Continue</a>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

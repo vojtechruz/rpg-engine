@@ -312,6 +312,8 @@ the MVP, at least the content structure must separate language from data.
 - Platform: web, desktop and tablet. Mobile is out of scope for now.
 - Hosting: static site (GitHub Pages, Cloudflare Pages).
 - Repository: public on GitHub.
+- UI wireframes for the MVP screens: `docs/wireframes/` (low fidelity, six
+  screens; see its README for the interactive canvas link).
 
 ## 9. Scope
 

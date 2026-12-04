@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Character sheet and inventory</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1f1f1f}a:hover{color:#000}
+</style>
+</helmet>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #f4f4f2; font-family: Inter, system-ui, sans-serif; color: #1f1f1f; font-size: 14px; display: flex; flex-direction: column">
+
+  <header style="height: 56px; box-sizing: border-box; border-bottom: 1px solid #8a8a8a; background: #ffffff; display: flex; align-items: center; gap: 16px; padding: 0 20px">
+    <strong style="font-size: 16px">Party</strong>
+    <div style="display: flex; gap: 8px; flex-grow: 1">
+      <button style="height: 36px; padding: 0 14px; border: 2px solid #1f1f1f; background: #1f1f1f; color: #ffffff; font: inherit">Petra Nováková</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px solid #8a8a8a; background: #ffffff; font: inherit">Marek Dvořák</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px dashed #8a8a8a; background: #ffffff; font: inherit; color: #5c5c5c">+ empty slot</button>
+      <button style="height: 36px; padding: 0 14px; border: 1px dashed #8a8a8a; background: #ffffff; font: inherit; color: #5c5c5c">+ empty slot</button>
+    </div>
+    <a href="Main.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 14px; border: 1px solid #1f1f1f; background: #ffffff; text-decoration: none">Back to game</a>
+  </header>
+
+  <div style="display: flex; flex-grow: 1; gap: 16px; padding: 16px; box-sizing: border-box; min-height: 0">
+
+    <section style="width: 300px; display: flex; flex-direction: column; gap: 12px">
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+        <div style="height: 200px; border: 2px dashed #8a8a8a; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5c5c5c">Portrait (generated)</div>
+        <strong style="font-size: 18px">Petra Nováková</strong>
+        <span style="font-size: 12px; color: #5c5c5c">Archetype: Investigator · main character · player-controlled</span>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 52px">Health</span><div style="flex-grow: 1; height: 10px; border: 1px solid #8a8a8a"><div style="width: 80%; height: 100%; background: #6a6a6a"></div></div><span>8/10</span></div>
+        <div style="display: flex; align-items: center; gap: 6px; font-size: 12px"><span style="width: 52px">Sanity</span><div style="flex-grow: 1; height: 10px; border: 1px solid #8a8a8a"><div style="width: 60%; height: 100%; background: #6a6a6a"></div></div><span>6/10</span></div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px">
+        <strong>Attributes</strong>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; font-size: 13px">
+          <span>Strength <strong>40</strong></span><span>Agility <strong>55</strong></span>
+          <span>Intellect <strong>70</strong></span><span>Will <strong>60</strong></span>
+          <span>Perception <strong>65</strong></span><span>Charisma <strong>50</strong></span>
+        </div>
+      </div>
+
+      <div style="border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
+        <strong>Conditions and traumas</strong>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+          <span><strong style="color: #1f1f1f">Shaken</strong> · all checks −5 · until rest</span>
+          <span><strong style="color: #1f1f1f">Nightmares</strong> (mental trauma) · Sanity max −1 · permanent</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="width: 440px; border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><strong>Skills</strong><span style="font-size: 12px; color: #5c5c5c">value · progress to next point (grows by use)</span></div>
+      <div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+        <span style="font-size: 12px; color: #5c5c5c; margin-top: 4px">Investigation</span>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Perception</span><strong style="width: 32px">55</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 70%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Occultism</span><strong style="width: 32px">62</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 20%; height: 100%; background: #6a6a6a"></div></div><span style="font-size: 11px; color: #3a3a3a">+1 today</span></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Library use</span><strong style="width: 32px">58</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 45%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Lockpicking</span><strong style="width: 32px">45</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 90%; height: 100%; background: #6a6a6a"></div></div></div>
+        <span style="font-size: 12px; color: #5c5c5c; margin-top: 4px">Social</span>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Persuasion</span><strong style="width: 32px">50</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 10%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Intimidation</span><strong style="width: 32px">20</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 0%; height: 100%; background: #6a6a6a"></div></div></div>
+        <span style="font-size: 12px; color: #5c5c5c; margin-top: 4px">Combat</span>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Firearms</span><strong style="width: 32px">50</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 30%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Melee</span><strong style="width: 32px">30</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 15%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Dodge</span><strong style="width: 32px">40</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 50%; height: 100%; background: #6a6a6a"></div></div></div>
+        <span style="font-size: 12px; color: #5c5c5c; margin-top: 4px">Other</span>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Stealth</span><strong style="width: 32px">35</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 60%; height: 100%; background: #6a6a6a"></div></div></div>
+        <div style="display: flex; align-items: center; gap: 8px"><span style="width: 120px">Medicine</span><strong style="width: 32px">25</strong><div style="flex-grow: 1; height: 6px; border: 1px solid #8a8a8a"><div style="width: 5%; height: 100%; background: #6a6a6a"></div></div></div>
+      </div>
+
+      <div style="border-top: 1px solid #8a8a8a; padding-top: 8px; margin-top: auto; display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; justify-content: space-between; align-items: baseline"><strong>Perks</strong><span style="font-size: 12px; color: #5c5c5c">condition → reward</span></div>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #3a3a3a">
+          <span><strong style="color: #1f1f1f">Bookworm</strong> · Library use +10 · from archetype</span>
+          <span><strong style="color: #1f1f1f">Seen the Sign</strong> · Occultism checks on Order symbols +15 · gained: wall symbol in the study</span>
+          <span style="color: #5c5c5c">Locked: <strong>Steady Hands</strong> · Lockpicking 60 (now 45)</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="flex-grow: 1; border: 1px solid #8a8a8a; background: #ffffff; padding: 12px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+      <div style="display: flex; justify-content: space-between; align-items: baseline"><strong>Inventory</strong><span style="font-size: 12px; color: #5c5c5c">no weight in MVP · slots open point</span></div>
+      <span style="font-size: 12px; color: #5c5c5c">Equipped</span>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #1f1f1f; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Revolver</strong><span style="color: #3a3a3a">Firearms · damage 4 · 5/6 rounds</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #1f1f1f; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Wool coat</strong><span style="color: #3a3a3a">Armor 1 · Stealth −5</span></div></div>
+      </div>
+      <span style="font-size: 12px; color: #5c5c5c; margin-top: 4px">Carried</span>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #8a8a8a; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Knife</strong><span style="color: #3a3a3a">Melee · dmg 2</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #8a8a8a; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Lantern</strong><span style="color: #3a3a3a">cancels Darkness</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #8a8a8a; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Bandage ×2</strong><span style="color: #3a3a3a">Health +3</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #8a8a8a; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Whisky</strong><span style="color: #3a3a3a">Sanity +2, checks −5</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px solid #8a8a8a; padding: 6px"><div style="width: 40px; height: 40px; border: 2px dashed #8a8a8a; flex-shrink: 0"></div><div style="display: flex; flex-direction: column; font-size: 12px"><strong style="font-size: 13px">Professor's letters</strong><span style="color: #3a3a3a">clue · read</span></div></div>
+        <div style="display: flex; gap: 8px; align-items: center; border: 1px dashed #8a8a8a; padding: 6px; color: #5c5c5c; font-size: 12px; justify-content: center">empty</div>
+      </div>
+      <div style="margin-top: auto; display: flex; gap: 8px">
+        <button style="height: 40px; padding: 0 12px; border: 1px solid #1f1f1f; background: #ffffff; font: inherit">Give to Marek</button>
+        <button style="height: 40px; padding: 0 12px; border: 1px solid #1f1f1f; background: #ffffff; font: inherit">Use</button>
+        <button style="height: 40px; padding: 0 12px; border: 1px solid #8a8a8a; background: #ffffff; font: inherit; color: #5c5c5c">Drop</button>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
