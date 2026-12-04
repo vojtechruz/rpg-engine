@@ -1,10 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
-import type { Location } from '@rpg-engine/content-schema';
+import type { MapPlace } from '@rpg-engine/core';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
 
-/** Act map: places as nodes positioned by `mapPosition`; travel uses the current place's exits. */
+/** Act map: places as nodes positioned by `mapPosition`; travel leaves the current room first. */
 @Component({
   selector: 'app-map-view',
   imports: [TextPipe],
@@ -13,19 +13,20 @@ import { GameSessionService } from '../session/game-session.service';
       <section class="main-col">
         <div class="image-frame map">
           <span class="muted small corner">Act map (image placeholder)</span>
-          @for (place of session.places(); track place.id) {
+          @for (p of session.map(); track p.location.id) {
             <button
               type="button"
               class="node"
-              [class.current]="place.id === session.place()?.id"
-              [style.left.%]="(place.mapPosition?.x ?? 0.5) * 100"
-              [style.top.%]="(place.mapPosition?.y ?? 0.5) * 100"
-              (click)="travelTo(place)"
-              [disabled]="place.id === session.place()?.id"
+              [class.current]="p.current"
+              [class.visited]="p.visited"
+              [style.left.%]="(p.location.mapPosition?.x ?? 0.5) * 100"
+              [style.top.%]="(p.location.mapPosition?.y ?? 0.5) * 100"
+              (click)="travelTo(p)"
+              [disabled]="p.current || session.pending() !== undefined || session.routeCost(p.location.id) === undefined"
             >
-              <strong>{{ place.name | t }}</strong>
+              <strong>{{ p.location.name | t }}</strong>
               <span class="muted small">
-                @if (place.id === session.place()?.id) { you are here } @else { {{ costTo(place) }} min }
+                @if (p.current) { you are here } @else { {{ costTo(p) }} min @if (!p.visited) { · unvisited } }
               </span>
             </button>
           }
@@ -33,9 +34,16 @@ import { GameSessionService } from '../session/game-session.service';
       </section>
       <aside class="side-col">
         <div class="panel">
+          <strong>{{ session.place()?.name | t }}</strong>
+          <p class="muted small">{{ session.place()?.description | t }}</p>
+          @if (session.location()?.kind === 'room') {
+            <span class="muted small">Travelling from the map leaves the building first.</span>
+          }
+        </div>
+        <div class="panel">
           <strong>Timed events</strong>
           @for (event of session.scenario()?.timedEvents ?? []; track event.id) {
-            <span class="small">{{ clockAt(event.atMinute) }} · {{ event.id }}</span>
+            <span class="small" [class.muted]="fired(event.id)">{{ clockAt(event.atMinute) }} · {{ event.id }} @if (fired(event.id)) { · passed }</span>
           }
         </div>
       </aside>
@@ -46,16 +54,16 @@ export class MapView {
   protected readonly session = inject(GameSessionService);
   private readonly router = inject(Router);
 
-  protected costTo(place: Location): number | string {
-    const exit = this.session.place()?.exits.find((e) => e.to === place.id);
-    return exit?.costMinutes ?? '?';
+  protected costTo(p: MapPlace): number | string {
+    return this.session.routeCost(p.location.id) ?? '?';
   }
 
-  protected travelTo(place: Location): void {
-    const exit = this.session.place()?.exits.find((e) => e.to === place.id);
-    if (!exit) return;
-    this.session.travel(exit);
-    void this.router.navigateByUrl('/play');
+  protected travelTo(p: MapPlace): void {
+    if (this.session.travelToPlace(p.location.id)) void this.router.navigateByUrl('/play');
+  }
+
+  protected fired(id: string): boolean {
+    return this.session.state()?.firedEvents.includes(id) ?? false;
   }
 
   protected clockAt(minute: number): string {

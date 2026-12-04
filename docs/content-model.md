@@ -58,6 +58,10 @@ atoms:
 | `act` | current act | |
 | `script` | a registered script | `args` |
 
+The `skill` atom compares the character's base skill, without item, perk or
+condition modifiers; those count only when rolling (see
+[engine.md](engine.md)).
+
 ```yaml
 condition:
   all:

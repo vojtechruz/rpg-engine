@@ -1,50 +1,58 @@
-import { Component, effect, inject, signal } from '@angular/core';
-import type { Clue } from '@rpg-engine/content-schema';
+import { Component, computed, effect, inject, signal } from '@angular/core';
+import type { CheckPreview, ClueView } from '@rpg-engine/core';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { LogLinePipe } from '../session/log-line.pipe';
 
-/** The investigation screen: image placeholder with clue hotspots, description, exits, log. */
+/**
+ * The investigation screen: image with clue hotspots, description, exits, the
+ * selected clue (or the pending dialogue, event or combat) and the log.
+ */
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe],
+  imports: [TextPipe, LogLinePipe],
   template: `
-    @if (session.location(); as loc) {
+    @if (session.view(); as view) {
       <div class="columns">
         <section class="main-col">
           <div class="image-frame">
-            <span class="muted small corner">{{ loc.image ?? 'no image' }}</span>
-            @for (clue of loc.clues; track clue.id) {
+            <span class="muted small corner">{{ view.location.image ?? 'no image' }}</span>
+            @for (c of view.clues; track c.clue.id) {
               <button
                 type="button"
                 class="hotspot"
-                [class.active]="selected()?.id === clue.id"
-                [style.left.%]="(clue.position?.x ?? 0.5) * 100"
-                [style.top.%]="(clue.position?.y ?? 0.5) * 100"
-                [attr.aria-label]="clue.label | t"
-                (click)="selected.set(clue)"
+                [class.active]="selectedId() === c.clue.id"
+                [class.glimpsed]="c.display === 'glimpsed'"
+                [class.resolved]="c.display === 'resolved'"
+                [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
+                [style.top.%]="(c.clue.position?.y ?? 0.5) * 100"
+                [attr.aria-label]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
+                [title]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
+                [disabled]="c.display === 'glimpsed' || c.display === 'resolved'"
+                (click)="selectedId.set(c.clue.id)"
               >
-                ?
+                {{ c.display === 'resolved' ? '✓' : '?' }}
               </button>
             }
           </div>
           <div class="row gap">
             <div class="panel grow">
               <div class="row between">
-                <strong class="title">{{ loc.name | t }}</strong>
-                <span class="muted small">{{ session.place()?.name | t }} · {{ loc.kind }}</span>
+                <strong class="title">{{ view.location.name | t }}</strong>
+                <span class="muted small">{{ session.place()?.name | t }} · {{ view.location.kind }}</span>
               </div>
-              <p>{{ loc.description | t }}</p>
-              @if (loc.narration; as n) {
+              <p>{{ view.location.description | t }}</p>
+              @if (view.location.narration; as n) {
                 <p class="narration"><em>Narrator: “{{ n.text | t }}”</em></p>
               }
             </div>
             <div class="panel exits">
               <span class="muted">Exits</span>
-              @for (exit of loc.exits; track exit.to) {
-                <button type="button" class="btn left" [disabled]="!session.isOpen(exit)" (click)="session.travel(exit)">
-                  {{ exit.label ? (exit.label | t) : nameOf(exit.to) }} · {{ exit.costMinutes }} min
-                  @if (!session.isOpen(exit) && exit.lockedText) {
-                    <span class="muted small">{{ exit.lockedText | t }}</span>
+              @for (e of view.exits; track e.exit.to) {
+                <button type="button" class="btn left" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
+                  <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ e.exit.costMinutes }} min</span>
+                  @if (!e.open && e.lockedText) {
+                    <span class="muted small">{{ e.lockedText | t }}</span>
                   }
                 </button>
               }
@@ -52,37 +60,125 @@ import { GameSessionService } from '../session/game-session.service';
           </div>
         </section>
         <aside class="side-col">
-          <div class="panel">
-            <div class="row between"><strong>Selected clue</strong><span class="muted small">no checks yet, content only</span></div>
-            @if (selected(); as clue) {
-              <strong>{{ clue.label | t }}</strong>
-              @switch (clue.interaction.type) {
-                @case ('describe') { <p>{{ clue.interaction.text | t }}</p> }
-                @case ('check') {
-                  <p>{{ clue.interaction.text | t }}</p>
-                  <p class="muted small">Check: {{ clue.interaction.check.skill }}</p>
+          @if (session.pending(); as pending) {
+            @switch (pending.type) {
+              @case ('dialogue') {
+                @if (session.dialogue(); as dlg) {
+                  <div class="panel focus">
+                    <div class="row between"><strong>{{ dlg.npc.name | t }}</strong><span class="muted small">dialogue</span></div>
+                    <p>{{ dlg.text | t }}</p>
+                    @for (o of dlg.options; track o.index) {
+                      <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
+                        <span>{{ o.label | t }}</span>
+                        @if (o.check; as ch) { <span class="muted small">{{ oddsText(ch) }}</span> }
+                      </button>
+                    }
+                    @if (dlg.options.length === 0) {
+                      <button type="button" class="btn" (click)="session.endDialogue()">Continue</button>
+                    }
+                  </div>
                 }
-                @case ('choice') {
-                  <p>{{ clue.interaction.text | t }}</p>
-                  @for (option of clue.interaction.options; track option.id) {
-                    <button type="button" class="btn left between" disabled>
-                      <span>{{ option.label | t }}</span>
-                      <span class="muted small">{{ option.check?.skill ?? 'no roll' }} · {{ option.costMinutes }} min</span>
-                    </button>
+              }
+              @case ('event') {
+                @if (session.options({ event: pending.event }); as opts) {
+                  <div class="panel focus">
+                    <div class="row between"><strong>Something happens</strong><span class="muted small">event</span></div>
+                    <p>{{ opts.text | t }}</p>
+                    @for (o of opts.options; track o.option.id) {
+                      <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.choose({ event: pending.event }, o.option.id)">
+                        <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
+                        <span class="muted small">{{ o.check ? oddsText(o.check) : 'no roll' }} · {{ o.costMinutes }} min</span>
+                      </button>
+                    }
+                  </div>
+                }
+              }
+              @case ('combat') {
+                <div class="panel focus">
+                  <div class="row between"><strong>Combat</strong><span class="muted small">{{ pending.combat }}</span></div>
+                  <p class="muted">The combat subsystem is not built yet. Pick how this fight ends to keep playing.</p>
+                  <div class="row gap">
+                    <button type="button" class="btn" (click)="session.resolveCombat('victory')">Victory</button>
+                    <button type="button" class="btn" (click)="session.resolveCombat('flee')">Flee</button>
+                    <button type="button" class="btn subtle" (click)="session.resolveCombat('defeat')">Defeat</button>
+                  </div>
+                </div>
+              }
+            }
+          } @else {
+            <div class="panel">
+              <div class="row between"><strong>Selected clue</strong><span class="muted small">odds shown as bands</span></div>
+              @if (selected(); as c) {
+                <strong>{{ c.clue.label | t }} @if (c.clue.blocksProgress) { <span class="tag">blocks progress</span> }</strong>
+                @switch (c.clue.interaction.type) {
+                  @case ('choice') {
+                    <p>{{ c.clue.interaction.text | t }}</p>
+                    @if (session.options({ clue: c.clue.id }); as opts) {
+                      @for (o of opts.options; track o.option.id) {
+                        <button type="button" class="btn left between" [disabled]="!o.available || busy()" (click)="session.choose({ clue: c.clue.id }, o.option.id)">
+                          <span>
+                            {{ o.option.label | t }}
+                            @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }
+                            @if (!o.available && o.unavailableText) { <span class="muted small">· {{ o.unavailableText | t }}</span> }
+                          </span>
+                          <span class="muted small">{{ o.check ? oddsText(o.check) : 'no roll' }} · {{ o.costMinutes }} min</span>
+                        </button>
+                      }
+                    }
+                  }
+                  @case ('check') {
+                    <p>{{ c.clue.interaction.text | t }}</p>
+                    @if (session.cluePreview(c.clue.id); as pv) {
+                      <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ c.clue.costMinutes }} min</p>
+                    }
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Investigate</button>
+                  }
+                  @case ('describe') {
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Look closer @if (c.clue.costMinutes) { · {{ c.clue.costMinutes }} min }</button>
+                  }
+                  @case ('dialogue') {
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Talk</button>
+                  }
+                  @case ('combat') {
+                    <p>{{ c.clue.interaction.text | t }}</p>
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Engage</button>
                   }
                 }
-                @case ('dialogue') { <p class="muted">Dialogue: {{ clue.interaction.dialogue }}</p> }
-                @case ('combat') { <p>{{ clue.interaction.text | t }}</p><p class="muted">Combat: {{ clue.interaction.combat }}</p> }
+              } @else {
+                <p class="muted">Click a question mark on the image.</p>
               }
-              @if (clue.blocksProgress) { <span class="tag">blocks progress</span> }
-            } @else {
-              <p class="muted">Click a question mark on the image.</p>
-            }
-          </div>
+            </div>
+          }
+          @if (session.lastEvents().length > 0) {
+            <div class="panel result">
+              <strong>What just happened</strong>
+              @for (e of session.lastEvents(); track $index) {
+                @if (e.kind === 'check') {
+                  <div [class]="'check ' + e.check.degree">
+                    <div class="row between">
+                      <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
+                      <strong>{{ e.check.degree }}</strong>
+                    </div>
+                    <span class="small">rolled {{ e.check.roll }} against {{ e.check.target }}</span>
+                    <span class="muted small">
+                      @for (line of e.check.breakdown; track $index) {
+                        {{ line.label | t }} {{ line.value > 0 && !$first ? '+' : '' }}{{ line.value }}@if (!$last) { · }
+                      }
+                    </span>
+                    @if (e.text) { <span>{{ e.text | t }}</span> }
+                  </div>
+                } @else if (e | logLine; as line) {
+                  <span class="small">{{ line }}</span>
+                }
+              }
+            </div>
+          }
           <div class="panel grow log">
             <strong>Log</strong>
-            @for (line of session.log(); track $index) {
-              <span class="small">{{ line }}</span>
+            @for (e of recentLog(); track $index) {
+              @if (e | logLine; as line) {
+                <span class="small"><span class="muted">{{ clockAt(e.t) }}</span> {{ line }}</span>
+              }
             }
           </div>
         </aside>
@@ -92,19 +188,37 @@ import { GameSessionService } from '../session/game-session.service';
 })
 export class LocationView {
   protected readonly session = inject(GameSessionService);
-  protected readonly selected = signal<Clue | undefined>(undefined);
+  protected readonly selectedId = signal<string | undefined>(undefined);
+  protected readonly selected = computed<ClueView | undefined>(() => {
+    const id = this.selectedId();
+    return this.session.view()?.clues.find((c) => c.clue.id === id && c.display === 'available');
+  });
+  protected readonly busy = computed(() => this.session.pending() !== undefined || this.session.ending() !== undefined);
+  protected readonly recentLog = computed(() => this.session.log().slice(-40).reverse());
 
   constructor() {
     // A new location means a new set of clues: drop the previous selection.
     effect(() => {
-      this.session.locationId();
-      this.selected.set(undefined);
+      this.session.state()?.locationId;
+      this.selectedId.set(undefined);
     });
   }
 
-  protected nameOf(id: string): string {
-    const loc = this.session.scenario()?.locations.find((l) => l.id === id);
-    if (!loc) return id;
-    return typeof loc.name === 'string' ? loc.name : Object.values(loc.name)[0] ?? id;
+  protected investigate(c: ClueView): void {
+    this.session.interact(c.clue.id);
+  }
+
+  protected oddsText(pv: CheckPreview): string {
+    const label = pv.band.label;
+    const text = typeof label === 'string' ? label : (label['en'] ?? Object.values(label)[0] ?? '');
+    const dots = '●'.repeat(pv.band.index + 1) + '○'.repeat(pv.band.count - pv.band.index - 1);
+    return `${dots} ${text}`;
+  }
+
+  protected clockAt(minute: number): string {
+    const s = this.session.scenario();
+    if (!s) return '';
+    const total = s.startsAt.hour * 60 + s.startsAt.minute + minute;
+    return `${String(Math.floor((total % 1440) / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
   }
 }

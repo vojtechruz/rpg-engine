@@ -3,27 +3,27 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
 
-/** Header with scenario, act goal, clock and navigation; the active screen renders below. */
+/** Header with scenario, act goals, clock and navigation; the active screen renders below. */
 @Component({
   selector: 'app-game-shell',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe],
   template: `
-    @if (session.scenario(); as scenario) {
+    @if (session.running()) {
       <header class="topbar">
         <div class="stack">
           <span class="muted">Scenario</span>
-          <strong>{{ scenario.name | t }} · {{ session.act()?.name | t }}</strong>
+          <strong>{{ session.scenario()?.name | t }} · {{ session.act()?.name | t }}</strong>
         </div>
         <div class="stack grow">
-          <span class="muted">Act goal</span>
-          <span>
-            @for (goal of session.act()?.goals ?? []; track goal.id) {
-              <span>{{ goal.label | t }}</span>
+          <span class="muted">Act goals</span>
+          <span class="row gap">
+            @for (goal of session.goals(); track goal.id) {
+              <span [class.done]="goal.met">{{ goal.label | t }} <span class="muted">{{ goal.progress }}/{{ goal.required }}</span></span>
             }
           </span>
         </div>
         <div class="stack clock">
-          <span class="muted">Time · {{ session.clock() }}@if (session.minutesLeft() !== undefined) { · {{ session.minutesLeft() }} min left }</span>
+          <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ session.clock()?.untilDeadline }} min left }</span>
           <div class="bar"><div class="fill" [style.width.%]="progress()"></div></div>
         </div>
         <nav class="row">
@@ -33,7 +33,22 @@ import { GameSessionService } from '../session/game-session.service';
           <a routerLink="/" class="btn subtle">Menu</a>
         </nav>
       </header>
-      <main class="screen"><router-outlet /></main>
+      @if (session.error(); as error) {
+        <div class="error-bar">{{ error }} <button type="button" class="btn small" (click)="session.error.set(undefined)">dismiss</button></div>
+      }
+      @if (session.ending(); as ending) {
+        <main class="screen centered ending">
+          <span class="muted">Scenario over · {{ ending.outcome }}</span>
+          <h1>{{ ending.title | t }}</h1>
+          <p class="ending-text">{{ ending.text | t }}</p>
+          <div class="row gap">
+            <a routerLink="/play/party" class="btn">Party</a>
+            <a routerLink="/" class="btn primary" (click)="session.quit()">Back to the menu</a>
+          </div>
+        </main>
+      } @else {
+        <main class="screen"><router-outlet /></main>
+      }
     } @else {
       <main class="screen centered">
         <p>No scenario is running.</p>
@@ -47,12 +62,13 @@ export class GameShell {
   private readonly router = inject(Router);
 
   constructor() {
-    if (!this.session.scenario()) void this.router.navigateByUrl('/');
+    if (!this.session.running()) void this.router.navigateByUrl('/');
   }
 
   protected progress(): number {
     const deadline = this.session.act()?.deadlineMinute;
+    const minutes = this.session.state()?.minutes ?? 0;
     if (!deadline) return 0;
-    return Math.min(100, (this.session.minutes() / deadline) * 100);
+    return Math.min(100, (minutes / deadline) * 100);
   }
 }

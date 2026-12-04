@@ -1,80 +1,250 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { Exit, Location, Scenario } from '@rpg-engine/content-schema';
+import type { Ending, Location } from '@rpg-engine/content-schema';
+import {
+  EngineError,
+  choose,
+  clockView,
+  createContext,
+  dialogueChoose,
+  dialogueView,
+  endDialogue,
+  equip,
+  goalsView,
+  interact,
+  locationView,
+  mapView,
+  optionsView,
+  cluePreview,
+  resolveCombat,
+  start,
+  travel,
+  useItem,
+  type ActionResult,
+  type EngineContext,
+  type GameState,
+  type LogEntry,
+  type PartyMember,
+} from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
 
 /**
- * Minimal play state for the skeleton: where the party is and what time it is.
- * The real engine (rules, checks, effects, saves) will replace this; the UI
- * talks to it only through signals and a few commands.
+ * Holds the engine context and the current game state as signals and exposes
+ * the engine's actions as commands. Every command replaces the state with the
+ * one the engine returns; the UI never mutates it.
  */
 @Injectable({ providedIn: 'root' })
 export class GameSessionService {
   private readonly content = inject(ContentService);
 
-  readonly scenario = this.content.scenario;
-  readonly universe = this.content.universe;
-  readonly locationId = signal<string | undefined>(undefined);
-  readonly minutes = signal(0);
-  readonly actIndex = signal(0);
-  readonly flags = signal<ReadonlySet<string>>(new Set());
-  readonly log = signal<string[]>([]);
+  readonly ctx = signal<EngineContext | undefined>(undefined);
+  readonly state = signal<GameState | undefined>(undefined);
+  /** Log entries the last command produced; the UI shows them as the result of what the player just did. */
+  readonly lastEvents = signal<LogEntry[]>([]);
+  readonly error = signal<string | undefined>(undefined);
 
-  readonly act = computed(() => this.scenario()?.acts[this.actIndex()]);
+  readonly running = computed(() => this.ctx() !== undefined && this.state() !== undefined);
+  readonly universe = computed(() => this.ctx()?.universe);
+  readonly scenario = computed(() => this.ctx()?.scenario);
+  readonly act = computed(() => {
+    const ctx = this.ctx();
+    const state = this.state();
+    return ctx && state ? ctx.scenario.acts[state.actIndex] : undefined;
+  });
   readonly location = computed<Location | undefined>(() => {
-    const id = this.locationId();
-    return this.scenario()?.locations.find((l) => l.id === id);
+    const ctx = this.ctx();
+    const state = this.state();
+    return ctx && state ? ctx.locations.get(state.locationId) : undefined;
   });
   readonly place = computed<Location | undefined>(() => {
     const loc = this.location();
-    if (!loc) return undefined;
-    if (loc.kind === 'place') return loc;
-    return this.scenario()?.locations.find((l) => l.id === loc.parent);
+    const ctx = this.ctx();
+    if (!loc || !ctx) return undefined;
+    return loc.kind === 'place' ? loc : loc.parent !== undefined ? ctx.locations.get(loc.parent) : undefined;
   });
-  readonly places = computed<Location[]>(() => {
-    const act = this.act();
-    const s = this.scenario();
-    if (!act || !s) return [];
-    return act.locations.map((id) => s.locations.find((l) => l.id === id)).filter((l): l is Location => l !== undefined);
+  readonly view = computed(() => this.derive((ctx, state) => locationView(ctx, state)));
+  readonly map = computed(() => this.derive((ctx, state) => mapView(ctx, state)) ?? []);
+  readonly goals = computed(() => this.derive((ctx, state) => goalsView(ctx, state)) ?? []);
+  readonly clock = computed(() => this.derive((ctx, state) => clockView(ctx, state)));
+  readonly clockText = computed(() => {
+    const c = this.clock();
+    return c ? `Day ${c.day} · ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}` : '';
   });
-  readonly clock = computed(() => {
-    const s = this.scenario();
-    if (!s) return '';
-    const total = s.startsAt.hour * 60 + s.startsAt.minute + this.minutes();
-    const day = s.startsAt.day + Math.floor(total / 1440);
-    const hh = String(Math.floor((total % 1440) / 60)).padStart(2, '0');
-    const mm = String(total % 60).padStart(2, '0');
-    return `Day ${day}, ${hh}:${mm}`;
+  readonly dialogue = computed(() => this.derive((ctx, state) => dialogueView(ctx, state)));
+  readonly pending = computed(() => this.state()?.pending);
+  readonly ending = computed<Ending | undefined>(() => {
+    const ctx = this.ctx();
+    const id = this.state()?.ending;
+    return ctx && id !== undefined ? ctx.scenario.endings.find((e) => e.id === id) : undefined;
   });
-  readonly minutesLeft = computed(() => {
-    const deadline = this.act()?.deadlineMinute;
-    return deadline === undefined ? undefined : Math.max(0, deadline - this.minutes());
-  });
+  readonly log = computed(() => this.state()?.log ?? []);
+  readonly party = computed(() => this.state()?.party ?? []);
 
-  start(scenario: Scenario): void {
-    this.locationId.set(scenario.startLocation);
-    this.minutes.set(0);
-    this.actIndex.set(0);
-    this.flags.set(new Set());
-    this.log.set([`Started "${this.name(scenario)}"`]);
+  /** Builds the engine context from the loaded content and starts a new game. */
+  start(party: PartyMember[], seed?: string): boolean {
+    const universe = this.content.universe();
+    const scenario = this.content.scenario();
+    if (!universe || !scenario) return false;
+    const ctx = createContext(universe, scenario);
+    try {
+      const result = seed === undefined ? start(ctx, { party }) : start(ctx, { party, seed });
+      this.ctx.set(ctx);
+      this.state.set(result.state);
+      this.lastEvents.set(result.events);
+      this.error.set(undefined);
+      return true;
+    } catch (err) {
+      this.error.set(err instanceof Error ? err.message : String(err));
+      return false;
+    }
   }
 
-  /** Whether an exit is open. Only flag conditions are evaluated in the skeleton. */
-  isOpen(exit: Exit): boolean {
-    const c = exit.condition;
-    if (!c) return true;
-    if ('flag' in c) return this.flags().has(c.flag) === c.value;
+  quit(): void {
+    this.ctx.set(undefined);
+    this.state.set(undefined);
+    this.lastEvents.set([]);
+  }
+
+  travel(to: string): boolean {
+    return this.run((ctx, state) => travel(ctx, state, to));
+  }
+
+  /**
+   * Route from the current location to a place on the map: through the rooms
+   * of the current building to its exit, then the place's own exit. Each step
+   * is a separate travel action, so time passes and events can happen.
+   */
+  routeToPlace(placeId: string): string[] | undefined {
+    const ctx = this.ctx();
+    const state = this.state();
+    const here = this.location();
+    const place = this.place();
+    if (!ctx || !state || !here || !place || place.id === placeId) return undefined;
+    if (!place.exits.some((e) => e.to === placeId)) return undefined;
+    if (here.kind === 'place') return [placeId];
+    // Breadth-first search over open exits inside the building.
+    const prev = new Map<string, string>([[here.id, here.id]]);
+    const queue = [here.id];
+    while (queue.length > 0) {
+      const id = queue.shift()!;
+      if (id === place.id) break;
+      const loc = ctx.locations.get(id);
+      for (const exit of loc?.exits ?? []) {
+        if (prev.has(exit.to)) continue;
+        const target = ctx.locations.get(exit.to);
+        if (!target || (target.id !== place.id && target.parent !== place.id)) continue;
+        prev.set(exit.to, id);
+        queue.push(exit.to);
+      }
+    }
+    if (!prev.has(place.id)) return undefined;
+    const route: string[] = [];
+    for (let id = place.id; id !== here.id; id = prev.get(id)!) route.unshift(id);
+    route.push(placeId);
+    return route;
+  }
+
+  /** Minutes the route to a place costs, or undefined when there is none. */
+  routeCost(placeId: string): number | undefined {
+    const ctx = this.ctx();
+    const route = this.routeToPlace(placeId);
+    if (!ctx || !route) return undefined;
+    let from = this.location()?.id;
+    let total = 0;
+    for (const step of route) {
+      const exit = from !== undefined ? ctx.locations.get(from)?.exits.find((e) => e.to === step) : undefined;
+      total += exit?.costMinutes ?? 0;
+      from = step;
+    }
+    return total;
+  }
+
+  /** Travels to a place on the map, leaving the current building first when needed. */
+  travelToPlace(placeId: string): boolean {
+    const route = this.routeToPlace(placeId);
+    if (!route) return false;
+    for (const step of route) {
+      if (!this.travel(step)) return false;
+      if (this.pending() !== undefined || this.ending() !== undefined) return true;
+    }
     return true;
   }
 
-  travel(exit: Exit): void {
-    if (!this.isOpen(exit)) return;
-    this.minutes.update((m) => m + exit.costMinutes);
-    this.locationId.set(exit.to);
-    const target = this.scenario()?.locations.find((l) => l.id === exit.to);
-    this.log.update((l) => [...l, `${this.clock()} · moved to ${target ? this.name(target) : exit.to} (${exit.costMinutes} min)`]);
+  interact(clueId: string, actorId?: string): boolean {
+    return this.run((ctx, state) => interact(ctx, state, clueId, actorId));
   }
 
-  private name(x: { name: Scenario['name'] }): string {
-    return typeof x.name === 'string' ? x.name : Object.values(x.name)[0] ?? '';
+  choose(source: { clue?: string; event?: string }, optionId: string, actorId?: string): boolean {
+    return this.run((ctx, state) => choose(ctx, state, source, optionId, actorId));
+  }
+
+  dialogueChoose(index: number, actorId?: string): boolean {
+    return this.run((ctx, state) => dialogueChoose(ctx, state, index, actorId));
+  }
+
+  endDialogue(): boolean {
+    return this.run((ctx, state) => endDialogue(ctx, state));
+  }
+
+  resolveCombat(result: 'victory' | 'defeat' | 'flee'): boolean {
+    return this.run((ctx, state) => resolveCombat(ctx, state, result));
+  }
+
+  useItem(ownerId: string, itemId: string, targetId?: string): boolean {
+    return this.run((ctx, state) => useItem(ctx, state, ownerId, itemId, targetId));
+  }
+
+  equip(ownerId: string, itemId: string, equipped: boolean): boolean {
+    return this.run((ctx, state) => equip(ctx, state, ownerId, itemId, equipped));
+  }
+
+  options(source: { clue?: string; event?: string }, actorId?: string) {
+    return this.derive((ctx, state) => optionsView(ctx, state, source, actorId));
+  }
+
+  cluePreview(clueId: string, actorId?: string) {
+    return this.derive((ctx, state) => cluePreview(ctx, state, clueId, actorId));
+  }
+
+  locationName(id: string) {
+    return this.ctx()?.locations.get(id)?.name ?? id;
+  }
+
+  skillName(id: string) {
+    return this.ctx()?.skills.get(id)?.name ?? id;
+  }
+
+  characterName(id: string) {
+    return this.state()?.party.find((c) => c.id === id)?.name ?? id;
+  }
+
+  itemName(id: string) {
+    return this.ctx()?.items.get(id)?.name ?? id;
+  }
+
+  private derive<T>(fn: (ctx: EngineContext, state: GameState) => T): T | undefined {
+    const ctx = this.ctx();
+    const state = this.state();
+    if (!ctx || !state) return undefined;
+    try {
+      return fn(ctx, state);
+    } catch {
+      return undefined;
+    }
+  }
+
+  private run(fn: (ctx: EngineContext, state: GameState) => ActionResult): boolean {
+    const ctx = this.ctx();
+    const state = this.state();
+    if (!ctx || !state) return false;
+    try {
+      const result = fn(ctx, state);
+      this.state.set(result.state);
+      this.lastEvents.set(result.events);
+      this.error.set(undefined);
+      return true;
+    } catch (err) {
+      this.error.set(err instanceof EngineError ? err.message : err instanceof Error ? err.message : String(err));
+      return false;
+    }
   }
 }

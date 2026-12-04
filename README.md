@@ -9,20 +9,22 @@ scenarios are plugged.
 
 - [docs/spec.md](docs/spec.md): specification and scope
 - [docs/content-model.md](docs/content-model.md): how content is written, validated and loaded
+- [docs/engine.md](docs/engine.md): the game core: state, actions, checks, time, acts
 - [docs/wireframes/](docs/wireframes/README.md): low-fidelity UI wireframes
 
 ## Repository layout
 
 ```
-apps/game                 Angular application (skeleton: menu, location, map, party screens)
+apps/game                 Angular application: menu with party pick, location, map, party screens
+packages/core             game engine as a pure TS library: state, actions, checks, time, acts
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  example universe and campaign (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
 
-Planned: `packages/core` (game engine as a pure TS library), `tools/` (AI
-generation of scenarios, images and narration).
+Planned: combat subsystem in `packages/core`, saves, `tools/` (AI generation
+of scenarios, images and narration).
 
 The app serves `content/` as static files: a `prestart`/`prebuild` script
 copies it into `apps/game/public/content` (ignored by git), the browser fetches

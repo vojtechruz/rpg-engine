@@ -364,6 +364,13 @@ Out of MVP: campaign, skill growth, perks, character creation, NPC dialogues
 beyond a single level of choices, random events, AI generation, generated
 images, narrator audio, UI localization, multiplayer.
 
+Status: the content pipeline, the Angular screens and the game core
+(investigation, checks, time, acts, dialogues, random events, skill growth,
+perks, traumas; see `docs/engine.md`) are in place. Combat is a stub that
+asks for the result; saves and the main-menu slots are not built yet. Some
+items listed as out of MVP (skill growth, perks, dialogues, random events)
+came for free with the data model and are already implemented.
+
 ### 9.2 Later stages (indicative order)
 
 1. Skill growth by use, perks, counters.
