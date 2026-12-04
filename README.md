@@ -1,14 +1,21 @@
-# rpg-engine (pracovní název)
+# rpg-engine (working title)
 
-Webová hra ve stylu pen-and-paper RPG: lepší gamebook s družinou, vyšetřováním,
-skill checky a tahovým soubojem. Jádro je znovupoužitelný framework, do kterého
-se zapojují univerza (sety pravidel a obsahu) a scénáře.
+A web game in the spirit of pen-and-paper RPGs: a "better gamebook" with a small
+party, investigation, skill checks, turn-based combat and a narrator voice. The
+core is a reusable framework into which universes (rule and content sets) and
+scenarios are plugged.
 
-Zadání a analýza: [docs/zadani.md](docs/zadani.md)
+Specification and analysis: [docs/spec.md](docs/spec.md)
 
-## Technologie (plán)
+## Planned stack
 
-- TypeScript, Angular (UI), herní jádro jako čistá TS knihovna bez závislosti na UI
+- TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
 - Angular CLI (esbuild + Vite), Vitest
-- Zod pro schéma a validaci obsahových souborů
-- Zatím bez backendu, uložení hry v prohlížeči
+- Zod for content schemas and validation
+- No backend for now, saves live in the browser
+- AI-generated content, images and narration (text-to-speech) as separate tools
+
+## Language
+
+Code, documentation and commit messages are in English. Game content is
+localizable; the first content is in Czech.
