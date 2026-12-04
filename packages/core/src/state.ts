@@ -70,6 +70,20 @@ export type LogEntry = { t: number } & (
   | { kind: 'event'; event: string; text?: LocalizedText }
   | { kind: 'ending'; ending: string }
   | { kind: 'down'; who: string; resource: string }
+  | { kind: 'ability'; who: string; ability: string }
+  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number }
+  | {
+      kind: 'attack';
+      attacker: string;
+      target: string;
+      weapon: LocalizedText;
+      breakdown: CheckBreakdownLine[];
+      chance: number;
+      roll: number;
+      degree: Degree;
+      damage: number;
+      resource: string;
+    }
   | { kind: 'warning'; message: string }
 );
 
@@ -77,6 +91,29 @@ export type Pending =
   | { type: 'dialogue'; dialogue: string; node: string; clue?: string }
   | { type: 'event'; event: string }
   | { type: 'combat'; combat: string; clue?: string };
+
+export interface EnemyState {
+  /** Instance id, e.g. `cultist-2`. */
+  id: string;
+  enemy: string;
+  /** 1-based index among enemies of the same kind, for display. */
+  index: number;
+  health: number;
+  maxHealth: number;
+  down: boolean;
+}
+
+/** A running fight. Present only while `pending` is a combat. */
+export interface CombatState {
+  combat: string;
+  round: number;
+  /** Participant ids, party members and enemy instances alternating. */
+  order: string[];
+  turn: number;
+  enemies: EnemyState[];
+  /** Participants guarding until their next turn. */
+  guarding: string[];
+}
 
 /** The whole serializable game state. Only actions change it. */
 export interface GameState {
@@ -100,6 +137,7 @@ export interface GameState {
   completedActs: string[];
   deadlinesPassed: string[];
   pending?: Pending;
+  combat?: CombatState;
   ending?: string;
   /** Environment modifiers active for the current situation (combat sets them). */
   environment: Modifier[];

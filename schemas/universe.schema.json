@@ -73,9 +73,36 @@
             },
             "fumbleFrom": {
               "default": 96,
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "additionalProperties": false
+        },
+        "combat": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "fleeSkill": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "unarmedSkill": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "unarmedDamage": {
+              "default": 1,
               "type": "integer",
               "minimum": 0,
-              "maximum": 100
+              "maximum": 9007199254740991
+            },
+            "guardModifier": {
+              "default": -20,
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "travelEventChance": {
+              "default": 20,
+              "$ref": "#/$defs/__schema4"
             }
           },
           "additionalProperties": false
@@ -150,6 +177,11 @@
         "exact",
         "hidden"
       ]
+    },
+    "__schema4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
     }
   }
 }

@@ -129,6 +129,8 @@ deck with triggers and conditions) and settings:
 - `oddsDisplay` per context (`bands`, `exact`, `hidden`) and the band labels,
 - `showGlimpsedClues`, `skillGrowth`,
 - `degrees`: critical divisor, partial margin, fumble threshold,
+- `combat`: flee skill, unarmed skill and damage, guard modifier, travel
+  event chance,
 - `primaryResource`, `mentalResource`,
 - `narrator`: voice and style description for the TTS pipeline.
 

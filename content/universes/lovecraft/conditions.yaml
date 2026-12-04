@@ -17,3 +17,8 @@
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: sanity, delta: -1 }]
+- id: aiming
+  name: { cs: "Zamířeno", en: "Aiming" }
+  description: { cs: "Střelné zbraně +20 do konce scény.", en: "Firearms +20 until the end of the scene." }
+  duration: scene
+  modifiers: [{ skill: firearms, value: 20 }]

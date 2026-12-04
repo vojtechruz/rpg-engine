@@ -15,16 +15,15 @@ scenarios are plugged.
 ## Repository layout
 
 ```
-apps/game                 Angular application: menu with party pick, location, map, party screens
-packages/core             game engine as a pure TS library: state, actions, checks, time, acts
+apps/game                 Angular application: menu with party pick, location, map, combat, party screens
+packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  example universe and campaign (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
 
-Planned: combat subsystem in `packages/core`, saves, `tools/` (AI generation
-of scenarios, images and narration).
+Planned: saves, `tools/` (AI generation of scenarios, images and narration).
 
 The app serves `content/` as static files: a `prestart`/`prebuild` script
 copies it into `apps/game/public/content` (ignored by git), the browser fetches

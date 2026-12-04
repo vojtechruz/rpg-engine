@@ -27,3 +27,19 @@ export {
 } from './effects.js';
 export * from './actions.js';
 export * from './view.js';
+export {
+  actingCharacter,
+  armorOf,
+  weaponOptions,
+  fleePenalty,
+  combatAttack,
+  combatGuard,
+  combatUseItem,
+  combatAbility,
+  combatFlee,
+  combatView,
+  type WeaponOption,
+  type EnemyView,
+  type AttackPreview,
+  type CombatView,
+} from './combat.js';

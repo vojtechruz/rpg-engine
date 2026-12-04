@@ -127,3 +127,10 @@ p { margin: 0 0 8px; }
 .bar { height: 8px; border: 1px solid var(--line); background: var(--panel); .fill { height: 100%; background: var(--fill); } }
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .ending { gap: 16px; .ending-text { max-width: 640px; text-align: center; font-size: 16px; } }
+
+/* Combat */
+.enemies { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.actions { display: flex; flex-direction: column; gap: 6px; .btn { width: 100%; } }
+.tag.acting { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tag.enemy-tag { border-style: dashed; }
+.tag.down-tag { opacity: 0.5; text-decoration: line-through; }

@@ -18,6 +18,7 @@ settings:
     - { cs: "Téměř jisté", en: "Almost certain" }
   showGlimpsedClues: true
   skillGrowth: true
+  combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
 narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: deep, dramatic, slightly weary male voice; unhurried; Darkest Dungeon narrator as reference

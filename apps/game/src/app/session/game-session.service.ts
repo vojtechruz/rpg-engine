@@ -15,7 +15,13 @@ import {
   mapView,
   optionsView,
   cluePreview,
-  resolveCombat,
+  combatAbility,
+  combatAttack,
+  combatFlee,
+  combatGuard,
+  combatUseItem,
+  combatView,
+  useAbility,
   start,
   travel,
   useItem,
@@ -71,6 +77,8 @@ export class GameSessionService {
   });
   readonly dialogue = computed(() => this.derive((ctx, state) => dialogueView(ctx, state)));
   readonly pending = computed(() => this.state()?.pending);
+  readonly combatView = computed(() => this.derive((ctx, state) => combatView(ctx, state)));
+  readonly inCombat = computed(() => this.state()?.combat !== undefined);
   readonly ending = computed<Ending | undefined>(() => {
     const ctx = this.ctx();
     const id = this.state()?.ending;
@@ -185,8 +193,28 @@ export class GameSessionService {
     return this.run((ctx, state) => endDialogue(ctx, state));
   }
 
-  resolveCombat(result: 'victory' | 'defeat' | 'flee'): boolean {
-    return this.run((ctx, state) => resolveCombat(ctx, state, result));
+  combatAttack(targetId: string, weaponItemId?: string): boolean {
+    return this.run((ctx, state) => combatAttack(ctx, state, targetId, weaponItemId));
+  }
+
+  combatGuard(): boolean {
+    return this.run((ctx, state) => combatGuard(ctx, state));
+  }
+
+  combatUseItem(itemId: string, targetId?: string): boolean {
+    return this.run((ctx, state) => combatUseItem(ctx, state, itemId, targetId));
+  }
+
+  combatAbility(abilityId: string, targetId?: string): boolean {
+    return this.run((ctx, state) => combatAbility(ctx, state, abilityId, targetId));
+  }
+
+  combatFlee(): boolean {
+    return this.run((ctx, state) => combatFlee(ctx, state));
+  }
+
+  useAbility(actorId: string, abilityId: string, targetId?: string): boolean {
+    return this.run((ctx, state) => useAbility(ctx, state, actorId, abilityId, targetId));
   }
 
   useItem(ownerId: string, itemId: string, targetId?: string): boolean {
@@ -219,6 +247,14 @@ export class GameSessionService {
 
   itemName(id: string) {
     return this.ctx()?.items.get(id)?.name ?? id;
+  }
+
+  /** Name of a party member or of an enemy instance in the running fight. */
+  participantName(id: string) {
+    const member = this.state()?.party.find((c) => c.id === id);
+    if (member) return member.name;
+    const enemy = this.state()?.combat?.enemies.find((e) => e.id === id);
+    return enemy ? (this.ctx()?.enemies.get(enemy.enemy)?.name ?? id) : id;
   }
 
   private derive<T>(fn: (ctx: EngineContext, state: GameState) => T): T | undefined {

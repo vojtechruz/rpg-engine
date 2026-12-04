@@ -20,6 +20,7 @@ import {
 import { isSuccess } from './check.js';
 import { findCharacter } from './condition.js';
 import { seedFromString } from './rng.js';
+import { useAbilityNow } from './combat.js';
 import type { GameState, LogEntry } from './state.js';
 
 export interface ActionResult {
@@ -39,9 +40,6 @@ export interface StartOptions {
   party: PartyMember[];
   seed?: string | undefined;
 }
-
-/** Default chance (percent) of a random event when travelling between places. */
-export const DEFAULT_TRAVEL_EVENT_CHANCE = 20;
 
 function finish(state: GameState, from: number): ActionResult {
   return { state, events: state.log.slice(from) };
@@ -133,7 +131,7 @@ export function travel(ctx: EngineContext, input: GameState, to: string): Action
   if (state.ending !== undefined) return finish(state, from);
 
   const betweenPlaces = here.kind === 'place' && target.kind === 'place';
-  const chance = exit.eventChance ?? (betweenPlaces ? DEFAULT_TRAVEL_EVENT_CHANCE : 0);
+  const chance = exit.eventChance ?? (betweenPlaces ? ctx.universe.settings.combat.travelEventChance : 0);
   if (chance > 0) {
     const roll = rollPercent(state);
     if (roll <= chance) {
@@ -334,23 +332,14 @@ function closeDialogue(state: GameState): void {
   }
 }
 
-/**
- * Temporary stand-in for the combat subsystem: settles the pending combat
- * with a result and applies the matching effects. Replaced once combat exists.
- */
-export function resolveCombat(ctx: EngineContext, input: GameState, result: 'victory' | 'defeat' | 'flee'): ActionResult {
+/** Uses an ability outside combat. In combat use `combatAbility`. */
+export function useAbility(ctx: EngineContext, input: GameState, actorId: string, abilityId: string, targetId?: string): ActionResult {
   const state = structuredClone(input);
   const from = state.log.length;
-  requireLive(state);
-  const pending = state.pending;
-  if (!pending || pending.type !== 'combat') throw new EngineError('no-combat', 'no combat is open');
-  const combat = ctx.combats.get(pending.combat)!;
-  if (result === 'flee' && combat.mandatory) throw new EngineError('mandatory', 'this fight cannot be fled');
-  delete state.pending;
-  state.environment = [];
-  const effects = result === 'victory' ? combat.onVictory : result === 'defeat' ? combat.onDefeat : combat.onFlee;
-  if (pending.clue !== undefined && result === 'victory') setClueState(state, pending.clue, 'resolved');
-  applyEffects(ctx, state, effects, {});
+  requireFree(state);
+  const actor = findCharacter(state, actorId);
+  if (!actor) throw new EngineError('unknown-character', `unknown character ${actorId}`);
+  useAbilityNow(ctx, state, actor, abilityId, targetId, 'exploration');
   return finish(state, from);
 }
 

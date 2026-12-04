@@ -46,9 +46,38 @@ export class LogLinePipe implements PipeTransform {
         return `${who(e.who)} collapses (${e.resource})`;
       case 'warning':
         return `Warning: ${e.message}`;
+      case 'ability':
+        return `${who(e.who)}: ${e.ability}`;
+      case 'combat':
+        switch (e.phase) {
+          case 'start':
+            return 'Combat begins';
+          case 'round':
+            return `Round ${e.round}`;
+          case 'guard':
+            return `${who(e.who ?? '')} guards`;
+          case 'enemy-down':
+            return `${t(this.session.participantName(e.who ?? ''))} is down`;
+          case 'fled':
+            return 'The party gets away';
+          case 'flee-failed':
+            return `${who(e.who ?? '')} fails to get away`;
+          case 'victory':
+            return 'Victory';
+          case 'defeat':
+            return 'Defeat';
+          case 'flee':
+            return 'Fled';
+        }
+        return '';
+      case 'attack': {
+        const name = (id: string) => t(this.session.participantName(id));
+        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} vs ${e.chance} → ${e.degree}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}`;
+      }
       case 'flag':
       case 'counter':
         return '';
     }
+    return '';
   }
 }

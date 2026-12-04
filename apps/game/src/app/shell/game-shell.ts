@@ -1,12 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TextPipe } from '../content/text.pipe';
+import { CombatView } from '../screens/combat-view';
 import { GameSessionService } from '../session/game-session.service';
 
 /** Header with scenario, act goals, clock and navigation; the active screen renders below. */
 @Component({
   selector: 'app-game-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe, CombatView],
   template: `
     @if (session.running()) {
       <header class="topbar">
@@ -46,6 +47,8 @@ import { GameSessionService } from '../session/game-session.service';
             <a routerLink="/" class="btn primary" (click)="session.quit()">Back to the menu</a>
           </div>
         </main>
+      } @else if (session.inCombat()) {
+        <main class="screen"><app-combat-view /></main>
       } @else {
         <main class="screen"><router-outlet /></main>
       }

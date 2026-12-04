@@ -73,7 +73,7 @@ with the highest effective skill who is not down. Passive checks (notice,
 **Odds** are shown before the roll as a band: the success chance
 (`min(100, max(0, target)) / 100`) mapped onto the universe's 3–5
 `oddsBands` labels with uniform width. `previewCheck` returns the exact
-chance too, for universes that show numbers in combat.
+chance too; combat shows it as a percentage.
 
 **Growth** (if `settings.skillGrowth` and the skill `growsByUse`, never on
 passive checks): a non-passive roll adds 1 experience, 2 on failure or
@@ -142,11 +142,46 @@ called with `{ event }`.
 
 `state.pending` holds the one thing the player must finish first: a
 `dialogue` (current node; `dialogueChoose` follows `next` or, after a failed
-check, `nextOnFailure`), an `event` (above) or a `combat`. Combat is not
-implemented yet: `startCombat` stores the pending combat and the environment
-modifiers, and `resolveCombat(ctx, state, 'victory' | 'defeat' | 'flee')`
-applies `onVictory`, `onDefeat` or `onFlee` so scenarios are playable end to
-end. The combat subsystem will replace that one function.
+check, `nextOnFailure`), an `event` (above) or a `combat` (below). Every other
+action refuses while something is pending.
+
+## Combat
+
+Turn-based, without positions. `startCombat` (from a clue, an effect or an
+event) sets the combat's environment modifiers and builds `state.combat`:
+enemy instances (`cultist-1`, `cultist-2`…, each with its own health) and a
+turn order that alternates party members and enemies (P1, E1, P2, E2, the rest
+appended). The player controls every party member in order; enemies act
+automatically between player actions.
+
+Actions for the acting character, each ending the turn:
+
+| Action | Rule |
+|---|---|
+| `combatAttack(target, weapon?)` | Check on the weapon's skill (equipped weapon, or the universe's `combat.unarmedSkill`); environment and passive modifiers apply. Damage by degree: critical ×2, success ×1, partial ½ (rounded down), failure and fumble 0; the target's armor is subtracted. |
+| `combatGuard()` | Attacks against the character get `combat.guardModifier` (−20) until their next turn. |
+| `combatUseItem(item, target?)` | Consumable on a party member. |
+| `combatAbility(ability, target?)` | Pays the ability's resource costs, applies its effects (and script). `useAbility` does the same outside combat. |
+| `combatFlee()` | Refused in a `mandatory` fight. Check on `combat.fleeSkill` with the worst `fleeModifier` among standing enemies; without a flee skill it always succeeds. Success ends the fight with `onFlee`; failure gives the most agile enemy a free attack and the turn passes. |
+
+Enemy turns: a random standing target, a random attack of the enemy, then a
+roll against `chance` + environment (+ guard). Degrees as above; physical
+damage (the universe's `primaryResource`) is reduced by the target's equipped
+armor, other resources are not. A hit applies the attack's `inflicts`
+condition. When the order wraps, the round counter increases and
+`minutesPerRound` pass through the normal time pipeline, so timed events and
+deadlines can end a scenario mid-fight.
+
+The fight ends when every enemy is down (**victory**: `countsAs` counters
+were incremented as each enemy fell, loot is rolled per item, the clue that
+started it is resolved, `onVictory` runs) or every party member is down
+(**defeat**: `onDefeat`), or on a successful flee. Conditions with duration
+`scene` end with the fight; the environment is cleared. Attack checks grow
+skills like any other.
+
+`combatView` gives the screen the order, enemies with per-weapon previews
+(exact chance and damage after armor), usable items and abilities, and the
+flee preview.
 
 ## Scripts
 
@@ -161,7 +196,9 @@ warning.
 
 `packages/core/test` covers the RNG, degree thresholds, odds bands, character
 creation and modifiers, condition semantics, growth, knock-down and traumas,
-and plays the example scenario to its good ending with forced dice
+combat (order, attacks by degree and armor, enemy hits, guard, items and
+abilities, flee, victory, defeat, deadline mid-fight), and plays the example
+scenario to its good ending with forced dice
 (`force(state, ...predicates)` searches for an RNG state whose next rolls
 satisfy the predicates). Further cases cover failed and fumbled lockpicking,
 glimpsed and missed clues, timed events and the deadline, a drawn travel event

@@ -93,17 +93,6 @@ import { LogLinePipe } from '../session/log-line.pipe';
                   </div>
                 }
               }
-              @case ('combat') {
-                <div class="panel focus">
-                  <div class="row between"><strong>Combat</strong><span class="muted small">{{ pending.combat }}</span></div>
-                  <p class="muted">The combat subsystem is not built yet. Pick how this fight ends to keep playing.</p>
-                  <div class="row gap">
-                    <button type="button" class="btn" (click)="session.resolveCombat('victory')">Victory</button>
-                    <button type="button" class="btn" (click)="session.resolveCombat('flee')">Flee</button>
-                    <button type="button" class="btn subtle" (click)="session.resolveCombat('defeat')">Defeat</button>
-                  </div>
-                </div>
-              }
             }
           } @else {
             <div class="panel">

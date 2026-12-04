@@ -1,0 +1,478 @@
+import type { Enemy, Item, LocalizedText, Modifier } from '@rpg-engine/content-schema';
+import { effectiveSkill } from './character.js';
+import { degreeOf, isSuccess, performCheck, previewCheck, type CheckPreview } from './check.js';
+import { evaluate, findCharacter } from './condition.js';
+import type { EngineContext } from './context.js';
+import {
+  EngineError,
+  addCondition,
+  addItem,
+  advanceTime,
+  applyEffects,
+  changeResource,
+  leader,
+  log,
+  removeCondition,
+  removeItem,
+  setClueState,
+} from './effects.js';
+import { rollDie } from './rng.js';
+import type { ActionResult } from './actions.js';
+import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState } from './state.js';
+
+/*
+ * Turn-based combat without positions. The order alternates party members and
+ * enemies; the player controls every party member, enemies act automatically
+ * between player actions. Every action here ends the acting character's turn.
+ */
+
+function requireCombat(state: GameState): CombatState {
+  if (state.ending !== undefined) throw new EngineError('ended', 'the scenario has ended');
+  const combat = state.combat;
+  if (!combat || state.pending?.type !== 'combat') throw new EngineError('no-combat', 'no combat is running');
+  return combat;
+}
+
+/** The party member whose turn it is. */
+export function actingCharacter(state: GameState): CharacterState | undefined {
+  const combat = state.combat;
+  if (!combat) return undefined;
+  const id = combat.order[combat.turn];
+  return id === undefined ? undefined : state.party.find((c) => c.id === id && !c.down);
+}
+
+function requireActor(state: GameState, combat: CombatState): CharacterState {
+  const actor = actingCharacter(state);
+  if (!actor) throw new EngineError('not-your-turn', `it is ${combat.order[combat.turn]}'s turn`);
+  return actor;
+}
+
+function enemyOf(ctx: EngineContext, e: EnemyState): Enemy {
+  const def = ctx.enemies.get(e.enemy);
+  if (!def) throw new EngineError('unknown-enemy', `unknown enemy ${e.enemy}`);
+  return def;
+}
+
+function standingEnemies(combat: CombatState): EnemyState[] {
+  return combat.enemies.filter((e) => !e.down);
+}
+
+/** Creates the combat state: enemy instances and the alternating turn order. */
+export function initCombat(ctx: EngineContext, state: GameState, combatId: string): CombatState {
+  const def = ctx.combats.get(combatId);
+  if (!def) throw new EngineError('unknown-combat', `unknown combat ${combatId}`);
+  const enemies: EnemyState[] = [];
+  const perKind = new Map<string, number>();
+  for (const group of def.enemies) {
+    const enemy = ctx.enemies.get(group.enemy);
+    if (!enemy) throw new EngineError('unknown-enemy', `unknown enemy ${group.enemy}`);
+    for (let i = 0; i < group.count; i++) {
+      const n = (perKind.get(group.enemy) ?? 0) + 1;
+      perKind.set(group.enemy, n);
+      enemies.push({ id: `${group.enemy}-${n}`, enemy: group.enemy, index: n, health: enemy.health, maxHealth: enemy.health, down: false });
+    }
+  }
+  const party = state.party.map((c) => c.id);
+  const order: string[] = [];
+  for (let i = 0; i < Math.max(party.length, enemies.length); i++) {
+    const p = party[i];
+    const e = enemies[i];
+    if (p !== undefined) order.push(p);
+    if (e !== undefined) order.push(e.id);
+  }
+  const combat: CombatState = { combat: combatId, round: 1, order, turn: 0, enemies, guarding: [] };
+  // Skip party members who are already down; enemies never act before the first player action.
+  while (combat.turn < order.length && !state.party.some((c) => c.id === order[combat.turn] && !c.down)) {
+    const id = order[combat.turn];
+    if (enemies.some((e) => e.id === id)) break;
+    combat.turn++;
+  }
+  log(state, { kind: 'combat', phase: 'start', round: 1 });
+  return combat;
+}
+
+/** Total armor of a character from equipped items. */
+export function armorOf(ctx: EngineContext, c: CharacterState): number {
+  return c.inventory.reduce((sum, e) => sum + (e.equipped ? (ctx.items.get(e.item)?.armor?.value ?? 0) : 0), 0);
+}
+
+export interface WeaponOption {
+  /** Inventory item, or undefined for an unarmed attack. */
+  item?: Item | undefined;
+  name: LocalizedText;
+  skill: string;
+  damage: number;
+  ranged: boolean;
+}
+
+/** Equipped weapons of a character plus the unarmed option when the universe has one. */
+export function weaponOptions(ctx: EngineContext, c: CharacterState): WeaponOption[] {
+  const options: WeaponOption[] = [];
+  for (const e of c.inventory) {
+    const item = ctx.items.get(e.item);
+    if (item?.weapon && e.equipped) {
+      options.push({ item, name: item.name, skill: item.weapon.skill, damage: item.weapon.damage, ranged: item.weapon.ranged });
+    }
+  }
+  const unarmed = ctx.universe.settings.combat.unarmedSkill;
+  if (unarmed !== undefined) {
+    options.push({
+      name: { cs: 'Beze zbraně', en: 'Unarmed' },
+      skill: unarmed,
+      damage: ctx.universe.settings.combat.unarmedDamage,
+      ranged: false,
+    });
+  }
+  return options;
+}
+
+function damageFor(base: number, degree: ReturnType<typeof degreeOf>, armor: number): number {
+  const raw = degree === 'critical' ? base * 2 : degree === 'success' ? base : degree === 'partial' ? Math.floor(base / 2) : 0;
+  return raw === 0 ? 0 : Math.max(0, raw - armor);
+}
+
+function damageEnemy(ctx: EngineContext, state: GameState, combat: CombatState, target: EnemyState, amount: number): void {
+  if (amount <= 0) return;
+  target.health = Math.max(0, target.health - amount);
+  if (target.health === 0 && !target.down) {
+    target.down = true;
+    log(state, { kind: 'combat', phase: 'enemy-down', who: target.id });
+    const def = enemyOf(ctx, target);
+    for (const counter of def.countsAs) {
+      state.counters[counter] = (state.counters[counter] ?? 0) + 1;
+      log(state, { kind: 'counter', counter, value: state.counters[counter] ?? 0 });
+    }
+  }
+}
+
+/** The acting character attacks an enemy with one of their weapons. */
+export function combatAttack(ctx: EngineContext, input: GameState, targetId: string, weaponItemId?: string): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  const target = combat.enemies.find((e) => e.id === targetId);
+  if (!target || target.down) throw new EngineError('bad-target', `no standing enemy ${targetId}`);
+  const weapons = weaponOptions(ctx, actor);
+  const weapon = weaponItemId === undefined ? weapons[0] : weapons.find((w) => w.item?.id === weaponItemId);
+  if (!weapon) throw new EngineError('no-weapon', 'nothing to attack with');
+  const enemy = enemyOf(ctx, target);
+
+  const record = performCheck(ctx, state, actor, { skill: weapon.skill });
+  const damage = damageFor(weapon.damage, record.degree, enemy.armor);
+  log(state, {
+    kind: 'attack',
+    attacker: actor.id,
+    target: target.id,
+    weapon: weapon.name,
+    breakdown: record.breakdown,
+    chance: record.target,
+    roll: record.roll,
+    degree: record.degree,
+    damage,
+    resource: ctx.universe.settings.primaryResource,
+  });
+  damageEnemy(ctx, state, combat, target, damage);
+  endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** The acting character braces: attacks against them get the guard modifier until their next turn. */
+export function combatGuard(ctx: EngineContext, input: GameState): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  if (!combat.guarding.includes(actor.id)) combat.guarding.push(actor.id);
+  log(state, { kind: 'combat', phase: 'guard', who: actor.id });
+  endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** The acting character uses a consumable on a party member; costs the turn. */
+export function combatUseItem(ctx: EngineContext, input: GameState, itemId: string, targetId?: string): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  const item = ctx.items.get(itemId);
+  if (!item?.consumable) throw new EngineError('not-consumable', `${itemId} cannot be used`);
+  if (removeItem(state, [actor], itemId, 1) === 0) throw new EngineError('no-item', `${actor.id} has no ${itemId}`);
+  const target = findCharacter(state, targetId) ?? actor;
+  applyEffects(ctx, state, item.consumable.effects, { actorId: target.id, targetId: target.id });
+  if (state.ending === undefined) endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** The acting character uses an ability; costs the turn. */
+export function combatAbility(ctx: EngineContext, input: GameState, abilityId: string, targetId?: string): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  useAbilityNow(ctx, state, actor, abilityId, targetId, 'combat');
+  if (state.ending === undefined) endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** Pays an ability's costs and applies its effects. Shared by combat and exploration. */
+export function useAbilityNow(
+  ctx: EngineContext,
+  state: GameState,
+  actor: CharacterState,
+  abilityId: string,
+  targetId: string | undefined,
+  where: 'combat' | 'exploration',
+): void {
+  const ability = ctx.abilities.get(abilityId);
+  if (!ability) throw new EngineError('unknown-ability', `unknown ability ${abilityId}`);
+  if (!actor.abilities.includes(abilityId)) throw new EngineError('no-ability', `${actor.id} lacks ${abilityId}`);
+  if (ability.usableIn !== 'both' && ability.usableIn !== where) throw new EngineError('unusable-here', `${abilityId} is not usable in ${where}`);
+  for (const cost of ability.cost) {
+    if ((actor.resources[cost.resource]?.current ?? 0) < cost.amount) throw new EngineError('cannot-afford', `not enough ${cost.resource}`);
+  }
+  for (const cost of ability.cost) changeResource(ctx, state, actor, cost.resource, -cost.amount);
+  log(state, { kind: 'ability', who: actor.id, ability: abilityId });
+  applyEffects(ctx, state, ability.effects, { actorId: actor.id, targetId: targetId ?? actor.id });
+  if (ability.script !== undefined) {
+    const fn = ctx.scripts.effect(ability.script);
+    if (fn) applyEffects(ctx, state, fn({ state, actorId: actor.id, targetId, args: {} }), { actorId: actor.id, targetId });
+  }
+}
+
+/** Worst flee modifier among standing enemies (agile monsters make it harder). */
+export function fleePenalty(ctx: EngineContext, combat: CombatState): number {
+  return Math.min(0, ...standingEnemies(combat).map((e) => enemyOf(ctx, e).fleeModifier));
+}
+
+/** The acting character tries to get the party out. Failure costs a free enemy attack. */
+export function combatFlee(ctx: EngineContext, input: GameState): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  const def = ctx.combats.get(combat.combat)!;
+  if (def.mandatory) throw new EngineError('mandatory', 'this fight cannot be fled');
+  const skill = ctx.universe.settings.combat.fleeSkill;
+  let fled = true;
+  if (skill !== undefined) {
+    const penalty = fleePenalty(ctx, combat);
+    const modifiers: Modifier[] = penalty !== 0 ? [{ label: { cs: 'Rychlý nepřítel', en: 'Fast enemy' }, value: penalty }] : [];
+    const record = performCheck(ctx, state, actor, { skill, modifiers });
+    log(state, { kind: 'check', check: record });
+    fled = isSuccess(record.degree);
+  }
+  if (fled) {
+    log(state, { kind: 'combat', phase: 'fled', who: actor.id });
+    finishCombat(ctx, state, 'flee');
+  } else {
+    log(state, { kind: 'combat', phase: 'flee-failed', who: actor.id });
+    const chaser = standingEnemies(combat).sort((a, b) => enemyOf(ctx, a).fleeModifier - enemyOf(ctx, b).fleeModifier)[0];
+    if (chaser) enemyAttack(ctx, state, combat, chaser, actor);
+    if (state.ending === undefined && state.combat) endTurn(ctx, state);
+  }
+  return { state, events: state.log.slice(from) };
+}
+
+function pick<T>(state: GameState, xs: T[]): T | undefined {
+  if (xs.length === 0) return undefined;
+  const r = rollDie(state.rng, xs.length);
+  state.rng = r.state;
+  return xs[r.value - 1];
+}
+
+function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, enemyState: EnemyState, target: CharacterState): void {
+  const enemy = enemyOf(ctx, enemyState);
+  const attack: Enemy['attacks'][number] | undefined = pick(state, enemy.attacks);
+  if (!attack) return;
+  const breakdown: CheckBreakdownLine[] = [{ label: attack.name, value: attack.chance }];
+  for (const m of state.environment) if (m.value !== 0) breakdown.push({ label: m.label, value: m.value });
+  if (combat.guarding.includes(target.id)) {
+    breakdown.push({ label: { cs: 'Krytí', en: 'Guarding' }, value: ctx.universe.settings.combat.guardModifier });
+  }
+  const chance = Math.max(0, breakdown.reduce((s, l) => s + l.value, 0));
+  const rolled = rollDie(state.rng, 100);
+  state.rng = rolled.state;
+  const degree = degreeOf(rolled.value, chance, ctx.universe.settings.degrees);
+  const resource = attack.resource ?? ctx.universe.settings.primaryResource;
+  const armor = resource === ctx.universe.settings.primaryResource ? armorOf(ctx, target) : 0;
+  const damage = damageFor(attack.damage, degree, armor);
+  log(state, {
+    kind: 'attack',
+    attacker: enemyState.id,
+    target: target.id,
+    weapon: attack.name,
+    breakdown,
+    chance,
+    roll: rolled.value,
+    degree,
+    damage,
+    resource,
+  });
+  if (isSuccess(degree)) {
+    if (damage > 0) changeResource(ctx, state, target, resource, -damage);
+    if (attack.inflicts !== undefined && !target.down) addCondition(ctx, state, target, attack.inflicts);
+  }
+}
+
+/** Advances past the current participant; enemies act until a party member is up or the fight ends. */
+function endTurn(ctx: EngineContext, state: GameState): void {
+  const combat = state.combat;
+  if (!combat) return;
+  for (let guard = 0; guard < 100; guard++) {
+    if (checkOutcome(ctx, state)) return;
+    combat.turn++;
+    if (combat.turn >= combat.order.length) {
+      combat.turn = 0;
+      combat.round++;
+      log(state, { kind: 'combat', phase: 'round', round: combat.round });
+      const def = ctx.combats.get(combat.combat)!;
+      advanceTime(ctx, state, def.minutesPerRound);
+      if (state.ending !== undefined || !state.combat) return;
+    }
+    const id = combat.order[combat.turn];
+    const member = state.party.find((c) => c.id === id);
+    if (member) {
+      if (member.down) continue;
+      // A guard lasts until the character's next turn.
+      combat.guarding = combat.guarding.filter((g) => g !== member.id);
+      return;
+    }
+    const enemy = combat.enemies.find((e) => e.id === id);
+    if (!enemy || enemy.down) continue;
+    const target = pick(state, state.party.filter((c) => !c.down));
+    if (target) enemyAttack(ctx, state, combat, enemy, target);
+  }
+}
+
+/** Ends the fight when one side is down. Returns true when the combat is over. */
+function checkOutcome(ctx: EngineContext, state: GameState): boolean {
+  const combat = state.combat;
+  if (!combat || state.ending !== undefined) return true;
+  if (standingEnemies(combat).length === 0) {
+    finishCombat(ctx, state, 'victory');
+    return true;
+  }
+  if (!state.party.some((c) => !c.down)) {
+    finishCombat(ctx, state, 'defeat');
+    return true;
+  }
+  return false;
+}
+
+/** Applies the outcome: loot and counters on victory, the scenario's effects, scene cleanup. */
+export function finishCombat(ctx: EngineContext, state: GameState, result: 'victory' | 'defeat' | 'flee'): void {
+  const combat = state.combat;
+  if (!combat) return;
+  const def = ctx.combats.get(combat.combat)!;
+  const clue = state.pending?.type === 'combat' ? state.pending.clue : undefined;
+  log(state, { kind: 'combat', phase: result });
+  delete state.combat;
+  delete state.pending;
+  state.environment = [];
+  for (const c of state.party) {
+    for (const id of [...c.conditions]) if (ctx.conditions.get(id)?.duration === 'scene') removeCondition(ctx, state, c, id);
+  }
+  if (result === 'victory') {
+    const receiver = state.party.find((c) => !c.down) ?? leader(state);
+    for (const e of combat.enemies) {
+      for (const loot of enemyOf(ctx, e).loot) {
+        const r = rollDie(state.rng, 100);
+        state.rng = r.state;
+        if (r.value <= loot.chance) addItem(ctx, state, receiver, loot.item, 1);
+      }
+    }
+    if (clue !== undefined) setClueState(state, clue, 'resolved');
+  }
+  const effects = result === 'victory' ? def.onVictory : result === 'defeat' ? def.onDefeat : def.onFlee;
+  applyEffects(ctx, state, effects, {});
+}
+
+export interface EnemyView {
+  state: EnemyState;
+  enemy: Enemy;
+  name: LocalizedText;
+  /** Attack previews of the acting character against this enemy, one per weapon. */
+  attacks: AttackPreview[];
+}
+
+export interface AttackPreview {
+  weapon: WeaponOption;
+  preview: CheckPreview;
+  /** Damage on a plain success after the target's armor. */
+  damage: number;
+}
+
+export interface CombatView {
+  combat: NonNullable<EngineContext['combats'] extends Map<string, infer C> ? C : never>;
+  state: CombatState;
+  actor: CharacterState | undefined;
+  order: { id: string; name: LocalizedText; party: boolean; down: boolean; acting: boolean; guarding: boolean }[];
+  enemies: EnemyView[];
+  items: { item: Item; quantity: number }[];
+  abilities: { id: string; name: LocalizedText; affordable: boolean }[];
+  flee: { allowed: boolean; preview?: CheckPreview | undefined };
+  canAttack: boolean;
+}
+
+/** Everything the combat screen needs for the current turn. */
+export function combatView(ctx: EngineContext, state: GameState): CombatView | undefined {
+  const cs = state.combat;
+  if (!cs) return undefined;
+  const def = ctx.combats.get(cs.combat);
+  if (!def) return undefined;
+  const actor = actingCharacter(state);
+  const weapons = actor ? weaponOptions(ctx, actor) : [];
+  const enemies: EnemyView[] = cs.enemies.map((e) => {
+    const enemy = enemyOf(ctx, e);
+    const attacks: AttackPreview[] = actor
+      ? weapons.map((weapon) => {
+          const preview = previewCheck(ctx, state, actor, weapon.skill);
+          return { weapon, preview, damage: Math.max(0, weapon.damage - enemy.armor) };
+        })
+      : [];
+    return { state: e, enemy, name: enemy.name, attacks };
+  });
+  const names = new Map<string, LocalizedText>();
+  for (const c of state.party) names.set(c.id, c.name);
+  for (const e of enemies) names.set(e.state.id, e.name);
+  const order = cs.order.map((id, i) => {
+    const member = state.party.find((c) => c.id === id);
+    const enemy = cs.enemies.find((e) => e.id === id);
+    return {
+      id,
+      name: names.get(id) ?? id,
+      party: member !== undefined,
+      down: member?.down ?? enemy?.down ?? false,
+      acting: i === cs.turn,
+      guarding: cs.guarding.includes(id),
+    };
+  });
+  const items = actor
+    ? actor.inventory.flatMap((e) => {
+        const item = ctx.items.get(e.item);
+        return item?.consumable ? [{ item, quantity: e.quantity }] : [];
+      })
+    : [];
+  const abilities = actor
+    ? actor.abilities.flatMap((id) => {
+        const a = ctx.abilities.get(id);
+        if (!a || (a.usableIn !== 'both' && a.usableIn !== 'combat')) return [];
+        const affordable = a.cost.every((c) => (actor.resources[c.resource]?.current ?? 0) >= c.amount);
+        return [{ id, name: a.name, affordable }];
+      })
+    : [];
+  const fleeSkill = ctx.universe.settings.combat.fleeSkill;
+  const penalty = fleePenalty(ctx, cs);
+  const flee = {
+    allowed: !def.mandatory && actor !== undefined,
+    preview:
+      actor && fleeSkill !== undefined
+        ? previewCheck(ctx, state, actor, fleeSkill, penalty !== 0 ? [{ label: { cs: 'Rychlý nepřítel', en: 'Fast enemy' }, value: penalty }] : [])
+        : undefined,
+  };
+  return { combat: def, state: cs, actor, order, enemies, items, abilities, flee, canAttack: weapons.length > 0 };
+}
+
+/** Effective skill helper re-exported for UI convenience. */
+export { effectiveSkill, evaluate };

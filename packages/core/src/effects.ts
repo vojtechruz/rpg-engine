@@ -4,6 +4,7 @@ import { activeParty, evaluate, findCharacter, type Scope } from './condition.js
 import { isSuccess, outcomeFor, performCheck } from './check.js';
 import type { EngineContext } from './context.js';
 import { nextRandom } from './rng.js';
+import { initCombat } from './combat.js';
 import type { CharacterState, CheckRecord, ClueState, GameState, LogEntry } from './state.js';
 
 export class EngineError extends Error {
@@ -235,6 +236,7 @@ export function startCombat(ctx: EngineContext, state: GameState, combatId: stri
   state.pending = clue !== undefined ? { type: 'combat', combat: combatId, clue } : { type: 'combat', combat: combatId };
   state.environment = [...combat.environment];
   if (combat.intro !== undefined) log(state, { kind: 'text', text: combat.intro });
+  state.combat = initCombat(ctx, state, combatId);
 }
 
 export function endScenario(ctx: EngineContext, state: GameState, endingId: string): void {
@@ -243,6 +245,8 @@ export function endScenario(ctx: EngineContext, state: GameState, endingId: stri
   if (!ending) throw new EngineError('unknown-ending', `unknown ending ${endingId}`);
   state.ending = endingId;
   delete state.pending;
+  delete state.combat;
+  state.environment = [];
   log(state, { kind: 'ending', ending: endingId });
   for (const e of ending.effects) applyEffect(ctx, state, e, {});
 }

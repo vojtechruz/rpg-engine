@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Condition } from '../common/condition.js';
-import { Id, Percent } from '../common/ids.js';
+import { Delta, Id, Percent } from '../common/ids.js';
 import { LanguageCode, LocalizedText } from '../common/text.js';
 import { Interaction } from '../scenario/interaction.js';
 import { Ability, Archetype, Attribute, Enemy, Item, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
@@ -24,6 +24,20 @@ export const UniverseSettings = z.strictObject({
       partialMargin: z.number().int().min(0).default(10),
       /** Fumble when roll >= fumbleFrom. */
       fumbleFrom: Percent.default(96),
+    })
+    .prefault({}),
+  /** Combat rules the core reads. */
+  combat: z
+    .strictObject({
+      /** Skill rolled to flee a fight; without it fleeing always succeeds. */
+      fleeSkill: Id.optional(),
+      /** Skill used to attack without a weapon; without it an unarmed character cannot attack. */
+      unarmedSkill: Id.optional(),
+      unarmedDamage: z.number().int().min(0).default(1),
+      /** Modifier on attacks against a guarding character. */
+      guardModifier: Delta.default(-20),
+      /** Default chance (percent) of a random event when travelling between places. */
+      travelEventChance: Percent.default(20),
     })
     .prefault({}),
   /** Resource used by default for weapon and enemy damage. */
