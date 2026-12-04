@@ -1,0 +1,43 @@
+{
+  "universes": [
+    {
+      "id": "lovecraft",
+      "dir": "universes/lovecraft",
+      "files": [
+        "abilities.yaml",
+        "archetypes.yaml",
+        "attributes.yaml",
+        "conditions.yaml",
+        "enemies.yaml",
+        "events.yaml",
+        "items.yaml",
+        "perks.yaml",
+        "resources.yaml",
+        "skill-groups.yaml",
+        "skills.yaml",
+        "universe.yaml"
+      ]
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "missing-scholar",
+      "dir": "campaigns/missing-scholar",
+      "file": "campaigns/missing-scholar/campaign.yaml",
+      "scenarios": [
+        {
+          "id": "the-missing-scholar",
+          "dir": "campaigns/missing-scholar/scenarios/the-missing-scholar",
+          "files": [
+            "combats/cellar-ritual.yaml",
+            "dialogues/librarian.yaml",
+            "dialogues/witness.yaml",
+            "locations/professors-house.yaml",
+            "locations/town.yaml",
+            "scenario.yaml"
+          ]
+        }
+      ]
+    }
+  ]
+}

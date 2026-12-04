@@ -14,14 +14,24 @@ scenarios are plugged.
 ## Repository layout
 
 ```
+apps/game                 Angular application (skeleton: menu, location, map, party screens)
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
-content/                  example universe and campaign (YAML)
+content/                  example universe and campaign (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
 
-Planned: `packages/core` (game engine as a pure TS library), `apps/game`
-(Angular UI), `tools/` (AI generation of scenarios, images and narration).
+Planned: `packages/core` (game engine as a pure TS library), `tools/` (AI
+generation of scenarios, images and narration).
+
+The app serves `content/` as static files: a `prestart`/`prebuild` script
+copies it into `apps/game/public/content` (ignored by git), the browser fetches
+`manifest.json` and assembles and validates the content with the same code the
+CLI uses. Regenerate the manifest after adding content files:
+
+```powershell
+npm run content:manifest
+```
 
 ## Getting started
 
@@ -36,6 +46,12 @@ npm test
 ```powershell
 npm run content:validate
 ```
+
+```powershell
+npm start
+```
+
+The dev server runs at http://localhost:4200.
 
 ## Stack
 

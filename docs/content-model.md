@@ -141,10 +141,22 @@ deck with triggers and conditions) and settings:
    start location is available in act one; every location is reachable from
    the start; some effect ends the scenario.
 
+The loading code is split in two: `assembleUniverse` and `assembleScenario`
+work on already-read YAML texts and run in the browser; the Node loader reads
+folders and delegates to them. A browser client cannot list directories, so
+`content/manifest.json` (generated) lists the files of every universe and
+scenario.
+
 Run all three over the `content/` folder:
 
 ```powershell
 npm run content:validate
+```
+
+Regenerate the manifest after adding or renaming content files:
+
+```powershell
+npm run content:manifest
 ```
 
 Regenerate the JSON Schema files used as the contract for AI generation:

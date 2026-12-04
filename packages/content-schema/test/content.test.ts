@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { formatIssue, lintScenario, loadContentRoot, loadScenario, loadUniverse, validateScenarioRefs } from '../src/index.js';
+import { formatIssue, lintScenario, loadContentRoot, loadScenario, loadUniverse, validateScenarioRefs } from '../src/node.js';
 
 const root = resolve(__dirname, '../../../content');
 const universeDir = resolve(root, 'universes/lovecraft');

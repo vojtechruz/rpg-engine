@@ -13,4 +13,5 @@ export * from './load/issues.js';
 export * from './load/walk.js';
 export * from './load/refs.js';
 export * from './load/lint.js';
-export * from './load/loader.js';
+export * from './load/assemble.js';
+export * from './load/manifest.js';

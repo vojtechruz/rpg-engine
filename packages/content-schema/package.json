@@ -6,14 +6,16 @@
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./node": "./src/node.ts"
   },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "validate": "node --import tsx src/cli.ts ../../content",
-    "schema:json": "node --import tsx src/export-json-schema.ts ../../schemas"
+    "schema:json": "node --import tsx src/export-json-schema.ts ../../schemas",
+    "manifest": "node --import tsx src/manifest.ts ../../content"
   },
   "dependencies": {
     "yaml": "^2.9.1",
@@ -22,7 +24,7 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "tsx": "^4.20.0",
-    "typescript": "^5.9.0",
+    "typescript": "~6.0.2",
     "vitest": "^5.1.2"
   }
 }
