@@ -185,8 +185,18 @@ A clue has:
 - a time cost,
 - whether it is one-shot or repeatable.
 
-Open: indicating "you missed something" (e.g. a faint question mark, or a
-companion comment). To be decided in the prototype.
+**Noticing clues** uses the degree of success of a passive (no-roll or
+hidden-roll) check, so a hotspot has three states:
+
+- **Not noticed:** failed by a lot. Nothing is shown; the clue does not exist
+  for the party.
+- **Glimpsed:** failed by a little (within the partial band). A faint hotspot
+  appears with a vague text ("ancient runes, but you cannot make sense of
+  them"). The party knows something is there and can try again later with a
+  better character, item or perk.
+- **Noticed:** success. The full hotspot and its actions.
+
+Whether glimpsed hotspots are shown at all is a universe-level setting.
 
 ### 5.2 Multiple paths to a goal
 
@@ -215,6 +225,17 @@ A rule for content authors and for the AI prompt:
   by the universe and the scenario, with weights and conditions.
 - Triggered on fast travel, passage of time, or by the scenario.
 - They are the first candidate for just-in-time AI generation (see 7.3).
+
+### 5.5 Showing the odds
+
+- **Investigation and story checks:** the UI does not show exact percentages
+  or the modifier breakdown before the attempt. It shows a band (3 to 5
+  levels, e.g. very unlikely, unlikely, even, likely, almost certain) with a
+  color and a word. The exact breakdown is revealed after the roll.
+- **Combat:** exact percentages and the breakdown are shown before the action,
+  because tactical decisions need them.
+- Both are universe-level settings (band count, whether to show exact numbers),
+  so a universe may choose full transparency or full mystery.
 
 ## 6. Combat
 
@@ -329,8 +350,10 @@ the MVP, at least the content structure must separate language from data.
 - Simple turn-based combat, one mandatory and one optional fight.
 - Inventory without weight, a few items with modifiers.
 - Scenario ending with an evaluation.
-- Placeholder images, content in Czech, saves in the browser, subtitles only
-  (no narrator audio yet).
+- Placeholder images, content in Czech, subtitles only (no narrator audio
+  yet).
+- Main menu with continue, new game, load (autosave plus manual slots in the
+  browser) and basic settings.
 - Content schema validated by Zod, scenario loaded from a file.
 
 Out of MVP: campaign, skill growth, perks, character creation, NPC dialogues
@@ -355,7 +378,9 @@ images, narrator audio, UI localization, multiplayer.
 - Whether to introduce a second universe earlier so the core is not shaped
   around the Lovecraftian one. Recommendation: at least a minimal stub
   (5 skills, 2 resources) right after the MVP.
-- Indicating missed clues.
+- Main menu and save slots: the MVP has a minimal menu (continue, new game,
+  load, settings with narrator audio toggle). Autosave on every location
+  change plus manual slots; polish later.
 - Weight or slots in the inventory.
 - TTS provider and voice for the narrator, Czech quality (see 7.5).
 - Development pace (affects how much generality to build up front).
