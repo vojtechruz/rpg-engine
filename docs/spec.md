@@ -366,9 +366,9 @@ images, narrator audio, UI localization, multiplayer.
 
 Status: the content pipeline, the Angular screens and the game core
 (investigation, checks, time, acts, dialogues, random events, skill growth,
-perks, traumas, turn-based combat; see `docs/engine.md`) are in place. Saves
-and the main-menu slots are not built yet. Some
-items listed as out of MVP (skill growth, perks, dialogues, random events)
+perks, traumas, turn-based combat, saves; see `docs/engine.md`) are in
+place, as is the main menu with continue, autosave, three manual slots and
+save export/import. Some items listed as out of MVP (skill growth, perks, dialogues, random events)
 came for free with the data model and are already implemented.
 
 ### 9.2 Later stages (indicative order)
@@ -389,9 +389,9 @@ came for free with the data model and are already implemented.
 - Whether to introduce a second universe earlier so the core is not shaped
   around the Lovecraftian one. Recommendation: at least a minimal stub
   (5 skills, 2 resources) right after the MVP.
-- Main menu and save slots: the MVP has a minimal menu (continue, new game,
-  load, settings with narrator audio toggle). Autosave on every location
-  change plus manual slots; polish later.
+- Main menu and save slots: built (continue, new game, autosave after every
+  action, three manual slots, export/import). Still open: the settings screen
+  with the narrator audio toggle; polish later.
 - Weight or slots in the inventory.
 - TTS provider and voice for the narrator, Czech quality (see 7.5).
 - Development pace (affects how much generality to build up front).

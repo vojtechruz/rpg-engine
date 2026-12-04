@@ -5,6 +5,9 @@ import {
   choose,
   clockView,
   createContext,
+  deserializeState,
+  serializeState,
+  summarizeState,
   dialogueChoose,
   dialogueView,
   endDialogue,
@@ -32,6 +35,7 @@ import {
   type PartyMember,
 } from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
+import { AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
 /**
  * Holds the engine context and the current game state as signals and exposes
@@ -41,6 +45,7 @@ import { ContentService } from '../content/content.service';
 @Injectable({ providedIn: 'root' })
 export class GameSessionService {
   private readonly content = inject(ContentService);
+  private readonly saves = inject(SaveService);
 
   readonly ctx = signal<EngineContext | undefined>(undefined);
   readonly state = signal<GameState | undefined>(undefined);
@@ -99,6 +104,74 @@ export class GameSessionService {
       this.state.set(result.state);
       this.lastEvents.set(result.events);
       this.error.set(undefined);
+      void this.autosave();
+      return true;
+    } catch (err) {
+      this.error.set(err instanceof Error ? err.message : String(err));
+      return false;
+    }
+  }
+
+  /** Builds the context for a saved state. The content must be the save's scenario. */
+  private contextFor(state: GameState): EngineContext | undefined {
+    const universe = this.content.universe();
+    const scenario = this.content.scenario();
+    if (!universe || !scenario) {
+      this.error.set('content is not loaded yet');
+      return undefined;
+    }
+    if (state.universeId !== universe.id || state.scenarioId !== scenario.id) {
+      this.error.set(`the save is for ${state.universeId}/${state.scenarioId}, not the loaded scenario`);
+      return undefined;
+    }
+    return createContext(universe, scenario);
+  }
+
+  /** Resumes a saved game. */
+  load(record: SaveRecord): boolean {
+    const ctx = this.contextFor(record.state);
+    if (!ctx) return false;
+    this.ctx.set(ctx);
+    this.state.set(structuredClone(record.state));
+    this.lastEvents.set([]);
+    this.error.set(undefined);
+    return true;
+  }
+
+  /** Writes the running game into a slot. */
+  async save(id: string, label: string): Promise<boolean> {
+    const ctx = this.ctx();
+    const state = this.state();
+    if (!ctx || !state) return false;
+    return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state) });
+  }
+
+  private autosave(): Promise<boolean> {
+    return this.save(AUTOSAVE_ID, 'Autosave');
+  }
+
+  /** The running game as a downloadable JSON file. */
+  exportText(): string | undefined {
+    const state = this.state();
+    return state ? serializeState(state) : undefined;
+  }
+
+  /** Loads a game from exported JSON. */
+  importText(text: string): boolean {
+    const universe = this.content.universe();
+    const scenario = this.content.scenario();
+    if (!universe || !scenario) {
+      this.error.set('content is not loaded yet');
+      return false;
+    }
+    try {
+      const ctx = createContext(universe, scenario);
+      const state = deserializeState(ctx, text);
+      this.ctx.set(ctx);
+      this.state.set(state);
+      this.lastEvents.set([]);
+      this.error.set(undefined);
+      void this.autosave();
       return true;
     } catch (err) {
       this.error.set(err instanceof Error ? err.message : String(err));
@@ -277,6 +350,7 @@ export class GameSessionService {
       this.state.set(result.state);
       this.lastEvents.set(result.events);
       this.error.set(undefined);
+      void this.autosave();
       return true;
     } catch (err) {
       this.error.set(err instanceof EngineError ? err.message : err instanceof Error ? err.message : String(err));

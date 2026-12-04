@@ -23,7 +23,7 @@ schemas/                  generated JSON Schema, the contract for AI content gen
 docs/                     specification, content model, wireframes
 ```
 
-Planned: saves, `tools/` (AI generation of scenarios, images and narration).
+Planned: `tools/` (AI generation of scenarios, images and narration).
 
 The app serves `content/` as static files: a `prestart`/`prebuild` script
 copies it into `apps/game/public/content` (ignored by git), the browser fetches
@@ -59,7 +59,7 @@ The dev server runs at http://localhost:4200.
 - TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
-- No backend for now, saves live in the browser
+- No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import)
 - AI-generated content, images and narration (text-to-speech) as separate tools
 
 ## Language

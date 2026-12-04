@@ -67,7 +67,15 @@
               "buildTarget": "game:build:development"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "development",
+          "options": {
+            "prebundle": {
+              "exclude": [
+                "@rpg-engine/core",
+                "@rpg-engine/content-schema"
+              ]
+            }
+          }
         },
         "test": {
           "builder": "@angular/build:unit-test"

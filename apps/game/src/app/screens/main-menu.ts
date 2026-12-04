@@ -1,9 +1,10 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { formatIssue } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 
 @Component({
   selector: 'app-main-menu',
@@ -13,23 +14,67 @@ import { GameSessionService } from '../session/game-session.service';
       <section class="menu-left">
         <span class="muted">Universe: {{ content.universe()?.name | t }}</span>
         <h1>RPG Engine<br /><small>working title</small></h1>
-        <button class="btn primary big" type="button" (click)="newGame()" [disabled]="!canStart()">
+        @if (autosave(); as auto) {
+          <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
+            <strong>Continue</strong>
+            <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
+          </button>
+        }
+        <button class="btn big" type="button" [class.primary]="!autosave()" (click)="newGame()" [disabled]="!canStart()">
           <strong>New campaign</strong>
           <span class="muted">{{ content.scenario()?.name | t }} · party of {{ selected().length }}</span>
         </button>
         @if (session.running()) {
-          <button class="btn big" type="button" (click)="resume()"><strong>Continue</strong><span class="muted">{{ session.clockText() }}</span></button>
-        } @else {
-          <button class="btn big" type="button" disabled>Continue <span class="muted">· no save yet</span></button>
+          <button class="btn big" type="button" (click)="resume()"><strong>Back to the game</strong><span class="muted">{{ session.clockText() }}</span></button>
         }
-        <button class="btn big" type="button" disabled>Load game</button>
         <button class="btn big" type="button" disabled>Settings</button>
-        <span class="muted small">v0.1 · content loaded from static files and validated in the browser</span>
+        <span class="muted small">v0.1 · saves are stored in this browser (IndexedDB) · autosave after every action</span>
       </section>
       <section class="menu-right stack gap">
         <div class="panel">
           <div class="row between">
-            <strong>Party</strong>
+            <strong>Saved games</strong>
+            <span class="muted small">
+              @if (session.running()) { save the running game into a slot, or load another }
+              @else { load a game, or start a new one on the left }
+            </span>
+          </div>
+          @for (id of slots; track id) {
+            @if (saves.get(id); as record) {
+              <div class="row gap slot" [class.focus]="id === 'autosave'">
+                <div class="thumb"></div>
+                <div class="stack grow small">
+                  <strong>{{ record.label }}</strong>
+                  <span>{{ describe(record) }}</span>
+                  <span class="muted">{{ partyLine(record) }} · {{ record.summary.cluesResolved }}/{{ record.summary.cluesTotal }} clues · {{ ago(record.savedAt) }}</span>
+                </div>
+                @if (session.running() && id !== 'autosave') {
+                  <button type="button" class="btn" (click)="save(id)">Save</button>
+                }
+                <button type="button" class="btn" [disabled]="!content.ready()" (click)="load(record)">Load</button>
+                <button type="button" class="btn subtle" (click)="remove(id)">Delete</button>
+              </div>
+            } @else {
+              <div class="row gap slot empty">
+                <div class="thumb"></div>
+                <span class="muted small grow">{{ id === 'autosave' ? 'Autosave · empty' : 'Slot ' + id.slice(-1) + ' · empty' }}</span>
+                @if (session.running() && id !== 'autosave') {
+                  <button type="button" class="btn" (click)="save(id)">Save</button>
+                }
+              </div>
+            }
+          }
+          <div class="row gap">
+            <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">Export save file</button>
+            <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">Import save file</button>
+            <input #file type="file" accept="application/json,.json" hidden (change)="importSave($event)" />
+            @if (saves.error(); as e) { <span class="error small">{{ e }}</span> }
+            @if (session.error(); as e) { <span class="error small">{{ e }}</span> }
+          </div>
+        </div>
+        <div class="panel">
+          <div class="row between">
+            <strong>Party for a new campaign</strong>
             <span class="muted small">pick {{ partySize().min }}–{{ partySize().max }} archetypes · the first one is the main character</span>
           </div>
           <div class="cards">
@@ -61,9 +106,6 @@ import { GameSessionService } from '../session/game-session.service';
               }
             </ul>
           }
-          @if (session.error(); as error) {
-            <p class="error">{{ error }}</p>
-          }
         </div>
       </section>
     </main>
@@ -72,10 +114,14 @@ import { GameSessionService } from '../session/game-session.service';
 export class MainMenu {
   protected readonly content = inject(ContentService);
   protected readonly session = inject(GameSessionService);
+  protected readonly saves = inject(SaveService);
   private readonly router = inject(Router);
   protected readonly format = formatIssue;
+  protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
+  protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
   protected readonly selected = signal<string[]>(['investigator', 'fighter']);
   protected readonly partySize = computed(() => this.content.scenario()?.partySize ?? { min: 1, max: 4 });
+  protected readonly autosave = computed(() => this.saves.saves().find((s) => s.id === AUTOSAVE_ID));
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;
     return this.content.ready() && n >= this.partySize().min && n <= this.partySize().max;
@@ -99,6 +145,63 @@ export class MainMenu {
 
   protected async resume(): Promise<void> {
     await this.router.navigateByUrl('/play');
+  }
+
+  protected async load(record: SaveRecord): Promise<void> {
+    await this.content.loadDefault();
+    if (this.session.load(record)) await this.router.navigateByUrl('/play');
+  }
+
+  protected async save(id: string): Promise<void> {
+    await this.session.save(id, `Slot ${id.slice(-1)}`);
+  }
+
+  protected async remove(id: string): Promise<void> {
+    await this.saves.delete(id);
+  }
+
+  protected exportSave(): void {
+    const text = this.session.exportText();
+    if (text === undefined) return;
+    const blob = new Blob([text], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${this.session.scenario()?.id ?? 'save'}-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  protected async importSave(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    await this.content.loadDefault();
+    if (this.session.importText(await file.text())) await this.router.navigateByUrl('/play');
+  }
+
+  protected describe(record: SaveRecord): string {
+    const s = record.summary;
+    const name = (x: string | Record<string, string>) => (typeof x === 'string' ? x : (x['en'] ?? Object.values(x)[0] ?? ''));
+    const clock = `Day ${s.day}, ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`;
+    const where = s.ending !== undefined ? `ended: ${s.ending}` : s.inCombat ? `${name(s.locationName)} · in combat` : name(s.locationName);
+    return `${name(s.scenarioName)} · ${name(s.actName)} · ${where} · ${clock}`;
+  }
+
+  protected partyLine(record: SaveRecord): string {
+    const name = (x: string | Record<string, string>) => (typeof x === 'string' ? x : (x['en'] ?? Object.values(x)[0] ?? ''));
+    return record.summary.party
+      .map((p) => `${name(p.name)} ${Object.values(p.resources).map((r) => `${r.current}/${r.max}`).join(' · ')}${p.down ? ' (down)' : ''}`)
+      .join(' · ');
+  }
+
+  protected ago(savedAt: number): string {
+    const minutes = Math.round((Date.now() - savedAt) / 60000);
+    if (minutes < 1) return 'just now';
+    if (minutes < 60) return `${minutes} min ago`;
+    if (minutes < 1440) return `${Math.round(minutes / 60)} h ago`;
+    return new Date(savedAt).toLocaleDateString();
   }
 
   protected skillSummary(skills: Record<string, number>): string {

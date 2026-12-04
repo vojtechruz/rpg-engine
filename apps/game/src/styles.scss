@@ -134,3 +134,7 @@ p { margin: 0 0 8px; }
 .tag.acting { background: var(--ink); color: #fff; border-color: var(--ink); }
 .tag.enemy-tag { border-style: dashed; }
 .tag.down-tag { opacity: 0.5; text-decoration: line-through; }
+
+/* Saves */
+.slot { align-items: center; padding: 10px; border: 1px solid var(--line); &.empty { border-style: dashed; min-height: 60px; } }
+.thumb { width: 96px; height: 60px; border: 2px dashed var(--line); flex-shrink: 0; }

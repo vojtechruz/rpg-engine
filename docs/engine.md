@@ -12,7 +12,8 @@ layer of signals over it; tests drive it directly.
 createContext(universe, scenario, scripts?)  -> EngineContext   indexes, built once
 start(ctx, { party, seed })                   -> { state, events }
 travel / interact / choose / dialogueChoose / endDialogue / useItem / equip / giveItem
-resolveCombat(ctx, state, result)             temporary stand-in for the combat subsystem
+combatAttack / combatGuard / combatUseItem / combatAbility / combatFlee / combatView
+summarizeState / serializeState / deserializeState   saves
 locationView / optionsView / cluePreview / dialogueView / mapView / goalsView / clockView
 ```
 
@@ -183,6 +184,19 @@ skills like any other.
 (exact chance and damage after armor), usable items and abilities, and the
 flee preview.
 
+## Saves
+
+`GameState` is plain data, so a save is the state itself. `serializeState`
+writes it as JSON; `deserializeState(ctx, text)` parses it back, checks the
+shape (`bad-save`) and that it belongs to the loaded universe and scenario
+(`wrong-content`); `summarizeState(ctx, state)` gives what a save slot shows
+(scenario, act, location, clock, party resources, clues, ending, in combat).
+
+The Angular app keeps saves in the browser's IndexedDB (`SaveService`): one
+autosave written after every successful action and three manual slots, each
+stored with its summary. The main menu offers *Continue* (the autosave), the
+slots with Save/Load/Delete, and export/import of a save as a JSON file.
+
 ## Scripts
 
 `ScriptRegistry` maps ids to functions. A `{ script }` condition atom calls a
@@ -197,7 +211,7 @@ warning.
 `packages/core/test` covers the RNG, degree thresholds, odds bands, character
 creation and modifiers, condition semantics, growth, knock-down and traumas,
 combat (order, attacks by degree and armor, enemy hits, guard, items and
-abilities, flee, victory, defeat, deadline mid-fight), and plays the example
+abilities, flee, victory, defeat, deadline mid-fight), save round trips, and plays the example
 scenario to its good ending with forced dice
 (`force(state, ...predicates)` searches for an RNG state whose next rolls
 satisfy the predicates). Further cases cover failed and fumbled lockpicking,
