@@ -57,8 +57,8 @@ The dev server runs at http://localhost:4200.
 
 ## Play online
 
-The game is published on Cloudflare Workers: every push to `main` goes live
-(see Deploy below). Saves and settings stay in the player's browser.
+The game is live at https://rpg-engine.vojtech-ruz.workers.dev and redeploys
+on every push to `main`. Saves and settings stay in the player's browser.
 
 ## Deploy
 
@@ -67,15 +67,13 @@ assets-only Cloudflare Worker serving `apps/game/dist/game/browser`;
 `npm run build:web` produces it and `npm run deploy` pushes it by hand (needs
 `npx wrangler login` once).
 
-Automatic deploys use Workers Builds: in the Cloudflare dashboard,
-**Workers & Pages → Create → Import a repository**, pick
+Automatic deploys use Workers Builds (already connected): in the Cloudflare
+dashboard, **Workers & Pages → Create → Import a repository**, pick
 `vojtechruz/rpg-engine`, leave the root directory empty, set the build command
 to `npm run build:web` and keep the default deploy command
-(`npx wrangler deploy`). Every push to `main` then goes live at
-`rpg-engine.<account>.workers.dev`. With **Settings → Build → Branch control →
-Enable Preview Builds** turned on, every other branch gets its own preview URL
-(`npx wrangler preview`), posted as a comment on the pull request. Node is
-pinned by `.nvmrc`.
+(`npx wrangler deploy`). Every push to `main` then goes live. Preview builds
+for other branches are switched off; they can be turned on under
+**Settings → Build → Branch control**. Node is pinned by `.nvmrc`.
 
 ## Stack
 
