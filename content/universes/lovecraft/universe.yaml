@@ -23,3 +23,9 @@ narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: deep, dramatic, slightly weary male voice; unhurried; Darkest Dungeon narrator as reference
   style: short sentences, dry irony, never explains the rules
+  # Settings for tools/narrator-tts. The ElevenLabs voice id is still to be picked after the listening test (docs/tts-research.md).
+  tts:
+    elevenlabs: { voice: "", model: eleven_v3, stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: 0.9 }
+    google: { voice: Charon, model: chirp3-hd, speakingRate: 0.9 }
+    azure: { voice: cs-CZ-AntoninNeural, rate: "-10%", pitch: "-2st" }
+    piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.15 }

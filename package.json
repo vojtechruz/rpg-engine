@@ -13,6 +13,7 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "content:validate": "npm run validate -w @rpg-engine/content-schema",
     "content:manifest": "npm run manifest -w @rpg-engine/content-schema",
+    "narrator:generate": "npm run generate -w @rpg-engine/narrator-tts --",
     "start": "npm run start -w @rpg-engine/game",
     "build": "npm run build -w @rpg-engine/game"
   },

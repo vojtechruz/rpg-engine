@@ -311,8 +311,10 @@ descriptions aloud.
 - Current state: the app plays the audio file a narration line references and,
   when there is none or it is missing, falls back to the browser's speech
   synthesis (Web Speech API) in the content language; the player picks the
-  voice, rate and volume in Settings. The pre-generated voice is still the
-  target for a release.
+  voice, rate and volume in Settings. The pre-generated voice is produced by
+  `tools/narrator-tts` (see `docs/narrator-tts.md`): one file per line, cached
+  by a hash of text and voice settings, with ElevenLabs, Google, Azure and
+  Piper adapters; the provider choice follows `docs/tts-research.md`.
 - Open: choice of TTS provider and voice. To be researched with a focus on
   Czech quality, voice-style control, cost and licensing for a public project.
   Candidates include ElevenLabs, OpenAI TTS, Azure Speech, Google Cloud TTS
@@ -383,8 +385,9 @@ came for free with the data model and are already implemented.
 2. Campaign: party carried between scenarios, branching.
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
-5. AI scenario generation ahead of time (CLI), generated images, narrator
-   audio (TTS research and pipeline).
+5. AI scenario generation ahead of time (CLI), generated images. The narrator
+   audio pipeline exists; what remains is the voice choice and generating the
+   files.
 6. A second universe (fantasy or sci-fi) as a test of the core's generality.
 7. Dialogue trees, chases, richer combat.
 8. Just-in-time generation, multiplayer.
@@ -399,7 +402,9 @@ came for free with the data model and are already implemented.
   after every action, three manual slots, export/import; settings with
   language, narrator toggle, voice, rate, volume). Polish later.
 - Weight or slots in the inventory.
-- TTS provider and voice for the narrator, Czech quality (see 7.5).
+- TTS voice for the narrator: the research (`docs/tts-research.md`) points to
+  ElevenLabs first; the voice id is still to be chosen after the listening
+  test and recorded in `universe.yaml` under `narrator.tts`.
 - Development pace (affects how much generality to build up front).
 - Project name (working title `rpg-engine`).
 

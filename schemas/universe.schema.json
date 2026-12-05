@@ -130,6 +130,25 @@
         },
         "style": {
           "type": "string"
+        },
+        "tts": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "voice": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": {}
+          }
         }
       },
       "additionalProperties": false

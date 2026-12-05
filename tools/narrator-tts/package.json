@@ -1,0 +1,22 @@
+{
+  "name": "@rpg-engine/narrator-tts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates the narrator's audio files for every narration line in the content, ahead of time.",
+  "scripts": {
+    "generate": "node --import tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@rpg-engine/content-schema": "*",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -132,7 +132,7 @@ deck with triggers and conditions) and settings:
 - `combat`: flee skill, unarmed skill and damage, guard modifier, travel
   event chance,
 - `primaryResource`, `mentalResource`,
-- `narrator`: voice and style description for the TTS pipeline.
+- `narrator`: voice and style description, and `tts.<provider>` settings (voice id, model, provider keys) for `tools/narrator-tts`.
 
 ## Validation layers
 

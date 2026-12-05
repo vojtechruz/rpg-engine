@@ -52,7 +52,14 @@ export const Narrator = z.strictObject({
   /** Free-form voice description for the TTS pipeline. */
   voice: z.string().optional(),
   style: z.string().optional(),
+  /**
+   * Per-provider settings for the narrator audio generator (`tools/narrator-tts`),
+   * keyed by provider id (`elevenlabs`, `google`, `azure`, `piper`). `voice` and
+   * `model` are common; other keys are passed to the provider as they are.
+   */
+  tts: z.record(z.string(), z.looseObject({ voice: z.string().optional(), model: z.string().optional() })).default({}),
 });
+export type Narrator = z.infer<typeof Narrator>;
 
 /** A random event drawn from the universe's deck (mythos-card equivalent). */
 export const RandomEvent = z.strictObject({

@@ -17,13 +17,14 @@ scenarios are plugged.
 ```
 apps/game                 Angular application: menu with party pick and saves, settings, narrator, location, map, combat, party screens
 packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
+tools/narrator-tts        CLI that generates the narrator's audio files per narration line (ElevenLabs, Google, Azure, Piper)
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  example universe and campaign (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
 
-Planned: `tools/` (AI generation of scenarios, images and narration).
+Planned: AI generation of scenarios and images under `tools/`.
 
 The app serves `content/` as static files: a `prestart`/`prebuild` script
 copies it into `apps/game/public/content` (ignored by git), the browser fetches
@@ -60,7 +61,7 @@ The dev server runs at http://localhost:4200.
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
-- Narrator: audio files shipped with the content play first, otherwise the browser's speech synthesis reads the line in the content language; subtitles always
+- Narrator: audio files shipped with the content play first, otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
 - AI-generated content, images and narration (text-to-speech) as separate tools
 
 ## Language
