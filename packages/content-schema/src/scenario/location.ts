@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Check } from '../common/check.js';
 import { Condition } from '../common/condition.js';
 import { Effects } from '../common/effect.js';
-import { AssetPath, Id, Minutes } from '../common/ids.js';
+import { AssetPath, Id, LocalizedAsset, Minutes } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';
 import { Interaction } from './interaction.js';
 
@@ -59,7 +59,7 @@ export const Location = z.strictObject({
   description: LocalizedText,
   image: AssetPath.optional(),
   /** Narrator line played on first entry. */
-  narration: z.strictObject({ text: LocalizedText, audio: AssetPath.optional() }).optional(),
+  narration: z.strictObject({ text: LocalizedText, audio: LocalizedAsset.optional() }).optional(),
   mapPosition: ImagePosition.optional(),
   /** Place only: when it appears on the act map. */
   discoveredIf: Condition.optional(),

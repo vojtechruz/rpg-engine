@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Effects } from './effect.js';
-import { AssetPath, Delta, Id } from './ids.js';
+import { Delta, Id, LocalizedAsset } from './ids.js';
 import { LocalizedText } from './text.js';
 
 /** A named shift of the target number, shown to the player in the breakdown. */
@@ -17,7 +17,7 @@ export type Degree = z.infer<typeof Degree>;
 /** What happens at one degree of success. */
 export const Outcome = z.strictObject({
   text: LocalizedText.optional(),
-  narration: AssetPath.optional(),
+  narration: LocalizedAsset.optional(),
   effects: Effects,
 });
 export type Outcome = z.infer<typeof Outcome>;

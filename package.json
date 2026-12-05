@@ -15,7 +15,9 @@
     "content:manifest": "npm run manifest -w @rpg-engine/content-schema",
     "narrator:generate": "npm run generate -w @rpg-engine/narrator-tts --",
     "start": "npm run start -w @rpg-engine/game",
-    "build": "npm run build -w @rpg-engine/game"
+    "build": "npm run build -w @rpg-engine/game",
+    "piper:install": "npm run piper:install -w @rpg-engine/narrator-tts",
+    "piper:voices": "npm run piper:voices -w @rpg-engine/narrator-tts --"
   },
   "engines": {
     "node": ">=22"

@@ -1,4 +1,4 @@
-import type { Degree, LocalizedText, Modifier } from '@rpg-engine/content-schema';
+import type { Degree, LocalizedAsset, LocalizedText, Modifier } from '@rpg-engine/content-schema';
 
 export interface InventoryEntry {
   item: string;
@@ -54,7 +54,7 @@ export interface CheckRecord {
 /** Structured entries the UI renders; every state change leaves one. */
 export type LogEntry = { t: number } & (
   | { kind: 'text'; text: LocalizedText }
-  | { kind: 'narration'; text: LocalizedText; audio?: string }
+  | { kind: 'narration'; text: LocalizedText; audio?: LocalizedAsset }
   | { kind: 'move'; location: string }
   | { kind: 'check'; check: CheckRecord; text?: LocalizedText }
   | { kind: 'item'; who: string; item: string; delta: number }
@@ -66,7 +66,7 @@ export type LogEntry = { t: number } & (
   | { kind: 'counter'; counter: string; value: number }
   | { kind: 'clue'; clue: string; state: ClueState }
   | { kind: 'goal'; goal: string; progress: number; required: number }
-  | { kind: 'act'; act: string; text?: LocalizedText; audio?: string }
+  | { kind: 'act'; act: string; text?: LocalizedText; audio?: LocalizedAsset }
   | { kind: 'event'; event: string; text?: LocalizedText }
   | { kind: 'ending'; ending: string }
   | { kind: 'down'; who: string; resource: string }

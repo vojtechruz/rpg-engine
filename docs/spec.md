@@ -314,7 +314,10 @@ descriptions aloud.
   voice, rate and volume in Settings. The pre-generated voice is produced by
   `tools/narrator-tts` (see `docs/narrator-tts.md`): one file per line, cached
   by a hash of text and voice settings, with ElevenLabs, Google, Azure and
-  Piper adapters; the provider choice follows `docs/tts-research.md`.
+  Piper adapters; the provider choice follows `docs/tts-research.md`. The
+  example scenario ships Czech and English recordings made with Piper (a
+  keyless local baseline); audio fields hold one path per language, and the
+  app plays a recording only in the language it was made in.
 - Open: choice of TTS provider and voice. To be researched with a focus on
   Czech quality, voice-style control, cost and licensing for a public project.
   Candidates include ElevenLabs, OpenAI TTS, Azure Speech, Google Cloud TTS
@@ -386,8 +389,8 @@ came for free with the data model and are already implemented.
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The narrator
-   audio pipeline exists; what remains is the voice choice and generating the
-   files.
+   audio pipeline exists and the example scenario has Piper recordings; what
+   remains is the final voice (ElevenLabs) once a voice id is chosen.
 6. A second universe (fantasy or sci-fi) as a test of the core's generality.
 7. Dialogue trees, chases, richer combat.
 8. Just-in-time generation, multiplayer.
@@ -404,7 +407,8 @@ came for free with the data model and are already implemented.
 - Weight or slots in the inventory.
 - TTS voice for the narrator: the research (`docs/tts-research.md`) points to
   ElevenLabs first; the voice id is still to be chosen after the listening
-  test and recorded in `universe.yaml` under `narrator.tts`.
+  test and recorded in `universe.yaml` under `narrator.tts`. Until then the
+  shipped recordings come from Piper and are regenerated with one command.
 - Development pace (affects how much generality to build up front).
 - Project name (working title `rpg-engine`).
 

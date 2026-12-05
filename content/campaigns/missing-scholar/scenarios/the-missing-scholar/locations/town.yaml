@@ -27,8 +27,10 @@
               effects:
                 - { type: setFlag, flag: reading-list }
                 - { type: progressGoal, goal: find-trail }
+              narration: { cs: audio/cs/clue-restricted-section-success.mp3, en: audio/en/clue-restricted-section-success.mp3 }
             failure:
               text: { cs: "Katalog je chaos. Dvě hodiny pryč.", en: "The catalogue is chaos. Two hours gone." }
+              narration: { cs: audio/cs/clue-restricted-section-failure.mp3, en: audio/en/clue-restricted-section-failure.mp3 }
     - id: librarian
       label: { cs: "Knihovnice", en: "The librarian" }
       position: { x: 0.7, y: 0.55 }
@@ -91,5 +93,7 @@
                 success:
                   text: { cs: "Kupoval sůl. Pytle soli. A svíčky.", en: "He bought salt. Sacks of it. And candles." }
                   effects: [{ type: setFlag, flag: salt-and-candles }]
+                  narration: { cs: audio/cs/clue-counter-gossip-success.mp3, en: audio/en/clue-counter-gossip-success.mp3 }
                 failure:
                   text: { cs: "Prodavač pokrčí rameny.", en: "The shopkeeper shrugs." }
+                  narration: { cs: audio/cs/clue-counter-gossip-failure.mp3, en: audio/en/clue-counter-gossip-failure.mp3 }

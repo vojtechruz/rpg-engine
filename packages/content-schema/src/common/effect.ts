@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { AssetPath, Delta, Id, Minutes, ScriptArgs, ScriptId } from './ids.js';
+import { Delta, Id, LocalizedAsset, Minutes, ScriptArgs, ScriptId } from './ids.js';
 import { LocalizedText } from './text.js';
 
 /** Who an effect applies to. `actor` is the character performing the action. */
@@ -25,7 +25,7 @@ export const Effect = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('moveTo'), location: Id }),
   z.strictObject({ type: z.literal('startCombat'), combat: Id }),
   z.strictObject({ type: z.literal('startDialogue'), dialogue: Id }),
-  z.strictObject({ type: z.literal('narrate'), text: LocalizedText, audio: AssetPath.optional() }),
+  z.strictObject({ type: z.literal('narrate'), text: LocalizedText, audio: LocalizedAsset.optional() }),
   z.strictObject({ type: z.literal('endScenario'), ending: Id }),
   z.strictObject({ type: z.literal('script'), script: ScriptId, args: ScriptArgs.optional() }),
 ]);

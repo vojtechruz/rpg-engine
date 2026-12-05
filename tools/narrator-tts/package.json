@@ -6,6 +6,8 @@
   "description": "Generates the narrator's audio files for every narration line in the content, ahead of time.",
   "scripts": {
     "generate": "node --import tsx src/cli.ts",
+    "piper:install": "node scripts/piper.mjs install",
+    "piper:voices": "node scripts/piper.mjs voices",
     "test": "vitest run",
     "typecheck": "tsc --noEmit"
   },

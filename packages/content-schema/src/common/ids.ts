@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { LanguageCode } from './text.js';
 
 /** Stable identifier for any content entity: lower-case, digits and dashes. */
 export const Id = z
@@ -15,6 +16,24 @@ export type ScriptId = z.infer<typeof ScriptId>;
 /** Relative path to an asset file inside the content package (image, audio). */
 export const AssetPath = z.string().regex(/^[^/\\][^\\]*$/, 'asset path must be relative, with forward slashes');
 export type AssetPath = z.infer<typeof AssetPath>;
+
+/**
+ * An asset that exists per language, such as a narrator recording: one path
+ * (the universe's default language), or a map of language code to path.
+ */
+export const LocalizedAsset = z.union([AssetPath, z.record(LanguageCode, AssetPath)], {
+  error: 'expected an asset path, or a map of language code (cs, en) to path',
+});
+export type LocalizedAsset = z.infer<typeof LocalizedAsset>;
+
+/**
+ * The asset for `lang`, or undefined when there is none in that language. A
+ * plain path counts for every language, since content may ship one recording.
+ */
+export function resolveAsset(asset: LocalizedAsset | undefined, lang: string): string | undefined {
+  if (asset === undefined || typeof asset === 'string') return asset;
+  return asset[lang];
+}
 
 /** Whole minutes of in-game time. */
 export const Minutes = z.number().int().min(0);

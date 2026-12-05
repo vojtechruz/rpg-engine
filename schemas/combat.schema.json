@@ -12,7 +12,7 @@
       "minItems": 1,
       "type": "array",
       "items": {
-        "$ref": "#/$defs/__schema2"
+        "$ref": "#/$defs/__schema3"
       }
     },
     "mandatory": {
@@ -29,7 +29,7 @@
             "$ref": "#/$defs/__schema1"
           },
           "value": {
-            "$ref": "#/$defs/__schema3"
+            "$ref": "#/$defs/__schema4"
           }
         },
         "required": [
@@ -41,16 +41,16 @@
     },
     "minutesPerRound": {
       "default": 1,
-      "$ref": "#/$defs/__schema4"
+      "$ref": "#/$defs/__schema5"
     },
     "onVictory": {
-      "$ref": "#/$defs/__schema5"
+      "$ref": "#/$defs/__schema6"
     },
     "onDefeat": {
-      "$ref": "#/$defs/__schema5"
+      "$ref": "#/$defs/__schema6"
     },
     "onFlee": {
-      "$ref": "#/$defs/__schema5"
+      "$ref": "#/$defs/__schema6"
     }
   },
   "required": [
@@ -72,8 +72,7 @@
         {
           "type": "object",
           "propertyNames": {
-            "type": "string",
-            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+            "$ref": "#/$defs/__schema2"
           },
           "additionalProperties": {
             "type": "string",
@@ -83,6 +82,10 @@
       ]
     },
     "__schema2": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "__schema3": {
       "type": "object",
       "properties": {
         "enemy": {
@@ -100,17 +103,17 @@
       ],
       "additionalProperties": false
     },
-    "__schema3": {
+    "__schema4": {
       "type": "integer",
       "minimum": -9007199254740991,
       "maximum": 9007199254740991
     },
-    "__schema4": {
+    "__schema5": {
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
     },
-    "__schema5": {
+    "__schema6": {
       "default": [],
       "type": "array",
       "items": {
@@ -147,11 +150,11 @@
                 "$ref": "#/$defs/__schema0"
               },
               "delta": {
-                "$ref": "#/$defs/__schema3"
+                "$ref": "#/$defs/__schema4"
               },
               "who": {
                 "default": "actor",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -179,7 +182,7 @@
               },
               "who": {
                 "default": "actor",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -206,7 +209,7 @@
               },
               "who": {
                 "default": "party",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -227,7 +230,7 @@
               },
               "who": {
                 "default": "actor",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -248,7 +251,7 @@
               },
               "who": {
                 "default": "actor",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -275,7 +278,7 @@
               },
               "who": {
                 "default": "actor",
-                "$ref": "#/$defs/__schema6"
+                "$ref": "#/$defs/__schema7"
               }
             },
             "required": [
@@ -292,7 +295,7 @@
                 "const": "passTime"
               },
               "minutes": {
-                "$ref": "#/$defs/__schema4"
+                "$ref": "#/$defs/__schema5"
               }
             },
             "required": [
@@ -428,8 +431,20 @@
                 "$ref": "#/$defs/__schema1"
               },
               "audio": {
-                "type": "string",
-                "pattern": "^[^/\\\\][^\\\\]*$"
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/__schema8"
+                  },
+                  {
+                    "type": "object",
+                    "propertyNames": {
+                      "$ref": "#/$defs/__schema2"
+                    },
+                    "additionalProperties": {
+                      "$ref": "#/$defs/__schema8"
+                    }
+                  }
+                ]
               }
             },
             "required": [
@@ -489,13 +504,17 @@
         ]
       }
     },
-    "__schema6": {
+    "__schema7": {
       "type": "string",
       "enum": [
         "actor",
         "party",
         "target"
       ]
+    },
+    "__schema8": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
     }
   }
 }

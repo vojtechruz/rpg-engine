@@ -61,7 +61,7 @@ The dev server runs at http://localhost:4200.
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
-- Narrator: audio files shipped with the content play first, otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
+- Narrator: audio files shipped with the content play first (one per language; the example scenario carries Czech and English recordings made with Piper), otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
 - AI-generated content, images and narration (text-to-speech) as separate tools
 
 ## Language

@@ -13,6 +13,27 @@ npm run narrator:generate -- --dry-run
 npm run narrator:generate -- --provider elevenlabs --write-back
 ```
 
+The example scenario ships recordings in Czech and English made with Piper, a
+keyless local engine, so the whole chain works without any account; a
+premium voice replaces them by running the same command with another
+provider. Piper setup, once per machine (Python 3.10+ on PATH):
+
+```powershell
+npm run piper:install
+```
+
+```powershell
+npm run piper:voices -- cs_CZ-jirka-medium en_US-lessac-medium
+```
+
+```powershell
+npm run narrator:generate -- --provider piper --write-back
+```
+
+```powershell
+npm run narrator:generate -- --provider piper --lang en --write-back
+```
+
 ## What it reads
 
 For every scenario in the content it collects the lines the narrator speaks,
@@ -33,13 +54,18 @@ NPC lines in dialogues are not the narrator's and are left alone.
 
 ## Where the files go
 
-A line whose content already names an audio path (`audio: audio/hallway-enter.mp3`)
-is generated into that path. Otherwise the path is derived from the key and
-the language: `audio/<lang>/<key with dashes>.mp3`, relative to the scenario
-folder, which is where the app resolves content assets. With `--write-back`
-the derived paths are filled into the YAML files (default language only; the
-content holds one path per line today) using the `yaml` document model, so
-comments and layout survive.
+An audio field holds one path (the default language's recording) or a map per
+language: `audio: { cs: audio/hallway-enter.mp3, en: audio/en/location-hallway.mp3 }`.
+A line whose content already names a path for the language is generated into
+that path. Otherwise the path is derived from the key and the language:
+`audio/<lang>/<key with dashes>.mp3`, relative to the scenario folder, which
+is where the app resolves content assets. With `--write-back` the paths are
+filled into the YAML files: a plain path for the default language, and the
+first other language turns it into a map. The edit is made on the source text
+at the positions the parsed nodes report, so only the added or changed lines
+differ; comments, spacing and flow style stay as written. (If such an edit
+cannot be verified by re-parsing, the file is re-serialised as a whole and a
+warning says so.)
 
 Next to the files, `audio/manifest.json` records for each path the key,
 language, provider, text and a hash of provider + voice settings + language +
@@ -54,19 +80,21 @@ so editing one sentence re-bills one sentence. `--force` regenerates all,
 | `elevenlabs` | `ELEVENLABS_API_KEY`, a voice id | MP3 |
 | `google` | `GOOGLE_TTS_API_KEY`, or `GOOGLE_ACCESS_TOKEN` + `GOOGLE_CLOUD_PROJECT` | MP3 (Chirp 3 HD, or Gemini-TTS with `model: gemini-2.5-flash-tts` and a `prompt`) |
 | `azure` | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION`, a voice name | MP3 |
-| `piper` | `pip install piper-tts` and a downloaded voice; keyless | WAV, converted to MP3 when ffmpeg is on PATH |
+| `piper` | `npm run piper:install` (a `.venv` with `piper-tts` under the tool) and `npm run piper:voices -- <voice>` (models in `.piper`); `PIPER_PYTHON` / `PIPER_DATA_DIR` override both; keyless | WAV, converted to MP3 when ffmpeg is on PATH |
 | `mock` | nothing | silent WAV, for tests and for trying the pipeline |
 
 Voice settings are a property of the universe: `narrator.tts.<provider>` in
 `universe.yaml` holds `voice`, `model` and provider-specific keys (ElevenLabs
 `stability`, `similarity_boost`, `style`, `speed`; Google `speakingRate`,
-`prompt`; Azure `rate`, `pitch`; Piper `lengthScale`). `--voice` and `--model`
+`prompt`; Azure `rate`, `pitch`; Piper `lengthScale`, `sentenceSilence`; a Piper voice applies only to its own locale, other languages use the built-in default voice). `--voice` and `--model`
 override them for one run. When ffmpeg is available every file is
 loudness-normalised (`loudnorm`, mono MP3 at 96 kbps) so lines match;
 `--no-normalize` skips that.
 
 ## Runtime
 
-The app plays the file a line names and falls back to the browser's speech
-synthesis when it is missing (see `apps/game/src/app/narrator`), so content can
-ship before its audio exists and a provider outage never blocks play.
+The app plays the recording a line names for the current content language and
+falls back to the browser's speech synthesis when there is none or the file is
+missing (see `apps/game/src/app/narrator`). A recording in another language is
+never played in its place, so content can ship before its audio exists, a
+language can gain audio later, and a provider outage never blocks play.

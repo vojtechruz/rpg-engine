@@ -1,0 +1,453 @@
+{
+  "version": 1,
+  "lines": {
+    "audio/cellar-enter.mp3": {
+      "key": "location/cellar",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2bd495409625bd58",
+      "text": "Tady končí dům a začíná něco jiného.",
+      "generatedAt": "2026-12-05T19:02:51.798Z"
+    },
+    "audio/cs/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2e352d71a5868466",
+      "text": "Hospodyně vás pustila dovnitř a odešla. Profesor se nevrátil tři dny. Policie nemá čas.",
+      "generatedAt": "2026-12-05T19:02:58.636Z"
+    },
+    "audio/cs/act-act-2-intro.mp3": {
+      "key": "act/act-2/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "e09aa148bc020564",
+      "text": "Všechno vede zpátky do domu. Pod ním.",
+      "generatedAt": "2026-12-05T19:02:59.672Z"
+    },
+    "audio/cs/clue-cellar-door-force-failure.mp3": {
+      "key": "clue/cellar-door/force/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "06f99a94a050ff89",
+      "text": "Dveře drží. Rameno ne.",
+      "generatedAt": "2026-12-05T19:02:40.211Z"
+    },
+    "audio/cs/clue-cellar-door-force-success.mp3": {
+      "key": "clue/cellar-door/force/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "068650cb4257bc5b",
+      "text": "Dřevo praskne. Zpěv dole na okamžik utichne.",
+      "generatedAt": "2026-12-05T19:02:39.189Z"
+    },
+    "audio/cs/clue-cellar-door-lockpick-failure.mp3": {
+      "key": "clue/cellar-door/lockpick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2b2513082cd3a4e5",
+      "text": "Zámek odolal.",
+      "generatedAt": "2026-12-05T19:02:38.122Z"
+    },
+    "audio/cs/clue-cellar-door-lockpick-partial.mp3": {
+      "key": "clue/cellar-door/lockpick/partial",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "039394e3adb8f53b",
+      "text": "Zámek povolí, paklíč ne.",
+      "generatedAt": "2026-12-05T19:02:37.208Z"
+    },
+    "audio/cs/clue-cellar-door-lockpick-success.mp3": {
+      "key": "clue/cellar-door/lockpick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ee4cbe622bebeeb4",
+      "text": "Zámek cvakne.",
+      "generatedAt": "2026-12-05T19:02:36.077Z"
+    },
+    "audio/cs/clue-counter-gossip-failure.mp3": {
+      "key": "clue/counter/gossip/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "d2dba69001134ad0",
+      "text": "Prodavač pokrčí rameny.",
+      "generatedAt": "2026-12-05T19:02:57.520Z"
+    },
+    "audio/cs/clue-counter-gossip-success.mp3": {
+      "key": "clue/counter/gossip/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "12a5233f739a37d6",
+      "text": "Kupoval sůl. Pytle soli. A svíčky.",
+      "generatedAt": "2026-12-05T19:02:55.562Z"
+    },
+    "audio/cs/clue-desk-drawer-force-failure.mp3": {
+      "key": "clue/desk-drawer/force/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "3fb22d4ed92c5e62",
+      "text": "Zásuvka drží.",
+      "generatedAt": "2026-12-05T19:02:47.414Z"
+    },
+    "audio/cs/clue-desk-drawer-force-success.mp3": {
+      "key": "clue/desk-drawer/force/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "afee13520e5138dd",
+      "text": "Dřevo praskne. Dopisy jsou potrhané, ale čitelné.",
+      "generatedAt": "2026-12-05T19:02:46.375Z"
+    },
+    "audio/cs/clue-desk-drawer-lockpick-failure.mp3": {
+      "key": "clue/desk-drawer/lockpick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2b2513082cd3a4e5",
+      "text": "Zámek odolal.",
+      "generatedAt": "2026-12-05T19:02:44.232Z"
+    },
+    "audio/cs/clue-desk-drawer-lockpick-fumble.mp3": {
+      "key": "clue/desk-drawer/lockpick/fumble",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f4f639fa0294894b",
+      "text": "Paklíč se zlomil v zámku. Teď už to půjde jen násilím.",
+      "generatedAt": "2026-12-05T19:02:45.279Z"
+    },
+    "audio/cs/clue-desk-drawer-lockpick-partial.mp3": {
+      "key": "clue/desk-drawer/lockpick/partial",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "61258d39f10dd778",
+      "text": "Zámek povolí, ale paklíč se zlomí uvnitř.",
+      "generatedAt": "2026-12-05T19:02:43.216Z"
+    },
+    "audio/cs/clue-desk-drawer-lockpick-success.mp3": {
+      "key": "clue/desk-drawer/lockpick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "5c3e80640099fb66",
+      "text": "Zámek povolí. Uvnitř svazek dopisů převázaný rybářským vlascem.",
+      "generatedAt": "2026-12-05T19:02:42.205Z"
+    },
+    "audio/cs/clue-restricted-section-failure.mp3": {
+      "key": "clue/restricted-section/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "1453fde6889b0af1",
+      "text": "Katalog je chaos. Dvě hodiny pryč.",
+      "generatedAt": "2026-12-05T19:02:54.432Z"
+    },
+    "audio/cs/clue-restricted-section-success.mp3": {
+      "key": "clue/restricted-section/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "b6153955494f9187",
+      "text": "Profesor si půjčoval totéž, co před ním tři lidé. Všichni tři zmizeli.",
+      "generatedAt": "2026-12-05T19:02:53.425Z"
+    },
+    "audio/cs/clue-wall-symbol-critical.mp3": {
+      "key": "clue/wall-symbol/critical",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "dffe1d2de6ff4ecf",
+      "text": "Znamení Řádu. A ne jen tak nějaké: svolávací.",
+      "generatedAt": "2026-12-05T19:02:48.536Z"
+    },
+    "audio/cs/clue-wall-symbol-failure.mp3": {
+      "key": "clue/wall-symbol/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f140a4092d759bd0",
+      "text": "Nic z toho neznáte. A to vás znervózňuje víc, než kdybyste znali.",
+      "generatedAt": "2026-12-05T19:02:50.771Z"
+    },
+    "audio/cs/clue-wall-symbol-success.mp3": {
+      "key": "clue/wall-symbol/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "e4cbf6a46734aba9",
+      "text": "Znamení Řádu. Profesor o něm psal. Nebo před ním varoval.",
+      "generatedAt": "2026-12-05T19:02:49.648Z"
+    },
+    "audio/cs/ending-hound-escaped.mp3": {
+      "key": "ending/hound-escaped",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "1093ff1c07fe718d",
+      "text": "Utekli jste. Pes taky. Profesor je někde u starého přístavu, pokud ještě žije.",
+      "generatedAt": "2026-12-05T19:03:02.645Z"
+    },
+    "audio/cs/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "bc36f351c94ab3c3",
+      "text": "Probrali jste se na břehu. Nikdo si nepamatuje, jak se tam dostal.",
+      "generatedAt": "2026-12-05T19:03:04.504Z"
+    },
+    "audio/cs/ending-ritual-interrupted.mp3": {
+      "key": "ending/ritual-interrupted",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ee0a87abd7fec930",
+      "text": "Zpěv utichl. Profesor je naživu, i když ne celý. Řád teď zná vaše jména.",
+      "generatedAt": "2026-12-05T19:03:01.617Z"
+    },
+    "audio/cs/ending-too-late.mp3": {
+      "key": "ending/too-late",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "d5813cb3858e80bf",
+      "text": "O půlnoci zpěv skončil. Ráno našli ve sklepě jen sůl a mokré stopy.",
+      "generatedAt": "2026-12-05T19:03:03.603Z"
+    },
+    "audio/cs/event-ritual-begins.mp3": {
+      "key": "event/ritual-begins",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ee01d32ed2431d4a",
+      "text": "Někde pod městem začíná zpěv. Cítíte ho v zubech.",
+      "generatedAt": "2026-12-05T19:03:00.627Z"
+    },
+    "audio/en/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "fc89fbf18dd75933",
+      "text": "The housekeeper let you in and left. The professor has not come home in three days. The police have no time.",
+      "generatedAt": "2026-12-05T19:03:32.868Z"
+    },
+    "audio/en/act-act-2-intro.mp3": {
+      "key": "act/act-2/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "fa4085e9c37bb274",
+      "text": "Everything leads back to the house. Beneath it.",
+      "generatedAt": "2026-12-05T19:03:33.704Z"
+    },
+    "audio/en/clue-cellar-door-force-failure.mp3": {
+      "key": "clue/cellar-door/force/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "ea36c9d5182ee6e0",
+      "text": "The door holds. Your shoulder does not.",
+      "generatedAt": "2026-12-05T19:03:19.540Z"
+    },
+    "audio/en/clue-cellar-door-force-success.mp3": {
+      "key": "clue/cellar-door/force/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "13d6c122f0c606d5",
+      "text": "The wood splits. The chant below pauses for a moment.",
+      "generatedAt": "2026-12-05T19:03:18.764Z"
+    },
+    "audio/en/clue-cellar-door-lockpick-failure.mp3": {
+      "key": "clue/cellar-door/lockpick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b599e125185d2648",
+      "text": "The lock holds.",
+      "generatedAt": "2026-12-05T19:03:17.883Z"
+    },
+    "audio/en/clue-cellar-door-lockpick-partial.mp3": {
+      "key": "clue/cellar-door/lockpick/partial",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3a86bf167576bf59",
+      "text": "The lock gives, the pick does not survive it.",
+      "generatedAt": "2026-12-05T19:03:17.131Z"
+    },
+    "audio/en/clue-cellar-door-lockpick-success.mp3": {
+      "key": "clue/cellar-door/lockpick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "89f119d54458ecc8",
+      "text": "The lock clicks.",
+      "generatedAt": "2026-12-05T19:03:16.290Z"
+    },
+    "audio/en/clue-counter-gossip-failure.mp3": {
+      "key": "clue/counter/gossip/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "a71facb38456b3f0",
+      "text": "The shopkeeper shrugs.",
+      "generatedAt": "2026-12-05T19:03:31.933Z"
+    },
+    "audio/en/clue-counter-gossip-success.mp3": {
+      "key": "clue/counter/gossip/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3c319b8034eb130f",
+      "text": "He bought salt. Sacks of it. And candles.",
+      "generatedAt": "2026-12-05T19:03:31.158Z"
+    },
+    "audio/en/clue-desk-drawer-force-failure.mp3": {
+      "key": "clue/desk-drawer/force/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "850afa572a0ea385",
+      "text": "The drawer holds.",
+      "generatedAt": "2026-12-05T19:03:25.177Z"
+    },
+    "audio/en/clue-desk-drawer-force-success.mp3": {
+      "key": "clue/desk-drawer/force/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "cf602710115f39c7",
+      "text": "The wood splits. The letters are torn but legible.",
+      "generatedAt": "2026-12-05T19:03:24.440Z"
+    },
+    "audio/en/clue-desk-drawer-lockpick-failure.mp3": {
+      "key": "clue/desk-drawer/lockpick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b599e125185d2648",
+      "text": "The lock holds.",
+      "generatedAt": "2026-12-05T19:03:22.809Z"
+    },
+    "audio/en/clue-desk-drawer-lockpick-fumble.mp3": {
+      "key": "clue/desk-drawer/lockpick/fumble",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "c89aa8b124581663",
+      "text": "The pick breaks in the lock. Force is all that is left.",
+      "generatedAt": "2026-12-05T19:03:23.619Z"
+    },
+    "audio/en/clue-desk-drawer-lockpick-partial.mp3": {
+      "key": "clue/desk-drawer/lockpick/partial",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "50b86ec3604ea6ca",
+      "text": "The lock gives, but the pick snaps inside.",
+      "generatedAt": "2026-12-05T19:03:21.982Z"
+    },
+    "audio/en/clue-desk-drawer-lockpick-success.mp3": {
+      "key": "clue/desk-drawer/lockpick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "586ff786e08a95c5",
+      "text": "The lock gives. Inside, a bundle of letters tied with fishing line.",
+      "generatedAt": "2026-12-05T19:03:21.202Z"
+    },
+    "audio/en/clue-restricted-section-failure.mp3": {
+      "key": "clue/restricted-section/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "4de0466bd15b11ce",
+      "text": "The catalogue is chaos. Two hours gone.",
+      "generatedAt": "2026-12-05T19:03:30.311Z"
+    },
+    "audio/en/clue-restricted-section-success.mp3": {
+      "key": "clue/restricted-section/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "09b01a0b87d760db",
+      "text": "The professor borrowed the same books as three people before him. All three vanished.",
+      "generatedAt": "2026-12-05T19:03:29.489Z"
+    },
+    "audio/en/clue-wall-symbol-critical.mp3": {
+      "key": "clue/wall-symbol/critical",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "68fa6889fb3a631e",
+      "text": "The sign of the Order. And not just any: a summoning.",
+      "generatedAt": "2026-12-05T19:03:26.009Z"
+    },
+    "audio/en/clue-wall-symbol-failure.mp3": {
+      "key": "clue/wall-symbol/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6bb65d6221412405",
+      "text": "You recognize none of it. That unsettles you more than knowing would.",
+      "generatedAt": "2026-12-05T19:03:27.787Z"
+    },
+    "audio/en/clue-wall-symbol-success.mp3": {
+      "key": "clue/wall-symbol/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "fe1810055be7f257",
+      "text": "The sign of the Order. The professor wrote about it. Or warned about it.",
+      "generatedAt": "2026-12-05T19:03:26.942Z"
+    },
+    "audio/en/ending-hound-escaped.mp3": {
+      "key": "ending/hound-escaped",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "f92fd23c2e6589c8",
+      "text": "You fled. So did the hound. The professor is somewhere near the old harbor, if he still lives.",
+      "generatedAt": "2026-12-05T19:03:36.366Z"
+    },
+    "audio/en/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "cc2d4ec0ad095826",
+      "text": "You woke on the shore. Nobody remembers how they got there.",
+      "generatedAt": "2026-12-05T19:03:38.146Z"
+    },
+    "audio/en/ending-ritual-interrupted.mp3": {
+      "key": "ending/ritual-interrupted",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "c6884d3ba94b721d",
+      "text": "The chant has stopped. The professor is alive, if not whole. The Order knows your names now.",
+      "generatedAt": "2026-12-05T19:03:35.447Z"
+    },
+    "audio/en/ending-too-late.mp3": {
+      "key": "ending/too-late",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "f2c0ee5d39db4027",
+      "text": "At midnight the chant ended. In the morning they found only salt and wet footprints in the cellar.",
+      "generatedAt": "2026-12-05T19:03:37.252Z"
+    },
+    "audio/en/event-ritual-begins.mp3": {
+      "key": "event/ritual-begins",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3e752fd83b0a4924",
+      "text": "Somewhere beneath the town a chant begins. You feel it in your teeth.",
+      "generatedAt": "2026-12-05T19:03:34.553Z"
+    },
+    "audio/en/location-cellar.mp3": {
+      "key": "location/cellar",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "7f0bc6463f973bfc",
+      "text": "Here the house ends and something else begins.",
+      "generatedAt": "2026-12-05T19:03:28.623Z"
+    },
+    "audio/en/location-hallway.mp3": {
+      "key": "location/hallway",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "05aeff6c5625fa98",
+      "text": "The house breathes slowly. Like something asleep.",
+      "generatedAt": "2026-12-05T19:03:15.530Z"
+    },
+    "audio/en/location-professors-study.mp3": {
+      "key": "location/professors-study",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "959b0a59db22225e",
+      "text": "Whoever left this room, left in a hurry.",
+      "generatedAt": "2026-12-05T19:03:20.347Z"
+    },
+    "audio/hallway-enter.mp3": {
+      "key": "location/hallway",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "bf2b11975d83f5c9",
+      "text": "Dům dýchá pomalu. Jako něco, co spí.",
+      "generatedAt": "2026-12-05T19:02:35.167Z"
+    },
+    "audio/study-enter.mp3": {
+      "key": "location/professors-study",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "0fb46d1fdd850848",
+      "text": "Kdo odsud odešel, odešel ve spěchu.",
+      "generatedAt": "2026-12-05T19:02:41.128Z"
+    }
+  }
+}

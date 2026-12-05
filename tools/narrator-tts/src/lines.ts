@@ -1,4 +1,4 @@
-import type { Check, Effect, LocalizedText, Scenario } from '@rpg-engine/content-schema';
+import type { Check, Effect, LocalizedAsset, LocalizedText, Scenario } from '@rpg-engine/content-schema';
 
 /** A step from an owner node (a location, act, …) down to the object holding the audio field. */
 export type PathStep = string | number | { id: string };
@@ -11,8 +11,8 @@ export interface NarrationSite {
   key: string;
   kind: SiteKind;
   text: LocalizedText;
-  /** The audio path the content currently names, if any. */
-  audio: string | undefined;
+  /** The audio the content currently names, if any: one path, or one per language. */
+  audio: LocalizedAsset | undefined;
   /** Where the owner node lives: a top-level scenario collection and the owner's id. */
   owner: { collection: 'locations' | 'acts' | 'timedEvents' | 'endings' | 'dialogues' | 'combats'; id: string };
   /** Steps from the owner node to the object that holds the audio field. */

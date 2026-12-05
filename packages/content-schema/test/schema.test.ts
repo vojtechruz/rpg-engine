@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Check, Condition, Effect, Location, Option, resolveText } from '../src/index.js';
+import { Check, Condition, Effect, Location, LocalizedAsset, Option, resolveAsset, resolveText } from '../src/index.js';
 
 describe('Condition', () => {
   it('parses nested boolean expressions and applies atom defaults', () => {
@@ -63,5 +63,18 @@ describe('resolveText', () => {
     expect(resolveText({ cs: 'Ahoj', en: 'Hi' }, 'en', 'cs')).toBe('Hi');
     expect(resolveText({ cs: 'Ahoj' }, 'en', 'cs')).toBe('Ahoj');
     expect(resolveText({ de: 'Hallo' }, 'en', 'cs')).toBe('Hallo');
+  });
+});
+
+describe('LocalizedAsset', () => {
+  it('accepts one path or a map per language and resolves without falling back', () => {
+    expect(LocalizedAsset.parse('audio/hallway-enter.mp3')).toBe('audio/hallway-enter.mp3');
+    const perLanguage = LocalizedAsset.parse({ cs: 'audio/cs/x.mp3', en: 'audio/en/x.mp3' });
+    expect(resolveAsset(perLanguage, 'en')).toBe('audio/en/x.mp3');
+    // A missing language means no recording, not the default language's recording.
+    expect(resolveAsset(perLanguage, 'de')).toBeUndefined();
+    expect(resolveAsset('audio/hallway-enter.mp3', 'de')).toBe('audio/hallway-enter.mp3');
+    expect(resolveAsset(undefined, 'cs')).toBeUndefined();
+    expect(() => LocalizedAsset.parse({ cs: '/absolute.mp3' })).toThrow();
   });
 });

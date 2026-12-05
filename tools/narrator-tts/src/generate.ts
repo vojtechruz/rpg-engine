@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { resolveText } from '@rpg-engine/content-schema';
+import { resolveAsset, resolveText } from '@rpg-engine/content-schema';
 import { loadContentRoot } from '@rpg-engine/content-schema/node';
 import { finish, hasFfmpeg, outputExtension } from './audio.js';
 import { shortHash } from './hash.js';
@@ -20,7 +20,7 @@ export interface GenerateOptions {
   voice?: VoiceConfig;
   force?: boolean;
   dryRun?: boolean;
-  /** Fill generated paths into the content files (default language only). */
+  /** Fill generated paths into the content files: a plain path for the default language, a per-language map once more languages exist. */
   writeBack?: boolean;
   /** Only lines whose key contains this text. */
   only?: string;
@@ -46,6 +46,7 @@ export interface PlanItem {
   reason: Reason;
   /** Whether the content should name this file and does not yet. */
   needsWriteBack: boolean;
+  defaultLanguage: string;
   config: VoiceConfig;
 }
 
@@ -95,10 +96,12 @@ export function plan(opts: GenerateOptions): Plan {
         if (opts.only !== undefined && !site.key.includes(opts.only)) continue;
         const text = resolveText(site.text, lang, universe.defaultLanguage).trim();
         if (text === '') continue;
+        // A plain path in the content is the default language's recording; other languages need a map entry.
+        const named = typeof site.audio === 'string' ? (isDefault ? site.audio : undefined) : resolveAsset(site.audio, lang);
         let file: string;
-        if (site.audio !== undefined && isDefault) {
-          file = withExtension(site.audio, ext);
-          if (file !== site.audio) warnings.push(`${entry.id}: ${site.key} names ${site.audio} but ${opts.provider.id} produces .${ext}; using ${file}`);
+        if (named !== undefined) {
+          file = withExtension(named, ext);
+          if (file !== named) warnings.push(`${entry.id}: ${site.key} names ${named} but ${opts.provider.id} produces .${ext}; using ${file}`);
         } else {
           file = derivedPath(site.key, lang, ext);
         }
@@ -111,7 +114,7 @@ export function plan(opts: GenerateOptions): Plan {
         const previous = manifest.lines[file];
         const exists = existsSync(join(scenarioDir, file));
         const reason: Reason = opts.force ? 'forced' : !previous ? 'new' : previous.hash !== hash ? 'changed' : !exists ? 'missing' : 'up-to-date';
-        items.push({ scenarioId: entry.id, scenarioDir, lang, locale, site, text, file, hash, reason, needsWriteBack: isDefault && site.audio !== file, config });
+        items.push({ scenarioId: entry.id, scenarioDir, lang, locale, site, text, file, hash, reason, needsWriteBack: named !== file, defaultLanguage: universe.defaultLanguage, config });
       }
       for (const [file, line] of Object.entries(manifest.lines)) {
         if (line.lang === lang && !planned.has(file) && opts.only === undefined) stale.push({ scenarioDir, file });
@@ -184,13 +187,14 @@ export async function generate(opts: GenerateOptions): Promise<Summary> {
     for (const item of p.items) {
       if (!item.needsWriteBack || failedFiles.has(`${item.scenarioId}/${item.file}`)) continue;
       const list = byDir.get(item.scenarioDir) ?? [];
-      list.push({ owner: item.site.owner, path: item.site.path, field: item.site.field, value: item.file });
+      list.push({ owner: item.site.owner, path: item.site.path, field: item.site.field, lang: item.lang, defaultLanguage: item.defaultLanguage, value: item.file });
       byDir.set(item.scenarioDir, list);
     }
     for (const [dir, edits] of byDir) {
       const r = applyWriteBacks(dir, edits);
       summary.writtenBack.push(...r.files.map((f) => join(dir, f)));
       for (const m of r.missed) summary.warnings.push(`could not write ${m.value} back into ${m.owner.collection}/${m.owner.id}`);
+      for (const f of r.reformatted) summary.warnings.push(`${join(dir, f)}: rewritten as a whole, formatting may have changed`);
       for (const f of r.files) log(`updated ${join(dir, f)}`);
     }
   }

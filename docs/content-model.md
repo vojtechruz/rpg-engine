@@ -12,7 +12,7 @@ generated JSON Schema files under `schemas/`.
 | Authoring format | YAML, validated by Zod; JSON accepted too | Comments and multi-line text for humans, JSON for AI generation, one schema for both |
 | Logic in content | Declarative only: `Condition` and `Effect` data, no code | Generatable, validatable, replayable; the engine owns the rules |
 | Script hook | `{ script: id }` condition atom and `{ type: script }` effect, resolved against a registry of TypeScript functions in the universe package | Escape hatch without code in data; scripts return effects, never mutate state |
-| Localization | Inline: a text is a string (default language) or `{ cs: ..., en: ... }` | Text stays next to the data it describes |
+| Localization | Inline: a text is a string (default language) or `{ cs: ..., en: ... }`; the same for per-language assets such as narrator audio (`audio`, `narration` fields) | Text stays next to the data it describes |
 | Identifiers | `lower-case-with-dashes`, unique per entity type, referenced by id | Stable, readable, checkable |
 | Time | Whole minutes from scenario start; `startsAt` gives the clock | One number to compare and add |
 | Strictness | Every object is strict: unknown keys are errors | Catches typos in hand-written and generated content alike |

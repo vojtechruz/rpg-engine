@@ -3,7 +3,7 @@ import { Check } from '../common/check.js';
 import { Modifier } from '../common/check.js';
 import { Condition } from '../common/condition.js';
 import { Effects } from '../common/effect.js';
-import { AssetPath, Id, Minutes } from '../common/ids.js';
+import { AssetPath, Id, LocalizedAsset, Minutes } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';
 import { Location } from './location.js';
 
@@ -20,7 +20,7 @@ export const Branch = z.strictObject({ condition: Condition.optional(), act: Id 
 export const Act = z.strictObject({
   id: Id,
   name: LocalizedText,
-  intro: z.strictObject({ text: LocalizedText, audio: AssetPath.optional() }).optional(),
+  intro: z.strictObject({ text: LocalizedText, audio: LocalizedAsset.optional() }).optional(),
   /** Places available on the map during this act. Rooms follow their place. */
   locations: z.array(Id).min(1),
   /** All goals must be met to complete the act. */
@@ -39,7 +39,7 @@ export const TimedEvent = z.strictObject({
   atMinute: Minutes,
   condition: Condition.optional(),
   text: LocalizedText.optional(),
-  narration: AssetPath.optional(),
+  narration: LocalizedAsset.optional(),
   effects: Effects,
 });
 export type TimedEvent = z.infer<typeof TimedEvent>;
@@ -50,7 +50,7 @@ export const Ending = z.strictObject({
   title: LocalizedText,
   text: LocalizedText,
   image: AssetPath.optional(),
-  narration: AssetPath.optional(),
+  narration: LocalizedAsset.optional(),
   /** Campaign-level effects: flags carried to the next scenario, traumas, rewards. */
   effects: Effects,
 });
@@ -70,7 +70,7 @@ export const DialogueNode = z.strictObject({
   id: Id,
   speaker: LocalizedText.optional(),
   text: LocalizedText,
-  audio: AssetPath.optional(),
+  audio: LocalizedAsset.optional(),
   effects: Effects,
   options: z.array(DialogueOption).default([]),
 });

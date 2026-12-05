@@ -4,3 +4,5 @@ dist/
 *.log
 .env
 apps/game/public/content/
+tools/narrator-tts/.venv/
+tools/narrator-tts/.piper/

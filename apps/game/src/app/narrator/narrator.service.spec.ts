@@ -37,13 +37,19 @@ describe('NarratorService', () => {
     });
   });
 
-  it('picks narration entries out of a log batch', () => {
+  it('picks narration entries and act intros out of a log batch', () => {
     const entries: LogEntry[] = [
+      { t: 0, kind: 'act', act: 'act-1', text: { cs: 'intro' }, audio: { cs: 'audio/cs/intro.mp3', en: 'audio/en/intro.mp3' } },
       { t: 0, kind: 'text', text: 'x' },
       { t: 0, kind: 'narration', text: { cs: 'a' }, audio: 'audio/a.mp3' },
       { t: 0, kind: 'narration', text: { cs: 'b' } },
+      { t: 0, kind: 'act', act: 'act-2' },
     ] as LogEntry[];
-    expect(narrationLines(entries)).toEqual([{ text: { cs: 'a' }, audio: 'audio/a.mp3' }, { text: { cs: 'b' } }]);
+    expect(narrationLines(entries)).toEqual([
+      { text: { cs: 'intro' }, audio: { cs: 'audio/cs/intro.mp3', en: 'audio/en/intro.mp3' } },
+      { text: { cs: 'a' }, audio: 'audio/a.mp3' },
+      { text: { cs: 'b' } },
+    ]);
   });
 
   it('reads lines in order with the voice for the current language', async () => {

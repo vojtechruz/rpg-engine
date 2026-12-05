@@ -21,7 +21,7 @@
   image: images/hallway.png
   narration:
     text: { cs: "Dům dýchá pomalu. Jako něco, co spí.", en: "The house breathes slowly. Like something asleep." }
-    audio: audio/hallway-enter.mp3
+    audio: { cs: audio/hallway-enter.mp3, en: audio/en/location-hallway.mp3 }
   exits:
     - { to: professors-study, costMinutes: 1 }
     - to: cellar
@@ -51,13 +51,16 @@
                 success:
                   text: { cs: "Zámek cvakne.", en: "The lock clicks." }
                   effects: [{ type: setFlag, flag: cellar-unlocked }]
+                  narration: { cs: audio/cs/clue-cellar-door-lockpick-success.mp3, en: audio/en/clue-cellar-door-lockpick-success.mp3 }
                 partial:
                   text: { cs: "Zámek povolí, paklíč ne.", en: "The lock gives, the pick does not survive it." }
                   effects:
                     - { type: setFlag, flag: cellar-unlocked }
                     - { type: removeItem, item: lockpick-set }
+                  narration: { cs: audio/cs/clue-cellar-door-lockpick-partial.mp3, en: audio/en/clue-cellar-door-lockpick-partial.mp3 }
                 failure:
                   text: { cs: "Zámek odolal.", en: "The lock holds." }
+                  narration: { cs: audio/cs/clue-cellar-door-lockpick-failure.mp3, en: audio/en/clue-cellar-door-lockpick-failure.mp3 }
           - id: force
             label: { cs: "Vyrazit dveře", en: "Break the door down" }
             hint: { cs: "Hluk. Dole uslyší, že přicházíte.", en: "Loud. They will hear you coming." }
@@ -70,9 +73,11 @@
                   effects:
                     - { type: setFlag, flag: cellar-unlocked }
                     - { type: setFlag, flag: cultists-alerted }
+                  narration: { cs: audio/cs/clue-cellar-door-force-success.mp3, en: audio/en/clue-cellar-door-force-success.mp3 }
                 failure:
                   text: { cs: "Dveře drží. Rameno ne.", en: "The door holds. Your shoulder does not." }
                   effects: [{ type: changeResource, resource: health, delta: -1 }]
+                  narration: { cs: audio/cs/clue-cellar-door-force-failure.mp3, en: audio/en/clue-cellar-door-force-failure.mp3 }
           - id: key
             label: { cs: "Použít klíč od sklepa", en: "Use the cellar key" }
             condition: { item: cellar-key }
@@ -89,7 +94,7 @@
   image: images/professors-study.png
   narration:
     text: { cs: "Kdo odsud odešel, odešel ve spěchu.", en: "Whoever left this room, left in a hurry." }
-    audio: audio/study-enter.mp3
+    audio: { cs: audio/study-enter.mp3, en: audio/en/location-professors-study.mp3 }
   exits:
     - { to: hallway, costMinutes: 1 }
   clues:
@@ -117,17 +122,21 @@
                   effects:
                     - { type: addItem, item: professors-letters }
                     - { type: progressGoal, goal: find-trail }
+                  narration: { cs: audio/cs/clue-desk-drawer-lockpick-success.mp3, en: audio/en/clue-desk-drawer-lockpick-success.mp3 }
                 partial:
                   text: { cs: "Zámek povolí, ale paklíč se zlomí uvnitř.", en: "The lock gives, but the pick snaps inside." }
                   effects:
                     - { type: addItem, item: professors-letters }
                     - { type: removeItem, item: lockpick-set }
                     - { type: progressGoal, goal: find-trail }
+                  narration: { cs: audio/cs/clue-desk-drawer-lockpick-partial.mp3, en: audio/en/clue-desk-drawer-lockpick-partial.mp3 }
                 failure:
                   text: { cs: "Zámek odolal.", en: "The lock holds." }
+                  narration: { cs: audio/cs/clue-desk-drawer-lockpick-failure.mp3, en: audio/en/clue-desk-drawer-lockpick-failure.mp3 }
                 fumble:
                   text: { cs: "Paklíč se zlomil v zámku. Teď už to půjde jen násilím.", en: "The pick breaks in the lock. Force is all that is left." }
                   effects: [{ type: removeItem, item: lockpick-set }]
+                  narration: { cs: audio/cs/clue-desk-drawer-lockpick-fumble.mp3, en: audio/en/clue-desk-drawer-lockpick-fumble.mp3 }
           - id: force
             label: { cs: "Rozbít násilím", en: "Force it open" }
             hint: { cs: "Může poškodit obsah.", en: "May damage the contents." }
@@ -141,8 +150,10 @@
                     - { type: addItem, item: professors-letters }
                     - { type: progressGoal, goal: find-trail }
                     - { type: setFlag, flag: study-vandalized }
+                  narration: { cs: audio/cs/clue-desk-drawer-force-success.mp3, en: audio/en/clue-desk-drawer-force-success.mp3 }
                 failure:
                   text: { cs: "Zásuvka drží.", en: "The drawer holds." }
+                  narration: { cs: audio/cs/clue-desk-drawer-force-failure.mp3, en: audio/en/clue-desk-drawer-force-failure.mp3 }
           - id: key
             label: { cs: "Použít klíč", en: "Use a key" }
             condition: { item: study-key }
@@ -169,14 +180,17 @@
                 - { type: setFlag, flag: knows-the-order }
                 - { type: setFlag, flag: knows-the-ritual }
                 - { type: progressGoal, goal: find-trail }
+              narration: { cs: audio/cs/clue-wall-symbol-critical.mp3, en: audio/en/clue-wall-symbol-critical.mp3 }
             success:
               text: { cs: "Znamení Řádu. Profesor o něm psal. Nebo před ním varoval.", en: "The sign of the Order. The professor wrote about it. Or warned about it." }
               effects:
                 - { type: setFlag, flag: knows-the-order }
                 - { type: progressGoal, goal: find-trail }
+              narration: { cs: audio/cs/clue-wall-symbol-success.mp3, en: audio/en/clue-wall-symbol-success.mp3 }
             failure:
               text: { cs: "Nic z toho neznáte. A to vás znervózňuje víc, než kdybyste znali.", en: "You recognize none of it. That unsettles you more than knowing would." }
               effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+              narration: { cs: audio/cs/clue-wall-symbol-failure.mp3, en: audio/en/clue-wall-symbol-failure.mp3 }
     - id: bookshelf
       label: { cs: "Knihovna", en: "Bookshelf" }
       position: { x: 0.68, y: 0.3 }
@@ -206,7 +220,7 @@
   image: images/cellar.png
   narration:
     text: { cs: "Tady končí dům a začíná něco jiného.", en: "Here the house ends and something else begins." }
-    audio: audio/cellar-enter.mp3
+    audio: { cs: audio/cellar-enter.mp3, en: audio/en/location-cellar.mp3 }
   onFirstEnter: [{ type: changeResource, resource: sanity, delta: -1, who: party }]
   exits:
     - { to: hallway, costMinutes: 2 }

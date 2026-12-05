@@ -1,21 +1,23 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
-import { resolveText, type LocalizedText } from '@rpg-engine/content-schema';
+import { resolveAsset, resolveText, type LocalizedAsset, type LocalizedText } from '@rpg-engine/content-schema';
 import type { LogEntry } from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { SettingsService } from '../settings/settings.service';
 
-/** One line for the narrator: the text, and the pre-generated audio file when the content ships one. */
+/** One line for the narrator: the text, and the pre-generated audio when the content ships it (one path, or one per language). */
 export interface NarrationLine {
   text: LocalizedText;
-  audio?: string;
+  audio?: LocalizedAsset;
 }
 
-/** The narration lines among a batch of log entries, in order. */
+/** The narrator's lines among a batch of log entries, in order: narration entries and act intros. */
 export function narrationLines(entries: readonly LogEntry[]): NarrationLine[] {
   const lines: NarrationLine[] = [];
   for (const e of entries) {
-    if (e.kind === 'narration') lines.push(e.audio !== undefined ? { text: e.text, audio: e.audio } : { text: e.text });
+    if (e.kind !== 'narration' && e.kind !== 'act') continue;
+    if (e.text === undefined) continue;
+    lines.push(e.audio !== undefined ? { text: e.text, audio: e.audio } : { text: e.text });
   }
   return lines;
 }
@@ -110,7 +112,9 @@ export class NarratorService {
     const text = resolveText(line.text, lang, this.language.fallback());
     this.current.set(text);
     try {
-      const played = line.audio !== undefined && (await this.playFile(line.audio, generation));
+      // Only a recording in the current language plays; otherwise speech synthesis reads the text in it.
+      const file = resolveAsset(line.audio, lang);
+      const played = file !== undefined && (await this.playFile(file, generation));
       if (!played && generation === this.generation) await this.speak(text, lang, generation);
     } finally {
       if (generation === this.generation) {

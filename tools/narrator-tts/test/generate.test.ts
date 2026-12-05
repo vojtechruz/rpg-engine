@@ -1,6 +1,6 @@
 process.env['FFMPEG'] = 'no-such-ffmpeg-binary';
 
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -14,9 +14,30 @@ const SOURCE = resolve(import.meta.dirname, '../../../content');
 const SCENARIO = 'campaigns/missing-scholar/scenarios/the-missing-scholar';
 let root: string;
 
+/** The scenario's YAML files as the tests start: generated paths stripped, so the run starts from content that names only its own audio. */
+const pristine = new Map<string, string>();
+
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'narrator-tts-test-'));
   cpSync(SOURCE, root, { recursive: true });
+  // The repository content already ships generated audio. Undo that in the copy:
+  // drop the files and the manifest, remove derived `audio/<lang>/…` lines and
+  // reduce per-language maps to the path the author wrote (the default language's).
+  rmSync(join(root, SCENARIO, 'audio'), { recursive: true, force: true });
+  for (const rel of ['scenario.yaml', 'locations/professors-house.yaml', 'locations/town.yaml']) {
+    const file = join(root, SCENARIO, rel);
+    const text = readFileSync(file, 'utf8')
+      .split('\n')
+      .flatMap((line) => {
+        const m = /^(\s+)(narration|audio): (?:\{ cs: )?(audio\/\S+?)(?:,.*\})?$/.exec(line);
+        if (!m) return [line];
+        const [, indent, field, path] = m;
+        return path!.startsWith('audio/cs/') || path!.startsWith('audio/en/') ? [] : [`${indent}${field}: ${path}`];
+      })
+      .join('\n');
+    writeFileSync(file, text);
+    pristine.set(rel, text);
+  }
 });
 afterAll(() => rmSync(root, { recursive: true, force: true }));
 
@@ -28,7 +49,7 @@ describe('collectNarration', () => {
     const sites = collectNarration(scenario!);
     const keys = sites.map((s) => s.key);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(sites.find((s) => s.key === 'location/hallway')).toMatchObject({ kind: 'location', audio: 'audio/hallway-enter.mp3', field: 'audio' });
+    expect(sites.find((s) => s.key === 'location/hallway')).toMatchObject({ kind: 'location', audio: { cs: 'audio/hallway-enter.mp3', en: 'audio/en/location-hallway.mp3' }, field: 'audio' });
     expect(keys).toContain('act/act-1/intro');
     expect(keys).toContain('ending/ritual-interrupted');
     expect(sites.find((s) => s.key === 'ending/ritual-interrupted')).toMatchObject({ field: 'narration', owner: { collection: 'endings', id: 'ritual-interrupted' } });
@@ -81,17 +102,41 @@ describe('generate', () => {
     expect(missing.items[0]?.reason).toBe('up-to-date');
   });
 
-  it('puts another language next to the default one without touching the content', async () => {
-    const en = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', writeBack: true, only: 'location/hallway', dryRun: false });
+  it('adds another language as a per-language map next to the default path', async () => {
+    const dir = join(root, SCENARIO);
+    const untouched = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', only: 'ending/too-late' });
+    expect(untouched.generated).toBe(1);
+    expect(untouched.writtenBack).toEqual([]);
+    expect(readFileSync(join(dir, 'scenario.yaml'), 'utf8')).toContain('narration: audio/cs/ending-too-late.wav\n');
+
+    const en = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
     expect(en.generated).toBe(1);
-    expect(existsSync(join(root, SCENARIO, 'audio/en/location-hallway.wav'))).toBe(true);
-    expect(en.writtenBack).toEqual([]);
+    expect(existsSync(join(dir, 'audio/en/location-hallway.wav'))).toBe(true);
+    expect(en.writtenBack.length).toBe(1);
+    expect(readFileSync(join(dir, 'locations/professors-house.yaml'), 'utf8')).toContain('audio: { cs: audio/hallway-enter.wav, en: audio/en/location-hallway.wav }');
+    const reloaded = loadContentRoot(root);
+    expect(reloaded.issues.filter((i) => i.level === 'error')).toEqual([]);
+    expect(reloaded.scenarios.get('the-missing-scholar')?.locations.find((l) => l.id === 'hallway')?.narration?.audio).toEqual({ cs: 'audio/hallway-enter.wav', en: 'audio/en/location-hallway.wav' });
+
+    const again = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
+    expect(again.writtenBack).toEqual([]);
+  });
+
+  it('write-back touches only the lines it adds', () => {
+    const text = readFileSync(join(root, SCENARIO, 'scenario.yaml'), 'utf8');
+    const original = pristine.get('scenario.yaml') ?? '';
+    // Comments, spacing and flow style stay as written; only narration/audio lines are new.
+    expect(text).toContain('deadlineMinute: 960    # midnight');
+    expect(text).toContain('onDeadline: [{ type: endScenario, ending: too-late }]');
+    const added = text.split('\n').filter((l) => !original.includes(l));
+    expect(added.length).toBeGreaterThan(0);
+    expect(added.every((l) => /^\s+(narration|audio): /.test(l))).toBe(true);
   });
 
   it('dry run counts characters and writes nothing', async () => {
-    const dry = await generate({ contentRoot: root, provider: mock, dryRun: true, force: true, only: 'ending/', lang: 'en' });
+    const dry = await generate({ contentRoot: root, provider: mock, dryRun: true, force: true, only: 'event/', lang: 'en' });
     expect(dry.generated).toBe(0);
     expect(dry.characters).toBeGreaterThan(0);
-    expect(existsSync(join(root, SCENARIO, 'audio/en/ending-too-late.wav'))).toBe(false);
+    expect(existsSync(join(root, SCENARIO, 'audio/en/event-ritual-begins.wav'))).toBe(false);
   });
 });

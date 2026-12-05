@@ -1,4 +1,4 @@
-import type { Clue, Exit, Location, LocalizedText, Option } from '@rpg-engine/content-schema';
+import type { Clue, Exit, Location, LocalizedAsset, LocalizedText, Option } from '@rpg-engine/content-schema';
 import { actLocations, clueAvailable } from './actions.js';
 import { previewCheck, type CheckPreview } from './check.js';
 import { evaluate } from './condition.js';
@@ -130,7 +130,7 @@ export interface DialogueView {
   npc: { name: LocalizedText; portrait?: string | undefined };
   speaker?: LocalizedText | undefined;
   text: LocalizedText;
-  audio?: string | undefined;
+  audio?: LocalizedAsset | undefined;
   options: DialogueOptionView[];
 }
 
