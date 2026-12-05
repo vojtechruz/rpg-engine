@@ -80,6 +80,7 @@ for other branches are switched off; they can be turned on under
 - TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
+- Campaigns: a graph of scenarios; the ending of one picks the next and the party carries its skills, items, traumas and story flags over, with a rest between scenarios when the campaign says so. The example campaign has two scenarios
 - Content: `lovecraft` (investigative horror, the main example) and `drift` (hard sci-fi on a derelict station, a stub that proves the core is world-agnostic: no sanity, other attributes, skills and resources). The menu picks the campaign; the choice is remembered in the browser
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
 - Narrator: audio files shipped with the content play first (one per language; the example scenario carries Czech and English recordings made with Piper), otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)

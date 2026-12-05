@@ -32,7 +32,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
         }
         <button class="btn big" type="button" [class.primary]="!autosave()" (click)="newGame()" [disabled]="!canStart()">
           <strong>New campaign</strong>
-          <span class="muted">{{ content.scenario()?.name | t }} · party of {{ selected().length }}</span>
+          <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · party of {{ selected().length }}</span>
         </button>
         @if (session.running()) {
           <button class="btn big" type="button" (click)="resume()"><strong>Back to the game</strong><span class="muted">{{ session.clockText() }}</span></button>
@@ -155,7 +155,7 @@ export class MainMenu {
   }
 
   protected async newGame(): Promise<void> {
-    await this.content.loadDefault();
+    await this.content.loadStart();
     const party = this.validSelection();
     if (this.session.start(party.map((archetype, i) => ({ archetype, main: i === 0 })))) {
       await this.router.navigateByUrl('/play');
@@ -208,7 +208,8 @@ export class MainMenu {
     const name = (x: string | Record<string, string>) => (typeof x === 'string' ? x : (x['en'] ?? Object.values(x)[0] ?? ''));
     const clock = `Day ${s.day}, ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`;
     const where = s.ending !== undefined ? `ended: ${s.ending}` : s.inCombat ? `${name(s.locationName)} · in combat` : name(s.locationName);
-    return `${name(s.scenarioName)} · ${name(s.actName)} · ${where} · ${clock}`;
+    const part = s.scenariosCompleted ? `part ${s.scenariosCompleted + 1} · ` : '';
+    return `${part}${name(s.scenarioName)} · ${name(s.actName)} · ${where} · ${clock}`;
   }
 
   protected partyLine(record: SaveRecord): string {

@@ -54,6 +54,17 @@
             "locations/town.yaml",
             "scenario.yaml"
           ]
+        },
+        {
+          "id": "the-old-harbor",
+          "dir": "campaigns/missing-scholar/scenarios/the-old-harbor",
+          "files": [
+            "combats/harbor-hound.yaml",
+            "combats/warehouse-guard.yaml",
+            "locations/harbor.yaml",
+            "locations/salt-warehouse.yaml",
+            "scenario.yaml"
+          ]
         }
       ]
     },

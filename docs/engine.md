@@ -118,6 +118,22 @@ more fires:
 `endScenario` sets `state.ending`, clears any pending flow and applies the
 ending's effects; every action refuses afterwards.
 
+## Campaigns
+
+A game started with `campaignId` belongs to a campaign. Once the scenario has
+ended, `nextScenario(campaign, ctx, state)` evaluates the `next` branches of
+the campaign node for the running scenario against the final state and returns
+the next scenario id with its `restBefore`, or undefined when the campaign is
+over. `continueCampaign(nextCtx, state, { rest })` then builds the state of the
+next scenario: the party is carried over as it is (attributes, skills and
+their experience, perks, abilities, inventory, counters, traumas), story flags
+and party counters too, and the finished scenario is appended to
+`state.history` with its ending and duration. Scene- and scenario-long
+conditions end; a rest also heals `rest` conditions and refills every
+resource, and without one a depleted resource is left at one so nobody starts
+down. The new log opens with the first act's intro, as `start` does. The
+party must fit the next scenario's `partySize` and the universe must match.
+
 ## Resources, defeat and traumas
 
 `changeResource` clamps to `0..max`. When a resource with `onDepleted` other
@@ -190,7 +206,9 @@ flee preview.
 writes it as JSON; `deserializeState(ctx, text)` parses it back, checks the
 shape (`bad-save`) and that it belongs to the loaded universe and scenario
 (`wrong-content`); `summarizeState(ctx, state)` gives what a save slot shows
-(scenario, act, location, clock, party resources, clues, ending, in combat).
+(scenario, act, location, clock, party resources, clues, ending, in combat,
+campaign and the number of scenarios finished before). Saves from before
+campaigns load with an empty history.
 
 The Angular app keeps saves in the browser's IndexedDB (`SaveService`): one
 autosave written after every successful action and three manual slots, each

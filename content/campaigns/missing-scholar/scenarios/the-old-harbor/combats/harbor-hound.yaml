@@ -1,0 +1,15 @@
+id: harbor-hound
+intro:
+  cs: Vyjde z mlhy pomalu. Ví, že nemáte kam utéct.
+  en: It comes out of the fog slowly. It knows you have nowhere to run.
+enemies:
+  - { enemy: hound, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Mlha", en: "Fog" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: hound-dead }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
+onFlee: []

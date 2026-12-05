@@ -1,0 +1,108 @@
+- id: fish-market
+  kind: place
+  name: { cs: "Rybí trh", en: "Fish market" }
+  description:
+    cs: Prázdné stánky, mokré kameny a pár rybářů, kteří dnes nevyplují. Dívají se na vás, jako by vás čekali.
+    en: Empty stalls, wet stones and a few fishermen who will not sail today. They watch you as if they had been expecting you.
+  image: images/fish-market.png
+  mapPosition: { x: 0.3, y: 0.55 }
+  exits:
+    - { to: breakwater, costMinutes: 15 }
+    - to: salt-warehouse
+      costMinutes: 10
+      condition: { flag: warehouse-named }
+      lockedText: { cs: "Skladů je tu tucet. Nevíte, který.", en: "There are a dozen warehouses here. You do not know which." }
+  clues:
+    - id: fishermen
+      label: { cs: "Rybáři", en: "The fishermen" }
+      position: { x: 0.6, y: 0.5 }
+      repeatable: true
+      costMinutes: 15
+      interaction:
+        type: choice
+        text:
+          cs: Nejstarší z nich si odplivne. "Vy jste ti ze sklepa. Celé město o tom ví."
+          en: The oldest of them spits. "You are the ones from the cellar. The whole town knows."
+        options:
+          - id: ask
+            label: { cs: "Zeptat se na profesora", en: "Ask about the professor" }
+            check:
+              skill: persuasion
+              outcomes:
+                success:
+                  text: { cs: "\"Odnesli ho do solného skladu. V noci. Nikdo nic neviděl.\"", en: "\"They carried him to the salt warehouse. At night. Nobody saw anything.\"" }
+                  effects: [{ type: setFlag, flag: warehouse-named }]
+                failure:
+                  text: { cs: "Otočí se zpátky k sítím.", en: "They turn back to their nets." }
+          - id: medallion
+            label: { cs: "Ukázat medailon Řádu", en: "Show the Order's medallion" }
+            hint: { cs: "ze sklepa", en: "from the cellar" }
+            condition: { item: order-medallion }
+            text:
+              cs: Při pohledu na medailon zbledne. "Solný sklad. A nikdy jsem vás neviděl."
+              en: He goes pale at the sight of it. "The salt warehouse. And I never saw you."
+            effects: [{ type: setFlag, flag: warehouse-named }]
+          - id: threaten
+            label: { cs: "Přitlačit", en: "Lean on them" }
+            check:
+              skill: intimidation
+              outcomes:
+                success:
+                  text: { cs: "\"Solný sklad u vlnolamu. A teď jděte.\"", en: "\"The salt warehouse by the breakwater. Now go.\"" }
+                  effects:
+                    - { type: setFlag, flag: warehouse-named }
+                    - { type: setFlag, flag: fishermen-hostile }
+                failure:
+                  text: { cs: "Jeden z nich zvedne hák. Radši odejdete.", en: "One of them picks up a hook. You back off." }
+                  effects: [{ type: passTime, minutes: 15 }]
+    - id: wet-footprints
+      label: { cs: "Mokré stopy", en: "Wet footprints" }
+      position: { x: 0.25, y: 0.8 }
+      notice: { skill: spot, difficulty: 0, glimpsedText: { cs: "Na kamenech je něco bílého.", en: "There is something white on the stones." } }
+      interaction:
+        type: describe
+        text:
+          cs: Bosé nohy, kůrka soli, míří k vlnolamu. Víc než jeden pár.
+          en: Bare feet, a crust of salt, heading for the breakwater. More than one pair.
+        effects: [{ type: setFlag, flag: footprints-seen }]
+
+- id: breakwater
+  kind: place
+  name: { cs: "Vlnolam", en: "Breakwater" }
+  description:
+    cs: Kameny kluzké od řas. Moře je klidné způsobem, který se vám nelíbí.
+    en: Stones slick with weed. The sea is calm in a way you do not like.
+  image: images/breakwater.png
+  mapPosition: { x: 0.7, y: 0.7 }
+  exits:
+    - { to: fish-market, costMinutes: 15 }
+    - to: salt-warehouse
+      costMinutes: 10
+      condition: { flag: warehouse-named }
+      lockedText: { cs: "Sklady za vámi vypadají všechny stejně.", en: "The warehouses behind you all look the same." }
+  clues:
+    - id: the-hound
+      label: { cs: "Něco v mlze", en: "Something in the fog" }
+      position: { x: 0.5, y: 0.35 }
+      visibleIf: { all: [{ flag: hound-escaped }, { not: { flag: hound-dead } }] }
+      interaction:
+        type: combat
+        text: { cs: "Zná váš pach. Čekal.", en: "It knows your scent. It has been waiting." }
+        combat: harbor-hound
+    - id: drowned-shrine
+      label: { cs: "Utopená svatyně", en: "Drowned shrine" }
+      position: { x: 0.75, y: 0.6 }
+      costMinutes: 20
+      interaction:
+        type: check
+        text: { cs: "Pod hladinou je kruh kamenů. Někdo je skládal.", en: "Below the surface is a circle of stones. Somebody arranged them." }
+        check:
+          skill: occultism
+          outcomes:
+            success:
+              text: { cs: "Je to oltář pro příliv. Dnes v deset. Teď víte, kolik máte času.", en: "It is an altar for the tide. Today at ten. Now you know how much time you have." }
+              effects:
+                - { type: setFlag, flag: tide-known }
+                - { type: changeResource, resource: sanity, delta: -1 }
+            failure:
+              text: { cs: "Jen kameny. Studená voda vám vezme dvacet minut.", en: "Just stones. The cold water takes twenty minutes from you." }

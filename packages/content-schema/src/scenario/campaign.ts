@@ -21,5 +21,8 @@ export const Campaign = z.strictObject({
   order: z.number().int().default(0),
   start: Id,
   nodes: z.array(CampaignNode).min(1),
+  /** Shown when the campaign ends, after the last scenario's ending. */
+  epilogue: LocalizedText.optional(),
 });
+export type CampaignNode = z.infer<typeof CampaignNode>;
 export type Campaign = z.infer<typeof Campaign>;

@@ -376,7 +376,8 @@ images, narrator audio, UI localization, multiplayer.
 
 Status: the content pipeline, the Angular screens and the game core
 (investigation, checks, time, acts, dialogues, random events, skill growth,
-perks, traumas, turn-based combat, saves; see `docs/engine.md`) are in
+perks, traumas, turn-based combat, saves, campaigns with the party carried
+between scenarios; see `docs/engine.md`) are in
 place, as is the main menu with continue, autosave, three manual slots and
 save export/import, and the settings screen (content language, narrator voice
 via speech synthesis, saves). Some items listed as out of MVP (skill growth, perks, dialogues, random events)
@@ -387,7 +388,9 @@ and app; the menu picks the campaign.
 ### 9.2 Later stages (indicative order)
 
 1. Skill growth by use, perks, counters.
-2. Campaign: party carried between scenarios, branching.
+2. Campaign: party carried between scenarios, branching. Done: the ending
+   picks the next scenario, the party walks on with skills, items, traumas and
+   flags; the example campaign has a second scenario (the old harbor).
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The narrator

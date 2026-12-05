@@ -7,7 +7,10 @@ import { clockView } from './view.js';
 /** What a save slot shows without loading the game. */
 export interface SaveSummary {
   universeId: string;
+  campaignId?: string;
   scenarioId: string;
+  /** Scenarios finished earlier in the campaign. */
+  scenariosCompleted: number;
   scenarioName: LocalizedText;
   actName: LocalizedText;
   locationName: LocalizedText;
@@ -28,6 +31,7 @@ export function summarizeState(ctx: EngineContext, state: GameState): SaveSummar
   const summary: SaveSummary = {
     universeId: state.universeId,
     scenarioId: state.scenarioId,
+    scenariosCompleted: state.history.length,
     scenarioName: ctx.scenario.name,
     actName: act?.name ?? '',
     locationName: ctx.locations.get(state.locationId)?.name ?? state.locationId,
@@ -41,6 +45,7 @@ export function summarizeState(ctx: EngineContext, state: GameState): SaveSummar
     inCombat: state.combat !== undefined,
   };
   if (state.ending !== undefined) summary.ending = state.ending;
+  if (state.campaignId !== undefined) summary.campaignId = state.campaignId;
   return summary;
 }
 
@@ -62,6 +67,8 @@ export function parseGameState(raw: unknown): GameState {
   for (const key of arrays) if (!Array.isArray(raw[key])) throw new EngineError('bad-save', `save lacks ${key}`);
   const records = ['flags', 'counters', 'clues', 'goals'] as const;
   for (const key of records) if (!isRecord(raw[key])) throw new EngineError('bad-save', `save lacks ${key}`);
+  // Saves from before campaigns carry no history: they are a campaign of one scenario so far.
+  if (!Array.isArray(raw['history'])) raw['history'] = [];
   return raw as unknown as GameState;
 }
 

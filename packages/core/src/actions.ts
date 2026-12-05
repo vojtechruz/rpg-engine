@@ -39,6 +39,8 @@ export interface PartyMember {
 export interface StartOptions {
   party: PartyMember[];
   seed?: string | undefined;
+  /** Campaign the game belongs to; `continueCampaign` moves it to the next scenario. */
+  campaignId?: string | undefined;
 }
 
 function finish(state: GameState, from: number): ActionResult {
@@ -60,16 +62,35 @@ export function start(ctx: EngineContext, opts: StartOptions): ActionResult {
   if (opts.party.length < scenario.partySize.min || opts.party.length > scenario.partySize.max) {
     throw new EngineError('party-size', `party size must be ${scenario.partySize.min}..${scenario.partySize.max}`);
   }
-  const seed = opts.seed ?? `${scenario.id}-${Date.now()}`;
-  const state: GameState = {
+  const state = blankState(ctx, opts.seed);
+  if (opts.campaignId !== undefined) state.campaignId = opts.campaignId;
+  const hasMain = opts.party.some((m) => m.main);
+  state.party = opts.party.map((m, i) => {
+    const archetype = ctx.archetypes.get(m.archetype);
+    if (!archetype) throw new EngineError('unknown-archetype', `unknown archetype ${m.archetype}`);
+    return createCharacter(ctx, archetype, {
+      id: `c${i + 1}`,
+      name: m.name,
+      main: m.main ?? (!hasMain && i === 0),
+      controlled: m.controlled,
+    });
+  });
+  openScenario(ctx, state);
+  return finish(state, 0);
+}
+
+/** A state at minute zero of the scenario, with nothing in it yet. */
+export function blankState(ctx: EngineContext, seed = `${ctx.scenario.id}-${Date.now()}`): GameState {
+  return {
     version: 1,
     universeId: ctx.universe.id,
-    scenarioId: scenario.id,
+    scenarioId: ctx.scenario.id,
+    history: [],
     seed,
     rng: seedFromString(seed),
     minutes: 0,
     actIndex: 0,
-    locationId: scenario.startLocation,
+    locationId: ctx.scenario.startLocation,
     party: [],
     flags: {},
     counters: {},
@@ -83,18 +104,11 @@ export function start(ctx: EngineContext, opts: StartOptions): ActionResult {
     environment: [],
     log: [],
   };
-  const hasMain = opts.party.some((m) => m.main);
-  state.party = opts.party.map((m, i) => {
-    const archetype = ctx.archetypes.get(m.archetype);
-    if (!archetype) throw new EngineError('unknown-archetype', `unknown archetype ${m.archetype}`);
-    return createCharacter(ctx, archetype, {
-      id: `c${i + 1}`,
-      name: m.name,
-      main: m.main ?? (!hasMain && i === 0),
-      controlled: m.controlled,
-    });
-  });
-  const act = scenario.acts[0];
+}
+
+/** Logs the first act's intro and enters the start location. */
+export function openScenario(ctx: EngineContext, state: GameState): void {
+  const act = ctx.scenario.acts[0];
   if (act) {
     const intro = act.intro;
     log(
@@ -106,8 +120,7 @@ export function start(ctx: EngineContext, opts: StartOptions): ActionResult {
           : { kind: 'act', act: act.id, text: intro.text },
     );
   }
-  enterLocation(ctx, state, scenario.startLocation);
-  return finish(state, 0);
+  enterLocation(ctx, state, ctx.scenario.startLocation);
 }
 
 /** Moves through an exit of the current location, paying its time and risking a random event. */

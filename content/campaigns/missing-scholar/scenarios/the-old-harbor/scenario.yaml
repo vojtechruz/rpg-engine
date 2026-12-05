@@ -1,0 +1,50 @@
+id: the-old-harbor
+universe: lovecraft
+name: { cs: "Starý přístav", en: "The Old Harbor" }
+summary:
+  cs: Profesor je naživu a někde u vody. Řád ví, že přijdete.
+  en: The professor is alive and somewhere by the water. The Order knows you are coming.
+startsAt: { day: 2, hour: 5 }
+startLocation: fish-market
+partySize: { min: 1, max: 4 }
+
+acts:
+  - id: act-1
+    name: { cs: "Mlha", en: "The fog" }
+    intro:
+      text:
+        cs: Ráno po sklepě. Spali jste tři hodiny. Mlha z moře leží na přístavu jako mokrá deka a někde v ní je profesor Wright. Příliv přijde v deset.
+        en: The morning after the cellar. You slept three hours. Sea fog lies on the harbor like a wet blanket, and somewhere in it is Professor Wright. The tide comes at ten.
+    locations: [fish-market, breakwater, salt-warehouse]
+    goals:
+      - { type: flag, id: find-the-professor, label: { cs: "Najděte profesora před přílivem", en: "Find the professor before the tide" }, flag: professor-found }
+    deadlineMinute: 300    # 10:00, the tide
+    onDeadline: [{ type: endScenario, ending: lost-to-the-sea }]
+    onComplete: [{ type: endScenario, ending: professor-home }]
+
+endings:
+  - id: professor-home
+    outcome: success
+    title: { cs: "Doma", en: "Home" }
+    text:
+      cs: Profesor Wright mluví málo a nikdy o moři. Řád přišel o jedno jméno a vy jste získali jedno navíc. Bude to stačit?
+      en: Professor Wright speaks little, and never of the sea. The Order lost one name and you gained one more. Will it be enough?
+    effects:
+      - { type: setFlag, flag: professor-rescued }
+      - { type: incrementCounter, counter: rescues, who: party }
+  - id: lost-to-the-sea
+    outcome: failure
+    title: { cs: "Ztracen moři", en: "Lost to the sea" }
+    text:
+      cs: V deset přišel příliv a vzal si, co mu Řád slíbil. Na pláži zůstala jedna bota.
+      en: At ten the tide came in and took what the Order had promised it. One shoe was left on the beach.
+    effects: [{ type: setFlag, flag: professor-lost }]
+  - id: overwhelmed
+    outcome: failure
+    title: { cs: "Přemoženi", en: "Overwhelmed" }
+    text:
+      cs: Mlha se zavřela. Když se zvedla, přístav byl prázdný a vy jste si pamatovali jen zpěv.
+      en: The fog closed in. When it lifted the harbor was empty and all you remembered was the chant.
+    effects:
+      - { type: setFlag, flag: professor-lost }
+      - { type: addCondition, condition: nightmares, who: party }

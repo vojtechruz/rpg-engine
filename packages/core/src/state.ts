@@ -115,11 +115,23 @@ export interface CombatState {
   guarding: string[];
 }
 
+/** A scenario the party finished earlier in the campaign. */
+export interface ScenarioRecord {
+  scenario: string;
+  ending: string;
+  /** Minutes the scenario took. */
+  minutes: number;
+}
+
 /** The whole serializable game state. Only actions change it. */
 export interface GameState {
   version: 1;
   universeId: string;
+  /** The campaign the game runs in, when it was started from one. */
+  campaignId?: string;
   scenarioId: string;
+  /** Scenarios finished before the current one, in order. */
+  history: ScenarioRecord[];
   seed: string;
   rng: number;
   minutes: number;

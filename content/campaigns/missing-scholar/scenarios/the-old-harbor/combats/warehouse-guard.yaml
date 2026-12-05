@@ -1,0 +1,15 @@
+id: warehouse-guard
+intro:
+  cs: Výstřel v hale plné soli zní jako konec světa.
+  en: A gunshot in a hall full of salt sounds like the end of the world.
+enemies:
+  - { enemy: armed-cultist, count: 1 }
+mandatory: true
+environment:
+  - { label: { cs: "Úzká ulička mezi pytli", en: "Narrow aisle between the sacks" }, value: -5 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: guard-passed }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
+onFlee: []

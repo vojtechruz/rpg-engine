@@ -6,6 +6,7 @@ import { SaveService, type SaveRecord } from './save.service';
 const summary: SaveSummary = {
   universeId: 'u',
   scenarioId: 's',
+  scenariosCompleted: 0,
   scenarioName: 'S',
   actName: 'A',
   locationName: 'L',

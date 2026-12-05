@@ -22,6 +22,8 @@ export interface CampaignChoice {
   summary: LocalizedText;
   universeId: string;
   scenarioIds: string[];
+  /** The parsed campaign file, when it is valid. */
+  campaign?: Campaign;
 }
 
 const CAMPAIGN_KEY = 'rpg-engine.campaign';
@@ -29,8 +31,9 @@ const CAMPAIGN_KEY = 'rpg-engine.campaign';
 /**
  * Fetches content shipped as static files under `content/` and assembles it
  * with the same code the CLI validator uses. Content is treated as data: it is
- * validated before anything reads it. One campaign is loaded at a time: its
- * first scenario and that scenario's universe.
+ * validated before anything reads it. One campaign is loaded at a time: one
+ * of its scenarios (the start scenario unless asked otherwise) and the
+ * campaign's universe.
  */
 @Injectable({ providedIn: 'root' })
 export class ContentService {
@@ -43,6 +46,8 @@ export class ContentService {
   readonly campaigns = signal<CampaignChoice[]>([]);
   /** The loaded (or loading) campaign. */
   readonly campaignId = signal<string | undefined>(undefined);
+  /** The loaded campaign's graph, for moving between its scenarios. */
+  readonly campaign = signal<Campaign | undefined>(undefined);
   readonly universe = signal<Universe | undefined>(undefined);
   readonly scenario = signal<Scenario | undefined>(undefined);
   /** Folder of the loaded scenario under `content/`; audio and images in the content are relative to it. */
@@ -59,8 +64,12 @@ export class ContentService {
     return this.loadCampaign(this.campaignId() ?? storedCampaign());
   }
 
-  /** Loads a campaign's first scenario and its universe. Nothing happens when it is already loaded. */
-  async loadCampaign(id: string | undefined): Promise<void> {
+  /**
+   * Loads a campaign and one of its scenarios with the universe. Without a
+   * scenario id, whatever scenario of the campaign is loaded stays, else its
+   * start scenario comes. Nothing happens when the wanted content is loaded.
+   */
+  async loadCampaign(id: string | undefined, scenarioId?: string): Promise<void> {
     if (this.current) await this.current;
     const manifest = await this.ensureManifest();
     if (!manifest) return;
@@ -69,8 +78,15 @@ export class ContentService {
       this.issues.set([{ level: 'error', file: 'manifest.json', path: 'campaigns', message: 'no campaign with a scenario found' }]);
       return;
     }
-    if (this.campaignId() === entry.id && this.ready()) return;
-    this.current = this.load(manifest, entry);
+    if (this.campaignId() === entry.id && this.ready() && (scenarioId === undefined || this.scenario()?.id === scenarioId)) return;
+    const choice = this.campaigns().find((c) => c.id === entry.id);
+    const wanted = scenarioId ?? choice?.campaign?.start;
+    const scenarioEntry = entry.scenarios.find((s) => s.id === wanted) ?? entry.scenarios[0];
+    if (!scenarioEntry) {
+      this.issues.set([{ level: 'error', file: `${entry.dir}/campaign.yaml`, path: 'scenarios', message: 'the campaign has no scenario' }]);
+      return;
+    }
+    this.current = this.load(manifest, entry, choice, scenarioEntry);
     try {
       await this.current;
     } finally {
@@ -78,11 +94,25 @@ export class ContentService {
     }
   }
 
-  /** Loads the campaign a save belongs to, found by its scenario and universe; keeps the current one when none matches. */
+  /** Loads the start scenario of the current (or remembered) campaign, for a new game. */
+  async loadStart(): Promise<void> {
+    await this.ensureManifest();
+    const id = this.campaignId() ?? storedCampaign() ?? this.campaigns()[0]?.id;
+    const choice = this.campaigns().find((c) => c.id === id);
+    await this.loadCampaign(id, choice?.campaign?.start);
+  }
+
+  /** Loads another scenario of the loaded campaign, for the next step of a running campaign. */
+  loadScenario(scenarioId: string): Promise<void> {
+    return this.loadCampaign(this.campaignId(), scenarioId);
+  }
+
+  /** Loads the campaign and scenario a save belongs to; keeps the current campaign when none has the scenario. */
   async loadForSave(universeId: string, scenarioId: string): Promise<void> {
     await this.ensureManifest();
     const match = this.campaigns().find((c) => c.universeId === universeId && c.scenarioIds.includes(scenarioId));
-    await this.loadCampaign(match?.id ?? this.campaignId() ?? storedCampaign());
+    if (match) await this.loadCampaign(match.id, scenarioId);
+    else await this.loadCampaign(this.campaignId() ?? storedCampaign());
   }
 
   private ensureManifest(): Promise<ContentManifest | undefined> {
@@ -107,24 +137,25 @@ export class ContentService {
       const text = await firstValueFrom(this.http.get(`${this.base}${entry.file}`, { responseType: 'text' }));
       const parsed = Campaign.safeParse(parseYamlText(text, entry.file, []));
       if (!parsed.success) return fallback;
-      return { ...fallback, name: parsed.data.name, summary: parsed.data.summary, universeId: parsed.data.universe };
+      return { ...fallback, name: parsed.data.name, summary: parsed.data.summary, universeId: parsed.data.universe, campaign: parsed.data };
     } catch {
       return fallback;
     }
   }
 
-  private async load(manifest: ContentManifest, campaign: ContentManifest['campaigns'][number]): Promise<void> {
+  private async load(
+    manifest: ContentManifest,
+    campaign: ContentManifest['campaigns'][number],
+    choice: CampaignChoice | undefined,
+    scenarioEntry: ContentManifest['campaigns'][number]['scenarios'][number],
+  ): Promise<void> {
     this.loading.set(true);
     this.campaignId.set(campaign.id);
+    this.campaign.set(choice?.campaign);
     try {
-      const scenarioEntry = campaign.scenarios[0];
-      if (!scenarioEntry) {
-        this.issues.set([{ level: 'error', file: `${campaign.dir}/campaign.yaml`, path: 'scenarios', message: 'the campaign has no scenario' }]);
-        return;
-      }
       const scenarioSources = await this.fetchSources(scenarioEntry.dir, scenarioEntry.files);
       const header = scenarioSources['scenario.yaml'] !== undefined ? parseYamlText(scenarioSources['scenario.yaml'], 'scenario.yaml', []) : undefined;
-      const universeId = (header as { universe?: string } | undefined)?.universe ?? this.campaigns().find((c) => c.id === campaign.id)?.universeId;
+      const universeId = (header as { universe?: string } | undefined)?.universe ?? choice?.universeId;
       const universeEntry = manifest.universes.find((u) => u.id === universeId) ?? manifest.universes[0];
       if (!universeEntry) {
         this.issues.set([{ level: 'error', file: 'manifest.json', path: 'universes', message: 'no universe found' }]);

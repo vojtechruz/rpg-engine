@@ -1,0 +1,128 @@
+- id: salt-warehouse
+  kind: place
+  name: { cs: "Solný sklad", en: "Salt warehouse" }
+  description:
+    cs: Dlouhá dřevěná budova s jedinými dveřmi. Zevnitř je slyšet kapání.
+    en: A long wooden building with a single door. From inside, dripping.
+  image: images/salt-warehouse.png
+  mapPosition: { x: 0.55, y: 0.3 }
+  discoveredIf: { flag: warehouse-named }
+  exits:
+    - { to: warehouse-floor, costMinutes: 1, label: { cs: "Vejít dovnitř", en: "Go inside" } }
+    - { to: fish-market, costMinutes: 10 }
+    - { to: breakwater, costMinutes: 10 }
+
+- id: warehouse-floor
+  parent: salt-warehouse
+  name: { cs: "Hala skladu", en: "Warehouse floor" }
+  description:
+    cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke kanceláři vzadu. U jejích dveří stojí muž s revolverem.
+    en: Sacks of salt to the ceiling. Between them a narrow path to the office at the back. A man with a revolver stands at its door.
+  image: images/warehouse-floor.png
+  narration:
+    text: { cs: "Sůl vám skřípe pod botami. Je jí tu dost na to, aby pohřbila město.", en: "Salt grinds under your boots. There is enough here to bury the town." }
+  exits:
+    - to: warehouse-office
+      costMinutes: 1
+      condition: { flag: guard-passed }
+      lockedText: { cs: "Muž u dveří kanceláře se nehnul.", en: "The man at the office door has not moved." }
+    - { to: salt-warehouse, costMinutes: 1, label: { cs: "Odejít", en: "Leave" } }
+  clues:
+    - id: the-guard
+      label: { cs: "Muž s revolverem", en: "The man with the revolver" }
+      position: { x: 0.7, y: 0.5 }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: Nemíří na vás. Ještě ne. "Sklad je zavřený."
+          en: He is not aiming at you. Not yet. "The warehouse is closed."
+        options:
+          - id: talk
+            label: { cs: "Promluvit si", en: "Talk him down" }
+            check:
+              skill: persuasion
+              modifiers: [{ label: { cs: "Zná vaše jména", en: "He knows your names" }, value: -10 }]
+              outcomes:
+                success:
+                  text: { cs: "\"Nic jsem neviděl.\" Ustoupí od dveří.", en: "\"I saw nothing.\" He steps away from the door." }
+                  effects: [{ type: setFlag, flag: guard-passed }]
+                failure:
+                  text: { cs: "Zvedne revolver.", en: "He raises the revolver." }
+                  effects: [{ type: startCombat, combat: warehouse-guard }]
+          - id: sneak
+            label: { cs: "Proplížit se mezi pytli", en: "Slip between the sacks" }
+            costMinutes: 10
+            check:
+              skill: stealth
+              outcomes:
+                success:
+                  text: { cs: "Sůl tlumí kroky. Jste u dveří, než si vás všimne.", en: "The salt muffles your steps. You reach the door before he notices." }
+                  effects: [{ type: setFlag, flag: guard-passed }]
+                failure:
+                  text: { cs: "Pytel se sesune. Otočí se.", en: "A sack slides. He turns." }
+                  effects: [{ type: startCombat, combat: warehouse-guard }]
+          - id: medallion
+            label: { cs: "Ukázat medailon Řádu", en: "Show the Order's medallion" }
+            hint: { cs: "ze sklepa", en: "from the cellar" }
+            condition: { item: order-medallion }
+            text:
+              cs: Uvidí medailon a zbledne. "Neřekli mi, že přijde někdo z vás." Ustoupí.
+              en: He sees the medallion and goes pale. "They did not tell me one of you was coming." He steps aside.
+            effects: [{ type: setFlag, flag: guard-passed }]
+          - id: fight
+            label: { cs: "Zaútočit", en: "Attack" }
+            text: { cs: "Žádná slova.", en: "No words." }
+            effects: [{ type: startCombat, combat: warehouse-guard }]
+
+- id: warehouse-office
+  parent: salt-warehouse
+  name: { cs: "Kancelář", en: "The office" }
+  description:
+    cs: Stůl, lampa, účetní kniha. A na židli u zdi profesor Wright, svázaný a vzhůru.
+    en: A desk, a lamp, a ledger. And on a chair by the wall, Professor Wright, tied and awake.
+  image: images/warehouse-office.png
+  exits:
+    - { to: warehouse-floor, costMinutes: 1 }
+  clues:
+    - id: the-professor
+      label: { cs: "Profesor Wright", en: "Professor Wright" }
+      position: { x: 0.3, y: 0.55 }
+      interaction:
+        type: choice
+        text:
+          cs: 'Podívá se na vás a dlouho nic neřekne. Pak: "Vy jste to zastavili. Oni to vědí."'
+          en: 'He looks at you and says nothing for a long while. Then: "You stopped it. They know."'
+
+        options:
+          - id: free-him
+            label: { cs: "Rozvázat ho a odejít", en: "Cut him loose and go" }
+            text: { cs: "Provaz je mokrý a slaný. Profesor se postaví na třetí pokus.", en: "The rope is wet and salty. The professor stands on the third try." }
+            effects: [{ type: setFlag, flag: professor-found }]
+          - id: ask-first
+            label: { cs: "Nejdřív se zeptat na Řád", en: "Ask about the Order first" }
+            hint: { cs: "víte o Řádu", en: "you know of the Order" }
+            condition: { flag: knows-the-order }
+            unavailableText: { cs: "Nevíte, na co se ptát.", en: "You do not know what to ask." }
+            costMinutes: 10
+            text:
+              cs: Zašeptá jedno jméno. Patří muži, který má v Arkhamu ulici. Teprve potom ho rozvážete.
+              en: He whispers one name. It belongs to a man who has a street in Arkham named after him. Only then do you cut him loose.
+            effects:
+              - { type: setFlag, flag: order-leader-named }
+              - { type: setFlag, flag: professor-found }
+    - id: ledger
+      label: { cs: "Účetní kniha", en: "The ledger" }
+      position: { x: 0.7, y: 0.4 }
+      costMinutes: 15
+      interaction:
+        type: check
+        text: { cs: "Sůl, svíčky, pronájem lodí. Všechno placené jedním účtem.", en: "Salt, candles, boat rentals. All paid from one account." }
+        check:
+          skill: library-use
+          outcomes:
+            success:
+              text: { cs: "Účet patří univerzitě. Fakultě profesora Wrighta.", en: "The account belongs to the university. Professor Wright's own faculty." }
+              effects: [{ type: setFlag, flag: university-pays }]
+            failure:
+              text: { cs: "Číslice a zkratky. Nic, co byste teď rozluštili.", en: "Figures and abbreviations. Nothing you can untangle now." }

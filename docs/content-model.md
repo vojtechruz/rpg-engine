@@ -40,8 +40,22 @@ content/
 Entity files of a universe are optional; the loader merges the ones it finds
 into one `Universe` object. The same applies to the scenario sub-folders.
 
+## Campaigns
+
+`campaign.yaml` names the universe, the `start` scenario and one node per
+scenario. A node's `next` lists branches `{ condition, scenario }` evaluated
+against the final state of the scenario that just ended (flags its endings
+set, items the party carries, counters); the first match is the next scenario
+and no match ends the campaign, after which the optional `epilogue` shows.
+`restBefore` (default true) says whether the party rests on the way: resources
+refilled and `rest` conditions healed. Scenario flag ids therefore share one
+namespace across a campaign; a flag set in scenario one can gate a clue or an
+exit in scenario two. The loader checks that `start` and every branch point at
+a node and that every node's scenario exists.
+
 Two universes ship with the repository: `lovecraft` (the main example, with
-the `missing-scholar` campaign) and `drift`, a hard sci-fi stub with the
+the two-scenario `missing-scholar` campaign: the harbor follows the cellar
+only when the professor survived) and `drift`, a hard sci-fi stub with the
 `cold-start` campaign. `drift` has no mental resource, different attributes,
 skills and resources, exact odds and no skill growth; it exists so that any
 assumption about the first universe creeping into the core or the app shows

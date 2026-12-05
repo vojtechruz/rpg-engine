@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TextPipe } from '../content/text.pipe';
 import { CombatView } from '../screens/combat-view';
@@ -51,9 +51,20 @@ import { SettingsService } from '../settings/settings.service';
           <span class="muted">Scenario over · {{ ending.outcome }}</span>
           <h1>{{ ending.title | t }}</h1>
           <p class="ending-text">{{ ending.text | t }}</p>
+          @if (session.campaignOver()) {
+            <span class="muted">Campaign over · {{ session.history().length + 1 }} scenarios</span>
+            @if (session.campaign()?.epilogue; as epilogue) {
+              <p class="ending-text">{{ epilogue | t }}</p>
+            }
+          }
           <div class="row gap">
             <a routerLink="/play/party" class="btn">Party</a>
-            <a routerLink="/" class="btn primary" (click)="session.quit()">Back to the menu</a>
+            @if (session.nextStep(); as step) {
+              <button type="button" class="btn primary" (click)="continueCampaign()" [disabled]="continuing()">
+                {{ continuing() ? 'Loading…' : 'Continue the campaign' }}@if (step.restBefore) { <span class="muted"> · the party rests first</span> }
+              </button>
+            }
+            <a routerLink="/" class="btn" [class.primary]="!session.nextStep()" (click)="session.quit()">Back to the menu</a>
           </div>
         </main>
       } @else if (session.inCombat()) {
@@ -75,8 +86,21 @@ export class GameShell {
   private readonly settings = inject(SettingsService);
   private readonly router = inject(Router);
 
+  protected readonly continuing = signal(false);
+
   constructor() {
     if (!this.session.running()) void this.router.navigateByUrl('/');
+  }
+
+  /** Carries the party into the next scenario of the campaign and shows its first location. */
+  protected async continueCampaign(): Promise<void> {
+    if (this.continuing()) return;
+    this.continuing.set(true);
+    try {
+      if (await this.session.continueCampaign()) await this.router.navigateByUrl('/play');
+    } finally {
+      this.continuing.set(false);
+    }
   }
 
   protected toggleNarrator(): void {

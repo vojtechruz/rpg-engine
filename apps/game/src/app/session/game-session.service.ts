@@ -18,6 +18,8 @@ import {
   mapView,
   optionsView,
   cluePreview,
+  continueCampaign,
+  nextScenario,
   combatAbility,
   combatAttack,
   combatFlee,
@@ -93,6 +95,22 @@ export class GameSessionService {
   });
   readonly log = computed(() => this.state()?.log ?? []);
   readonly party = computed(() => this.state()?.party ?? []);
+  /** The campaign the running game belongs to, as loaded by the content service. */
+  readonly campaign = computed(() => {
+    const campaign = this.content.campaign();
+    const id = this.state()?.campaignId;
+    return campaign && id !== undefined && campaign.id === id ? campaign : undefined;
+  });
+  /** Where the campaign goes after the ending on screen; undefined while the scenario runs or when the campaign is over. */
+  readonly nextStep = computed(() => {
+    const campaign = this.campaign();
+    if (!campaign || this.state()?.ending === undefined) return undefined;
+    return this.derive((ctx, state) => nextScenario(campaign, ctx, state));
+  });
+  /** The scenario on screen ended and the campaign has nowhere else to go. */
+  readonly campaignOver = computed(() => this.campaign() !== undefined && this.state()?.ending !== undefined && this.nextStep() === undefined);
+  /** Scenarios finished before the current one. */
+  readonly history = computed(() => this.state()?.history ?? []);
 
   /** Builds the engine context from the loaded content and starts a new game. */
   start(party: PartyMember[], seed?: string): boolean {
@@ -101,7 +119,39 @@ export class GameSessionService {
     if (!universe || !scenario) return false;
     const ctx = createContext(universe, scenario);
     try {
-      const result = seed === undefined ? start(ctx, { party }) : start(ctx, { party, seed });
+      const campaignId = this.content.campaignId();
+      const result = start(ctx, { party, seed, campaignId });
+      this.ctx.set(ctx);
+      this.state.set(result.state);
+      this.lastEvents.set(result.events);
+      this.narrator.narrate(this.narration(result));
+      this.error.set(undefined);
+      void this.autosave();
+      return true;
+    } catch (err) {
+      this.error.set(err instanceof Error ? err.message : String(err));
+      return false;
+    }
+  }
+
+  /**
+   * Moves a finished campaign scenario on to the next one: loads its content,
+   * then carries the party over. The ending on screen decides the branch.
+   */
+  async continueCampaign(): Promise<boolean> {
+    const step = this.nextStep();
+    const previous = this.state();
+    if (!step || !previous) return false;
+    await this.content.loadScenario(step.scenario);
+    const universe = this.content.universe();
+    const scenario = this.content.scenario();
+    if (!universe || !scenario || scenario.id !== step.scenario) {
+      this.error.set(`could not load scenario ${step.scenario}`);
+      return false;
+    }
+    const ctx = createContext(universe, scenario);
+    try {
+      const result = continueCampaign(ctx, previous, { rest: step.restBefore });
       this.ctx.set(ctx);
       this.state.set(result.state);
       this.lastEvents.set(result.events);

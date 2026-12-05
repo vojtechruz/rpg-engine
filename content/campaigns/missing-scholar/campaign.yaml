@@ -7,4 +7,11 @@ summary:
 start: the-missing-scholar
 nodes:
   - scenario: the-missing-scholar
-    # Later: branch to "the-old-harbor" (professor-alive) or "the-orders-archive" (knows-the-order).
+    next:
+      # The professor survived the cellar: the trail leads to the harbor. Otherwise the campaign ends here.
+      - { condition: { flag: professor-alive }, scenario: the-old-harbor }
+  - scenario: the-old-harbor
+    restBefore: true
+epilogue:
+  cs: Arkham se vrátil ke svým zvykům. Vy ne.
+  en: Arkham went back to its habits. You did not.

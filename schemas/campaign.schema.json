@@ -33,6 +33,9 @@
       "items": {
         "$ref": "#/$defs/__schema2"
       }
+    },
+    "epilogue": {
+      "$ref": "#/$defs/__schema1"
     }
   },
   "required": [
