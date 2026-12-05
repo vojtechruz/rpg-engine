@@ -18,13 +18,14 @@ scenarios are plugged.
 apps/game                 Angular application: menu with party pick and saves, settings, narrator, location, map, combat, party screens
 packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
 tools/narrator-tts        CLI that generates the narrator's audio files per narration line (ElevenLabs, Google, Azure, Piper)
+tools/scenario-gen        CLI that writes a scenario from a brief with Claude and repairs it against the content loader
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  two universes (lovecraft, drift) with a campaign each (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
 
-Planned: AI generation of scenarios and images under `tools/`.
+Planned: AI generation of images under `tools/`.
 
 The app serves `content/` as static files: a `prestart`/`prebuild` script
 copies it into `apps/game/public/content` (ignored by git), the browser fetches
@@ -83,6 +84,7 @@ for other branches are switched off; they can be turned on under
 - Campaigns: a graph of scenarios; the ending of one picks the next and the party carries its skills, items, traumas and story flags over, with a rest between scenarios when the campaign says so. The example campaign has two scenarios
 - Content: `lovecraft` (investigative horror, the main example) and `drift` (hard sci-fi on a derelict station, a stub that proves the core is world-agnostic: no sanity, other attributes, skills and resources). The menu picks the campaign; the choice is remembered in the browser
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
+- Scenario generator: `npm run scenario:generate -- --universe <id> --campaign <id> --id <id> --brief "..."` asks Claude for the files, validates them with the loader and sends the issues back until the scenario loads; the key comes from `ANTHROPIC_API_KEY` or `ant auth login` (see `docs/scenario-gen.md`)
 - Narrator: audio files shipped with the content play first (one per language; every shipped scenario carries Czech and English recordings made with Piper), otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
 - AI-generated content, images and narration (text-to-speech) as separate tools
 

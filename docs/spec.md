@@ -277,6 +277,11 @@ A rule for content authors and for the AI prompt:
 - The output is validated by the schema and checked for playability (every act
   has a reachable goal, blocking obstacles have ≥ 2 solutions).
 - A human may edit the output before including it.
+- Built as `tools/scenario-gen` (see `docs/scenario-gen.md`): the universe,
+  the content-model docs, the JSON schema and one finished scenario go into a
+  cached prompt; Claude answers with the files; the loader's errors and lint
+  warnings go back until the scenario loads. Image prompts are not generated
+  yet.
 
 ### 7.3 Just-in-time generation (later, optional)
 
@@ -393,9 +398,11 @@ and app; the menu picks the campaign.
    flags; the example campaign has a second scenario (the old harbor).
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
-5. AI scenario generation ahead of time (CLI), generated images. The narrator
-   audio pipeline exists and every shipped scenario has Piper recordings; what
-   remains is the final voice (ElevenLabs) once a voice id is chosen.
+5. AI scenario generation ahead of time (CLI), generated images. The scenario
+   generator exists (`tools/scenario-gen`); images are still placeholders. The
+   narrator audio pipeline exists and every shipped scenario has Piper
+   recordings; what remains is the final voice (ElevenLabs) once a voice id is
+   chosen.
 6. A second universe as a test of the core's generality: done as the `drift` stub; a full second campaign is content work.
 7. Dialogue trees, chases, richer combat.
 8. Just-in-time generation, multiplayer.

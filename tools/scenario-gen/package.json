@@ -1,0 +1,24 @@
+{
+  "name": "@rpg-engine/scenario-gen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Generates a scenario from a short brief with Claude, validates it with the content loader and repairs it until it passes.",
+  "scripts": {
+    "generate": "node --import tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@rpg-engine/content-schema": "*",
+    "yaml": "^2.9.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.2",
+    "vitest": "^5.1.2"
+  }
+}

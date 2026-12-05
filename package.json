@@ -14,6 +14,7 @@
     "content:validate": "npm run validate -w @rpg-engine/content-schema",
     "content:manifest": "npm run manifest -w @rpg-engine/content-schema",
     "narrator:generate": "npm run generate -w @rpg-engine/narrator-tts --",
+    "scenario:generate": "npm run generate -w @rpg-engine/scenario-gen --",
     "start": "npm run start -w @rpg-engine/game",
     "build": "npm run build -w @rpg-engine/game",
     "build:web": "npm run build -w @rpg-engine/game",
