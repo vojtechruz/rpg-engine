@@ -15,6 +15,7 @@ acts:
       text:
         cs: Přechodová komora se za vámi zavřela. Stanice je studená, tmavá a tichá. Zásoba vzduchu v oblecích je 180 minut.
         en: The airlock sealed behind you. The station is cold, dark and quiet. Suit air is 180 minutes.
+      audio: { cs: audio/cs/act-act-1-intro.mp3, en: audio/en/act-act-1-intro.mp3 }
     locations: [docking-ring, command-deck]
     goals:
       - { type: flag, id: restore-power, label: { cs: "Obnovte napájení reaktoru", en: "Restore reactor power" }, flag: power-restored }
@@ -26,6 +27,7 @@ timedEvents:
   - id: air-warning
     atMinute: 120
     text: { cs: "Hlášení obleku: zbývá 60 minut vzduchu.", en: "Suit report: 60 minutes of air remaining." }
+    narration: { cs: audio/cs/event-air-warning.mp3, en: audio/en/event-air-warning.mp3 }
 
 endings:
   - id: signal-sent
@@ -35,6 +37,7 @@ endings:
       cs: Světla naskočí jedno po druhém. Vysílač najde domov za čtyři sekundy. Odpověď přijde za šest hodin.
       en: The lights come on one by one. The transmitter finds home in four seconds. The answer takes six hours.
     effects: [{ type: setFlag, flag: kessler-restored }]
+    narration: { cs: audio/cs/ending-signal-sent.mp3, en: audio/en/ending-signal-sent.mp3 }
   - id: out-of-air
     outcome: failure
     title: { cs: "Došel vzduch", en: "Out of air" }
@@ -42,6 +45,7 @@ endings:
       cs: Obleky přepnuly na rezervu a pak na ticho. Záchranná loď našla stanici přesně tak tichou, jak ji opustila.
       en: The suits switched to reserve, then to silence. The rescue ship found the station exactly as quiet as it left it.
     effects: [{ type: setFlag, flag: kessler-lost }]
+    narration: { cs: audio/cs/ending-out-of-air.mp3, en: audio/en/ending-out-of-air.mp3 }
   - id: overwhelmed
     outcome: failure
     title: { cs: "Přemoženi", en: "Overwhelmed" }
@@ -49,3 +53,4 @@ endings:
       cs: Drony vás odtáhly do ošetřovny a zavařily dveře. Zachránili vás po dvou dnech. Jizvy zůstaly.
       en: The drones dragged you to the infirmary and welded the door. You were rescued two days later. The scars stayed.
     effects: [{ type: addCondition, condition: scar, who: party }]
+    narration: { cs: audio/cs/ending-overwhelmed.mp3, en: audio/en/ending-overwhelmed.mp3 }

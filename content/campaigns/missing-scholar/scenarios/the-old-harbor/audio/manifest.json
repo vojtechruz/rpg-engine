@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "lines": {
+    "audio/cs/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "e70a1d4a0a5b24be",
+      "text": "Ráno po sklepě. Spali jste tři hodiny. Mlha z moře leží na přístavu jako mokrá deka a někde v ní je profesor Wright. Příliv přijde v deset.",
+      "generatedAt": "2026-12-05T22:46:59.533Z"
+    },
+    "audio/cs/clue-drowned-shrine-failure.mp3": {
+      "key": "clue/drowned-shrine/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8cbec3acf915dbc8",
+      "text": "Jen kameny. Studená voda vám vezme dvacet minut.",
+      "generatedAt": "2026-12-05T22:46:51.298Z"
+    },
+    "audio/cs/clue-drowned-shrine-success.mp3": {
+      "key": "clue/drowned-shrine/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "7cb067a9ed214cad",
+      "text": "Je to oltář pro příliv. Dnes v deset. Teď víte, kolik máte času.",
+      "generatedAt": "2026-12-05T22:46:50.293Z"
+    },
+    "audio/cs/clue-fishermen-ask-failure.mp3": {
+      "key": "clue/fishermen/ask/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "3e79afa646cdb3e3",
+      "text": "Otočí se zpátky k sítím.",
+      "generatedAt": "2026-12-05T22:46:47.231Z"
+    },
+    "audio/cs/clue-fishermen-ask-success.mp3": {
+      "key": "clue/fishermen/ask/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "c2bf70f0a95bec49",
+      "text": "\"Odnesli ho do solného skladu. V noci. Nikdo nic neviděl.\"",
+      "generatedAt": "2026-12-05T22:46:46.291Z"
+    },
+    "audio/cs/clue-fishermen-threaten-failure.mp3": {
+      "key": "clue/fishermen/threaten/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6432426d86207040",
+      "text": "Jeden z nich zvedne hák. Radši odejdete.",
+      "generatedAt": "2026-12-05T22:46:49.196Z"
+    },
+    "audio/cs/clue-fishermen-threaten-success.mp3": {
+      "key": "clue/fishermen/threaten/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "d01626134f040898",
+      "text": "\"Solný sklad u vlnolamu. A teď jděte.\"",
+      "generatedAt": "2026-12-05T22:46:48.203Z"
+    },
+    "audio/cs/clue-ledger-failure.mp3": {
+      "key": "clue/ledger/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "fcd32b28d4bca677",
+      "text": "Číslice a zkratky. Nic, co byste teď rozluštili.",
+      "generatedAt": "2026-12-05T22:46:58.277Z"
+    },
+    "audio/cs/clue-ledger-success.mp3": {
+      "key": "clue/ledger/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8bbe0941a9802c1f",
+      "text": "Účet patří univerzitě. Fakultě profesora Wrighta.",
+      "generatedAt": "2026-12-05T22:46:57.264Z"
+    },
+    "audio/cs/clue-the-guard-sneak-failure.mp3": {
+      "key": "clue/the-guard/sneak/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "78a4ba4944609b6d",
+      "text": "Pytel se sesune. Otočí se.",
+      "generatedAt": "2026-12-05T22:46:56.249Z"
+    },
+    "audio/cs/clue-the-guard-sneak-success.mp3": {
+      "key": "clue/the-guard/sneak/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "38a23e1f4f14f4c5",
+      "text": "Sůl tlumí kroky. Jste u dveří, než si vás všimne.",
+      "generatedAt": "2026-12-05T22:46:55.287Z"
+    },
+    "audio/cs/clue-the-guard-talk-failure.mp3": {
+      "key": "clue/the-guard/talk/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "5a507029189f74a3",
+      "text": "Zvedne revolver.",
+      "generatedAt": "2026-12-05T22:46:54.239Z"
+    },
+    "audio/cs/clue-the-guard-talk-success.mp3": {
+      "key": "clue/the-guard/talk/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "cdb1fd521000fe4c",
+      "text": "\"Nic jsem neviděl.\" Ustoupí od dveří.",
+      "generatedAt": "2026-12-05T22:46:53.337Z"
+    },
+    "audio/cs/ending-lost-to-the-sea.mp3": {
+      "key": "ending/lost-to-the-sea",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "be4c55e09e0531b2",
+      "text": "V deset přišel příliv a vzal si, co mu Řád slíbil. Na pláži zůstala jedna bota.",
+      "generatedAt": "2026-12-05T22:47:01.813Z"
+    },
+    "audio/cs/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "755272707f0f00c6",
+      "text": "Mlha se zavřela. Když se zvedla, přístav byl prázdný a vy jste si pamatovali jen zpěv.",
+      "generatedAt": "2026-12-05T22:47:02.940Z"
+    },
+    "audio/cs/ending-professor-home.mp3": {
+      "key": "ending/professor-home",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "1033388be269d53e",
+      "text": "Profesor Wright mluví málo a nikdy o moři. Řád přišel o jedno jméno a vy jste získali jedno navíc. Bude to stačit?",
+      "generatedAt": "2026-12-05T22:47:00.717Z"
+    },
+    "audio/cs/location-warehouse-floor.mp3": {
+      "key": "location/warehouse-floor",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f7968f6085532777",
+      "text": "Sůl vám skřípe pod botami. Je jí tu dost na to, aby pohřbila město.",
+      "generatedAt": "2026-12-05T22:46:52.369Z"
+    },
+    "audio/en/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "328dfacfa6e79052",
+      "text": "The morning after the cellar. You slept three hours. Sea fog lies on the harbor like a wet blanket, and somewhere in it is Professor Wright. The tide comes at ten.",
+      "generatedAt": "2026-12-05T22:47:18.388Z"
+    },
+    "audio/en/clue-drowned-shrine-failure.mp3": {
+      "key": "clue/drowned-shrine/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "5abceb1107626841",
+      "text": "Just stones. The cold water takes twenty minutes from you.",
+      "generatedAt": "2026-12-05T22:47:10.465Z"
+    },
+    "audio/en/clue-drowned-shrine-success.mp3": {
+      "key": "clue/drowned-shrine/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "9fcfd39aee02d591",
+      "text": "It is an altar for the tide. Today at ten. Now you know how much time you have.",
+      "generatedAt": "2026-12-05T22:47:09.506Z"
+    },
+    "audio/en/clue-fishermen-ask-failure.mp3": {
+      "key": "clue/fishermen/ask/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "1e78be3bac7f7167",
+      "text": "They turn back to their nets.",
+      "generatedAt": "2026-12-05T22:47:06.568Z"
+    },
+    "audio/en/clue-fishermen-ask-success.mp3": {
+      "key": "clue/fishermen/ask/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "5fe7aed79620d13d",
+      "text": "\"They carried him to the salt warehouse. At night. Nobody saw anything.\"",
+      "generatedAt": "2026-12-05T22:47:05.651Z"
+    },
+    "audio/en/clue-fishermen-threaten-failure.mp3": {
+      "key": "clue/fishermen/threaten/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "517a52230a0307ba",
+      "text": "One of them picks up a hook. You back off.",
+      "generatedAt": "2026-12-05T22:47:08.465Z"
+    },
+    "audio/en/clue-fishermen-threaten-success.mp3": {
+      "key": "clue/fishermen/threaten/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "70f4ff9cb46e8d35",
+      "text": "\"The salt warehouse by the breakwater. Now go.\"",
+      "generatedAt": "2026-12-05T22:47:07.518Z"
+    },
+    "audio/en/clue-ledger-failure.mp3": {
+      "key": "clue/ledger/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "54c7319dea06feaf",
+      "text": "Figures and abbreviations. Nothing you can untangle now.",
+      "generatedAt": "2026-12-05T22:47:17.222Z"
+    },
+    "audio/en/clue-ledger-success.mp3": {
+      "key": "clue/ledger/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "8649cc8ef23d7659",
+      "text": "The account belongs to the university. Professor Wright's own faculty.",
+      "generatedAt": "2026-12-05T22:47:16.245Z"
+    },
+    "audio/en/clue-the-guard-sneak-failure.mp3": {
+      "key": "clue/the-guard/sneak/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "a877f37bf6417bc9",
+      "text": "A sack slides. He turns.",
+      "generatedAt": "2026-12-05T22:47:15.254Z"
+    },
+    "audio/en/clue-the-guard-sneak-success.mp3": {
+      "key": "clue/the-guard/sneak/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "73afb4f3a1b529f7",
+      "text": "The salt muffles your steps. You reach the door before he notices.",
+      "generatedAt": "2026-12-05T22:47:14.340Z"
+    },
+    "audio/en/clue-the-guard-talk-failure.mp3": {
+      "key": "clue/the-guard/talk/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "56c34d9bbd28c576",
+      "text": "He raises the revolver.",
+      "generatedAt": "2026-12-05T22:47:13.335Z"
+    },
+    "audio/en/clue-the-guard-talk-success.mp3": {
+      "key": "clue/the-guard/talk/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3a6a76fd70f26704",
+      "text": "\"I saw nothing.\" He steps away from the door.",
+      "generatedAt": "2026-12-05T22:47:12.436Z"
+    },
+    "audio/en/ending-lost-to-the-sea.mp3": {
+      "key": "ending/lost-to-the-sea",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6dc56327fbe15400",
+      "text": "At ten the tide came in and took what the Order had promised it. One shoe was left on the beach.",
+      "generatedAt": "2026-12-05T22:47:20.527Z"
+    },
+    "audio/en/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "dade3dba8627d5e5",
+      "text": "The fog closed in. When it lifted the harbor was empty and all you remembered was the chant.",
+      "generatedAt": "2026-12-05T22:47:21.641Z"
+    },
+    "audio/en/ending-professor-home.mp3": {
+      "key": "ending/professor-home",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "0e4a88b40c6ed1e9",
+      "text": "Professor Wright speaks little, and never of the sea. The Order lost one name and you gained one more. Will it be enough?",
+      "generatedAt": "2026-12-05T22:47:19.481Z"
+    },
+    "audio/en/location-warehouse-floor.mp3": {
+      "key": "location/warehouse-floor",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "accec1e1cfa54e43",
+      "text": "Salt grinds under your boots. There is enough here to bury the town.",
+      "generatedAt": "2026-12-05T22:47:11.462Z"
+    }
+  }
+}

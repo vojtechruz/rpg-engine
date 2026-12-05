@@ -20,6 +20,7 @@
     en: Two suits in the lockers, the third hook empty. A dried trail of coolant on the floor, leading inwards.
   narration:
     text: { cs: "Tlak vyrovnán. Vítejte na Kessleru-4. Posádka neodpovídá.", en: "Pressure equalised. Welcome to Kessler-4. The crew does not answer." }
+    audio: { cs: audio/cs/location-airlock.mp3, en: audio/en/location-airlock.mp3 }
   exits:
     - { to: docking-ring, costMinutes: 1, label: { cs: "Zpět na prstenec", en: "Back to the ring" } }
   clues:
@@ -50,9 +51,11 @@
                 success:
                   text: { cs: "Panel zezelená. Dveře se odsunou o půl metru a zaseknou. Stačí to.", en: "The panel turns green. The door slides half a metre and jams. It is enough." }
                   effects: [{ type: setFlag, flag: doors-open }]
+                  narration: { cs: audio/cs/clue-door-panel-hack-success.mp3, en: audio/en/clue-door-panel-hack-success.mp3 }
                 failure:
                   text: { cs: "Systém vás vyhodí a zamkne se na deset minut.", en: "The system throws you out and locks itself for ten minutes." }
                   effects: [{ type: passTime, minutes: 10 }]
+                  narration: { cs: audio/cs/clue-door-panel-hack-failure.mp3, en: audio/en/clue-door-panel-hack-failure.mp3 }
           - id: force
             label: { cs: "Vypáčit dveře", en: "Force the door" }
             costMinutes: 5
@@ -63,6 +66,8 @@
                 success:
                   text: { cs: "Ruční odjištění povolí. Dveře se otevřou s odporem a skřípotem.", en: "The manual release gives. The door opens with resistance and a shriek." }
                   effects: [{ type: setFlag, flag: doors-open }]
+                  narration: { cs: audio/cs/clue-door-panel-force-success.mp3, en: audio/en/clue-door-panel-force-success.mp3 }
                 failure:
                   text: { cs: "Páka uklouzne a vrátí se vám do žeber.", en: "The lever slips and comes back into your ribs." }
                   effects: [{ type: changeResource, resource: health, delta: -1 }]
+                  narration: { cs: audio/cs/clue-door-panel-force-failure.mp3, en: audio/en/clue-door-panel-force-failure.mp3 }

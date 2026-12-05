@@ -23,8 +23,10 @@
                 cs: Poslední záznam je evakuační rozkaz. Před ním hlášení, že údržbové drony přestaly přijímat příkazy.
                 en: The last entry is an evacuation order. Before it, a report that the maintenance drones stopped taking commands.
               effects: [{ type: addItem, item: black-box, who: party }]
+              narration: { cs: audio/cs/clue-log-terminal-success.mp3, en: audio/en/clue-log-terminal-success.mp3 }
             failure:
               text: { cs: "Deník je zašifrovaný klíčem, který odletěl s posádkou.", en: "The log is encrypted with a key that left with the crew." }
+              narration: { cs: audio/cs/clue-log-terminal-failure.mp3, en: audio/en/clue-log-terminal-failure.mp3 }
 
 - id: reactor-room
   parent: command-deck
@@ -34,6 +36,7 @@
     en: A long hall without gravity. The reactor idles, the breakers are thrown. Something moves along the ceiling.
   narration:
     text: { cs: "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.", en: "Warning: autonomous units are operating in this section. Keep to the marked lanes." }
+    audio: { cs: audio/cs/location-reactor-room.mp3, en: audio/en/location-reactor-room.mp3 }
   exits:
     - { to: command-deck, costMinutes: 3 }
   clues:
@@ -63,9 +66,11 @@
                 success:
                   text: { cs: "Zacvakne. Někde nad vámi se rozběhne ventilace.", en: "It clicks home. Somewhere above you the ventilation starts." }
                   effects: [{ type: setFlag, flag: power-restored }]
+                  narration: { cs: audio/cs/clue-breaker-repair-success.mp3, en: audio/en/clue-breaker-repair-success.mp3 }
                 failure:
                   text: { cs: "Výboj vás odhodí přes halu.", en: "The discharge throws you across the hall." }
                   effects: [{ type: changeResource, resource: health, delta: -2 }]
+                  narration: { cs: audio/cs/clue-breaker-repair-failure.mp3, en: audio/en/clue-breaker-repair-failure.mp3 }
           - id: reroute
             label: { cs: "Přemostit z obleku", en: "Bridge it from the suit" }
             costMinutes: 5
@@ -78,6 +83,8 @@
                   effects:
                     - { type: changeResource, resource: power, delta: -3 }
                     - { type: setFlag, flag: power-restored }
+                  narration: { cs: audio/cs/clue-breaker-reroute-success.mp3, en: audio/en/clue-breaker-reroute-success.mp3 }
                 failure:
                   text: { cs: "Obvod se přetíží a oblek odmítne spolupracovat.", en: "The circuit overloads and the suit refuses to cooperate." }
                   effects: [{ type: changeResource, resource: power, delta: -2 }]
+                  narration: { cs: audio/cs/clue-breaker-reroute-failure.mp3, en: audio/en/clue-breaker-reroute-failure.mp3 }

@@ -32,8 +32,10 @@
                 success:
                   text: { cs: "\"Odnesli ho do solného skladu. V noci. Nikdo nic neviděl.\"", en: "\"They carried him to the salt warehouse. At night. Nobody saw anything.\"" }
                   effects: [{ type: setFlag, flag: warehouse-named }]
+                  narration: { cs: audio/cs/clue-fishermen-ask-success.mp3, en: audio/en/clue-fishermen-ask-success.mp3 }
                 failure:
                   text: { cs: "Otočí se zpátky k sítím.", en: "They turn back to their nets." }
+                  narration: { cs: audio/cs/clue-fishermen-ask-failure.mp3, en: audio/en/clue-fishermen-ask-failure.mp3 }
           - id: medallion
             label: { cs: "Ukázat medailon Řádu", en: "Show the Order's medallion" }
             hint: { cs: "ze sklepa", en: "from the cellar" }
@@ -52,9 +54,11 @@
                   effects:
                     - { type: setFlag, flag: warehouse-named }
                     - { type: setFlag, flag: fishermen-hostile }
+                  narration: { cs: audio/cs/clue-fishermen-threaten-success.mp3, en: audio/en/clue-fishermen-threaten-success.mp3 }
                 failure:
                   text: { cs: "Jeden z nich zvedne hák. Radši odejdete.", en: "One of them picks up a hook. You back off." }
                   effects: [{ type: passTime, minutes: 15 }]
+                  narration: { cs: audio/cs/clue-fishermen-threaten-failure.mp3, en: audio/en/clue-fishermen-threaten-failure.mp3 }
     - id: wet-footprints
       label: { cs: "Mokré stopy", en: "Wet footprints" }
       position: { x: 0.25, y: 0.8 }
@@ -104,5 +108,7 @@
               effects:
                 - { type: setFlag, flag: tide-known }
                 - { type: changeResource, resource: sanity, delta: -1 }
+              narration: { cs: audio/cs/clue-drowned-shrine-success.mp3, en: audio/en/clue-drowned-shrine-success.mp3 }
             failure:
               text: { cs: "Jen kameny. Studená voda vám vezme dvacet minut.", en: "Just stones. The cold water takes twenty minutes from you." }
+              narration: { cs: audio/cs/clue-drowned-shrine-failure.mp3, en: audio/en/clue-drowned-shrine-failure.mp3 }

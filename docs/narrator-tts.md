@@ -13,7 +13,7 @@ npm run narrator:generate -- --dry-run
 npm run narrator:generate -- --provider elevenlabs --write-back
 ```
 
-The example scenario ships recordings in Czech and English made with Piper, a
+Every shipped scenario carries recordings in Czech and English made with Piper, a
 keyless local engine, so the whole chain works without any account; a
 premium voice replaces them by running the same command with another
 provider. Piper setup, once per machine (Python 3.10+ on PATH):

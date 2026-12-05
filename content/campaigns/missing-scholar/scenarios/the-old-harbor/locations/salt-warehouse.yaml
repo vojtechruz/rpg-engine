@@ -21,6 +21,7 @@
   image: images/warehouse-floor.png
   narration:
     text: { cs: "Sůl vám skřípe pod botami. Je jí tu dost na to, aby pohřbila město.", en: "Salt grinds under your boots. There is enough here to bury the town." }
+    audio: { cs: audio/cs/location-warehouse-floor.mp3, en: audio/en/location-warehouse-floor.mp3 }
   exits:
     - to: warehouse-office
       costMinutes: 1
@@ -47,9 +48,11 @@
                 success:
                   text: { cs: "\"Nic jsem neviděl.\" Ustoupí od dveří.", en: "\"I saw nothing.\" He steps away from the door." }
                   effects: [{ type: setFlag, flag: guard-passed }]
+                  narration: { cs: audio/cs/clue-the-guard-talk-success.mp3, en: audio/en/clue-the-guard-talk-success.mp3 }
                 failure:
                   text: { cs: "Zvedne revolver.", en: "He raises the revolver." }
                   effects: [{ type: startCombat, combat: warehouse-guard }]
+                  narration: { cs: audio/cs/clue-the-guard-talk-failure.mp3, en: audio/en/clue-the-guard-talk-failure.mp3 }
           - id: sneak
             label: { cs: "Proplížit se mezi pytli", en: "Slip between the sacks" }
             costMinutes: 10
@@ -59,9 +62,11 @@
                 success:
                   text: { cs: "Sůl tlumí kroky. Jste u dveří, než si vás všimne.", en: "The salt muffles your steps. You reach the door before he notices." }
                   effects: [{ type: setFlag, flag: guard-passed }]
+                  narration: { cs: audio/cs/clue-the-guard-sneak-success.mp3, en: audio/en/clue-the-guard-sneak-success.mp3 }
                 failure:
                   text: { cs: "Pytel se sesune. Otočí se.", en: "A sack slides. He turns." }
                   effects: [{ type: startCombat, combat: warehouse-guard }]
+                  narration: { cs: audio/cs/clue-the-guard-sneak-failure.mp3, en: audio/en/clue-the-guard-sneak-failure.mp3 }
           - id: medallion
             label: { cs: "Ukázat medailon Řádu", en: "Show the Order's medallion" }
             hint: { cs: "ze sklepa", en: "from the cellar" }
@@ -124,5 +129,7 @@
             success:
               text: { cs: "Účet patří univerzitě. Fakultě profesora Wrighta.", en: "The account belongs to the university. Professor Wright's own faculty." }
               effects: [{ type: setFlag, flag: university-pays }]
+              narration: { cs: audio/cs/clue-ledger-success.mp3, en: audio/en/clue-ledger-success.mp3 }
             failure:
               text: { cs: "Číslice a zkratky. Nic, co byste teď rozluštili.", en: "Figures and abbreviations. Nothing you can untangle now." }
+              narration: { cs: audio/cs/clue-ledger-failure.mp3, en: audio/en/clue-ledger-failure.mp3 }

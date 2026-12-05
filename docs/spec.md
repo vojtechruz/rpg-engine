@@ -314,9 +314,9 @@ descriptions aloud.
   voice, rate and volume in Settings. The pre-generated voice is produced by
   `tools/narrator-tts` (see `docs/narrator-tts.md`): one file per line, cached
   by a hash of text and voice settings, with ElevenLabs, Google, Azure and
-  Piper adapters; the provider choice follows `docs/tts-research.md`. The
-  example scenario ships Czech and English recordings made with Piper (a
-  keyless local baseline); audio fields hold one path per language, and the
+  Piper adapters; the provider choice follows `docs/tts-research.md`. All
+  three shipped scenarios carry Czech and English recordings made with Piper
+  (a keyless local baseline); audio fields hold one path per language, and the
   app plays a recording only in the language it was made in.
 - Open: choice of TTS provider and voice. To be researched with a focus on
   Czech quality, voice-style control, cost and licensing for a public project.
@@ -394,7 +394,7 @@ and app; the menu picks the campaign.
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The narrator
-   audio pipeline exists and the example scenario has Piper recordings; what
+   audio pipeline exists and every shipped scenario has Piper recordings; what
    remains is the final voice (ElevenLabs) once a voice id is chosen.
 6. A second universe as a test of the core's generality: done as the `drift` stub; a full second campaign is content work.
 7. Dialogue trees, chases, richer combat.

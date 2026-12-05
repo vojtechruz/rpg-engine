@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "lines": {
+    "audio/cs/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "4f4bacf70852e2cf",
+      "text": "Přechodová komora se za vámi zavřela. Stanice je studená, tmavá a tichá. Zásoba vzduchu v oblecích je 180 minut.",
+      "generatedAt": "2026-12-05T22:47:42.824Z"
+    },
+    "audio/cs/clue-breaker-repair-failure.mp3": {
+      "key": "clue/breaker/repair/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "c5381eed1994431c",
+      "text": "Výboj vás odhodí přes halu.",
+      "generatedAt": "2026-12-05T22:47:34.273Z"
+    },
+    "audio/cs/clue-breaker-repair-success.mp3": {
+      "key": "clue/breaker/repair/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "197c5415adb4b127",
+      "text": "Zacvakne. Někde nad vámi se rozběhne ventilace.",
+      "generatedAt": "2026-12-05T22:47:33.304Z"
+    },
+    "audio/cs/clue-breaker-reroute-failure.mp3": {
+      "key": "clue/breaker/reroute/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "97d968f25aa1aa87",
+      "text": "Obvod se přetíží a oblek odmítne spolupracovat.",
+      "generatedAt": "2026-12-05T22:47:36.305Z"
+    },
+    "audio/cs/clue-breaker-reroute-success.mp3": {
+      "key": "clue/breaker/reroute/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6c73ff6f1988fd01",
+      "text": "Oblek zhasne na polovinu, reaktor se probudí.",
+      "generatedAt": "2026-12-05T22:47:35.286Z"
+    },
+    "audio/cs/clue-door-panel-force-failure.mp3": {
+      "key": "clue/door-panel/force/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "85d8649db07b7aa0",
+      "text": "Páka uklouzne a vrátí se vám do žeber.",
+      "generatedAt": "2026-12-05T22:47:41.595Z"
+    },
+    "audio/cs/clue-door-panel-force-success.mp3": {
+      "key": "clue/door-panel/force/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "63ac3f53ba83b9fc",
+      "text": "Ruční odjištění povolí. Dveře se otevřou s odporem a skřípotem.",
+      "generatedAt": "2026-12-05T22:47:40.614Z"
+    },
+    "audio/cs/clue-door-panel-hack-failure.mp3": {
+      "key": "clue/door-panel/hack/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "100f8a9c1344b7b8",
+      "text": "Systém vás vyhodí a zamkne se na deset minut.",
+      "generatedAt": "2026-12-05T22:47:39.535Z"
+    },
+    "audio/cs/clue-door-panel-hack-success.mp3": {
+      "key": "clue/door-panel/hack/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6b1fcd4ccb997cf7",
+      "text": "Panel zezelená. Dveře se odsunou o půl metru a zaseknou. Stačí to.",
+      "generatedAt": "2026-12-05T22:47:38.522Z"
+    },
+    "audio/cs/clue-log-terminal-failure.mp3": {
+      "key": "clue/log-terminal/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6da90cdc22e1fb7c",
+      "text": "Deník je zašifrovaný klíčem, který odletěl s posádkou.",
+      "generatedAt": "2026-12-05T22:47:31.127Z"
+    },
+    "audio/cs/clue-log-terminal-success.mp3": {
+      "key": "clue/log-terminal/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "4cd02d7664a1811c",
+      "text": "Poslední záznam je evakuační rozkaz. Před ním hlášení, že údržbové drony přestaly přijímat příkazy.",
+      "generatedAt": "2026-12-05T22:47:30.071Z"
+    },
+    "audio/cs/ending-out-of-air.mp3": {
+      "key": "ending/out-of-air",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "bef07bd1a6d69766",
+      "text": "Obleky přepnuly na rezervu a pak na ticho. Záchranná loď našla stanici přesně tak tichou, jak ji opustila.",
+      "generatedAt": "2026-12-05T22:47:46.214Z"
+    },
+    "audio/cs/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6772b3505b1350bb",
+      "text": "Drony vás odtáhly do ošetřovny a zavařily dveře. Zachránili vás po dvou dnech. Jizvy zůstaly.",
+      "generatedAt": "2026-12-05T22:47:47.397Z"
+    },
+    "audio/cs/ending-signal-sent.mp3": {
+      "key": "ending/signal-sent",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "48cc30a880b67556",
+      "text": "Světla naskočí jedno po druhém. Vysílač najde domov za čtyři sekundy. Odpověď přijde za šest hodin.",
+      "generatedAt": "2026-12-05T22:47:45.055Z"
+    },
+    "audio/cs/event-air-warning.mp3": {
+      "key": "event/air-warning",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "cebdba3988e5ea34",
+      "text": "Hlášení obleku: zbývá 60 minut vzduchu.",
+      "generatedAt": "2026-12-05T22:47:43.841Z"
+    },
+    "audio/cs/location-airlock.mp3": {
+      "key": "location/airlock",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "177fc2925afdf066",
+      "text": "Tlak vyrovnán. Vítejte na Kessleru-4. Posádka neodpovídá.",
+      "generatedAt": "2026-12-05T22:47:37.403Z"
+    },
+    "audio/cs/location-reactor-room.mp3": {
+      "key": "location/reactor-room",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ae172b3d7956f722",
+      "text": "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.",
+      "generatedAt": "2026-12-05T22:47:32.247Z"
+    },
+    "audio/en/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "bd49729ed264d7a7",
+      "text": "The airlock sealed behind you. The station is cold, dark and quiet. Suit air is 180 minutes.",
+      "generatedAt": "2026-12-05T22:48:02.288Z"
+    },
+    "audio/en/clue-breaker-repair-failure.mp3": {
+      "key": "clue/breaker/repair/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6dad2af67d4cbdd3",
+      "text": "The discharge throws you across the hall.",
+      "generatedAt": "2026-12-05T22:47:54.107Z"
+    },
+    "audio/en/clue-breaker-repair-success.mp3": {
+      "key": "clue/breaker/repair/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "0e37b5e9447d551a",
+      "text": "It clicks home. Somewhere above you the ventilation starts.",
+      "generatedAt": "2026-12-05T22:47:53.187Z"
+    },
+    "audio/en/clue-breaker-reroute-failure.mp3": {
+      "key": "clue/breaker/reroute/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "87fc616723daf672",
+      "text": "The circuit overloads and the suit refuses to cooperate.",
+      "generatedAt": "2026-12-05T22:47:56.049Z"
+    },
+    "audio/en/clue-breaker-reroute-success.mp3": {
+      "key": "clue/breaker/reroute/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "ae58378b4ffd4de7",
+      "text": "The suit dims by half, the reactor wakes.",
+      "generatedAt": "2026-12-05T22:47:55.047Z"
+    },
+    "audio/en/clue-door-panel-force-failure.mp3": {
+      "key": "clue/door-panel/force/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "8e016f688c31b752",
+      "text": "The lever slips and comes back into your ribs.",
+      "generatedAt": "2026-12-05T22:48:01.203Z"
+    },
+    "audio/en/clue-door-panel-force-success.mp3": {
+      "key": "clue/door-panel/force/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "e7db848c5d210b3d",
+      "text": "The manual release gives. The door opens with resistance and a shriek.",
+      "generatedAt": "2026-12-05T22:48:00.236Z"
+    },
+    "audio/en/clue-door-panel-hack-failure.mp3": {
+      "key": "clue/door-panel/hack/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3e8dbc92526d69e2",
+      "text": "The system throws you out and locks itself for ten minutes.",
+      "generatedAt": "2026-12-05T22:47:59.228Z"
+    },
+    "audio/en/clue-door-panel-hack-success.mp3": {
+      "key": "clue/door-panel/hack/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "2f1f0ef7a00e6f84",
+      "text": "The panel turns green. The door slides half a metre and jams. It is enough.",
+      "generatedAt": "2026-12-05T22:47:58.248Z"
+    },
+    "audio/en/clue-log-terminal-failure.mp3": {
+      "key": "clue/log-terminal/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "4904636a9a48809d",
+      "text": "The log is encrypted with a key that left with the crew.",
+      "generatedAt": "2026-12-05T22:47:51.157Z"
+    },
+    "audio/en/clue-log-terminal-success.mp3": {
+      "key": "clue/log-terminal/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "74063d9d6a88bc61",
+      "text": "The last entry is an evacuation order. Before it, a report that the maintenance drones stopped taking commands.",
+      "generatedAt": "2026-12-05T22:47:50.215Z"
+    },
+    "audio/en/ending-out-of-air.mp3": {
+      "key": "ending/out-of-air",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6c5fa1621bde68c9",
+      "text": "The suits switched to reserve, then to silence. The rescue ship found the station exactly as quiet as it left it.",
+      "generatedAt": "2026-12-05T22:48:05.498Z"
+    },
+    "audio/en/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "502176f53fe896a5",
+      "text": "The drones dragged you to the infirmary and welded the door. You were rescued two days later. The scars stayed.",
+      "generatedAt": "2026-12-05T22:48:06.575Z"
+    },
+    "audio/en/ending-signal-sent.mp3": {
+      "key": "ending/signal-sent",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b820e81dac747ed0",
+      "text": "The lights come on one by one. The transmitter finds home in four seconds. The answer takes six hours.",
+      "generatedAt": "2026-12-05T22:48:04.356Z"
+    },
+    "audio/en/event-air-warning.mp3": {
+      "key": "event/air-warning",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "dd2ccf19b8cde268",
+      "text": "Suit report: 60 minutes of air remaining.",
+      "generatedAt": "2026-12-05T22:48:03.254Z"
+    },
+    "audio/en/location-airlock.mp3": {
+      "key": "location/airlock",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "f87b8a9edbb6d085",
+      "text": "Pressure equalised. Welcome to Kessler-4. The crew does not answer.",
+      "generatedAt": "2026-12-05T22:47:57.184Z"
+    },
+    "audio/en/location-reactor-room.mp3": {
+      "key": "location/reactor-room",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "1d132ec587ec397d",
+      "text": "Warning: autonomous units are operating in this section. Keep to the marked lanes.",
+      "generatedAt": "2026-12-05T22:47:52.195Z"
+    }
+  }
+}
