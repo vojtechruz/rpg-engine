@@ -55,6 +55,14 @@ npm start
 
 The dev server runs at http://localhost:4200.
 
+## Play online
+
+Every push to `main` builds the game and publishes it to GitHub Pages:
+https://vojtechruz.github.io/rpg-engine/ (workflow in
+`.github/workflows/pages.yml`: validate content, typecheck, tests, build with
+`--base-href /rpg-engine/`, deploy). Saves and settings stay in the player's
+browser.
+
 ## Stack
 
 - TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
