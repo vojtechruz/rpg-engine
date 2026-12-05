@@ -39,23 +39,6 @@
   ],
   "campaigns": [
     {
-      "id": "cold-start",
-      "dir": "campaigns/cold-start",
-      "file": "campaigns/cold-start/campaign.yaml",
-      "scenarios": [
-        {
-          "id": "dead-signal",
-          "dir": "campaigns/cold-start/scenarios/dead-signal",
-          "files": [
-            "combats/drone-guard.yaml",
-            "locations/command-deck.yaml",
-            "locations/docking-ring.yaml",
-            "scenario.yaml"
-          ]
-        }
-      ]
-    },
-    {
       "id": "missing-scholar",
       "dir": "campaigns/missing-scholar",
       "file": "campaigns/missing-scholar/campaign.yaml",
@@ -69,6 +52,23 @@
             "dialogues/witness.yaml",
             "locations/professors-house.yaml",
             "locations/town.yaml",
+            "scenario.yaml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold-start",
+      "dir": "campaigns/cold-start",
+      "file": "campaigns/cold-start/campaign.yaml",
+      "scenarios": [
+        {
+          "id": "dead-signal",
+          "dir": "campaigns/cold-start/scenarios/dead-signal",
+          "files": [
+            "combats/drone-guard.yaml",
+            "locations/command-deck.yaml",
+            "locations/docking-ring.yaml",
             "scenario.yaml"
           ]
         }

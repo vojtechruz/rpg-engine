@@ -18,6 +18,12 @@
       "type": "string",
       "pattern": "^[^/\\\\][^\\\\]*$"
     },
+    "order": {
+      "default": 0,
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
     "start": {
       "$ref": "#/$defs/__schema0"
     },

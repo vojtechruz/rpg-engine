@@ -119,5 +119,7 @@ export function loadContentRoot(root: string): ContentRoot {
       });
     }
   }
+  // Folders come alphabetically; the campaign list follows `order` so content decides which campaign is first.
+  out.manifest.campaigns.sort((a, b) => (out.campaigns.get(a.id)?.order ?? 0) - (out.campaigns.get(b.id)?.order ?? 0) || a.id.localeCompare(b.id));
   return out;
 }

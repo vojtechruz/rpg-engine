@@ -28,7 +28,7 @@ content/
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml
   campaigns/<campaign-id>/
-    campaign.yaml        graph of scenarios with branch conditions
+    campaign.yaml        graph of scenarios with branch conditions; `order` places it in the menu
     scenarios/<scenario-id>/
       scenario.yaml      acts, goals, deadlines, timed events, endings
       locations/*.yaml   one place per file, with its rooms (a list or a single location)

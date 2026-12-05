@@ -17,6 +17,8 @@ export const Campaign = z.strictObject({
   name: LocalizedText,
   summary: LocalizedText,
   cover: AssetPath.optional(),
+  /** Position in the campaign list; lower first, ties by id. The first campaign is the default one the app opens. */
+  order: z.number().int().default(0),
   start: Id,
   nodes: z.array(CampaignNode).min(1),
 });
