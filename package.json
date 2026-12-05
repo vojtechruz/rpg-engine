@@ -16,10 +16,15 @@
     "narrator:generate": "npm run generate -w @rpg-engine/narrator-tts --",
     "start": "npm run start -w @rpg-engine/game",
     "build": "npm run build -w @rpg-engine/game",
+    "build:web": "npm run build -w @rpg-engine/game",
+    "deploy": "npm run build:web && wrangler deploy",
     "piper:install": "npm run piper:install -w @rpg-engine/narrator-tts",
     "piper:voices": "npm run piper:voices -w @rpg-engine/narrator-tts --"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
   }
 }

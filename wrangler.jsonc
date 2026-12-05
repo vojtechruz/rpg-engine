@@ -1,0 +1,11 @@
+// Cloudflare Workers config: a static-assets-only Worker serving the built game.
+// Deployed by Workers Builds on every push to main (see README, "Deploy").
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rpg-engine",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./apps/game/dist/game/browser",
+    "not_found_handling": "single-page-application"
+  }
+}
