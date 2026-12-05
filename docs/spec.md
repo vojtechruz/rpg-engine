@@ -345,7 +345,7 @@ the MVP, at least the content structure must separate language from data.
   browser (IndexedDB). Game state is serializable and state changes are
   explicit actions, so multiplayer and replays remain possible later.
 - Platform: web, desktop and tablet. Mobile is out of scope for now.
-- Hosting: static site (GitHub Pages, Cloudflare Pages).
+- Hosting: static site on Cloudflare Workers (assets-only Worker, see README).
 - Repository: public on GitHub.
 - UI wireframes for the MVP screens: `docs/wireframes/` (low fidelity, six
   screens; see its README for the interactive canvas link).
