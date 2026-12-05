@@ -1,0 +1,68 @@
+- id: docking-ring
+  kind: place
+  name: { cs: "Dokovací prstenec", en: "Docking ring" }
+  description:
+    cs: Vnější prstenec stanice. Nouzové osvětlení, námraza na stěnách, vaše loď přisátá k jedinému funkčnímu portu.
+    en: The station's outer ring. Emergency lights, frost on the walls, your ship clamped to the only working port.
+  mapPosition: { x: 0.25, y: 0.5 }
+  exits:
+    - { to: airlock, costMinutes: 1, label: { cs: "Do přechodové komory", en: "Into the airlock" } }
+    - to: command-deck
+      costMinutes: 15
+      condition: { flag: doors-open }
+      lockedText: { cs: "Vnitřní dveře drží nouzový zámek.", en: "The inner door is held by the emergency lock." }
+
+- id: airlock
+  parent: docking-ring
+  name: { cs: "Přechodová komora", en: "Airlock" }
+  description:
+    cs: Dva skafandry ve skříňkách, třetí háček prázdný. Na podlaze zaschlá stopa chladicí kapaliny vedoucí dovnitř.
+    en: Two suits in the lockers, the third hook empty. A dried trail of coolant on the floor, leading inwards.
+  narration:
+    text: { cs: "Tlak vyrovnán. Vítejte na Kessleru-4. Posádka neodpovídá.", en: "Pressure equalised. Welcome to Kessler-4. The crew does not answer." }
+  exits:
+    - { to: docking-ring, costMinutes: 1, label: { cs: "Zpět na prstenec", en: "Back to the ring" } }
+  clues:
+    - id: locker
+      label: { cs: "Skříňka posádky", en: "Crew locker" }
+      position: { x: 0.2, y: 0.6 }
+      interaction:
+        type: describe
+        text: { cs: "V kapse jednoho skafandru je náhradní energetický článek. Jmenovka říká Osei.", en: "A spare power cell in one suit's pocket. The name tag says Osei." }
+        effects: [{ type: addItem, item: power-cell, who: party }]
+    - id: door-panel
+      label: { cs: "Panel vnitřních dveří", en: "Inner door panel" }
+      position: { x: 0.75, y: 0.45 }
+      blocksProgress: true
+      repeatable: true
+      interaction:
+        type: choice
+        text:
+          cs: Dveře na velín jsou zajištěné nouzovým režimem. Panel svítí červeně a čeká na kód, který nemáte.
+          en: The door to the command deck is locked in emergency mode. The panel glows red and waits for a code you do not have.
+        options:
+          - id: hack
+            label: { cs: "Obejít zámek", en: "Bypass the lock" }
+            costMinutes: 10
+            check:
+              skill: hacking
+              outcomes:
+                success:
+                  text: { cs: "Panel zezelená. Dveře se odsunou o půl metru a zaseknou. Stačí to.", en: "The panel turns green. The door slides half a metre and jams. It is enough." }
+                  effects: [{ type: setFlag, flag: doors-open }]
+                failure:
+                  text: { cs: "Systém vás vyhodí a zamkne se na deset minut.", en: "The system throws you out and locks itself for ten minutes." }
+                  effects: [{ type: passTime, minutes: 10 }]
+          - id: force
+            label: { cs: "Vypáčit dveře", en: "Force the door" }
+            costMinutes: 5
+            check:
+              skill: repair
+              modifiers: [{ label: { cs: "Těžké přetlakové dveře", en: "Heavy pressure door" }, value: -15 }]
+              outcomes:
+                success:
+                  text: { cs: "Ruční odjištění povolí. Dveře se otevřou s odporem a skřípotem.", en: "The manual release gives. The door opens with resistance and a shriek." }
+                  effects: [{ type: setFlag, flag: doors-open }]
+                failure:
+                  text: { cs: "Páka uklouzne a vrátí se vám do žeber.", en: "The lever slips and comes back into your ribs." }
+                  effects: [{ type: changeResource, resource: health, delta: -1 }]

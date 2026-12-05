@@ -19,7 +19,7 @@ apps/game                 Angular application: menu with party pick and saves, s
 packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
 tools/narrator-tts        CLI that generates the narrator's audio files per narration line (ElevenLabs, Google, Azure, Piper)
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
-content/                  example universe and campaign (YAML) plus generated manifest.json
+content/                  two universes (lovecraft, drift) with a campaign each (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
 docs/                     specification, content model, wireframes
 ```
@@ -60,6 +60,7 @@ The dev server runs at http://localhost:4200.
 - TypeScript, Angular (UI), game core as a pure TS library with no UI dependency
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
+- Content: `lovecraft` (investigative horror, the main example) and `drift` (hard sci-fi on a derelict station, a stub that proves the core is world-agnostic: no sanity, other attributes, skills and resources). The menu picks the campaign; the choice is remembered in the browser
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
 - Narrator: audio files shipped with the content play first (one per language; the example scenario carries Czech and English recordings made with Piper), otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
 - AI-generated content, images and narration (text-to-speech) as separate tools

@@ -1,5 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import type { CheckPreview, ClueView } from '@rpg-engine/core';
+import { LanguageService } from '../content/language.service';
+import { oddsHint, oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
@@ -96,7 +98,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
             }
           } @else {
             <div class="panel">
-              <div class="row between"><strong>Selected clue</strong><span class="muted small">odds shown as bands</span></div>
+              <div class="row between"><strong>Selected clue</strong><span class="muted small">{{ oddsHint() }}</span></div>
               @if (selected(); as c) {
                 <strong>{{ c.clue.label | t }} @if (c.clue.blocksProgress) { <span class="tag">blocks progress</span> }</strong>
                 @switch (c.clue.interaction.type) {
@@ -197,11 +199,13 @@ export class LocationView {
     this.session.interact(c.clue.id);
   }
 
+  private readonly language = inject(LanguageService);
+  /** How this universe shows investigation odds. */
+  protected readonly oddsMode = computed(() => this.session.universe()?.settings.oddsDisplay.investigation ?? 'bands');
+  protected readonly oddsHint = computed(() => oddsHint(this.oddsMode()));
+
   protected oddsText(pv: CheckPreview): string {
-    const label = pv.band.label;
-    const text = typeof label === 'string' ? label : (label['en'] ?? Object.values(label)[0] ?? '');
-    const dots = '●'.repeat(pv.band.index + 1) + '○'.repeat(pv.band.count - pv.band.index - 1);
-    return `${dots} ${text}`;
+    return oddsText(pv, this.oddsMode(), this.language.current());
   }
 
   protected clockAt(minute: number): string {

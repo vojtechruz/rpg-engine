@@ -1,0 +1,25 @@
+# Second universe: hard sci-fi survival aboard a derelict station. It exists to
+# prove the core is world-agnostic: no sanity-like resource, different
+# attributes, skills and resources, exact odds, no skill growth, another narrator.
+id: drift
+name: { cs: "Tichá dráha", en: "Silent Orbit" }
+description:
+  cs: Přežití na opuštěné orbitální stanici. Žádná magie, žádná monstra, jen vakuum, stroje a to, co po posádce zbylo.
+  en: Survival aboard a derelict orbital station. No magic, no monsters, only vacuum, machines and what the crew left behind.
+defaultLanguage: cs
+languages: [cs, en]
+settings:
+  primaryResource: health
+  oddsDisplay: { investigation: exact, combat: exact }
+  showGlimpsedClues: false
+  skillGrowth: false
+  combat: { fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
+narrator:
+  name: { cs: "Palubní systém", en: "Station system" }
+  voice: calm, synthetic, androgynous voice; precise diction; polite like a flight computer, never menacing
+  style: status reports, numbers and units, no metaphors
+  tts:
+    elevenlabs: { voice: "", model: eleven_v3, stability: 0.8, similarity_boost: 0.7, style: 0.1, speed: 1.0 }
+    google: { voice: Kore, model: chirp3-hd, speakingRate: 1.0 }
+    azure: { voice: cs-CZ-VlastaNeural, rate: "0%", pitch: "0st" }
+    piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.0, sentenceSilence: 0.5 }

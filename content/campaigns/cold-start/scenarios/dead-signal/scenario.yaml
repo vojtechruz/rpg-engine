@@ -1,0 +1,51 @@
+id: dead-signal
+universe: drift
+name: { cs: "Mrtvý signál", en: "Dead Signal" }
+summary:
+  cs: "Máte vzduch na tři hodiny a jeden úkol: vrátit stanici proud, aby vysílač zavolal domů."
+  en: "You have air for three hours and one job: bring the station's power back so the transmitter can call home."
+startsAt: { day: 1, hour: 6 }
+startLocation: airlock
+partySize: { min: 1, max: 3 }
+
+acts:
+  - id: act-1
+    name: { cs: "Tři hodiny vzduchu", en: "Three hours of air" }
+    intro:
+      text:
+        cs: Přechodová komora se za vámi zavřela. Stanice je studená, tmavá a tichá. Zásoba vzduchu v oblecích je 180 minut.
+        en: The airlock sealed behind you. The station is cold, dark and quiet. Suit air is 180 minutes.
+    locations: [docking-ring, command-deck]
+    goals:
+      - { type: flag, id: restore-power, label: { cs: "Obnovte napájení reaktoru", en: "Restore reactor power" }, flag: power-restored }
+    deadlineMinute: 180
+    onDeadline: [{ type: endScenario, ending: out-of-air }]
+    onComplete: [{ type: endScenario, ending: signal-sent }]
+
+timedEvents:
+  - id: air-warning
+    atMinute: 120
+    text: { cs: "Hlášení obleku: zbývá 60 minut vzduchu.", en: "Suit report: 60 minutes of air remaining." }
+
+endings:
+  - id: signal-sent
+    outcome: success
+    title: { cs: "Signál odeslán", en: "Signal sent" }
+    text:
+      cs: Světla naskočí jedno po druhém. Vysílač najde domov za čtyři sekundy. Odpověď přijde za šest hodin.
+      en: The lights come on one by one. The transmitter finds home in four seconds. The answer takes six hours.
+    effects: [{ type: setFlag, flag: kessler-restored }]
+  - id: out-of-air
+    outcome: failure
+    title: { cs: "Došel vzduch", en: "Out of air" }
+    text:
+      cs: Obleky přepnuly na rezervu a pak na ticho. Záchranná loď našla stanici přesně tak tichou, jak ji opustila.
+      en: The suits switched to reserve, then to silence. The rescue ship found the station exactly as quiet as it left it.
+    effects: [{ type: setFlag, flag: kessler-lost }]
+  - id: overwhelmed
+    outcome: failure
+    title: { cs: "Přemoženi", en: "Overwhelmed" }
+    text:
+      cs: Drony vás odtáhly do ošetřovny a zavařily dveře. Zachránili vás po dvou dnech. Jizvy zůstaly.
+      en: The drones dragged you to the infirmary and welded the door. You were rescued two days later. The scars stayed.
+    effects: [{ type: addCondition, condition: scar, who: party }]

@@ -380,7 +380,9 @@ perks, traumas, turn-based combat, saves; see `docs/engine.md`) are in
 place, as is the main menu with continue, autosave, three manual slots and
 save export/import, and the settings screen (content language, narrator voice
 via speech synthesis, saves). Some items listed as out of MVP (skill growth, perks, dialogues, random events)
-came for free with the data model and are already implemented.
+came for free with the data model and are already implemented. A second
+universe (`drift`, sci-fi) with a one-scenario campaign plays on the same core
+and app; the menu picks the campaign.
 
 ### 9.2 Later stages (indicative order)
 
@@ -391,16 +393,13 @@ came for free with the data model and are already implemented.
 5. AI scenario generation ahead of time (CLI), generated images. The narrator
    audio pipeline exists and the example scenario has Piper recordings; what
    remains is the final voice (ElevenLabs) once a voice id is chosen.
-6. A second universe (fantasy or sci-fi) as a test of the core's generality.
+6. A second universe as a test of the core's generality: done as the `drift` stub; a full second campaign is content work.
 7. Dialogue trees, chases, richer combat.
 8. Just-in-time generation, multiplayer.
 
 ### 9.3 Open points
 
 - UI language and localization depth (see 7.6).
-- Whether to introduce a second universe earlier so the core is not shaped
-  around the Lovecraftian one. Recommendation: at least a minimal stub
-  (5 skills, 2 resources) right after the MVP.
 - Main menu, save slots and settings: built (continue, new game, autosave
   after every action, three manual slots, export/import; settings with
   language, narrator toggle, voice, rate, volume). Polish later.

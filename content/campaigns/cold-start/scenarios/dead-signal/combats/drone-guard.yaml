@@ -1,0 +1,14 @@
+id: drone-guard
+intro:
+  cs: Ramena syčí. Drony se otáčejí k nejbližšímu zdroji tepla.
+  en: The arms hiss. The drones turn to the nearest heat source.
+enemies:
+  - { enemy: maintenance-drone, count: 2 }
+mandatory: false
+environment:
+  - { label: { cs: "Beztíže", en: "Zero gravity" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: drones-down }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }

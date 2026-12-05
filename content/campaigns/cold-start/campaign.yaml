@@ -1,0 +1,9 @@
+id: cold-start
+universe: drift
+name: { cs: "Studený start", en: "Cold Start" }
+summary:
+  cs: Stanice Kessler-4 mlčí tři týdny. Někdo se tam musí podívat.
+  en: Station Kessler-4 has been silent for three weeks. Somebody has to go and look.
+start: dead-signal
+nodes:
+  - scenario: dead-signal

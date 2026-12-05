@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { formatIssue } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
@@ -14,6 +14,16 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
       <section class="menu-left">
         <span class="muted">Universe: {{ content.universe()?.name | t }}</span>
         <h1>RPG Engine<br /><small>working title</small></h1>
+        @if (content.campaigns().length > 1) {
+          <label class="field">
+            <span class="muted small">Campaign</span>
+            <select (change)="pickCampaign($event)" [disabled]="content.loading()">
+              @for (c of content.campaigns(); track c.id) {
+                <option [value]="c.id" [selected]="c.id === content.campaignId()">{{ c.name | t }}</option>
+              }
+            </select>
+          </label>
+        }
         @if (autosave(); as auto) {
           <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
             <strong>Continue</strong>
@@ -129,6 +139,15 @@ export class MainMenu {
 
   constructor() {
     void this.content.loadDefault();
+    // A new universe brings its own archetypes: when none of the picked ones exist in it, start from its first two.
+    effect(() => {
+      const ids = (this.content.universe()?.archetypes ?? []).map((a) => a.id);
+      if (ids.length > 0 && !this.selected().some((id) => ids.includes(id))) this.selected.set(ids.slice(0, 2));
+    });
+  }
+
+  protected pickCampaign(event: Event): void {
+    void this.content.loadCampaign((event.target as HTMLSelectElement).value);
   }
 
   protected toggle(id: string): void {
@@ -148,7 +167,7 @@ export class MainMenu {
   }
 
   protected async load(record: SaveRecord): Promise<void> {
-    await this.content.loadDefault();
+    await this.content.loadForSave(record.summary.universeId, record.summary.scenarioId);
     if (this.session.load(record)) await this.router.navigateByUrl('/play');
   }
 
@@ -177,8 +196,11 @@ export class MainMenu {
     const file = input.files?.[0];
     input.value = '';
     if (!file) return;
-    await this.content.loadDefault();
-    if (this.session.importText(await file.text())) await this.router.navigateByUrl('/play');
+    const text = await file.text();
+    const ids = saveIds(text);
+    if (ids) await this.content.loadForSave(ids.universeId, ids.scenarioId);
+    else await this.content.loadDefault();
+    if (this.session.importText(text)) await this.router.navigateByUrl('/play');
   }
 
   protected describe(record: SaveRecord): string {
@@ -216,4 +238,18 @@ export class MainMenu {
     const archetypes = this.content.universe()?.archetypes ?? [];
     return this.selected().filter((id) => archetypes.some((a) => a.id === id));
   }
+}
+
+/** The universe and scenario an exported save names, before it is parsed in full. */
+function saveIds(text: string): { universeId: string; scenarioId: string } | undefined {
+  try {
+    const raw: unknown = JSON.parse(text);
+    if (raw && typeof raw === 'object' && 'universeId' in raw && 'scenarioId' in raw) {
+      const { universeId, scenarioId } = raw as { universeId: unknown; scenarioId: unknown };
+      if (typeof universeId === 'string' && typeof scenarioId === 'string') return { universeId, scenarioId };
+    }
+  } catch {
+    // Not JSON: importText reports it.
+  }
+  return undefined;
 }

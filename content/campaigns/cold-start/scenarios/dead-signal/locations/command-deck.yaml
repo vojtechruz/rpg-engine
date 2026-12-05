@@ -1,0 +1,83 @@
+- id: command-deck
+  kind: place
+  name: { cs: "Velín", en: "Command deck" }
+  description:
+    cs: Kruhová místnost s obrazovkami, které ukazují jen datum. Tři týdny staré.
+    en: A round room of screens showing only the date. Three weeks old.
+  mapPosition: { x: 0.7, y: 0.4 }
+  exits:
+    - { to: docking-ring, costMinutes: 15 }
+    - { to: reactor-room, costMinutes: 3, label: { cs: "Dolů k reaktoru", en: "Down to the reactor" } }
+  clues:
+    - id: log-terminal
+      label: { cs: "Palubní deník", en: "Ship log" }
+      position: { x: 0.4, y: 0.35 }
+      costMinutes: 5
+      interaction:
+        type: check
+        check:
+          skill: systems
+          outcomes:
+            success:
+              text:
+                cs: Poslední záznam je evakuační rozkaz. Před ním hlášení, že údržbové drony přestaly přijímat příkazy.
+                en: The last entry is an evacuation order. Before it, a report that the maintenance drones stopped taking commands.
+              effects: [{ type: addItem, item: black-box, who: party }]
+            failure:
+              text: { cs: "Deník je zašifrovaný klíčem, který odletěl s posádkou.", en: "The log is encrypted with a key that left with the crew." }
+
+- id: reactor-room
+  parent: command-deck
+  name: { cs: "Reaktorová sekce", en: "Reactor section" }
+  description:
+    cs: Dlouhá hala bez gravitace. Reaktor běží na minimum, jističe jsou vyhozené. Něco se tu pohybuje podél stropu.
+    en: A long hall without gravity. The reactor idles, the breakers are thrown. Something moves along the ceiling.
+  narration:
+    text: { cs: "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.", en: "Warning: autonomous units are operating in this section. Keep to the marked lanes." }
+  exits:
+    - { to: command-deck, costMinutes: 3 }
+  clues:
+    - id: drones
+      label: { cs: "Údržbové drony", en: "Maintenance drones" }
+      position: { x: 0.3, y: 0.5 }
+      interaction:
+        type: combat
+        text: { cs: "Dva drony se odlepí od stropu. Svařovací ramena se rozsvítí.", en: "Two drones peel off the ceiling. The welding arms light up." }
+        combat: drone-guard
+    - id: breaker
+      label: { cs: "Hlavní jistič", en: "Main breaker" }
+      position: { x: 0.72, y: 0.6 }
+      visibleIf: { flag: drones-down }
+      blocksProgress: true
+      repeatable: true
+      interaction:
+        type: choice
+        text: { cs: "Hlavní jistič je spálený. Vedle něj náhradní, který nikdo nestihl zapojit.", en: "The main breaker is burnt out. Next to it a spare nobody got to install." }
+        options:
+          - id: repair
+            label: { cs: "Vyměnit jistič", en: "Replace the breaker" }
+            costMinutes: 15
+            check:
+              skill: repair
+              outcomes:
+                success:
+                  text: { cs: "Zacvakne. Někde nad vámi se rozběhne ventilace.", en: "It clicks home. Somewhere above you the ventilation starts." }
+                  effects: [{ type: setFlag, flag: power-restored }]
+                failure:
+                  text: { cs: "Výboj vás odhodí přes halu.", en: "The discharge throws you across the hall." }
+                  effects: [{ type: changeResource, resource: health, delta: -2 }]
+          - id: reroute
+            label: { cs: "Přemostit z obleku", en: "Bridge it from the suit" }
+            costMinutes: 5
+            check:
+              skill: systems
+              modifiers: [{ label: { cs: "Improvizace", en: "Improvised" }, value: -10 }]
+              outcomes:
+                success:
+                  text: { cs: "Oblek zhasne na polovinu, reaktor se probudí.", en: "The suit dims by half, the reactor wakes." }
+                  effects:
+                    - { type: changeResource, resource: power, delta: -3 }
+                    - { type: setFlag, flag: power-restored }
+                failure:
+                  text: { cs: "Obvod se přetíží a oblek odmítne spolupracovat.", en: "The circuit overloads and the suit refuses to cooperate." }
+                  effects: [{ type: changeResource, resource: power, delta: -2 }]

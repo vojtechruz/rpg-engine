@@ -1,0 +1,16 @@
+- id: maintenance-drone
+  name: { cs: "Údržbový dron", en: "Maintenance drone" }
+  description: { cs: "Svařovací rameno, které už nerozlišuje trup od posádky.", en: "A welding arm that no longer tells hull from crew." }
+  health: 6
+  armor: 1
+  attacks:
+    - { name: { cs: "Řezací laser", en: "Cutting laser" }, chance: 45, damage: 2 }
+    - { name: { cs: "Náraz", en: "Ram" }, chance: 35, damage: 1, inflicts: suit-breach }
+  fleeModifier: 0
+  countsAs: [drones-disabled]
+- id: scavenger
+  name: { cs: "Sběrač", en: "Scavenger" }
+  health: 8
+  attacks:
+    - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3 }
+  loot: [{ item: power-cell, chance: 60 }]

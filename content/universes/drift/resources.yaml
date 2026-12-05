@@ -1,0 +1,13 @@
+# No mental resource: the universe leaves `settings.mentalResource` unset.
+- id: health
+  name: { cs: "Zdraví", en: "Health" }
+  defaultMax: 8
+  onDepleted: defeat
+  traumaCondition: scar
+  order: 1
+- id: power
+  name: { cs: "Energie obleku", en: "Suit power" }
+  description: { cs: "Pohání nástroje a přetaktování. Když dojde, nic se neděje, jen už nic nepohání.", en: "Runs tools and overclocking. At zero nothing breaks, nothing runs either." }
+  defaultMax: 6
+  onDepleted: nothing
+  order: 2

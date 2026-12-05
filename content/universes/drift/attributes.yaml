@@ -1,0 +1,6 @@
+- { id: body, name: { cs: "Tělo", en: "Body" }, abbreviation: BOD }
+- { id: reflexes, name: { cs: "Reflexy", en: "Reflexes" }, abbreviation: REF }
+- { id: mind, name: { cs: "Mysl", en: "Mind" }, abbreviation: MND }
+- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV }
+- { id: senses, name: { cs: "Smysly", en: "Senses" }, abbreviation: SEN }
+- { id: presence, name: { cs: "Vystupování", en: "Presence" }, abbreviation: PRS }

@@ -1,5 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import type { CheckPreview, EnemyView } from '@rpg-engine/core';
+import { LanguageService } from '../content/language.service';
+import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
@@ -149,7 +151,9 @@ export class CombatView {
     return this.session.universe()?.settings.combat.guardModifier ?? -20;
   }
 
+  private readonly language = inject(LanguageService);
+
   protected odds(p: CheckPreview): string {
-    return `${Math.round(p.chance * 100)}%`;
+    return oddsText(p, this.session.universe()?.settings.oddsDisplay.combat ?? 'exact', this.language.current());
   }
 }

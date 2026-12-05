@@ -1,6 +1,24 @@
 {
   "universes": [
     {
+      "id": "drift",
+      "dir": "universes/drift",
+      "files": [
+        "abilities.yaml",
+        "archetypes.yaml",
+        "attributes.yaml",
+        "conditions.yaml",
+        "enemies.yaml",
+        "events.yaml",
+        "items.yaml",
+        "perks.yaml",
+        "resources.yaml",
+        "skill-groups.yaml",
+        "skills.yaml",
+        "universe.yaml"
+      ]
+    },
+    {
       "id": "lovecraft",
       "dir": "universes/lovecraft",
       "files": [
@@ -20,6 +38,23 @@
     }
   ],
   "campaigns": [
+    {
+      "id": "cold-start",
+      "dir": "campaigns/cold-start",
+      "file": "campaigns/cold-start/campaign.yaml",
+      "scenarios": [
+        {
+          "id": "dead-signal",
+          "dir": "campaigns/cold-start/scenarios/dead-signal",
+          "files": [
+            "combats/drone-guard.yaml",
+            "locations/command-deck.yaml",
+            "locations/docking-ring.yaml",
+            "scenario.yaml"
+          ]
+        }
+      ]
+    },
     {
       "id": "missing-scholar",
       "dir": "campaigns/missing-scholar",

@@ -1,0 +1,4 @@
+- { id: technical, name: { cs: "Technika", en: "Technical" }, order: 1 }
+- { id: physical, name: { cs: "Fyzické", en: "Physical" }, order: 2 }
+- { id: combat, name: { cs: "Boj", en: "Combat" }, order: 3 }
+- { id: social, name: { cs: "Společenské", en: "Social" }, order: 4 }

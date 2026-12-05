@@ -1,0 +1,7 @@
+- id: overclock
+  name: { cs: "Přetaktovat", en: "Overclock" }
+  description: { cs: "Systémy a hackování +20 do konce scény. Stojí 2 energie.", en: "Systems and hacking +20 until the end of the scene. Costs 2 power." }
+  usableIn: both
+  effects:
+    - { type: addCondition, condition: overclocked, who: actor }
+    - { type: changeResource, resource: power, delta: -2, who: actor }

@@ -1,0 +1,32 @@
+- id: engineer
+  name: { cs: "Inženýrka", en: "Engineer" }
+  description: { cs: "Umí opravit cokoli, co má schéma. Někdy i bez něj.", en: "Fixes anything that has a schematic. Sometimes without one." }
+  attributes: { body: 45, reflexes: 50, mind: 70, nerve: 55, senses: 60, presence: 40 }
+  skills: { systems: 65, hacking: 55, repair: 70, medic: 30, zero-g: 45, stealth: 35, firearms: 30, brawling: 35, negotiation: 30, composure: 50 }
+  perks: [tinkerer]
+  abilities: [overclock]
+  items:
+    - { item: vac-suit, equipped: true }
+    - { item: wrench, equipped: true }
+    - { item: toolkit }
+    - { item: power-cell }
+- id: marine
+  name: { cs: "Mariňák", en: "Marine" }
+  description: { cs: "Zvyklý na to, že první výstřel rozhoduje.", en: "Used to the first shot deciding things." }
+  attributes: { body: 70, reflexes: 65, mind: 40, nerve: 65, senses: 55, presence: 45 }
+  skills: { systems: 20, hacking: 10, repair: 30, medic: 35, zero-g: 55, stealth: 40, firearms: 65, brawling: 60, negotiation: 25, composure: 60 }
+  items:
+    - { item: vac-suit, equipped: true }
+    - { item: pulse-pistol, equipped: true }
+    - { item: medkit }
+  resources: { health: 10 }
+- id: medic
+  name: { cs: "Lékař", en: "Medic" }
+  description: { cs: "Pracoval na stanicích, kde nejbližší nemocnice byla devět měsíců daleko.", en: "Worked stations where the nearest hospital was nine months away." }
+  attributes: { body: 50, reflexes: 55, mind: 65, nerve: 60, senses: 60, presence: 60 }
+  skills: { systems: 40, hacking: 25, repair: 35, medic: 70, zero-g: 50, stealth: 40, firearms: 35, brawling: 30, negotiation: 55, composure: 65 }
+  items:
+    - { item: vac-suit, equipped: true }
+    - { item: stun-baton, equipped: true }
+    - { item: medkit }
+    - { item: medkit }

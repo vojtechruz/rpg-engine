@@ -1,0 +1,20 @@
+- id: dazed
+  name: { cs: "Omráčený", en: "Dazed" }
+  description: { cs: "Všechny testy −10 do odpočinku.", en: "All checks −10 until rest." }
+  duration: rest
+  modifiers: [{ skill: all, value: -10 }]
+- id: suit-breach
+  name: { cs: "Poškozený oblek", en: "Suit breach" }
+  description: { cs: "Pohyb v beztíži −15 do konce scény.", en: "Zero-g −15 until the end of the scene." }
+  duration: scene
+  modifiers: [{ skill: zero-g, value: -15 }]
+- id: scar
+  name: { cs: "Jizva", en: "Scar" }
+  kind: trauma
+  duration: permanent
+  resourceMaxDelta: [{ resource: health, delta: -1 }]
+- id: overclocked
+  name: { cs: "Přetaktováno", en: "Overclocked" }
+  description: { cs: "Systémy a hackování +20 do konce scény.", en: "Systems and hacking +20 until the end of the scene." }
+  duration: scene
+  modifiers: [{ skill: systems, value: 20 }, { skill: hacking, value: 20 }]

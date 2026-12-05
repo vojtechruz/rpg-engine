@@ -40,6 +40,13 @@ content/
 Entity files of a universe are optional; the loader merges the ones it finds
 into one `Universe` object. The same applies to the scenario sub-folders.
 
+Two universes ship with the repository: `lovecraft` (the main example, with
+the `missing-scholar` campaign) and `drift`, a hard sci-fi stub with the
+`cold-start` campaign. `drift` has no mental resource, different attributes,
+skills and resources, exact odds and no skill growth; it exists so that any
+assumption about the first universe creeping into the core or the app shows
+up as a failing test or a broken screen.
+
 ## Core types shared by everything
 
 ### Condition

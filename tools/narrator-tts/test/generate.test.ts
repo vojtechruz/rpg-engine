@@ -63,7 +63,7 @@ describe('collectNarration', () => {
 describe('generate', () => {
   it('writes every line once, then finds everything up to date', async () => {
     const log: string[] = [];
-    const first = await generate({ contentRoot: root, provider: mock, normalize: false, writeBack: true, log: (l) => log.push(l) });
+    const first = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', normalize: false, writeBack: true, log: (l) => log.push(l) });
     expect(first.failed).toEqual([]);
     expect(first.generated).toBeGreaterThan(5);
     expect(first.generated).toBe(first.planned);
@@ -85,31 +85,31 @@ describe('generate', () => {
     expect(scenario.endings.find((e) => e.id === 'ritual-interrupted')?.narration).toBe('audio/cs/ending-ritual-interrupted.wav');
     expect(readFileSync(join(dir, 'scenario.yaml'), 'utf8')).toContain('narration: audio/cs/ending-ritual-interrupted.wav');
 
-    const second = await generate({ contentRoot: root, provider: mock, normalize: false, writeBack: true });
+    const second = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', normalize: false, writeBack: true });
     expect(second.generated).toBe(0);
     expect(second.upToDate).toBe(first.planned);
     expect(second.writtenBack).toEqual([]);
   });
 
   it('regenerates a line whose text or voice changed and reports stale files', () => {
-    const changed = plan({ contentRoot: root, provider: mock, voice: { voice: 'other' }, only: 'location/hallway' });
+    const changed = plan({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', voice: { voice: 'other' }, only: 'location/hallway' });
     expect(changed.items.map((i) => i.reason)).toEqual(['changed']);
-    const forced = plan({ contentRoot: root, provider: mock, force: true, only: 'act/' });
+    const forced = plan({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', force: true, only: 'act/' });
     expect(forced.items.every((i) => i.reason === 'forced')).toBe(true);
-    const missing = plan({ contentRoot: root, provider: mock, only: 'location/hallway' });
+    const missing = plan({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', only: 'location/hallway' });
     rmSync(join(root, SCENARIO, 'audio/hallway-enter.wav'));
-    expect(plan({ contentRoot: root, provider: mock, only: 'location/hallway' }).items[0]?.reason).toBe('missing');
+    expect(plan({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', only: 'location/hallway' }).items[0]?.reason).toBe('missing');
     expect(missing.items[0]?.reason).toBe('up-to-date');
   });
 
   it('adds another language as a per-language map next to the default path', async () => {
     const dir = join(root, SCENARIO);
-    const untouched = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', only: 'ending/too-late' });
+    const untouched = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', normalize: false, lang: 'en', only: 'ending/too-late' });
     expect(untouched.generated).toBe(1);
     expect(untouched.writtenBack).toEqual([]);
     expect(readFileSync(join(dir, 'scenario.yaml'), 'utf8')).toContain('narration: audio/cs/ending-too-late.wav\n');
 
-    const en = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
+    const en = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
     expect(en.generated).toBe(1);
     expect(existsSync(join(dir, 'audio/en/location-hallway.wav'))).toBe(true);
     expect(en.writtenBack.length).toBe(1);
@@ -118,7 +118,7 @@ describe('generate', () => {
     expect(reloaded.issues.filter((i) => i.level === 'error')).toEqual([]);
     expect(reloaded.scenarios.get('the-missing-scholar')?.locations.find((l) => l.id === 'hallway')?.narration?.audio).toEqual({ cs: 'audio/hallway-enter.wav', en: 'audio/en/location-hallway.wav' });
 
-    const again = await generate({ contentRoot: root, provider: mock, normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
+    const again = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', normalize: false, lang: 'en', writeBack: true, only: 'location/hallway' });
     expect(again.writtenBack).toEqual([]);
   });
 
@@ -134,7 +134,7 @@ describe('generate', () => {
   });
 
   it('dry run counts characters and writes nothing', async () => {
-    const dry = await generate({ contentRoot: root, provider: mock, dryRun: true, force: true, only: 'event/', lang: 'en' });
+    const dry = await generate({ contentRoot: root, provider: mock, scenario: 'the-missing-scholar', dryRun: true, force: true, only: 'event/', lang: 'en' });
     expect(dry.generated).toBe(0);
     expect(dry.characters).toBeGreaterThan(0);
     expect(existsSync(join(root, SCENARIO, 'audio/en/event-ritual-begins.wav'))).toBe(false);

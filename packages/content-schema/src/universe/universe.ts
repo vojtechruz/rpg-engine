@@ -6,6 +6,7 @@ import { Interaction } from '../scenario/interaction.js';
 import { Ability, Archetype, Attribute, Enemy, Item, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
 
 export const OddsDisplay = z.enum(['bands', 'exact', 'hidden']);
+export type OddsDisplay = z.infer<typeof OddsDisplay>;
 
 /** Universe-level rules the core reads. Everything here has a sensible default. */
 export const UniverseSettings = z.strictObject({

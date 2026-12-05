@@ -1,0 +1,10 @@
+- { id: systems, name: { cs: "Systémy", en: "Systems" }, group: technical, baseAttribute: mind }
+- { id: hacking, name: { cs: "Hackování", en: "Hacking" }, group: technical, baseAttribute: mind }
+- { id: repair, name: { cs: "Opravy", en: "Repair" }, group: technical, baseAttribute: body }
+- { id: medic, name: { cs: "První pomoc", en: "First aid" }, group: technical, baseAttribute: mind }
+- { id: zero-g, name: { cs: "Pohyb v beztíži", en: "Zero-g" }, group: physical, baseAttribute: reflexes }
+- { id: stealth, name: { cs: "Plížení", en: "Stealth" }, group: physical, baseAttribute: reflexes }
+- { id: firearms, name: { cs: "Střelné zbraně", en: "Firearms" }, group: combat, baseAttribute: reflexes }
+- { id: brawling, name: { cs: "Rvačka", en: "Brawling" }, group: combat, baseAttribute: body }
+- { id: negotiation, name: { cs: "Vyjednávání", en: "Negotiation" }, group: social, baseAttribute: presence }
+- { id: composure, name: { cs: "Chladná hlava", en: "Composure" }, group: social, baseAttribute: nerve, growsByUse: false }

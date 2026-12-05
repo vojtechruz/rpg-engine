@@ -1,0 +1,20 @@
+- id: gravity-flicker
+  weight: 3
+  triggers: [travel]
+  interaction:
+    type: describe
+    text: { cs: "Umělá gravitace na okamžik vypadne. Chodba se stane šachtou.", en: "The artificial gravity drops for a moment. The corridor becomes a shaft." }
+    effects: [{ type: passTime, minutes: 5 }]
+- id: loose-panel
+  weight: 1
+  triggers: [travel]
+  interaction:
+    type: check
+    text: { cs: "Ze stropu se utrhne panel.", en: "A panel tears loose from the ceiling." }
+    check:
+      skill: zero-g
+      outcomes:
+        success: { text: { cs: "Uhnete. Panel se odrazí do tmy.", en: "You dodge. The panel bounces off into the dark." } }
+        failure:
+          text: { cs: "Zasáhne vás do ramene.", en: "It catches you in the shoulder." }
+          effects: [{ type: changeResource, resource: health, delta: -1 }]
