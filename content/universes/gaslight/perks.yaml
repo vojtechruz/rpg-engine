@@ -1,0 +1,10 @@
+- id: department-reader
+  name: { cs: "Čte rejstřík", en: "Reads the index" }
+  description: { cs: "Archiv +10.", en: "Archive +10." }
+  requirement: { skill: archive, gte: 101 }   # archetype-only perk, never earned
+  modifiers: [{ skill: archive, value: 10 }]
+- id: knows-the-lodges
+  name: { cs: "Zná lóže", en: "Knows the lodges" }
+  description: { cs: "Okultní nauky +5 po třech přemožených členech lóže.", en: "Occult lore +5 after three lodge members put down." }
+  requirement: { counter: lodge-members-down, gte: 3 }
+  modifiers: [{ skill: occult-lore, value: 5 }]

@@ -19,6 +19,24 @@
       ]
     },
     {
+      "id": "gaslight",
+      "dir": "universes/gaslight",
+      "files": [
+        "abilities.yaml",
+        "archetypes.yaml",
+        "attributes.yaml",
+        "conditions.yaml",
+        "enemies.yaml",
+        "events.yaml",
+        "items.yaml",
+        "perks.yaml",
+        "resources.yaml",
+        "skill-groups.yaml",
+        "skills.yaml",
+        "universe.yaml"
+      ]
+    },
+    {
       "id": "lovecraft",
       "dir": "universes/lovecraft",
       "files": [
@@ -95,6 +113,23 @@
             "combats/drone-guard.yaml",
             "locations/command-deck.yaml",
             "locations/docking-ring.yaml",
+            "scenario.yaml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "river-stair",
+      "dir": "campaigns/river-stair",
+      "file": "campaigns/river-stair/campaign.yaml",
+      "scenarios": [
+        {
+          "id": "new-file",
+          "dir": "campaigns/river-stair/scenarios/new-file",
+          "files": [
+            "combats/lodge-watch.yaml",
+            "locations/reading-room.yaml",
+            "locations/river-stair.yaml",
             "scenario.yaml"
           ]
         }

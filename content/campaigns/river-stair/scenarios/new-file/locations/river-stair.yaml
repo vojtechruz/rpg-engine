@@ -1,0 +1,55 @@
+- id: river-stair
+  kind: place
+  name: { cs: "Schody k řece", en: "The river stair" }
+  description:
+    cs: Lampa na nábřeží nahoře, schody dolů do mlhy, řeka někde pod nimi. Kámen spodních stupňů je starší než nábřeží o několik století.
+    en: A lamp on the Embankment above, steps down into fog, the river somewhere beneath. The stone of the lower steps is several centuries older than the Embankment.
+  mapPosition: { x: 0.72, y: 0.55 }
+  exits:
+    - { to: reading-room, costMinutes: 25, label: { cs: "Zpět na katedru", en: "Back to the department" } }
+  clues:
+    - id: the-watcher
+      label: { cs: "Muž u zábradlí", en: "The man at the railing" }
+      position: { x: 0.3, y: 0.4 }
+      interaction:
+        type: combat
+        text: { cs: "Stojí u zábradlí, jako by na někoho čekal. Síťka přes oči, bílé rukavice. Čekal na vás.", en: "He stands at the railing as if waiting for someone. A net over the eyes, white gloves. He was waiting for you." }
+        combat: lodge-watch
+    - id: the-lower-step
+      label: { cs: "Spodní stupeň", en: "The lower step" }
+      position: { x: 0.6, y: 0.75 }
+      visibleIf: { flag: watcher-down }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: Na spodním stupni je do kamene vyrytý znak, který není písmo. Pod ním někdo nedávno smetl bláto.
+          en: On the lower step a sign is cut into the stone that is not writing. Beneath it somebody recently swept the mud away.
+        options:
+          - id: read-the-sign
+            label: { cs: "Porovnat znak se známkou", en: "Compare the sign with the token" }
+            costMinutes: 15
+            check:
+              skill: occult-lore
+              outcomes:
+                success:
+                  text: { cs: "Stejná geometrie jako smalt. Lóže má dům na nábřeží a dveře v řece.", en: "The same geometry as the enamel. The lodge has a house on the Embankment and a door in the river." }
+                  effects: [{ type: setFlag, flag: lodge-named }]
+                failure:
+                  text: { cs: "Znak se vám rozmaže před očima dřív, než ho opíšete.", en: "The sign blurs before your eyes before you can copy it." }
+                  effects: [{ type: changeResource, resource: composure, delta: -2 }]
+          - id: photograph
+            label: { cs: "Vyfotografovat s bleskem", en: "Photograph it with the flash" }
+            costMinutes: 10
+            check:
+              skill: archive
+              modifiers: [{ label: { cs: "Bez stativu", en: "No tripod" }, value: -10 }]
+              outcomes:
+                success:
+                  text: { cs: "Blesk ozáří celou šachtu. Na desce bude znak i to, co stojí o tři stupně níž.", en: "The flash lights the whole shaft. The plate will hold the sign and what stands three steps lower." }
+                  effects:
+                    - { type: setFlag, flag: lodge-named }
+                    - { type: changeResource, resource: composure, delta: -1 }
+                failure:
+                  text: { cs: "Hořčík zasyčí a zhasne. Tma potom je horší než předtím.", en: "The magnesium hisses and dies. The dark after it is worse than before." }
+                  effects: [{ type: changeResource, resource: composure, delta: -1 }]

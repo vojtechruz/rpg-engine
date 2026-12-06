@@ -1,0 +1,12 @@
+- { id: search, name: { cs: "Pátrání", en: "Search" }, group: investigation, baseAttribute: observation }
+- { id: occult-lore, name: { cs: "Okultní nauky", en: "Occult lore" }, group: investigation, baseAttribute: learning }
+- { id: archive, name: { cs: "Archiv", en: "Archive" }, group: investigation, baseAttribute: learning }
+- { id: medicine, name: { cs: "Medicína", en: "Medicine" }, group: investigation, baseAttribute: learning }
+- { id: persuasion, name: { cs: "Přesvědčování", en: "Persuasion" }, group: social, baseAttribute: bearing }
+- { id: intimidation, name: { cs: "Zastrašování", en: "Intimidation" }, group: social, baseAttribute: bearing }
+- { id: firearms, name: { cs: "Střelné zbraně", en: "Firearms" }, group: combat, baseAttribute: dexterity }
+- { id: melee, name: { cs: "Boj zblízka", en: "Melee" }, group: combat, baseAttribute: vigour }
+- { id: evasion, name: { cs: "Úhyb", en: "Evasion" }, group: combat, baseAttribute: dexterity }
+- { id: locks, name: { cs: "Zámky", en: "Locks" }, group: physical, baseAttribute: dexterity }
+- { id: stealth, name: { cs: "Plížení", en: "Stealth" }, group: physical, baseAttribute: dexterity }
+- { id: athletics, name: { cs: "Atletika", en: "Athletics" }, group: physical, baseAttribute: vigour }

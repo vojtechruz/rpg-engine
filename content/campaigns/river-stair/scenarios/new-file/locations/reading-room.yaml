@@ -1,0 +1,42 @@
+- id: reading-room
+  kind: place
+  name: { cs: "Čítárna katedry", en: "The department's reading room" }
+  description:
+    cs: Dlouhá úzká místnost pod jedinou plynovou lampou. Police až ke stropu, zelené sukno, otevřená zásuvka rejstříku. Za regály vzadu prosvítá zazděný normanský oblouk.
+    en: A long narrow room under one gas bracket. Shelves to the ceiling, green baize, an open drawer of the case index. Behind the far shelves a blocked Norman arch shows through.
+  mapPosition: { x: 0.3, y: 0.45 }
+  exits:
+    - { to: river-stair, costMinutes: 25, label: { cs: "Drožkou k řece", en: "By cab to the river" } }
+  clues:
+    - id: case-index
+      label: { cs: "Rejstřík případů", en: "Case index" }
+      position: { x: 0.2, y: 0.7 }
+      costMinutes: 20
+      interaction:
+        type: check
+        check:
+          skill: archive
+          outcomes:
+            success:
+              text:
+                cs: Stejný fialový terčík se objevuje ve třech starších složkách. Všechny tři končí na schodech k řece pod nábřežím.
+                en: The same violet disc appears in three older files. All three end on the river stair below the Embankment.
+              effects: [{ type: setFlag, flag: index-read }]
+            failure:
+              text: { cs: "Rejstřík má tři systémy řazení a všechny tři jsou od různých lidí.", en: "The index has three filing systems and all three are by different people." }
+    - id: the-token
+      label: { cs: "Známka na sukně", en: "The token on the baize" }
+      position: { x: 0.55, y: 0.6 }
+      costMinutes: 10
+      interaction:
+        type: check
+        check:
+          skill: occult-lore
+          outcomes:
+            success:
+              text:
+                cs: Smalt bez nápisu, stuha ustřižená nožem. Nosí se pod vestou, ne na ní. Lóže, ne spolek.
+                en: Enamel without inscription, the ribbon cut with a knife. Worn under the waistcoat, not on it. A lodge, not a club.
+              effects: [{ type: addItem, item: lodge-token, who: party }]
+            failure:
+              text: { cs: "Hezký smalt. Víc vám neřekne.", en: "Nice enamel. It tells you nothing more." }

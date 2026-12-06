@@ -1,0 +1,45 @@
+id: new-file
+universe: gaslight
+name: { cs: "Nová složka", en: "A New File" }
+summary:
+  cs: "Do rána musíte vědět, komu patří známka nalezená na schodech k řece. Ráno přijde telegram."
+  en: "By morning you must know whose token was found on the river stair. In the morning a telegram comes."
+startsAt: { day: 1, hour: 21 }
+startLocation: reading-room
+partySize: { min: 1, max: 3 }
+
+acts:
+  - id: act-1
+    name: { cs: "Do rána", en: "Until morning" }
+    intro:
+      text:
+        cs: Vrátný zapálil jedinou plynovou lampu v čítárně a odešel. Na zeleném sukně leží otevřená složka a hodinky, které ukazují devět.
+        en: The porter lit the one gas bracket in the reading room and left. On the green baize lies an open file and a watch that says nine.
+    locations: [reading-room, river-stair]
+    goals:
+      - { type: flag, id: name-the-lodge, label: { cs: "Zjistěte, komu známka patří", en: "Find out whose token it is" }, flag: lodge-named }
+    deadlineMinute: 540
+    onDeadline: [{ type: endScenario, ending: telegram-unanswered }]
+    onComplete: [{ type: endScenario, ending: lodge-named }]
+
+endings:
+  - id: lodge-named
+    outcome: success
+    title: { cs: "Jméno do rejstříku", en: "A name for the index" }
+    text:
+      cs: Ráno přijde telegram a vy na něj máte odpověď. Čtenář případů ji zapíše do rejstříku a složku nezavře. Takové se nezavírají.
+      en: In the morning the telegram comes and you have an answer for it. The reader of cases enters it in the index and does not close the file. Such files are not closed.
+    effects: [{ type: setFlag, flag: river-stair-named }]
+  - id: telegram-unanswered
+    outcome: failure
+    title: { cs: "Telegram bez odpovědi", en: "A telegram unanswered" }
+    text:
+      cs: Telegram leží na sukně a nikdo na něj neodpověděl. Složka zůstane otevřená pro někoho jiného.
+      en: The telegram lies on the baize and nobody answered it. The file stays open for somebody else.
+  - id: overwhelmed
+    outcome: failure
+    title: { cs: "Odnesla vás řeka", en: "The river took you" }
+    text:
+      cs: Našli vás ráno na nižším schodu, než na kterém jste stáli. Katedra zaplatila lékaře. Jizvy zůstaly.
+      en: They found you in the morning one step lower than you had stood. The department paid the doctor. The scars stayed.
+    effects: [{ type: addCondition, condition: old-wound, who: party }]
