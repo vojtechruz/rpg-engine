@@ -16,6 +16,8 @@ export interface Settings {
   version: 1;
   /** Content language; undefined keeps the universe default. */
   language?: string;
+  /** Interface language; undefined follows the content language. */
+  uiLanguage?: string;
   narrator: NarratorSettings;
 }
 
@@ -84,6 +86,7 @@ function readSettings(): Settings {
       },
     };
     if (typeof parsed.language === 'string') settings.language = parsed.language;
+    if (typeof parsed.uiLanguage === 'string') settings.uiLanguage = parsed.uiLanguage;
     return settings;
   } catch {
     return defaults;

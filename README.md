@@ -84,6 +84,7 @@ for other branches are switched off; they can be turned on under
 - Campaigns: a graph of scenarios; the ending of one picks the next and the party carries its skills, items, traumas and story flags over, with a rest between scenarios when the campaign says so. The example campaign has three scenarios; the third (the Order's archive) was written by the scenario generator
 - Character creation: the menu picks archetypes, the next screen names them, moves attribute and skill points within the universe's rules (`settings.creation`) and picks an equipment kit; the core validates the sheet
 - Content: `lovecraft` (investigative horror, the main example) and `drift` (hard sci-fi on a derelict station, a stub that proves the core is world-agnostic: no sanity, other attributes, skills and resources). The menu picks the campaign; the choice is remembered in the browser
+- Interface in Czech and English: a typed dictionary (`apps/game/src/app/i18n/`), the interface language follows the content language unless the player pins it in the settings
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
 - Scenario generator: `npm run scenario:generate -- --universe <id> --campaign <id> --id <id> --brief "..."` asks Claude for the files, validates them with the loader and sends the issues back until the scenario loads; the key comes from `ANTHROPIC_API_KEY` or `ant auth login` (see `docs/scenario-gen.md`)
 - Narrator: audio files shipped with the content play first (one per language; every shipped scenario carries Czech and English recordings made with Piper), otherwise the browser's speech synthesis reads the line in the content language; subtitles always. `npm run narrator:generate` produces the files (see `docs/narrator-tts.md`)
@@ -92,4 +93,5 @@ for other branches are switched off; they can be turned on under
 ## Language
 
 Code, documentation and commit messages are in English. Game content is
-localizable; the first content is in Czech.
+localizable; the first content is in Czech. The interface ships in Czech and
+English (see `docs/spec.md` 7.6).

@@ -334,8 +334,17 @@ descriptions aloud.
 Code, documentation and commit messages are in English.
 
 Content texts are localizable from the start (key → text per language); the
-first content is in Czech. Core UI uses translation files. If this complicates
-the MVP, at least the content structure must separate language from data.
+first content is in Czech.
+
+The interface has its own dictionary (`apps/game/src/app/i18n/ui-strings.ts`):
+English is the key set, every other language is a `Record<UiKey, string>`, so
+a missing line fails the build. Templates use the `ui` pipe
+(`'menu.continue' | ui`, `'menu.partyOf' | ui: { n: 2 }`), services call
+`UiTextService.t`. The interface language is a setting of its own: unset, it
+follows the content language when the interface speaks it and falls back to
+English; the player can pin it (play Czech content with an English interface
+or the other way round). Czech and English ship; a new language is one more
+table.
 
 ## 8. Technology
 
@@ -412,7 +421,8 @@ and app; the menu picks the campaign.
 
 ### 9.3 Open points
 
-- UI language and localization depth (see 7.6).
+- Localization depth beyond Czech and English (see 7.6): the interface
+  dictionary is in place, more languages are content work.
 - Main menu, save slots and settings: built (continue, new game, autosave
   after every action, three manual slots, export/import; settings with
   language, narrator toggle, voice, rate, volume). Polish later.

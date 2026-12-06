@@ -1,8 +1,12 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
+import type { Degree } from '@rpg-engine/content-schema';
 import type { CheckPreview, ClueView } from '@rpg-engine/core';
 import { LanguageService } from '../content/language.service';
 import { oddsHint, oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
+import { UiTextService } from '../i18n/ui-text.service';
+import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
 
@@ -12,13 +16,13 @@ import { LogLinePipe } from '../session/log-line.pipe';
  */
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, LogLinePipe],
+  imports: [TextPipe, UiPipe, LogLinePipe],
   template: `
     @if (session.view(); as view) {
       <div class="columns">
         <section class="main-col">
           <div class="image-frame">
-            <span class="muted small corner">{{ view.location.image ?? 'no image' }}</span>
+            <span class="muted small corner">{{ view.location.image ?? ('loc.noImage' | ui) }}</span>
             @for (c of view.clues; track c.clue.id) {
               <button
                 type="button"
@@ -41,18 +45,18 @@ import { LogLinePipe } from '../session/log-line.pipe';
             <div class="panel grow">
               <div class="row between">
                 <strong class="title">{{ view.location.name | t }}</strong>
-                <span class="muted small">{{ session.place()?.name | t }} · {{ view.location.kind }}</span>
+                <span class="muted small">{{ session.place()?.name | t }} · {{ kindKey(view.location.kind) | ui }}</span>
               </div>
               <p>{{ view.location.description | t }}</p>
               @if (view.location.narration; as n) {
-                <p class="narration"><em>Narrator: “{{ n.text | t }}”</em></p>
+                <p class="narration"><em>{{ 'loc.narrator' | ui }}: “{{ n.text | t }}”</em></p>
               }
             </div>
             <div class="panel exits">
-              <span class="muted">Exits</span>
+              <span class="muted">{{ 'loc.exits' | ui }}</span>
               @for (e of view.exits; track e.exit.to) {
                 <button type="button" class="btn left" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
-                  <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ e.exit.costMinutes }} min</span>
+                  <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
                   @if (!e.open && e.lockedText) {
                     <span class="muted small">{{ e.lockedText | t }}</span>
                   }
@@ -67,7 +71,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
               @case ('dialogue') {
                 @if (session.dialogue(); as dlg) {
                   <div class="panel focus">
-                    <div class="row between"><strong>{{ dlg.npc.name | t }}</strong><span class="muted small">dialogue</span></div>
+                    <div class="row between"><strong>{{ dlg.npc.name | t }}</strong><span class="muted small">{{ 'loc.dialogue' | ui }}</span></div>
                     <p>{{ dlg.text | t }}</p>
                     @for (o of dlg.options; track o.index) {
                       <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
@@ -76,7 +80,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                       </button>
                     }
                     @if (dlg.options.length === 0) {
-                      <button type="button" class="btn" (click)="session.endDialogue()">Continue</button>
+                      <button type="button" class="btn" (click)="session.endDialogue()">{{ 'loc.continue' | ui }}</button>
                     }
                   </div>
                 }
@@ -84,12 +88,12 @@ import { LogLinePipe } from '../session/log-line.pipe';
               @case ('event') {
                 @if (session.options({ event: pending.event }); as opts) {
                   <div class="panel focus">
-                    <div class="row between"><strong>Something happens</strong><span class="muted small">event</span></div>
+                    <div class="row between"><strong>{{ 'loc.somethingHappens' | ui }}</strong><span class="muted small">{{ 'loc.event' | ui }}</span></div>
                     <p>{{ opts.text | t }}</p>
                     @for (o of opts.options; track o.option.id) {
                       <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.choose({ event: pending.event }, o.option.id)">
                         <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
-                        <span class="muted small">{{ o.check ? oddsText(o.check) : 'no roll' }} · {{ o.costMinutes }} min</span>
+                        <span class="muted small">{{ o.check ? oddsText(o.check) : ('loc.noRoll' | ui) }} · {{ 'common.min' | ui: { n: o.costMinutes } }}</span>
                       </button>
                     }
                   </div>
@@ -98,9 +102,9 @@ import { LogLinePipe } from '../session/log-line.pipe';
             }
           } @else {
             <div class="panel">
-              <div class="row between"><strong>Selected clue</strong><span class="muted small">{{ oddsHint() }}</span></div>
+              <div class="row between"><strong>{{ 'loc.selectedClue' | ui }}</strong><span class="muted small">{{ oddsHint() | ui }}</span></div>
               @if (selected(); as c) {
-                <strong>{{ c.clue.label | t }} @if (c.clue.blocksProgress) { <span class="tag">blocks progress</span> }</strong>
+                <strong>{{ c.clue.label | t }} @if (c.clue.blocksProgress) { <span class="tag">{{ 'loc.blocks' | ui }}</span> }</strong>
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
                     <p>{{ c.clue.interaction.text | t }}</p>
@@ -112,7 +116,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                             @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }
                             @if (!o.available && o.unavailableText) { <span class="muted small">· {{ o.unavailableText | t }}</span> }
                           </span>
-                          <span class="muted small">{{ o.check ? oddsText(o.check) : 'no roll' }} · {{ o.costMinutes }} min</span>
+                          <span class="muted small">{{ o.check ? oddsText(o.check) : ('loc.noRoll' | ui) }} · {{ 'common.min' | ui: { n: o.costMinutes } }}</span>
                         </button>
                       }
                     }
@@ -120,37 +124,37 @@ import { LogLinePipe } from '../session/log-line.pipe';
                   @case ('check') {
                     <p>{{ c.clue.interaction.text | t }}</p>
                     @if (session.cluePreview(c.clue.id); as pv) {
-                      <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ c.clue.costMinutes }} min</p>
+                      <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ 'common.min' | ui: { n: c.clue.costMinutes } }}</p>
                     }
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Investigate</button>
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.investigate' | ui }}</button>
                   }
                   @case ('describe') {
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Look closer @if (c.clue.costMinutes) { · {{ c.clue.costMinutes }} min }</button>
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.lookCloser' | ui }} @if (c.clue.costMinutes) { · {{ 'common.min' | ui: { n: c.clue.costMinutes } }} }</button>
                   }
                   @case ('dialogue') {
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Talk</button>
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.talk' | ui }}</button>
                   }
                   @case ('combat') {
                     <p>{{ c.clue.interaction.text | t }}</p>
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">Engage</button>
+                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.engage' | ui }}</button>
                   }
                 }
               } @else {
-                <p class="muted">Click a question mark on the image.</p>
+                <p class="muted">{{ 'loc.clickHint' | ui }}</p>
               }
             </div>
           }
           @if (session.lastEvents().length > 0) {
             <div class="panel result">
-              <strong>What just happened</strong>
+              <strong>{{ 'loc.justHappened' | ui }}</strong>
               @for (e of session.lastEvents(); track $index) {
                 @if (e.kind === 'check') {
                   <div [class]="'check ' + e.check.degree">
                     <div class="row between">
                       <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
-                      <strong>{{ e.check.degree }}</strong>
+                      <strong>{{ degreeKey(e.check.degree) | ui }}</strong>
                     </div>
-                    <span class="small">rolled {{ e.check.roll }} against {{ e.check.target }}</span>
+                    <span class="small">{{ 'loc.rolled' | ui: { roll: e.check.roll, target: e.check.target } }}</span>
                     <span class="muted small">
                       @for (line of e.check.breakdown; track $index) {
                         {{ line.label | t }} {{ line.value > 0 && !$first ? '+' : '' }}{{ line.value }}@if (!$last) { · }
@@ -165,7 +169,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
             </div>
           }
           <div class="panel grow log">
-            <strong>Log</strong>
+            <strong>{{ 'loc.log' | ui }}</strong>
             @for (e of recentLog(); track $index) {
               @if (e | logLine; as line) {
                 <span class="small"><span class="muted">{{ clockAt(e.t) }}</span> {{ line }}</span>
@@ -206,6 +210,14 @@ export class LocationView {
 
   protected oddsText(pv: CheckPreview): string {
     return oddsText(pv, this.oddsMode(), this.language.current());
+  }
+
+  protected kindKey(kind: 'place' | 'room'): UiKey {
+    return `kind.${kind}`;
+  }
+
+  protected degreeKey(degree: Degree): UiKey {
+    return `degree.${degree}`;
   }
 
   protected clockAt(minute: number): string {

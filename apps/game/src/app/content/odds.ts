@@ -1,5 +1,6 @@
 import type { OddsDisplay } from '@rpg-engine/content-schema';
 import type { CheckPreview } from '@rpg-engine/core';
+import type { UiKey } from '../i18n/ui-strings';
 
 /** What the universe wants shown before a roll: bands with dots, an exact percentage, or nothing. */
 export function oddsText(pv: CheckPreview, mode: OddsDisplay, lang: string): string {
@@ -17,6 +18,7 @@ export function oddsText(pv: CheckPreview, mode: OddsDisplay, lang: string): str
   }
 }
 
-export function oddsHint(mode: OddsDisplay): string {
-  return { bands: 'odds shown as bands', exact: 'odds shown exactly', hidden: 'odds hidden' }[mode];
+/** The interface string that explains the odds display. */
+export function oddsHint(mode: OddsDisplay): UiKey {
+  return `odds.${mode}`;
 }

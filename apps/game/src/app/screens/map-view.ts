@@ -2,17 +2,18 @@ import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import type { MapPlace } from '@rpg-engine/core';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
 
 /** Act map: places as nodes positioned by `mapPosition`; travel leaves the current room first. */
 @Component({
   selector: 'app-map-view',
-  imports: [TextPipe],
+  imports: [TextPipe, UiPipe],
   template: `
     <div class="columns">
       <section class="main-col">
         <div class="image-frame map">
-          <span class="muted small corner">Act map (image placeholder)</span>
+          <span class="muted small corner">{{ 'map.placeholder' | ui }}</span>
           @for (p of session.map(); track p.location.id) {
             <button
               type="button"
@@ -26,7 +27,7 @@ import { GameSessionService } from '../session/game-session.service';
             >
               <strong>{{ p.location.name | t }}</strong>
               <span class="muted small">
-                @if (p.current) { you are here } @else { {{ costTo(p) }} min @if (!p.visited) { · unvisited } }
+                @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
               </span>
             </button>
           }
@@ -37,13 +38,13 @@ import { GameSessionService } from '../session/game-session.service';
           <strong>{{ session.place()?.name | t }}</strong>
           <p class="muted small">{{ session.place()?.description | t }}</p>
           @if (session.location()?.kind === 'room') {
-            <span class="muted small">Travelling from the map leaves the building first.</span>
+            <span class="muted small">{{ 'map.leavesFirst' | ui }}</span>
           }
         </div>
         <div class="panel">
-          <strong>Timed events</strong>
+          <strong>{{ 'map.timedEvents' | ui }}</strong>
           @for (event of session.scenario()?.timedEvents ?? []; track event.id) {
-            <span class="small" [class.muted]="fired(event.id)">{{ clockAt(event.atMinute) }} · {{ event.id }} @if (fired(event.id)) { · passed }</span>
+            <span class="small" [class.muted]="fired(event.id)">{{ clockAt(event.atMinute) }} · {{ event.id }} @if (fired(event.id)) { · {{ 'map.passed' | ui }} }</span>
           }
         </div>
       </aside>

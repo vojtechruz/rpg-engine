@@ -3,6 +3,8 @@ import { RouterLink } from '@angular/router';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
+import { UiTextService } from '../i18n/ui-text.service';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
@@ -16,25 +18,34 @@ const SAMPLE: Record<string, string> = {
 /** Player preferences: content language, narrator voice, saves kept in this browser. */
 @Component({
   selector: 'app-settings-view',
-  imports: [RouterLink, TextPipe],
+  imports: [RouterLink, TextPipe, UiPipe],
   template: `
     <main class="menu">
       <section class="menu-left">
-        <span class="muted">Universe: {{ content.universe()?.name | t }}</span>
-        <h1>Settings<br /><small>stored in this browser</small></h1>
+        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
+        <h1>{{ 'set.title' | ui }}<br /><small>{{ 'set.subtitle' | ui }}</small></h1>
         @if (session.running()) {
-          <a routerLink="/play" class="btn big primary"><strong>Back to the game</strong><span class="muted">{{ session.clockText() }}</span></a>
+          <a routerLink="/play" class="btn big primary"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></a>
         }
-        <a routerLink="/" class="btn big" [class.primary]="!session.running()"><strong>Back to the menu</strong></a>
-        <button type="button" class="btn" (click)="settings.reset()">Reset to defaults</button>
+        <a routerLink="/" class="btn big" [class.primary]="!session.running()"><strong>{{ 'menu.backToMenu' | ui }}</strong></a>
+        <button type="button" class="btn" (click)="settings.reset()">{{ 'set.reset' | ui }}</button>
       </section>
       <section class="menu-right stack gap">
         <div class="panel">
-          <div class="row between"><strong>Language</strong><span class="muted small">content texts; the interface stays English for now</span></div>
+          <div class="row between"><strong>{{ 'set.language' | ui }}</strong><span class="muted small">{{ 'set.languageHint' | ui }}</span></div>
           <label class="field">
-            <span>Content language</span>
+            <span>{{ 'set.contentLanguage' | ui }}</span>
             <select [value]="language.current()" (change)="setLanguage($event)">
               @for (l of languages(); track l) {
+                <option [value]="l">{{ l }}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            <span>{{ 'set.uiLanguage' | ui }}</span>
+            <select [value]="s().uiLanguage ?? ''" (change)="setUiLanguage($event)">
+              <option value="">{{ 'set.uiAuto' | ui }} · {{ ui.language() }}</option>
+              @for (l of ui.available; track l) {
                 <option [value]="l">{{ l }}</option>
               }
             </select>
@@ -43,30 +54,30 @@ const SAMPLE: Record<string, string> = {
 
         <div class="panel">
           <div class="row between">
-            <strong>Narrator</strong>
-            <span class="muted small">{{ content.universe()?.narrator?.name | t }} · subtitles are always shown</span>
+            <strong>{{ 'set.narrator' | ui }}</strong>
+            <span class="muted small">{{ content.universe()?.narrator?.name | t }} · {{ 'set.subtitles' | ui }}</span>
           </div>
-          @if (content.universe()?.narrator?.voice; as v) { <p class="muted small">Intended voice: {{ v }}</p> }
+          @if (content.universe()?.narrator?.voice; as v) { <p class="muted small">{{ 'set.intendedVoice' | ui: { v: v } }}</p> }
           <label class="field">
-            <span>Read narration aloud</span>
+            <span>{{ 'set.readAloud' | ui }}</span>
             <input type="checkbox" [checked]="s().narrator.audio" (change)="settings.updateNarrator({ audio: checked($event) })" />
           </label>
           @if (!narrator.supported) {
-            <p class="error small">This browser has no speech synthesis; only audio files shipped with the content can play.</p>
+            <p class="error small">{{ 'set.noSynthesis' | ui }}</p>
           } @else {
             <label class="field">
-              <span>Voice for {{ language.current() }}</span>
+              <span>{{ 'set.voiceFor' | ui: { lang: language.current() } }}</span>
               <select [value]="s().narrator.voices[language.current()] ?? ''" (change)="setVoice($event)" [disabled]="!s().narrator.audio">
-                <option value="">Automatic{{ autoVoice() ? ' · ' + autoVoice() : '' }}</option>
+                <option value="">{{ 'set.automatic' | ui }}{{ autoVoice() ? ' · ' + autoVoice() : '' }}</option>
                 @if (voicesForLanguage().length > 0) {
-                  <optgroup [label]="'Voices for ' + language.current()">
+                  <optgroup [label]="'set.voicesFor' | ui: { lang: language.current() }">
                     @for (v of voicesForLanguage(); track v.voiceURI) {
                       <option [value]="v.voiceURI">{{ v.name }} ({{ v.lang }})</option>
                     }
                   </optgroup>
                 }
                 @if (otherVoices().length > 0) {
-                  <optgroup label="Other voices">
+                  <optgroup [label]="'set.otherVoices' | ui">
                     @for (v of otherVoices(); track v.voiceURI) {
                       <option [value]="v.voiceURI">{{ v.name }} ({{ v.lang }})</option>
                     }
@@ -75,41 +86,35 @@ const SAMPLE: Record<string, string> = {
               </select>
             </label>
             @if (voicesForLanguage().length === 0) {
-              <p class="muted small">
-                No {{ language.current() }} voice is installed. Browsers use the system's voices: install the language's speech pack in the
-                operating system (Windows: Settings → Time &amp; language → Speech) and reload.
-              </p>
+              <p class="muted small">{{ 'set.noVoice' | ui: { lang: language.current() } }}</p>
             }
             <label class="field">
-              <span>Rate <span class="muted">{{ s().narrator.rate.toFixed(2) }}</span></span>
+              <span>{{ 'set.rate' | ui }} <span class="muted">{{ s().narrator.rate.toFixed(2) }}</span></span>
               <input type="range" min="0.5" max="1.5" step="0.05" [value]="s().narrator.rate" (input)="settings.updateNarrator({ rate: num($event) })" [disabled]="!s().narrator.audio" />
             </label>
             <label class="field">
-              <span>Volume <span class="muted">{{ (s().narrator.volume * 100).toFixed(0) }}%</span></span>
+              <span>{{ 'set.volume' | ui }} <span class="muted">{{ (s().narrator.volume * 100).toFixed(0) }}%</span></span>
               <input type="range" min="0" max="1" step="0.05" [value]="s().narrator.volume" (input)="settings.updateNarrator({ volume: num($event) })" [disabled]="!s().narrator.audio" />
             </label>
             <div class="row gap">
-              <button type="button" class="btn" [disabled]="!s().narrator.audio" (click)="narrator.say(sample())">Try the voice</button>
-              <button type="button" class="btn subtle" [disabled]="!narrator.speaking()" (click)="narrator.stop()">Stop</button>
+              <button type="button" class="btn" [disabled]="!s().narrator.audio" (click)="narrator.say(sample())">{{ 'set.tryVoice' | ui }}</button>
+              <button type="button" class="btn subtle" [disabled]="!narrator.speaking()" (click)="narrator.stop()">{{ 'set.stop' | ui }}</button>
               @if (narrator.current(); as line) { <span class="small">“{{ line }}”</span> }
             </div>
           }
-          <p class="muted small">
-            Lines with an audio file in the content play that file; the rest is read by the browser's speech synthesis. A pre-generated
-            narrator voice per universe comes with the content tools.
-          </p>
+          <p class="muted small">{{ 'set.audioNote' | ui }}</p>
         </div>
 
         <div class="panel">
-          <div class="row between"><strong>Saves</strong><span class="muted small">IndexedDB in this browser · autosave after every action</span></div>
-          <p class="small">{{ saves.saves().length }} saved game(s): {{ saveNames() }}</p>
+          <div class="row between"><strong>{{ 'set.saves' | ui }}</strong><span class="muted small">{{ 'set.savesHint' | ui }}</span></div>
+          <p class="small">{{ 'set.savedCount' | ui: { n: saves.saves().length, names: saveNames() } }}</p>
           @if (!confirmDelete()) {
-            <div class="row"><button type="button" class="btn subtle" [disabled]="saves.saves().length === 0" (click)="confirmDelete.set(true)">Delete all saves</button></div>
+            <div class="row"><button type="button" class="btn subtle" [disabled]="saves.saves().length === 0" (click)="confirmDelete.set(true)">{{ 'set.deleteAll' | ui }}</button></div>
           } @else {
             <div class="row gap">
-              <span class="small">Delete all {{ saves.saves().length }} saves? This cannot be undone.</span>
-              <button type="button" class="btn" (click)="deleteAll()">Delete</button>
-              <button type="button" class="btn subtle" (click)="confirmDelete.set(false)">Cancel</button>
+              <span class="small">{{ 'set.confirmDelete' | ui: { n: saves.saves().length } }}</span>
+              <button type="button" class="btn" (click)="deleteAll()">{{ 'set.delete' | ui }}</button>
+              <button type="button" class="btn subtle" (click)="confirmDelete.set(false)">{{ 'set.cancel' | ui }}</button>
             </div>
           }
         </div>
@@ -124,6 +129,7 @@ export class SettingsView {
   protected readonly narrator = inject(NarratorService);
   protected readonly session = inject(GameSessionService);
   protected readonly saves = inject(SaveService);
+  protected readonly ui = inject(UiTextService);
   protected readonly s = this.settings.settings;
   protected readonly confirmDelete = signal(false);
   protected readonly languages = computed(() => this.content.universe()?.languages ?? [this.language.current()]);
@@ -134,7 +140,7 @@ export class SettingsView {
   });
   protected readonly autoVoice = computed(() => this.narrator.voicesFor(this.language.current())[0]?.name);
   protected readonly sample = computed(() => SAMPLE[this.language.current()] ?? SAMPLE['en'] ?? '');
-  protected readonly saveNames = computed(() => this.saves.saves().map((r) => r.label).join(', ') || 'none');
+  protected readonly saveNames = computed(() => this.saves.saves().map((r) => r.label).join(', ') || this.ui.t('set.none'));
 
   constructor() {
     void this.content.loadDefault();
@@ -142,6 +148,11 @@ export class SettingsView {
 
   protected setLanguage(event: Event): void {
     this.settings.update({ language: (event.target as HTMLSelectElement).value });
+  }
+
+  protected setUiLanguage(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.settings.update({ uiLanguage: value === '' ? undefined : value });
   }
 
   protected setVoice(event: Event): void {

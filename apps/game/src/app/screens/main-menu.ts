@@ -1,23 +1,26 @@
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { formatIssue } from '@rpg-engine/content-schema';
+import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
+import { UiTextService } from '../i18n/ui-text.service';
+import { LanguageService } from '../content/language.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 
 @Component({
   selector: 'app-main-menu',
-  imports: [TextPipe, RouterLink],
+  imports: [TextPipe, UiPipe, RouterLink],
   template: `
     <main class="menu">
       <section class="menu-left">
-        <span class="muted">Universe: {{ content.universe()?.name | t }}</span>
-        <h1>RPG Engine<br /><small>working title</small></h1>
+        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
+        <h1>{{ 'app.title' | ui }}<br /><small>{{ 'app.subtitle' | ui }}</small></h1>
         @if (content.campaigns().length > 1) {
           <label class="field">
-            <span class="muted small">Campaign</span>
+            <span class="muted small">{{ 'menu.campaign' | ui }}</span>
             <select (change)="pickCampaign($event)" [disabled]="content.loading()">
               @for (c of content.campaigns(); track c.id) {
                 <option [value]="c.id" [selected]="c.id === content.campaignId()">{{ c.name | t }}</option>
@@ -27,28 +30,25 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
         }
         @if (autosave(); as auto) {
           <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
-            <strong>Continue</strong>
+            <strong>{{ 'menu.continue' | ui }}</strong>
             <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
           </button>
         }
         <button class="btn big" type="button" [class.primary]="!autosave()" (click)="newGame()" [disabled]="!canStart()">
-          <strong>New campaign</strong>
-          <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · party of {{ selected().length }}</span>
+          <strong>{{ 'menu.newCampaign' | ui }}</strong>
+          <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · {{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
         </button>
         @if (session.running()) {
-          <button class="btn big" type="button" (click)="resume()"><strong>Back to the game</strong><span class="muted">{{ session.clockText() }}</span></button>
+          <button class="btn big" type="button" (click)="resume()"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></button>
         }
-        <a routerLink="/settings" class="btn big"><strong>Settings</strong><span class="muted">language · narrator voice</span></a>
-        <span class="muted small">v0.1 · saves are stored in this browser (IndexedDB) · autosave after every action</span>
+        <a routerLink="/settings" class="btn big"><strong>{{ 'menu.settings' | ui }}</strong><span class="muted">{{ 'menu.settingsHint' | ui }}</span></a>
+        <span class="muted small">{{ 'menu.footer' | ui }}</span>
       </section>
       <section class="menu-right stack gap">
         <div class="panel">
           <div class="row between">
-            <strong>Saved games</strong>
-            <span class="muted small">
-              @if (session.running()) { save the running game into a slot, or load another }
-              @else { load a game, or start a new one on the left }
-            </span>
+            <strong>{{ 'menu.savedGames' | ui }}</strong>
+            <span class="muted small">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</span>
           </div>
           @for (id of slots; track id) {
             @if (saves.get(id); as record) {
@@ -57,27 +57,27 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
                 <div class="stack grow small">
                   <strong>{{ record.label }}</strong>
                   <span>{{ describe(record) }}</span>
-                  <span class="muted">{{ partyLine(record) }} · {{ record.summary.cluesResolved }}/{{ record.summary.cluesTotal }} clues · {{ ago(record.savedAt) }}</span>
+                  <span class="muted">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
                 </div>
                 @if (session.running() && id !== 'autosave') {
-                  <button type="button" class="btn" (click)="save(id)">Save</button>
+                  <button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button>
                 }
-                <button type="button" class="btn" [disabled]="!content.ready()" (click)="load(record)">Load</button>
-                <button type="button" class="btn subtle" (click)="remove(id)">Delete</button>
+                <button type="button" class="btn" [disabled]="!content.ready()" (click)="load(record)">{{ 'menu.load' | ui }}</button>
+                <button type="button" class="btn subtle" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
               </div>
             } @else {
               <div class="row gap slot empty">
                 <div class="thumb"></div>
-                <span class="muted small grow">{{ id === 'autosave' ? 'Autosave · empty' : 'Slot ' + id.slice(-1) + ' · empty' }}</span>
+                <span class="muted small grow">{{ id === 'autosave' ? ('menu.autosaveEmpty' | ui) : ('menu.slotEmpty' | ui: { n: id.slice(-1) }) }}</span>
                 @if (session.running() && id !== 'autosave') {
-                  <button type="button" class="btn" (click)="save(id)">Save</button>
+                  <button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button>
                 }
               </div>
             }
           }
           <div class="row gap">
-            <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">Export save file</button>
-            <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">Import save file</button>
+            <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">{{ 'menu.export' | ui }}</button>
+            <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">{{ 'menu.import' | ui }}</button>
             <input #file type="file" accept="application/json,.json" hidden (change)="importSave($event)" />
             @if (saves.error(); as e) { <span class="error small">{{ e }}</span> }
             @if (session.error(); as e) { <span class="error small">{{ e }}</span> }
@@ -85,14 +85,14 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
         </div>
         <div class="panel">
           <div class="row between">
-            <strong>Party for a new campaign</strong>
-            <span class="muted small">pick {{ partySize().min }}–{{ partySize().max }} archetypes · the first one is the main character · names, points and kits come next</span>
+            <strong>{{ 'menu.partyTitle' | ui }}</strong>
+            <span class="muted small">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</span>
           </div>
           <div class="cards">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
               <button type="button" class="card selectable" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
                 <div class="portrait"></div>
-                <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">main</span> }</strong>
+                <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
                 <span class="small">{{ a.description | t }}</span>
                 <span class="muted small">{{ skillSummary(a.skills) }}</span>
               </button>
@@ -100,14 +100,11 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
           </div>
         </div>
         <div class="panel">
-          <strong>Content</strong>
+          <strong>{{ 'menu.content' | ui }}</strong>
           @if (content.loading()) {
-            <p>Loading content…</p>
+            <p>{{ 'menu.loadingContent' | ui }}</p>
           } @else if (content.ready()) {
-            <p>
-              Universe <strong>{{ content.universe()?.name | t }}</strong>, scenario <strong>{{ content.scenario()?.name | t }}</strong>:
-              {{ content.scenario()?.locations?.length }} locations, {{ content.scenario()?.acts?.length }} acts.
-            </p>
+            <p>{{ 'menu.contentLine' | ui: { universe: content.universe()?.name | t, scenario: content.scenario()?.name | t, locations: content.scenario()?.locations?.length, acts: content.scenario()?.acts?.length } }}</p>
             <p class="muted">{{ content.scenario()?.summary | t }}</p>
           }
           @if (content.issues().length > 0) {
@@ -128,6 +125,8 @@ export class MainMenu {
   protected readonly saves = inject(SaveService);
   private readonly draft = inject(PartyDraftService);
   private readonly router = inject(Router);
+  private readonly ui = inject(UiTextService);
+  private readonly language = inject(LanguageService);
   protected readonly format = formatIssue;
   protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
@@ -203,28 +202,32 @@ export class MainMenu {
     if (this.session.importText(text)) await this.router.navigateByUrl('/play');
   }
 
+  /** A localized text of a save summary in the content language. */
+  private name(x: string | Record<string, string>): string {
+    return resolveText(x, this.language.current(), this.language.fallback());
+  }
+
   protected describe(record: SaveRecord): string {
     const s = record.summary;
-    const name = (x: string | Record<string, string>) => (typeof x === 'string' ? x : (x['en'] ?? Object.values(x)[0] ?? ''));
-    const clock = `Day ${s.day}, ${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}`;
-    const where = s.ending !== undefined ? `ended: ${s.ending}` : s.inCombat ? `${name(s.locationName)} · in combat` : name(s.locationName);
-    const part = s.scenariosCompleted ? `part ${s.scenariosCompleted + 1} · ` : '';
-    return `${part}${name(s.scenarioName)} · ${name(s.actName)} · ${where} · ${clock}`;
+    const clock = this.ui.t('save.clock', { day: s.day, time: `${String(s.hour).padStart(2, '0')}:${String(s.minute).padStart(2, '0')}` });
+    const where =
+      s.ending !== undefined ? this.ui.t('save.ended', { ending: s.ending }) : s.inCombat ? `${this.name(s.locationName)} · ${this.ui.t('save.inCombat')}` : this.name(s.locationName);
+    const part = s.scenariosCompleted ? `${this.ui.t('save.part', { n: s.scenariosCompleted + 1 })} · ` : '';
+    return `${part}${this.name(s.scenarioName)} · ${this.name(s.actName)} · ${where} · ${clock}`;
   }
 
   protected partyLine(record: SaveRecord): string {
-    const name = (x: string | Record<string, string>) => (typeof x === 'string' ? x : (x['en'] ?? Object.values(x)[0] ?? ''));
     return record.summary.party
-      .map((p) => `${name(p.name)} ${Object.values(p.resources).map((r) => `${r.current}/${r.max}`).join(' · ')}${p.down ? ' (down)' : ''}`)
+      .map((p) => `${this.name(p.name)} ${Object.values(p.resources).map((r) => `${r.current}/${r.max}`).join(' · ')}${p.down ? ` ${this.ui.t('save.down')}` : ''}`)
       .join(' · ');
   }
 
   protected ago(savedAt: number): string {
     const minutes = Math.round((Date.now() - savedAt) / 60000);
-    if (minutes < 1) return 'just now';
-    if (minutes < 60) return `${minutes} min ago`;
-    if (minutes < 1440) return `${Math.round(minutes / 60)} h ago`;
-    return new Date(savedAt).toLocaleDateString();
+    if (minutes < 1) return this.ui.t('time.justNow');
+    if (minutes < 60) return this.ui.t('time.minAgo', { n: minutes });
+    if (minutes < 1440) return this.ui.t('time.hoursAgo', { n: Math.round(minutes / 60) });
+    return new Date(savedAt).toLocaleDateString(this.ui.language());
   }
 
   protected skillSummary(skills: Record<string, number>): string {

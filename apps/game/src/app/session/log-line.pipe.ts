@@ -2,6 +2,7 @@ import { Pipe, PipeTransform, inject } from '@angular/core';
 import { resolveText, type LocalizedText } from '@rpg-engine/content-schema';
 import type { LogEntry } from '@rpg-engine/core';
 import { LanguageService } from '../content/language.service';
+import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from './game-session.service';
 
 /** Renders a structured log entry as one line of text in the current language. */
@@ -9,10 +10,13 @@ import { GameSessionService } from './game-session.service';
 export class LogLinePipe implements PipeTransform {
   private readonly session = inject(GameSessionService);
   private readonly language = inject(LanguageService);
+  private readonly ui = inject(UiTextService);
 
   transform(e: LogEntry): string {
     const t = (x: LocalizedText | undefined) => (x === undefined ? '' : resolveText(x, this.language.current(), this.language.fallback()));
     const who = (id: string) => t(this.session.characterName(id));
+    const u = this.ui.t.bind(this.ui);
+    const vs = u('log.vs');
     switch (e.kind) {
       case 'text':
         return t(e.text);
@@ -21,58 +25,58 @@ export class LogLinePipe implements PipeTransform {
       case 'move':
         return `→ ${t(this.session.locationName(e.location))}`;
       case 'check':
-        return `${who(e.check.rollerId)}: ${t(this.session.skillName(e.check.skill))} ${e.check.roll} vs ${e.check.target} → ${e.check.degree}${e.text !== undefined ? `. ${t(e.text)}` : ''}`;
+        return `${who(e.check.rollerId)}: ${t(this.session.skillName(e.check.skill))} ${e.check.roll} ${vs} ${e.check.target} → ${u(`degree.${e.check.degree}`)}${e.text !== undefined ? `. ${t(e.text)}` : ''}`;
       case 'item':
         return `${who(e.who)}: ${e.delta > 0 ? '+' : ''}${e.delta} ${t(this.session.itemName(e.item))}`;
       case 'resource':
         return `${who(e.who)}: ${e.resource} ${e.delta > 0 ? '+' : ''}${e.delta} (${e.current})`;
       case 'condition':
-        return `${who(e.who)}: ${e.added ? 'gains' : 'loses'} ${e.condition}`;
+        return u(e.added ? 'log.gains' : 'log.loses', { who: who(e.who), what: e.condition });
       case 'perk':
-        return `${who(e.who)}: new perk ${e.perk}`;
+        return u('log.newPerk', { who: who(e.who), what: e.perk });
       case 'skill':
-        return `${who(e.who)}: ${t(this.session.skillName(e.skill))} rises to ${e.value}`;
+        return u('log.risesTo', { who: who(e.who), skill: t(this.session.skillName(e.skill)), n: e.value });
       case 'clue':
-        return `Clue ${e.state}: ${e.clue}`;
+        return u('log.clue', { state: u(`clue.${e.state}`), clue: e.clue });
       case 'goal':
-        return `Goal ${e.goal}: ${e.progress}/${e.required}`;
+        return u('log.goal', { goal: e.goal, progress: e.progress, required: e.required });
       case 'act':
-        return `Act ${e.act}${e.text !== undefined ? `: ${t(e.text)}` : ''}`;
+        return `${u('log.act', { act: e.act })}${e.text !== undefined ? `: ${t(e.text)}` : ''}`;
       case 'event':
-        return e.text !== undefined ? t(e.text) : `Event ${e.event}`;
+        return e.text !== undefined ? t(e.text) : u('log.event', { event: e.event });
       case 'ending':
-        return `Ending: ${e.ending}`;
+        return u('log.ending', { ending: e.ending });
       case 'down':
-        return `${who(e.who)} collapses (${e.resource})`;
+        return u('log.collapses', { who: who(e.who), resource: e.resource });
       case 'warning':
-        return `Warning: ${e.message}`;
+        return u('log.warning', { message: e.message });
       case 'ability':
         return `${who(e.who)}: ${e.ability}`;
       case 'combat':
         switch (e.phase) {
           case 'start':
-            return 'Combat begins';
+            return u('log.combatBegins');
           case 'round':
-            return `Round ${e.round}`;
+            return u('combat.round', { n: e.round });
           case 'guard':
-            return `${who(e.who ?? '')} guards`;
+            return u('log.guards', { who: who(e.who ?? '') });
           case 'enemy-down':
-            return `${t(this.session.participantName(e.who ?? ''))} is down`;
+            return u('log.isDown', { who: t(this.session.participantName(e.who ?? '')) });
           case 'fled':
-            return 'The party gets away';
+            return u('log.getsAway');
           case 'flee-failed':
-            return `${who(e.who ?? '')} fails to get away`;
+            return u('log.failsToGetAway', { who: who(e.who ?? '') });
           case 'victory':
-            return 'Victory';
+            return u('log.victory');
           case 'defeat':
-            return 'Defeat';
+            return u('log.defeat');
           case 'flee':
-            return 'Fled';
+            return u('log.fled');
         }
         return '';
       case 'attack': {
         const name = (id: string) => t(this.session.participantName(id));
-        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} vs ${e.chance} → ${e.degree}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}`;
+        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} ${vs} ${e.chance} → ${u(`degree.${e.degree}`)}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}`;
       }
       case 'flag':
       case 'counter':

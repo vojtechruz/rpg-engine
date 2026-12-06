@@ -37,6 +37,7 @@ import {
   type PartyMember,
 } from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
+import { UiTextService } from '../i18n/ui-text.service';
 import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
 import { AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
@@ -50,6 +51,7 @@ export class GameSessionService {
   private readonly content = inject(ContentService);
   private readonly saves = inject(SaveService);
   private readonly narrator = inject(NarratorService);
+  private readonly ui = inject(UiTextService);
 
   readonly ctx = signal<EngineContext | undefined>(undefined);
   readonly state = signal<GameState | undefined>(undefined);
@@ -82,7 +84,7 @@ export class GameSessionService {
   readonly clock = computed(() => this.derive((ctx, state) => clockView(ctx, state)));
   readonly clockText = computed(() => {
     const c = this.clock();
-    return c ? `Day ${c.day} · ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}` : '';
+    return c ? `${this.ui.t('common.day', { n: c.day })} · ${String(c.hour).padStart(2, '0')}:${String(c.minute).padStart(2, '0')}` : '';
   });
   readonly dialogue = computed(() => this.derive((ctx, state) => dialogueView(ctx, state)));
   readonly pending = computed(() => this.state()?.pending);

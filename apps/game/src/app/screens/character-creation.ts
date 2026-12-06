@@ -6,6 +6,8 @@ import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { skillGroups } from '../content/skill-groups';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
+import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 
@@ -27,27 +29,26 @@ interface MemberView {
  */
 @Component({
   selector: 'app-character-creation',
-  imports: [TextPipe, RouterLink],
+  imports: [TextPipe, UiPipe, RouterLink],
   template: `
     <main class="menu">
       <section class="menu-left">
-        <span class="muted">Universe: {{ content.universe()?.name | t }}</span>
-        <h1>Your party<br /><small>{{ content.campaign()?.name ?? content.scenario()?.name | t }}</small></h1>
+        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
+        <h1>{{ 'create.title' | ui }}<br /><small>{{ content.campaign()?.name ?? content.scenario()?.name | t }}</small></h1>
         <button class="btn primary big" type="button" (click)="begin()" [disabled]="!canStart()">
-          <strong>Begin</strong>
-          <span class="muted">{{ canStart() ? 'party of ' + members().length : 'fix the sheets first' }}</span>
+          <strong>{{ 'create.begin' | ui }}</strong>
+          <span class="muted">{{ canStart() ? ('menu.partyOf' | ui: { n: members().length }) : ('create.fixFirst' | ui) }}</span>
         </button>
         @if (rules()?.enabled) {
-          <button class="btn big" type="button" (click)="beginAsWritten()"><strong>Begin as written</strong><span class="muted">archetypes without changes</span></button>
+          <button class="btn big" type="button" (click)="beginAsWritten()"><strong>{{ 'create.beginAsWritten' | ui }}</strong><span class="muted">{{ 'create.asWrittenHint' | ui }}</span></button>
         }
-        <a routerLink="/" class="btn big" (click)="draft.clear()"><strong>Back to the menu</strong><span class="muted">pick other archetypes</span></a>
+        <a routerLink="/" class="btn big" (click)="draft.clear()"><strong>{{ 'menu.backToMenu' | ui }}</strong><span class="muted">{{ 'create.pickOthers' | ui }}</span></a>
         @if (rules(); as r) {
           <p class="muted small">
             @if (r.enabled) {
-              {{ r.attributePoints }} attribute and {{ r.skillPoints }} skill points per character on top of the archetype. Lowering a value gives its points back.
-              Attributes move at most {{ r.attributeShift }} and skills {{ r.skillShift }} from the archetype, in steps of {{ r.step }}.
+              {{ 'create.rules' | ui: { attributePoints: r.attributePoints, skillPoints: r.skillPoints, attributeShift: r.attributeShift, skillShift: r.skillShift, step: r.step } }}
             } @else {
-              This universe plays its archetypes as written: pick a name and a kit.
+              {{ 'create.rulesDisabled' | ui }}
             }
           </p>
         }
@@ -57,19 +58,19 @@ interface MemberView {
         @for (m of members(); track m.index) {
           <div class="panel stack gap">
             <div class="row between">
-              <strong>{{ m.archetype.name | t }} @if (m.index === 0) { <span class="tag">main</span> }</strong>
+              <strong>{{ m.archetype.name | t }} @if (m.index === 0) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
               <span class="row gap">
                 <span class="muted small">{{ pointsLine(m.budget) }}</span>
-                <button type="button" class="btn small subtle" (click)="draft.reset(m.index)">Reset</button>
+                <button type="button" class="btn small subtle" (click)="draft.reset(m.index)">{{ 'create.reset' | ui }}</button>
               </span>
             </div>
             <label class="field">
-              <span>Name</span>
+              <span>{{ 'create.name' | ui }}</span>
               <input type="text" maxlength="40" [value]="m.typedName" [placeholder]="m.archetype.name | t" (input)="setName(m.index, $event)" />
             </label>
             <div class="columns">
               <div class="stack">
-                <span class="muted small">Attributes</span>
+                <span class="muted small">{{ 'create.attributes' | ui }}</span>
                 @for (a of attributes(); track a.id) {
                   <div class="row between small">
                     <span>{{ a.name | t }}</span>
@@ -108,10 +109,10 @@ interface MemberView {
               </div>
             </div>
             <div class="stack">
-              <span class="muted small">Equipment</span>
+              <span class="muted small">{{ 'create.equipment' | ui }}</span>
               <div class="cards">
                 <button type="button" class="card selectable" [class.selected]="m.sheet.kit === undefined" (click)="setKit(m.index, undefined)">
-                  <strong>As written</strong>
+                  <strong>{{ 'create.asWritten' | ui }}</strong>
                   <span class="small">{{ itemsLine(m.archetype.items) }}</span>
                 </button>
                 @for (k of m.archetype.kits; track k.id) {
@@ -146,6 +147,7 @@ export class CharacterCreation {
   protected readonly session = inject(GameSessionService);
   protected readonly draft = inject(PartyDraftService);
   private readonly language = inject(LanguageService);
+  private readonly ui = inject(UiTextService);
   private readonly router = inject(Router);
 
   protected readonly rules = computed(() => this.content.universe()?.settings.creation);
@@ -175,13 +177,13 @@ export class CharacterCreation {
   protected pointsLine(b: SheetBudget): string {
     const r = this.rules();
     if (!r?.enabled) return '';
-    return `${b.attributePointsLeft} attribute · ${b.skillPointsLeft} skill points left`;
+    return this.ui.t('create.pointsLeft', { a: b.attributePointsLeft, s: b.skillPointsLeft });
   }
 
   protected itemsLine(items: { item: string }[]): string {
     const counts = new Map<string, number>();
     for (const i of items) counts.set(i.item, (counts.get(i.item) ?? 0) + 1);
-    return [...counts].map(([id, n]) => `${this.itemName(id)}${n > 1 ? ` ×${n}` : ''}`).join(', ') || 'nothing';
+    return [...counts].map(([id, n]) => `${this.itemName(id)}${n > 1 ? ` ×${n}` : ''}`).join(', ') || this.ui.t('create.nothing');
   }
 
   private itemName(id: string): string {

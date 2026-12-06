@@ -1,6 +1,8 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TextPipe } from '../content/text.pipe';
+import { UiPipe } from '../i18n/ui.pipe';
+import type { UiKey } from '../i18n/ui-strings';
 import { CombatView } from '../screens/combat-view';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
@@ -9,16 +11,16 @@ import { SettingsService } from '../settings/settings.service';
 /** Header with scenario, act goals, clock and navigation; the active screen renders below. */
 @Component({
   selector: 'app-game-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe, CombatView],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe, UiPipe, CombatView],
   template: `
     @if (session.running()) {
       <header class="topbar">
         <div class="stack">
-          <span class="muted">Scenario</span>
+          <span class="muted">{{ 'shell.scenario' | ui }}</span>
           <strong>{{ session.scenario()?.name | t }} · {{ session.act()?.name | t }}</strong>
         </div>
         <div class="stack grow">
-          <span class="muted">Act goals</span>
+          <span class="muted">{{ 'shell.actGoals' | ui }}</span>
           <span class="row gap">
             @for (goal of session.goals(); track goal.id) {
               <span [class.done]="goal.met">{{ goal.label | t }} <span class="muted">{{ goal.progress }}/{{ goal.required }}</span></span>
@@ -26,45 +28,45 @@ import { SettingsService } from '../settings/settings.service';
           </span>
         </div>
         <div class="stack clock">
-          <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ session.clock()?.untilDeadline }} min left }</span>
+          <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
           <div class="bar"><div class="fill" [style.width.%]="progress()"></div></div>
         </div>
         <nav class="row">
-          <a routerLink="/play" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="btn">Location</a>
-          <a routerLink="/play/map" routerLinkActive="active" class="btn">Map</a>
-          <a routerLink="/play/party" routerLinkActive="active" class="btn">Party</a>
-          <button type="button" class="btn subtle" [class.active]="narrator.enabled()" (click)="toggleNarrator()" [title]="narrator.enabled() ? 'Narrator audio on' : 'Narrator audio off'">
-            Narrator {{ narrator.enabled() ? 'on' : 'off' }}
+          <a routerLink="/play" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="btn">{{ 'shell.location' | ui }}</a>
+          <a routerLink="/play/map" routerLinkActive="active" class="btn">{{ 'shell.map' | ui }}</a>
+          <a routerLink="/play/party" routerLinkActive="active" class="btn">{{ 'shell.party' | ui }}</a>
+          <button type="button" class="btn subtle" [class.active]="narrator.enabled()" (click)="toggleNarrator()">
+            {{ (narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui }}
           </button>
-          <a routerLink="/settings" class="btn subtle">Settings</a>
-          <a routerLink="/" class="btn subtle">Menu</a>
+          <a routerLink="/settings" class="btn subtle">{{ 'menu.settings' | ui }}</a>
+          <a routerLink="/" class="btn subtle">{{ 'shell.menu' | ui }}</a>
         </nav>
       </header>
       @if (narrator.current(); as line) {
-        <div class="narrator-bar"><span class="muted">Narrator</span> <em>“{{ line }}”</em> <button type="button" class="btn small subtle" (click)="narrator.stop()">stop</button></div>
+        <div class="narrator-bar"><span class="muted">{{ 'shell.narrator' | ui }}</span> <em>“{{ line }}”</em> <button type="button" class="btn small subtle" (click)="narrator.stop()">{{ 'shell.stop' | ui }}</button></div>
       }
       @if (session.error(); as error) {
-        <div class="error-bar">{{ error }} <button type="button" class="btn small" (click)="session.error.set(undefined)">dismiss</button></div>
+        <div class="error-bar">{{ error }} <button type="button" class="btn small" (click)="session.error.set(undefined)">{{ 'shell.dismiss' | ui }}</button></div>
       }
       @if (session.ending(); as ending) {
         <main class="screen centered ending">
-          <span class="muted">Scenario over · {{ ending.outcome }}</span>
+          <span class="muted">{{ 'ending.over' | ui: { outcome: outcomeKey(ending.outcome) | ui } }}</span>
           <h1>{{ ending.title | t }}</h1>
           <p class="ending-text">{{ ending.text | t }}</p>
           @if (session.campaignOver()) {
-            <span class="muted">Campaign over · {{ session.history().length + 1 }} scenarios</span>
+            <span class="muted">{{ 'ending.campaignOver' | ui: { n: session.history().length + 1 } }}</span>
             @if (session.campaign()?.epilogue; as epilogue) {
               <p class="ending-text">{{ epilogue | t }}</p>
             }
           }
           <div class="row gap">
-            <a routerLink="/play/party" class="btn">Party</a>
+            <a routerLink="/play/party" class="btn">{{ 'shell.party' | ui }}</a>
             @if (session.nextStep(); as step) {
               <button type="button" class="btn primary" (click)="continueCampaign()" [disabled]="continuing()">
-                {{ continuing() ? 'Loading…' : 'Continue the campaign' }}@if (step.restBefore) { <span class="muted"> · the party rests first</span> }
+                {{ (continuing() ? 'common.loading' : 'ending.continue') | ui }}@if (step.restBefore) { <span class="muted"> {{ 'ending.restFirst' | ui }}</span> }
               </button>
             }
-            <a routerLink="/" class="btn" [class.primary]="!session.nextStep()" (click)="session.quit()">Back to the menu</a>
+            <a routerLink="/" class="btn" [class.primary]="!session.nextStep()" (click)="session.quit()">{{ 'menu.backToMenu' | ui }}</a>
           </div>
         </main>
       } @else if (session.inCombat()) {
@@ -74,8 +76,8 @@ import { SettingsService } from '../settings/settings.service';
       }
     } @else {
       <main class="screen centered">
-        <p>No scenario is running.</p>
-        <a routerLink="/" class="btn">Back to the menu</a>
+        <p>{{ 'shell.noScenario' | ui }}</p>
+        <a routerLink="/" class="btn">{{ 'menu.backToMenu' | ui }}</a>
       </main>
     }
   `,
@@ -101,6 +103,10 @@ export class GameShell {
     } finally {
       this.continuing.set(false);
     }
+  }
+
+  protected outcomeKey(outcome: 'success' | 'partial' | 'failure'): UiKey {
+    return `outcome.${outcome}`;
   }
 
   protected toggleNarrator(): void {
