@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-06T18:21:23+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md (round 1 text (before the transparent-types sentence), 2026-12-06)",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp or woodcut mark: one solid old-paper #D9D2C3 shape with slightly rough stamped edges, no wash, no gradients, no shading, at most two colours (old paper and lamp brass), bold simplified silhouette readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A sheet of six condition icons arranged in a 3 by 2 grid with equal spacing on a plain transparent background, each icon inside an invisible square of the same size: (1) shaken: a head in profile with three short tremor lines beside it; (2) wounded: a bandaged forearm with one drop; (3) old wound: a heart shape with a jagged stitched scar across it; (4) nightmares: a closed eye with a crescent moon above it; (5) aiming: a revolver seen from the side with a small cross-hair dot in front of the muzzle; (6) overloaded: a bent figure under a heavy sack. Flat stamp marks, bold silhouette, solid old-paper shapes, at most two colours each, centred, no perspective, readable at 16 px. The background must be fully transparent: no glow, no vignette, no halo, no paper rectangle behind the icons, nothing outside the icon shapes.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp or woodcut mark: one solid old-paper #D9D2C3 shape with slightly rough stamped edges, no wash, no gradients, no shading, at most two colours (old paper and lamp brass), bold simplified silhouette readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA sheet of six condition icons arranged in a 3 by 2 grid with equal spacing on a plain transparent background, each icon inside an invisible square of the same size: (1) shaken: a head in profile with three short tremor lines beside it; (2) wounded: a bandaged forearm with one drop; (3) old wound: a heart shape with a jagged stitched scar across it; (4) nightmares: a closed eye with a crescent moon above it; (5) aiming: a revolver seen from the side with a small cross-hair dot in front of the muzzle; (6) overloaded: a bent figure under a heavy sack. Flat stamp marks, bold silhouette, solid old-paper shapes, at most two colours each, centred, no perspective, readable at 16 px. The background must be fully transparent: no glow, no vignette, no halo, no paper rectangle behind the icons, nothing outside the icon shapes.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 1282,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 1282
+    },
+    "output_tokens": 878,
+    "output_tokens_details": {
+      "image_tokens": 878,
+      "text_tokens": 0
+    },
+    "total_tokens": 2160
+  },
+  "notes": "Condition sheet (shaken, wounded, old wound, nightmares, aiming, overloaded) as flat two-colour stamps; picked over _2 for the simpler head and eye silhouettes that hold at 16 px. Alpha peaks at 254 and the model paints a faint semi-transparent haze around the shapes; on the slate surface it is invisible, so no post-processing was done.",
+  "output": "icons-status.png",
+  "sha256": "4d009118591d7f94fc519a3fdc87405793f2789bf55b792c70bf17a5124a8dc2",
+  "asset_type": "icon_status",
+  "canon_id": "style-icon-status",
+  "bible_version": "calibrated 2026-12-06, rounds 1-2"
+}

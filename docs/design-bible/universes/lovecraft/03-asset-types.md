@@ -18,7 +18,34 @@ listed under `asset_types` as well.
 
 ## Prose
 
-<!-- Per used type: one paragraph plus a canon example link. -->
+The type set, sizes, folders and naming are the engine's (`../../03-asset-types.md`,
+`../../10-production.md`); this chapter gives only the universe's **composition and
+background overrides** (`tokens.yaml` → `asset_types`), with the canon example per type.
+
+| Type | Used for here | Override |
+| --- | --- | --- |
+| portrait | the three archetypes, the party cards, character creation, NPC portraits in dialogues (`portrait:` in dialogue YAML) | background flat `color.base.surface`; bust, three-quarter, eye level; the hat or collar is the silhouette; no hands, no props covering the face. Example: [portrait](canon/style/portrait.png) |
+| item | the inventory (`items.yaml`: revolver, knife, wool coat, lantern, lockpick set, bandage, whisky, letters, keys, medallion) | transparent; a charcoal study cut out, slight three-quarter top-down, no ground shadow; emitters (the lantern) light only themselves. Example: [item](canon/style/item.png) |
+| location | the location image with clue hotspots (`image:` of every location) | opaque scene, 3:2; horizon at one third, fog as the depth cue, one wrong detail named in the prompt, no characters unless the scene says so (the cellar ritual and the office with the professor are the exceptions and say so). Example: [location](canon/style/location.png) |
+| enemy | combat cards (`enemies.yaml`: cultist, armed cultist, hound; scenario opponents) | transparent; full body, three-quarter, facing left, mostly silhouette with lost edges, feet on the ground, mouth closed; human enemies are drawn as characters full length. Example: [enemy](canon/style/enemy.png) |
+| icon (families `attribute`, `skill`, `status`, `clue`) | the character sheet, party cards, condition tags, hotspot glyphs | transparent sheet per family, 3 × 2 (clue 3 × 1), stamp marks per 04. Example: [status sheet](canon/style/icons-status.png) |
+
+Dropped for this universe: `map` (the engine draws the node map from `mapPosition`; a drawn
+chart could come later as a background and would be a propagation candidate), `ui_frame`
+(the theme is CSS, 05), `ui_mock` (not generated in calibration; deferred until the first
+themed screenshot of the location screen replaces it in `canon/ui/`).
+
+Shared camera and light: portraits and enemies share eye level, the three-quarter view, the
+lamp from the lower left and the cold tint, so a combat screen reads as one room; items share
+the tint and the lamp but take a slight top-down view so they sit on any panel; locations
+carry the same lamp inside the scene. The hotspot rings of the UI (02, `semantic.clue.*`)
+are drawn over the location image and are the only chrome allowed on it.
+
+Audio types used: all six, framework defaults, with music tracks at 90–150 s (11). The
+narrator's lines already live next to their scenario (`audio/<lang>/<key>.mp3`, produced by
+`tools/narrator-tts`), and campaign location images already live next to their scenario
+(`images/<id>.png`); universe-wide art (archetype portraits, items, enemies, icons) goes where
+the engine's production chapter decides.
 
 ## Machine block
 

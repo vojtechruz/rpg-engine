@@ -1,165 +1,233 @@
-# Machine-readable half of the design bible.
-# Values here are the single source for prompts (via style-block.md), CSS variables and
-# asset pipelines. Chapters refer to token names, never to raw values.
-# Every value below is a placeholder to replace; keys are the framework's contract.
+# Machine-readable half of the lovecraft universe bible (Shadows over Kingsport).
+# Values here are the single source for prompts (via style-block.md), the universe's CSS
+# variables and asset pipelines. Chapters refer to token names, never to raw values.
+# Keys follow the theme contract of docs/design-bible/README.md; colour and visual_style
+# values are confirmed by the calibration winners of rounds 1-2, 2026-12-06 (canon/style/).
+# Layout, behaviour, input, accessibility and motion tokens are the engine's
+# (docs/design-bible/tokens.yaml) and are not repeated here.
 
 overview:
-  game: "<game name>"
-  mood: ["<adjective>", "<adjective>", "<adjective>"]
+  game: "rpg-engine"
+  universe: "lovecraft"
+  title: "Shadows over Kingsport"
+  mood: ["damp", "hushed", "wrong"]
   platform: web
-  min_viewport: { width: 1024, height: 640 }
+  min_viewport: { width: 1024, height: 640 }   # the engine's value (06-ux-layout) wins; repeated here for the contract shape
 
 visual_style:
-  stylization: 6            # 1 photoreal … 10 graphic
-  line: none                # none | thin | variable
-  shading: soft             # flat | two-tone | soft | textured
-  texture: none             # none | canvas | grain | paper
-  key_light: upper-left
-  default_time: dusk
+  stylization: 5                # 1 photoreal … 10 graphic
+  line: variable                # charcoal and ink: smudged tone with a few crisp ink accents
+  shading: textured             # smudged charcoal tone, lost edges in shadow
+  texture: paper                # visible paper grain everywhere, matte
+  tint: cold-grey-sepia         # one tone family over the whole image, like a toned print
+  key_light: lower-left         # a small warm lamp; cold fog fill from above
+  default_time: fog-dusk        # night or fog; daylight is grey and shuttered
+  wrong_accent: one             # exactly one small tide-green element per image, never more
 
 color:
   base:
-    background: "#000000"
-    surface: "#000000"
-    surface_raised: "#000000"
-    text: "#000000"
-    text_muted: "#000000"
-    primary: "#000000"
-    secondary: "#000000"
-    accent: "#000000"
-    border: "#000000"
+    background: "#15181B"       # wet slate: page, darkness, map ground
+    surface: "#1E2327"          # slate surface: panels, portrait background
+    surface_raised: "#293036"   # raised panels, dialogs, hovered rows, icon discs
+    text: "#D9D2C3"             # old paper
+    text_muted: "#948D80"       # faded paper: secondary text, disabled labels (4.1:1 on surface_raised)
+    primary: "#D8B36A"          # lamp brass: primary button, focus ring, selection, the key light
+    secondary: "#5B6B78"        # fog grey: secondary controls, quiet borders of images, cool fill
+    accent: "#4C9C98"           # tide green: the one wrong colour; sanity events, the Order, never a control
+    border: "#3A4249"           # hairlines, dividers
   illustration:
-    max_saturation: 0.8
-    value_range: [0.05, 0.95]
-    allowed_accents: ["#000000"]
+    max_saturation: 0.55        # except the lamp flame and the single tide-green accent
+    value_range: [0.04, 0.90]   # no pure black, no paper white
+    allowed_accents: ["#D8B36A", "#4C9C98", "#B5493F", "#5B6B78"]   # lamp, tide, dried blood, fog
   semantic:
-    positive: "#000000"
-    negative: "#000000"
-    neutral: "#000000"
-    info: "#000000"
-    success: "#000000"
-    warning: "#000000"
-    error: "#000000"
-    rarity: { common: "#000000", uncommon: "#000000", rare: "#000000", legendary: "#000000" }
-    health: { full: "#000000", low: "#000000", critical: "#000000" }
-  modes: [dark]             # dark | light | both
+    positive: "#8CA882"         # healing, gain (sage)
+    negative: "#E57F72"         # damage, loss (brick; 4.5:1 on surface_raised)
+    neutral: "#948D80"
+    info: "#8FA6B8"             # pale fog blue
+    success: "#8CA882"
+    warning: "#D8B36A"          # = primary lamp
+    error: "#E57F72"            # = negative
+    health: { full: "#8CA882", low: "#D8B36A", critical: "#E57F72" }
+    mental: { full: "#9A9CCB", low: "#B98AC9", critical: "#DB78A8" }   # sanity: lavender to dim magenta
+    check:                      # outcome of a skill check in the log (second cue: label and mark)
+      critical: "#E6C97F"       # bright lamp
+      success: "#8CA882"
+      partial: "#D8B36A"
+      failure: "#E57F72"
+      fumble: "#F2A79C"         # lighter brick plus a tinted row (#3A2522) and the paper-tear mark
+    clue:                       # hotspot ring on the location image (second cue: ring style and glyph)
+      glimpsed: "#6E7F8C"       # dashed ring, no glyph (3.8:1 on surface, UI contrast)
+      available: "#D8B36A"      # solid lamp ring, question glyph
+      resolved: "#948D80"       # thin ring, check glyph, 60 % opacity
+    # rarity: n/a, the universe has no rarity tiers (item kinds are told by the icon family)
+    # damage types and factions: n/a (02)
+  modes: [dark]                 # one damp dark theme; a "daylight case file" light theme is deferred
 
 asset_types:
   # name: { inherit: <default from framework/defaults/asset-types.yaml>, <overrides> }
-  portrait: { inherit: portrait }
-  item: { inherit: item }
-  location: { inherit: location }
-  enemy: { inherit: enemy }
-  icon_status: { inherit: icon }
-  music_track: { inherit: music_track }
+  portrait: { inherit: portrait, background: flat, background_color: "#1E2327", display_sizes: [48, 96, 256] }
+  item: { inherit: item, composition: "single object centred, slight three-quarter top-down view, charcoal study cut out, no hands, no scene, no ground shadow, generous margin" }
+  location: { inherit: location, composition: "wide establishing shot, horizon at one third, fog as depth, one wrong detail, no characters unless stated" }
+  enemy: { inherit: enemy, composition: "full body, three-quarter view, facing left, mostly silhouette with lost edges, feet on the ground, generous margin" }
+  icon_attribute: { inherit: icon, sheet_grid: [3, 2] }
+  icon_skill: { inherit: icon, sheet_grid: [3, 2] }
+  icon_status: { inherit: icon, sheet_grid: [3, 2] }
+  icon_clue: { inherit: icon, sheet_grid: [3, 1] }
+  # dropped: map (the engine draws the node map), ui_frame (the theme is CSS), ui_mock (deferred: the first themed screenshot replaces it)
+  music_track: { inherit: music_track, length_s: [90, 150] }
+  stinger: { inherit: stinger }
+  ambience: { inherit: ambience }
   sfx: { inherit: sfx }
   ui_sound: { inherit: ui_sound }
+  voice_line: { inherit: voice_line, folder: "content/campaigns/<campaign>/scenarios/<scenario>/audio/<lang>", name: "<key-with-dashes>.mp3" }
 
 icons:
-  families: [stat, status, skill, item_category, map_marker, ui]
+  families: [attribute, skill, status, clue]   # the UI control family is the engine's (04)
   design_size: 64
   display_sizes: [16, 24, 32]
   padding: 6
-  stroke: 4                 # px at design size; 0 for filled shapes
-  max_colors: 3
-  outline: true
+  construction: stamp           # flat rubber-stamp or woodcut marks, solid shapes, rough edges
+  stroke: 0                     # filled shapes, no stroke
+  outline: false
+  line: none
+  max_colors: 2
+  colors: { shape: "#D9D2C3", detail: "#D8B36A" }   # old paper for the mark, lamp brass for one detail
+  background: none              # bare on panels; a surface_raised disc only on portraits and the map
+  state_color_on: disc          # semantic colour sits on the disc or badge, never inside the icon
+  sheet_grid: [3, 2]
+  source: png_sheet_cut         # generated as a sheet per family, cut with Pillow; the UI family is SVG in code
 
 typography:
-  display: "<font>"
-  body: "<font>"
-  mono: "<font>"
+  display: "'Libre Caslon Text', Georgia, 'Times New Roman', serif"     # titles, location names, dialog titles, endings
+  body: "'Source Serif 4', Georgia, 'Times New Roman', serif"           # narration, descriptions, labels, buttons
+  mono: "'Courier Prime', 'Cascadia Mono', Consolas, monospace"          # the check log: the typewritten ledger
   scale: { xs: 12, sm: 14, md: 16, lg: 20, xl: 28, xxl: 40 }
-  line_height: 1.4
+  line_height: 1.5
   min_body: 14
+  weights: { body: 400, strong: 600, display: 400 }
+  display_italic_for: [location_name, narration_lead]
+  numbers: tabular              # font-variant-numeric: tabular-nums wherever numbers align
+  letter_case: sentence         # no all-caps labels; small caps only in the display face for act titles
 
 spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48] }
-radius: { sm: 2, md: 4, lg: 8 }
-elevation: { levels: 3 }
+radius: { sm: 0, md: 2, lg: 4 }                 # case-file corners: nearly square
+elevation: { levels: 3, shadow: none, step: surface }   # background → surface → surface_raised, hairline borders, no drop shadows
 
-layout:
-  zones: [status_bar, main, page_bar, command_rail]
-  breakpoints: { compact: 1024, regular: 1280, wide: 1600 }
+controls:
+  height: 36
+  height_rail: 44
+  border: 1                     # px, color.base.border
+  disabled_opacity: 0.4
+  hover: surface_step           # fill goes one surface step lighter
+  focus_ring: { width: 2, color: primary, offset: 1 }
+  primary: { fill: primary, text: background }          # lamp button, slate text (9.0:1)
+  danger: { fill: none, border: error, text: error }    # outlined, never filled: nothing in this UI shouts
+  secondary: { fill: surface_raised, border: border, text: text }
+  tab_indicator: { width: 2, color: primary, position: bottom }
+  bar: { height: 6, track: surface_raised, radius: 0 }  # health and sanity bars
 
-behavior:
-  toast_ms: 4000
-  tooltip_delay_ms: 300
-  tooltip_pin: true
-  tooltip_links: true
-  dialog_stack_max: 2
+illustration_meets_ui:
+  portrait: hard_crop_square    # own flat surface background, 1 px border, no vignette
+  location: hard_crop           # 3:2, 1 px border; hotspot rings drawn over the image
+  item_enemy: bare              # transparent PNGs sit on the panel surface
+  chrome_over_images: hotspots_and_status_disc_only
+  decoration: hairlines_only    # no ornaments, no frames, no textures in CSS; the grain is in the images
 
-input:
-  min_touch_target: 44
-  drag_threshold_px: 6
-  shortcuts: { escape: back, i: inventory, m: map }
-
-accessibility:
-  contrast_text: 4.5
-  contrast_ui: 3.0
-  text_scale: [1.0, 1.5]
-
-motion:
-  durations_ms: { fast: 120, normal: 200, slow: 320 }
-  easing: ease-out
-  reduced_motion: respect
+states:
+  empty: muted_line             # one sentence in text_muted, no illustration
+  loading: pulsing_hairline     # hairline in primary pulsing at the engine's slow duration
+  error_inline: under_field     # text in semantic.error with the cross mark
+  error_blocking: dialog
+  missing_image: placeholder    # flat surface, a faint stamp mark in text_muted, the subject name
 
 audio:
-  mood: ["<adjective>", "<adjective>", "<adjective>"]
+  mood: ["muffled", "patient", "off-key"]
   music:
-    instruments: ["<instrument>", "<instrument>"]
-    never: ["<instrument or element that never plays>"]
-    tempo_bpm: [60, 90]
-    tonality: "<minor modal | major | atonal …>"
-    texture: "<solo | chamber | layered | orchestral>"
-    production: "<acoustic | electronic | hybrid>"
-    transition: crossfade          # cut | crossfade | end_of_phrase | layered
-    crossfade_ms: 2000
-    loop_max_min: 4                # minutes a loop may run before variation kicks in
-  states:                          # game state → cue id (null = silence by design)
+    instruments: ["felt upright piano, slightly out of tune", "bowed cello", "bowed double bass", "low-register clarinet", "harmonium", "bowed vibraphone or glass harmonica", "tape hiss and room tone"]
+    never: ["drum kit or steady percussion", "electric guitar", "synthesiser leads or pads", "brass fanfares", "choir or any sung voice", "orchestral tutti", "sound effects inside music"]
+    tempo_bpm: [50, 72]
+    tonality: "minor modal (Aeolian, Phrygian), slow suspended harmony, one detuned element per cue"
+    texture: chamber            # two to four voices
+    production: acoustic        # close-miked, dry small room, tape hiss and wow, narrow stereo
+    transition: crossfade       # cut | crossfade | end_of_phrase | layered
+    crossfade_ms: 2500
+    combat_enter: cut_fade_in_300ms
+    loop_max_min: 5
+    takes_per_state: 2
+    silence_gaps_s: [10, 20]    # in exploration-night and tension cues
+  states:                       # game state → cue id (null = silence by design)
     menu: music-menu
-    exploration: music-exploration
-    tension: null
+    exploration: null           # day, town, house: ambience and narrator only
+    exploration_night: music-exploration-night
+    tension: music-tension      # deadline within two hours, or flags ritual-begun / order-knows-party / fire-is-lit
     combat: music-combat
+    boss: null                  # no boss state; combats share music-combat
+    safe_place: null            # rest before a scenario: room tone only
     victory: stinger-victory
     defeat: stinger-defeat
-  ui_sounds:                       # feedback level → sound id (null = silent)
+    sanity_loss: stinger-sanity
+    clue_resolved: stinger-clue
+    ending: music-ending
+  stingers_min_gap_s: 10
+  ambience:                     # location type → bed id (11)
+    house: ambience-house
+    cellar: ambience-cellar
+    street: ambience-street
+    library: ambience-library
+    office: ambience-office
+    harbor: ambience-harbor
+    warehouse: ambience-warehouse
+    quad_night: ambience-quad-night
+    under_music_db: -6
+  ui_sounds:                    # feedback level or interaction → sound id (null = silent)
     info: null
     success: ui-success
     warning: ui-warning
     error: ui-error
     destructive_confirm: ui-warning
+    click: ui-click
+    open: ui-open
+    close: ui-close
+    hover: null
+    drag: null
+    drop: null
+    check_critical: ui-success+bell
+    check_fumble: ui-error+paper-tear
   sfx_variants_per_action: 3
   voice:
-    narrator: false
-    npc: none                      # none | barks | full
-    source: tts                    # recorded | tts | generated
+    narrator: true
+    npc: none                   # none | barks | full
+    source: tts                 # recorded | tts | generated
+    provider: elevenlabs
+    model: eleven_v3
+    voice_id: null              # to be chosen by the author (see 11, what to listen for); settings in universe.yaml → narrator.tts
+    fallbacks: [google-chirp3-hd, azure-cs-CZ-AntoninNeural, piper-cs_CZ-jirka-medium]
+    identity: "human, male, low register, dry and unhurried, literary without theatre, slight weariness, no growl, no whisper, pace 0.9, no vibrato, minimal room"
+    languages: [cs, en]
     captions: true
-  mix:
-    loudness_lufs: { music: -16, ambience: -20, sfx: -14, voice: -12 }
-    duck_music_under_voice_db: -8
+    speaker_labels: true
+  mix:                          # universe values for the engine's mix rules (11)
+    loudness_lufs: { music: -18, ambience: -24, sfx: -16, voice: -14 }
+    duck_music_under_voice_db: -10
     channels: [master, music, ambience, effects, voice]
-    default_volume: { master: 0.8, music: 0.6, ambience: 0.6, effects: 0.8, voice: 1.0 }
+    default_volume: { master: 0.8, music: 0.5, ambience: 0.7, effects: 0.7, voice: 1.0 }
   platform:
     formats: [ogg, m4a]
     start_on: first_interaction
     budget_mb: { per_track: 3, total: 40 }
 
-production:
+production:                     # universe values; the rules are the engine's (10-production)
   tool: openai-images-api
   model: gpt-image-2.5-sunburst
-  audio_tool: "<generator or library>"
-  audio_model: "<model or voice set>"
-  folders:
-    portrait: assets/portraits
-    item: assets/items
-    location: assets/locations
-    enemy: assets/enemies
-    icon: assets/icons
-    ui: assets/ui
-    music_track: assets/audio/music
-    stinger: assets/audio/music
-    ambience: assets/audio/ambience
-    sfx: assets/audio/sfx
-    ui_sound: assets/audio/ui
-    voice_line: assets/audio/voice
+  explore_quality: medium
+  final_quality: high
+  audio_tool: deferred          # chosen at the audio round (11)
+  audio_model: deferred
+  voice_tool: tools/narrator-tts
+  style_file: docs/design-bible/universes/lovecraft/style-block.md
+  canon: docs/design-bible/universes/lovecraft/canon
+  folders:                      # campaign art already lives next to its scenario (images/<id>.png); universe-wide art per the engine
+    campaign_specific: content/campaigns/<campaign>/scenarios/<scenario>/images
+    voice_line: content/campaigns/<campaign>/scenarios/<scenario>/audio/<lang>
   name_pattern: "<type>-<subject>[-<variant>].png"
   audio_name_pattern: "<type>-<subject>[-<variant>].<format>"

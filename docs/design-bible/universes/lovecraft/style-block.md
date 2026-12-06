@@ -1,21 +1,18 @@
 # Style block
 
 The text between the markers is prepended to every generation prompt by
-`framework/tools/generate.py --style-file docs/design-bible/style-block.md`. Everything outside
-the markers is for humans. Derived from chapters 01 and 02; change it only when they change.
+`framework/tools/generate.py --style-file docs/design-bible/universes/lovecraft/style-block.md`.
+Everything outside the markers is for humans. Derived from chapters 01 and 02; change it only
+when they change.
 
 | Date | Change |
 | --- | --- |
-| YYYY-MM-DD | first version after calibration round N |
+| 2026-12-06 | draft hypothesis for calibration round 1: tinted charcoal and ink wash illustrations, stamp-like icons by an `EXCEPTION for icons` sentence |
+| 2026-12-06 | round 2 (item and enemy only): one variable changed, the sentence "Objects and creatures on a transparent background are charcoal studies…" added, because the round-1 lantern and hound came out as glossy 3D renders; portraits, location and icons passed round 1 unchanged |
+| 2026-12-06 | **first calibrated version** after round 2: the text below is final; the five winners in `canon/style/` were made with it (portrait, location and icons with the round-1 text, which differs only by the added sentence); status calibrated. Exceptions declared inside the block: icons (stamp marks). No other per-type exception. |
 
 <!-- STYLE-START -->
-<game name> illustration style. <Rendering technique sentence: medium, line, shading, texture.>
-<Stylization sentence: proportions, detail density.> <Light sentence: key light, time of day,
-contrast, atmosphere.> Palette: <role: hex, role: hex, …>; saturation never above <n>% except
-<exception>. <Materials sentence if relevant.> <Optional, see 10: EXCEPTION for <asset type>: when the
-subject is <trigger>, draw it instead as <technique>, keeping <what it shares: palette, light
-side>.> Absolutely NO text, letters, numbers, logos,
-watermarks or signatures anywhere in the image. Single subject unless stated otherwise.
+Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp or woodcut mark: one solid old-paper #D9D2C3 shape with slightly rough stamped edges, no wash, no gradients, no shading, at most two colours (old paper and lamp brass), bold simplified silhouette readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.
 <!-- STYLE-END -->
 
 ## Per asset type additions
@@ -23,8 +20,14 @@ watermarks or signatures anywhere in the image. Single subject unless stated oth
 Appended to the subject prompt by hand (or by a project skill) according to
 `03-asset-types.md`:
 
-- portrait: `bust, three-quarter view, eye level, neutral <background token> background, generous margin`
-- item: `single object centred, slight three-quarter top-down view, no hands, no scene, plain transparent background`
-- location: `wide establishing shot, horizon at one third, no characters unless stated`
-- enemy: `full body, three-quarter view, readable silhouette, plain transparent background`
-- icon: `flat symbolic icon, bold silhouette, max three colours, centred, no background`
+- portrait: `Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene.`
+- item: `Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background` (run with `--background transparent`)
+- location: `Wide establishing shot, horizon at one third, no characters unless stated` (size 1536x1024)
+- enemy: `Full body, three-quarter view, facing left, readable silhouette, feet on the ground, generous margin, fully transparent background` (run with `--background transparent`)
+- icon sheet: `Icon sheet of six icons in a 3 by 2 grid, equal cells, generous spacing, each icon centred in its cell; fully transparent background, no glow, no discs, no frames` (run with `--background transparent`, cut with Pillow)
+- ui_mock: describe the engine zones in reading order and ask for `blank label bars where text would be` (not used in calibration; deferred, see 03)
+
+Always add `--ref docs/design-bible/universes/lovecraft/canon/style/<type>.png` for the
+matching type, plus the object's own canon image when it has one (`canon/README.md`). Every
+subject prompt names the *one wrong thing* for locations and creatures and says where the lamp
+is; portraits name the hat, the collar and the expression, never a pose.
