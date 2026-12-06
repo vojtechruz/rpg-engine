@@ -1,7 +1,7 @@
 ---
 game: rpg-engine
 framework_version: 0.3.0
-status: draft            # draft | calibrated | stable; engine layer decided 2026-12-06, universes in progress
+status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper
 last_updated: 2026-12-06
 ---
 
@@ -38,8 +38,8 @@ pluggable settings" as a layout option for the template.
 
 | Universe | Bible | Status |
 | --- | --- | --- |
-| lovecraft (Shadows over Kingsport) | [universes/lovecraft/](universes/lovecraft/README.md) | draft |
-| drift (Silent Orbit) | [universes/drift/](universes/drift/README.md) | draft |
+| lovecraft (Shadows over Kingsport) | [universes/lovecraft/](universes/lovecraft/README.md) | calibrated (visual round 3, 2026-12-06; audio decided on paper, calibration deferred) |
+| drift (Silent Orbit) | [universes/drift/](universes/drift/README.md) | calibrated (visual round 1b, 2026-12-06; audio decided on paper, calibration deferred) |
 
 ### Theme contract
 
