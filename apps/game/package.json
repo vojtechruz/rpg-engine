@@ -9,9 +9,10 @@
     "test": "ng test",
     "typecheck": "tsc -p tsconfig.app.json --noEmit",
     "sync-content": "node scripts/sync-content.mjs",
-    "prestart": "npm run sync-content",
-    "prebuild": "npm run sync-content",
-    "pretest": "npm run sync-content"
+    "prestart": "npm run sync-content && npm run build-themes",
+    "prebuild": "npm run sync-content && npm run build-themes",
+    "pretest": "npm run sync-content && npm run build-themes",
+    "build-themes": "node --import tsx scripts/build-themes.ts"
   },
   "private": true,
   "dependencies": {
@@ -21,6 +22,12 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "@fontsource/libre-caslon-text": "^5.3.1",
+    "@fontsource/source-serif-4": "^5.3.2",
     "@rpg-engine/content-schema": "0.1.0",
     "@rpg-engine/core": "0.1.0",
     "rxjs": "~7.8.0",
@@ -34,6 +41,7 @@
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.0.0",
     "prettier": "^3.8.1",
+    "tsx": "^4.20.0",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
   }

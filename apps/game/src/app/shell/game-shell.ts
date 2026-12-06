@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
@@ -7,6 +7,7 @@ import { CombatView } from '../screens/combat-view';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
+import { ThemeService } from '../theme/theme.service';
 
 /** Header with scenario, act goals, clock and navigation; the active screen renders below. */
 @Component({
@@ -27,9 +28,9 @@ import { SettingsService } from '../settings/settings.service';
             }
           </span>
         </div>
-        <div class="stack clock">
+        <div class="stack clock" [class.low]="clockState() === 'low'" [class.critical]="clockState() === 'critical'">
           <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
-          <div class="bar"><div class="fill" [style.width.%]="progress()"></div></div>
+          <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
         </div>
         <nav class="row">
           <a routerLink="/play" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="btn">{{ 'shell.location' | ui }}</a>
@@ -87,8 +88,16 @@ export class GameShell {
   protected readonly narrator = inject(NarratorService);
   private readonly settings = inject(SettingsService);
   private readonly router = inject(Router);
+  private readonly theme = inject(ThemeService);
 
   protected readonly continuing = signal(false);
+  /** The clock turns low or critical by the theme's thresholds in game minutes before the deadline (05 `controls.clock`). */
+  protected readonly clockState = computed(() => {
+    const left = this.session.clock()?.untilDeadline;
+    const { low, critical } = this.theme.clockThresholds();
+    if (left === undefined) return 'normal';
+    return left < critical ? 'critical' : left < low ? 'low' : 'normal';
+  });
 
   constructor() {
     if (!this.session.running()) void this.router.navigateByUrl('/');

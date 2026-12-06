@@ -10,3 +10,6 @@ tools/scenario-gen/runs/
 
 # Worktrees the desktop app creates for side sessions
 .claude/worktrees/
+
+# Themes built from the design bible by apps/game/scripts/build-themes.ts
+apps/game/public/themes/

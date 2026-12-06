@@ -28,8 +28,11 @@ A universe bible is a complete skin: it fills its own `tokens.yaml`, `style-bloc
 `audio-style-block.md` and `canon/`. The engine chapters say which decisions a universe may not
 change (zones, navigation, feedback hierarchy, input) and which it must provide (the theme
 contract below). The app reads a universe's theme tokens into CSS variables when it loads the
-universe; the wireframe look in `apps/game/src/styles.scss` is the fallback for a universe
-without a bible. The engine has no style block and no canon of its own.
+universe (the theme loader: `apps/game/scripts/build-themes.ts` checks every universe
+`tokens.yaml` against the contract at build time, merges `controls` over the engine defaults
+and bundles the `@fontsource` packages of `typography.sources`; `ThemeService` applies the
+result to the document root); the wireframe look in `apps/game/src/styles.scss` is the
+fallback for a universe without a bible. The engine has no style block and no canon of its own.
 
 This split is a candidate for the framework (`process/propagation.md`): "a game with
 pluggable settings" as a layout option for the template.
@@ -147,12 +150,14 @@ get their state in the universe README.
 Decisions above that the app does not implement yet, kept here so they are not mistaken for
 decisions still open:
 
-- no theme loader: universe tokens are not yet read into CSS variables (the wireframe grey is
-  what every universe shows today);
 - no dialog component: deleting a save and dropping an item have no confirmation;
 - no UI icon set: navigation and actions are text buttons;
 - universe-relative image paths are not verified in the loader;
-- no font loader for `typography.sources`;
+- the theme loader reads only the contract: the extra `controls` keys both skins wrote before
+  05 named the block (button looks, tag, tabs, toggle, clock ladder, decoration) are reported
+  by the build and ignored until a universe moves them to the contract keys or the engine
+  adopts them; hotspot `shape: pin | label` and `portrait_frame: ornament` render as the ring
+  and the double line;
 - no icon sheet cutter in `tools/`;
 - the audio player does not exist (no base cue, layers or ambience); the optional `ambience:`
   field on locations and per-scenario clock thresholds are not in the content schema.

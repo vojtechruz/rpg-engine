@@ -112,6 +112,7 @@ typography:
   display_italic_for: [location_name, narration_lead]
   numbers: tabular              # font-variant-numeric: tabular-nums wherever numbers align
   letter_case: sentence         # no all-caps labels; small caps only in the display face for act titles
+  sources: ["@fontsource/libre-caslon-text", "@fontsource/source-serif-4", "@fontsource/courier-prime"]   # OFL; bundled by apps/game/scripts/build-themes.ts
 
 spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48] }
 radius: { sm: 0, md: 2, lg: 4 }                 # case-file corners: nearly square
