@@ -57,6 +57,9 @@ Every universe `tokens.yaml` provides these values; the engine never invents the
 - `icons`: families and construction for the universe's attributes, skills and statuses (the UI
   icon family is the engine's).
 - `audio`: the whole block (identity, states, UI sounds, voice); mix and platform are the engine's.
+- Optional, with engine defaults: `controls` (hotspot, map node, resource bar, clock thresholds
+  and roles, button heights, focus ring, placeholder, frames; see 05), `typography.sources`
+  (font packages), `audio.layers` and `audio.ambience` (see 11).
 
 Token names in the engine chapters refer to these keys; the values live in the universe.
 
@@ -148,7 +151,25 @@ decisions still open:
   what every universe shows today);
 - no dialog component: deleting a save and dropping an item have no confirmation;
 - no UI icon set: navigation and actions are text buttons;
-- universe-relative image paths are not verified in the loader.
+- universe-relative image paths are not verified in the loader;
+- no font loader for `typography.sources`;
+- no icon sheet cutter in `tools/`;
+- the audio player does not exist (no base cue, layers or ambience); the optional `ambience:`
+  field on locations and per-scenario clock thresholds are not in the content schema.
+
+## Proposals from the universe skins
+
+Both skins listed proposals for the engine layer at the end of their READMEs. Decided on
+2026-12-06: themed controls and clock states ([05](05-ui-visual.md)), hotspot glyph ownership
+([04](04-iconography.md)), fonts per universe ([05](05-ui-visual.md)), audio states, layers
+and ambience ([11](11-audio.md)), voice line records, the alpha threshold, the icon cutter and
+the refusal policy ([10](10-production.md)), map backgrounds as the `map` type
+([03](03-asset-types.md)); the lovecraft narrator reference was reworded in its `universe.yaml`.
+
+Candidates for the framework (`framework/process/propagation.md`), not yet proposed there:
+the engine/universe split itself, an optional `controls` block in the template contract, the
+extended audio state list with layers, a `music_layer` asset type, and the alpha threshold as
+a permitted post-processing step.
 
 ## Canon
 

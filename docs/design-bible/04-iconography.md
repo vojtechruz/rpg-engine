@@ -49,6 +49,14 @@ UI icons: SVG files under `apps/game/src/assets/icons/ui/`, one per icon, named 
 (`ui-close.svg`), committed by hand. Universe icons: the sheet PNG and its `.gen.json` under
 the universe content folder (10), tiles cut by a script, the sheet is the record.
 
+### Glyph ownership (decided 2026-12-06)
+
+- The hotspot glyphs (unknown clue, resolved clue) belong to the universe as a `clue` family
+  of two glyphs drawn in its icon technique, so they match the universe's stamp or pictogram
+  look. A universe that has none falls back to the engine UI glyphs `?` and the check mark.
+- Map node glyphs (current, visited, unreachable) are the engine UI family; a universe themes
+  only their colours through `controls.map_node`.
+
 ## Machine block
 
 `tokens.yaml -> icons_ui` here; `tokens.yaml -> icons` in each universe for its families.

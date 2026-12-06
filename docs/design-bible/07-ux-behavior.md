@@ -56,6 +56,7 @@ never answer Enter.
 | success | log line with the `check.success` rule; a resource delta in `positive` | no | check passed, item found, healing |
 | warning | muted line on the control itself; log line | no | locked exit with its reason, overload tag in the inventory, option unavailable with its text |
 | error | the error bar under the topbar until dismissed; validation text in creation | no | engine refused an action, invalid sheet |
+| clock low / critical | the deadline clock and bar change to the roles in `controls.clock` at its thresholds; log line at each threshold | no | an hour of air left, half an hour left |
 
 No toasts: the log in the side column is the message channel and every check is logged with
 its breakdown (skill, modifiers, roll, degree). Costs and odds are shown **before** the click,

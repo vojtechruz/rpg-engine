@@ -52,6 +52,12 @@ rendering (they may be an EXCEPTION in the style block, 10).
   the focal point.
 - `map`: nodes are 180 px cards; the image is a texture, not an illustration with a subject.
 
+### Decisions from the universe skins (2026-12-06)
+
+- A drawn period chart or a station schematic behind the node overlay is the `map` type, not a
+  new type: it keeps the map rules (low contrast, no labels, nodes on their own cards). No
+  propagation needed.
+
 ## Machine block
 
 `tokens.yaml -> asset_types` in this folder (sizes, display sizes, folder per owner); universe

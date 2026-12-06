@@ -26,6 +26,30 @@ theme_contract:
   elevation: [levels]
   icons: [families, design_size, display_sizes, padding, stroke, max_colors, outline]
   audio: [mood, music, states, ui_sounds, sfx_variants_per_action, voice]
+  # optional, engine defaults apply where a universe says nothing (05)
+  typography.sources: optional             # list of @fontsource package names
+  controls: optional                       # keys of controls_defaults below
+  audio.layers: optional                   # state -> layer cue id
+  audio.ambience: optional                 # location kind -> ambience cue id
+
+# Engine defaults for the optional controls block (05). A universe overrides single keys.
+controls_defaults:
+  hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }
+  map_node: { width: 180, border: 2 }
+  resource_bar: { style: continuous, height: 8 }
+  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error }
+  button: { height: 36, big: 48, small: 26, danger: outline }
+  focus_ring: { width: 2, offset: 2, color: primary }
+  placeholder: { frame: dashed, show_file_name: true }
+  portrait_frame: none
+  location_frame: none
+
+# State keys the engine fires for audio (11); a universe maps each to a cue or null.
+audio_states:
+  base: [menu, exploration, exploration_night, safe_place, combat, ending]
+  layers: [tension, deadline_low, deadline_critical]
+  stingers: [victory, defeat, sanity_loss, clue_resolved]
+  max_layers: 2
 
 # Thresholds the UI applies to resource bars (02).
 resource_thresholds: { low: 0.5, critical: 0.25 }
@@ -119,4 +143,7 @@ production:
     canon: docs/design-bible/universes/<id>/canon
   name_pattern: "<type>-<subject>[-<variant>].png"
   record: "<image>.gen.json"
-  post_processing: [crop, resize, background_cleanup, sheet_cut, png_optimise]
+  post_processing: [crop, resize, background_cleanup, alpha_threshold, sheet_cut, png_optimise]
+  alpha_threshold: { zero_below: 40, full_from: 200 }
+  voice_line_record: manifest.json          # written by tools/narrator-tts, see 10
+  icon_cutter: tools/cut-icon-sheet (to be written)

@@ -73,6 +73,33 @@ Broken or missing image: the dashed `image-frame` with the file name in a corner
 placeholder), never a broken-image glyph. A universe themes these three; it does not remove
 them.
 
+### Themed controls (contract, decided 2026-12-06)
+
+Both universe skins needed the same control values the contract did not name. The contract
+now has an optional `controls` block; every key has an engine default in
+`tokens.yaml -> controls_defaults` and a universe overrides only what it changes. The engine
+component reads the value; the universe never reimplements the control.
+
+| Key | Engine default | What a universe may change |
+| --- | --- | --- |
+| `controls.hotspot` | `shape: ring`, `diameter: 44`, `stroke: 2`, `glimpsed: dashed` | shape (`ring`, `pin`, `label`), stroke, how a glimpsed clue looks (`dashed`, `faded`); `hidden` is not a theme value, it follows the universe setting `showGlimpsedClues` |
+| `controls.map_node` | card 180 px, 2 px border | border weight, colours of the current, visited and unreachable states |
+| `controls.resource_bar` | `style: continuous`, `height: 8` | `segmented` (one segment per point, for small maxima) or `continuous`; height 6 to 10 |
+| `controls.clock` | `thresholds_min: { low: 60, critical: 30 }`, `low: warning`, `critical: error` | the two thresholds in game minutes and which semantic roles colour the clock in those states; a scenario may override the thresholds in its YAML (deferred to the content model) |
+| `controls.button` | `height: 36`, `big: 48`, `small: 26`, `danger: outline` | heights within 32 to 44, danger look (`outline`, `filled`) |
+| `controls.focus_ring` | `width: 2`, `offset: 2`, `color: primary` | colour role only |
+| `controls.placeholder` | dashed frame with file name | dashed or solid frame, whether the file name shows |
+| `controls.portrait_frame` | `none` | `none`, `line`, `double`, `ornament` |
+| `controls.location_frame` | `none` | `none`, `line`, `inset` |
+
+### Fonts per universe (decided 2026-12-06)
+
+A universe names its faces in `typography.display/body/mono` and lists the packages that ship
+them in `typography.sources` (npm `@fontsource` packages, OFL or similar open licence only).
+The app bundles every listed package and loads a universe's font CSS when the universe loads;
+no remote font CDN (privacy, offline play). Until the loader exists the app shows the system
+fallback named after each face.
+
 ## Machine block
 
 Universe `tokens.yaml -> typography, radius, elevation`; engine `tokens.yaml -> spacing`.

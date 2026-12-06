@@ -92,8 +92,32 @@ in `notes` of the record of the replacement. The family resemblance sentence of 
 ### Post-processing
 
 Allowed: crop, resize, background removal of a transparent-background render that came back
-with a halo, cutting icon sheets into tiles, PNG optimisation; all with Python (Pillow) in a
-script under `tools/`. Colour correction and painting over are not allowed: regenerate.
+with a halo, cutting icon sheets into tiles, PNG optimisation, and an **alpha threshold** on
+transparent renders (the model leaves a faint low-alpha fringe outside the shapes: alpha below
+40 becomes 0, 40 to 199 is stretched to a 0 to 255 ramp, 200 and above becomes 255; colours
+untouched); all with Python (Pillow) in a script under `tools/`. Colour correction and
+painting over are not allowed: regenerate.
+
+### Icon sheet cutter (decided 2026-12-06, script not written yet)
+
+One script in `tools/` cuts a 3 x 2 icon sheet into 64 px tiles named
+`icon-<family>-<subject>.png` in the order the subject prompt lists them, applies the alpha
+threshold above, and copies `asset_type`, `canon_id` and the sheet's record path into each
+tile's `.gen.json`. Both universes use it; the sheet stays the committed source.
+
+### Voice line records (decided 2026-12-06)
+
+`tools/narrator-tts` writes `manifest.json` next to each scenario's `audio/<lang>/` with the
+provider, voice, text hash and date per line. That manifest **is** the generation record for
+the `voice_line` type; no second `.gen.json` per line. When the framework's audio record fields
+are needed (an audit, a canon voice sample), they are mapped from the manifest, not kept twice.
+
+### Refusals by the image API (decided 2026-12-06)
+
+A weapon or wound prompt may be refused by the safety filter. Retry policy: describe the
+object as equipment with its tool-like details (grip, magazine latch, holster wear), never add
+realism or violence words, never add a hand or a target; one retry, then rephrase the subject.
+Keep the refused prompt in the final record's `notes` so the next generation does not repeat it.
 
 ## Machine block
 

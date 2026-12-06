@@ -97,6 +97,9 @@ and one voice sample per speaker, empty until A14.
 
 ## Proposals for the engine layer
 
+Decided in the engine layer on 2026-12-06; see "Proposals from the universe skins" in the
+[engine README](../../README.md). Kept here as the record of what this skin asked for.
+
 Found while writing this skin; decided here only as far as the skin can, implemented nowhere.
 
 1. **Clock states in the theme contract.** The deadline clock is a semantic surface (normal /

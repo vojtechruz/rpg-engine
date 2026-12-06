@@ -85,6 +85,31 @@ the toggle in the topbar.
 - [lovecraft 11](universes/lovecraft/11-audio.md)
 - [drift 11](universes/drift/11-audio.md)
 
+### Audio states the engine fires (decided 2026-12-06)
+
+The template's six states were not enough for either universe. The engine recognises these
+state keys; a universe maps each to a cue id or `null` (silence) in `audio.states` and may add
+layers in `audio.layers`:
+
+| Key | Fired when | Kind |
+| --- | --- | --- |
+| `menu`, `exploration`, `combat`, `ending` | screen or engine state | base cue, crossfade |
+| `tension` | a pending event or dialogue with a check, or an enemy present | layer over the base cue |
+| `deadline_low`, `deadline_critical` | the clock crosses `controls.clock.thresholds_min` | layer over the base cue |
+| `exploration_night` | universe time of day is night at the location | alternative base cue |
+| `safe_place` | the location kind is a safe place or a rest happens | base cue |
+| `victory`, `defeat` | scenario ending outcome | stinger |
+| `sanity_loss` | the mental resource drops | stinger (universes with a mental resource) |
+| `clue_resolved` | a clue resolves | UI sound or short stinger |
+
+Layers: the player holds one base cue and up to two layers, each faded in and out over
+`audio.music.crossfade_ms`; a layer is a stem recorded to the same tempo and key as the base
+cue. A `music_layer` asset type is proposed to the framework (`defaults/asset-types.yaml`).
+
+Ambience: `audio.ambience` in the universe tokens maps location kinds to beds. A location may
+override with an optional `ambience:` field in the scenario YAML; that field is a content model
+change, deferred to the schema (listed in the README gaps).
+
 ## Machine block
 
 `tokens.yaml -> audio_platform` here (channels, loudness, ducking, formats, budget); the
