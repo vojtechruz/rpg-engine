@@ -19,15 +19,39 @@ export interface PromptMaterial {
   exampleFiles: Sources;
   /** `docs/content-model.md`. */
   contentModelDoc: string;
-  /** `schemas/scenario.schema.json`. */
-  scenarioSchema: string;
+  /** The JSON schemas of the files a scenario is made of, from `schemas/`. */
+  schemas: FileSchemas;
   /** `campaign.yaml` of the target campaign, when the scenario joins one. */
   campaignText?: string | undefined;
   /** The scenario this one follows, so its endings and flags can be used. */
   previousScenarioText?: string | undefined;
 }
 
+export interface FileSchemas {
+  /** `scenario.yaml`. */
+  scenario: string;
+  /** One entry of a `locations/<place>.yaml` list. */
+  location: string;
+  /** `dialogues/<id>.yaml`. */
+  dialogue: string;
+  /** `combats/<id>.yaml`. */
+  combat: string;
+}
+
 const fence = (lang: string, text: string) => '```' + lang + '\n' + text.trimEnd() + '\n```';
+
+/** The schemas are generated pretty-printed; the prompt carries them without the whitespace. */
+const compactJson = (text: string): string => JSON.stringify(JSON.parse(text));
+
+function schemasSection(s: FileSchemas): string {
+  const parts: [string, string, string][] = [
+    ['scenario.yaml', 'the scenario manifest', s.scenario],
+    ['locations/<place>.yaml', 'a list of locations: the place first, then its rooms with `parent` set to the place', s.location],
+    ['dialogues/<id>.yaml', 'one dialogue', s.dialogue],
+    ['combats/<id>.yaml', 'one combat', s.combat],
+  ];
+  return `# JSON schemas (what the loader accepts)\n\n${parts.map(([file, what, json]) => `## \`${file}\`: ${what}\n${fence('json', compactJson(json))}`).join('\n\n')}`;
+}
 
 function filesSection(title: string, files: Sources): string {
   const parts = Object.entries(files)
@@ -58,7 +82,7 @@ export function systemPrompt(m: PromptMaterial): string {
 
 Reply with one JSON object: \`{ "files": [{ "path": "...", "content": "..." }], "notes": "..." }\`. \`content\` is the complete text of that file. On the first turn send every file. When asked to fix issues, send only the files that change, complete, and explain in \`notes\`; a file you omit stays as it was.`,
     `# Content model\n\n${m.contentModelDoc.trim()}`,
-    `# Scenario JSON schema (what the loader accepts)\n\n${fence('json', m.scenarioSchema)}`,
+    schemasSection(m.schemas),
     filesSection(`Universe \`${m.universe.id}\``, m.universeFiles),
     filesSection('A finished scenario of this universe, as the example of style and structure', m.exampleFiles),
   ].join('\n\n');

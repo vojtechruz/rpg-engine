@@ -16,8 +16,9 @@ profile of `ant auth login`. Nothing is read from or written to files.
 
 ## How a run goes
 
-1. **Material.** The universe's YAML files, `docs/content-model.md`,
-   `schemas/scenario.schema.json`, one finished scenario of the same universe
+1. **Material.** The universe's YAML files, `docs/content-model.md`, the
+   JSON schemas of the four file kinds (`schemas/{scenario,location,dialogue,combat}.schema.json`,
+   minified), one finished scenario of the same universe
    as the example (its audio paths stripped), the campaign file and, with
    `--after`, the previous scenario's `scenario.yaml` so the new one can read
    its flags and items. All of it goes into one system prompt that is cached
@@ -51,7 +52,7 @@ narrator audio with `npm run narrator:generate -- --provider piper --scenario
 | `--example <scenario>` | the example shown to the model; default: the first scenario folder of the campaign |
 | `--acts`, `--locations`, `--hours` | size hints |
 | `--provider claude|mock` | `mock` copies the example under the new id, for trying the pipeline without a key |
-| `--model`, `--effort` | default `claude-opus-5-5`, effort `high`, adaptive thinking, 64k output tokens, streaming |
+| `--model`, `--effort` | default `claude-fable-5-2` (`claude-opus-5-5` is about a third of the cost and writes leaner scenarios), effort `high`, adaptive thinking, 64k output tokens, streaming |
 | `--rounds`, `--strict`, `--force`, `--dry-run`, `--content` | see above |
 
 ## First live run
@@ -72,13 +73,13 @@ destroy evidence, used flags and items from both earlier scenarios (the
 letters, the study key, the escaped hound) and tied its archivist to the
 "man with a street in Arkham" the professor whispers about in the harbor.
 Opus wrote a leaner, equally playable scenario at roughly a third of the
-cost. The Fable version was kept; the default model stays Opus, and
-`--model claude-fable-5-2` is the switch for a denser scenario.
+cost. The Fable version was kept and Fable became the default model;
+`--model claude-opus-5-5` is the switch for a cheaper, leaner scenario.
 
-Fable's notes also pointed out that the prompt ships only the scenario
-schema and leaves locations, dialogues and combats to be inferred from the
-example. Both models inferred them correctly, but passing those schemas too
-is the obvious next improvement.
+Fable's notes also pointed out that the prompt shipped only the scenario
+schema and left locations, dialogues and combats to be inferred from the
+example. Both models inferred them correctly; the prompt now carries all
+four schemas anyway.
 
 After the run, the scenario went through the usual steps by hand: a node and
 a branch in `campaign.yaml` (`professor-rescued` leads to the archive), the

@@ -3,7 +3,7 @@ import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { FilesOutput } from '../output.js';
 import type { Provider, ProviderOptions, ProviderRequest, ProviderResponse } from './types.js';
 
-export const DEFAULT_MODEL = 'claude-opus-5-5';
+export const DEFAULT_MODEL = 'claude-fable-5-2';
 
 /**
  * Claude through the official SDK. Credentials come from the environment

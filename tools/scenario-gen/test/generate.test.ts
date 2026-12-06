@@ -41,6 +41,10 @@ describe('prompt material', () => {
     const system = systemPrompt(m);
     expect(system).toContain('# Content model');
     expect(system).toContain('"$schema"');
+    // Every file kind comes with its schema, not only scenario.yaml.
+    expect(system).toContain('## `locations/<place>.yaml`');
+    expect(system).toContain('"blocksProgress"');
+    expect(system).toContain('## `combats/<id>.yaml`');
     expect(system).toContain('### universe.yaml');
     expect(system).toContain('### locations/docking-ring.yaml');
     expect(system).not.toContain('audio/cs/');

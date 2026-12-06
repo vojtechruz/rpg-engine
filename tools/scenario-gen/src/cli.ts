@@ -18,7 +18,7 @@ Options:
   --acts <n>          number of acts            --locations <n>   rough number of locations
   --hours <n>         rough length in in-game hours before the final deadline
   --provider <id>     ${Object.keys(PROVIDERS).join(' | ')} (default claude; mock copies the example without an API key)
-  --model <id>        model (default claude-opus-5-5)
+  --model <id>        model (default claude-fable-5-2; claude-opus-5-5 is the cheaper, leaner choice)
   --effort <level>    low | medium | high | xhigh | max (default high)
   --rounds <n>        repair rounds after the first answer (default 3)
   --strict            refuse a scenario that still has warnings after the rounds

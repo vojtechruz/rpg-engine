@@ -76,7 +76,12 @@ export function gatherMaterial(opts: GenerateOptions): PromptMaterial & { univer
     universeFiles: readSources(universeDir),
     exampleFiles: stripAudio(exampleFiles),
     contentModelDoc: readFileSync(join(opts.repoRoot, 'docs/content-model.md'), 'utf8'),
-    scenarioSchema: readFileSync(join(opts.repoRoot, 'schemas/scenario.schema.json'), 'utf8'),
+    schemas: {
+      scenario: readFileSync(join(opts.repoRoot, 'schemas/scenario.schema.json'), 'utf8'),
+      location: readFileSync(join(opts.repoRoot, 'schemas/location.schema.json'), 'utf8'),
+      dialogue: readFileSync(join(opts.repoRoot, 'schemas/dialogue.schema.json'), 'utf8'),
+      combat: readFileSync(join(opts.repoRoot, 'schemas/combat.schema.json'), 'utf8'),
+    },
     campaignText: existsSync(campaignFile) ? readFileSync(campaignFile, 'utf8') : undefined,
     previousScenarioText: previousFile !== undefined && existsSync(previousFile) ? readFileSync(previousFile, 'utf8') : undefined,
   };
