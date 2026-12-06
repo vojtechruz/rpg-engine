@@ -30,6 +30,8 @@ import {
   start,
   travel,
   useItem,
+  dropItem,
+  giveItem,
   type ActionResult,
   type EngineContext,
   type GameState,
@@ -361,6 +363,14 @@ export class GameSessionService {
 
   useItem(ownerId: string, itemId: string, targetId?: string): boolean {
     return this.run((ctx, state) => useItem(ctx, state, ownerId, itemId, targetId));
+  }
+
+  dropItem(ownerId: string, itemId: string): boolean {
+    return this.run((ctx, state) => dropItem(ctx, state, ownerId, itemId));
+  }
+
+  giveItem(fromId: string, toId: string, itemId: string): boolean {
+    return this.run((ctx, state) => giveItem(ctx, state, fromId, toId, itemId));
   }
 
   equip(ownerId: string, itemId: string, equipped: boolean): boolean {

@@ -393,6 +393,19 @@ export function equip(ctx: EngineContext, input: GameState, ownerId: string, ite
   return finish(state, from);
 }
 
+/** Leaves an item behind. It is gone: nothing tracks the floor of a location. */
+export function dropItem(ctx: EngineContext, input: GameState, ownerId: string, itemId: string, quantity = 1): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  requireLive(state);
+  if (state.pending?.type === 'combat') throw new EngineError('pending', 'not during combat');
+  const owner = findCharacter(state, ownerId);
+  if (!owner) throw new EngineError('unknown-character', `unknown character ${ownerId}`);
+  if (!ctx.items.has(itemId)) throw new EngineError('unknown-item', `unknown item ${itemId}`);
+  if (removeItem(state, [owner], itemId, quantity) === 0) throw new EngineError('no-item', `${ownerId} has no ${itemId}`);
+  return finish(state, from);
+}
+
 /** Hands an item from one party member to another. */
 export function giveItem(ctx: EngineContext, input: GameState, fromId: string, toId: string, itemId: string, quantity = 1): ActionResult {
   const state = structuredClone(input);

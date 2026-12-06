@@ -128,6 +128,10 @@ export const EN = {
   'party.equip': 'Equip',
   'party.unequip': 'Unequip',
   'party.empty': 'empty',
+  'party.drop': 'Drop',
+  'party.give': 'Give to {name}',
+  'carry.load': 'Load {load} / {capacity} {unit}',
+  'carry.overloaded': 'overloaded',
 
   'combat.title': 'Combat',
   'combat.round': 'Round {n}',
@@ -340,6 +344,10 @@ export const CS: Record<UiKey, string> = {
   'party.equip': 'Nasadit',
   'party.unequip': 'Sundat',
   'party.empty': 'prázdný',
+  'party.drop': 'Odhodit',
+  'party.give': 'Dát: {name}',
+  'carry.load': 'Zátěž {load} / {capacity} {unit}',
+  'carry.overloaded': 'přetížení',
 
   'combat.title': 'Boj',
   'combat.round': 'Kolo {n}',

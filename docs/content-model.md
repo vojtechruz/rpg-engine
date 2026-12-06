@@ -142,8 +142,8 @@ revealed clues.
 Attributes, skill groups, skills, resources (with `onDepleted` and a trauma
 condition), status conditions (modifiers, duration, resource max deltas),
 abilities, perks (`requirement` condition, modifiers, granted abilities),
-items (weapon, armor, consumable, tool, clue, misc; modifiers while equipped or
-carried; script hooks), enemies (attacks, armor, flee modifier, counters they
+items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers while
+equipped or carried; script hooks), enemies (attacks, armor, flee modifier, counters they
 feed, loot), archetypes (starting values, perks, items and alternative equipment
 `kits`), random events (weighted
 deck with triggers and conditions) and settings:
@@ -154,6 +154,11 @@ deck with triggers and conditions) and settings:
 - `combat`: flee skill, unarmed skill and damage, guard modifier, travel
   event chance,
 - `primaryResource`, `mentalResource`,
+- `carry`: encumbrance, off unless `enabled`. Capacity is
+  `base + perPoint × attribute`; a character whose item weights add up to
+  more gets the `penalty` modifiers on every check (labelled `overloaded` in
+  the breakdown) until the load drops. Nothing is refused. `unit` is shown
+  after weights,
 - `creation`: what character creation may change on an archetype: `enabled`,
   `attributePoints` and `skillPoints` on top of the archetype (lowering a
   value refunds), `attributeShift` / `skillShift` (how far from the

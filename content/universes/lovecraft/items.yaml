@@ -1,32 +1,39 @@
 - id: revolver
   name: { cs: "Revolver", en: "Revolver" }
   kind: weapon
+  weight: 1
   weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
 - id: knife
   name: { cs: "Nůž", en: "Knife" }
   kind: weapon
+  weight: 0.3
   weapon: { skill: melee, damage: 2 }
 - id: wool-coat
   name: { cs: "Vlněný kabát", en: "Wool coat" }
   kind: armor
+  weight: 2
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
 - id: lantern
   name: { cs: "Lucerna", en: "Lantern" }
   kind: tool
+  weight: 1.5
   description: { cs: "Ruší postih za tmu.", en: "Cancels the darkness penalty." }
 - id: lockpick-set
   name: { cs: "Sada paklíčů", en: "Lockpick set" }
   kind: tool
+  weight: 0.3
   modifiers: [{ skill: lockpicking, value: 15, carried: true }]
 - id: bandage
   name: { cs: "Obvaz", en: "Bandage" }
   kind: consumable
+  weight: 0.1
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: whisky
   name: { cs: "Whisky", en: "Whisky" }
   kind: consumable
+  weight: 0.8
   consumable:
     effects:
       - { type: changeResource, resource: sanity, delta: 2 }
@@ -34,12 +41,16 @@
 - id: professors-letters
   name: { cs: "Profesorovy dopisy", en: "Professor's letters" }
   kind: clue
+  weight: 0.2
 - id: study-key
   name: { cs: "Klíč od pracovny", en: "Study key" }
   kind: misc
+  weight: 0.1
 - id: order-medallion
   name: { cs: "Medailon Řádu", en: "Order medallion" }
   kind: clue
+  weight: 0.1
 - id: cellar-key
   name: { cs: "Klíč od sklepa", en: "Cellar key" }
   kind: misc
+  weight: 0.1

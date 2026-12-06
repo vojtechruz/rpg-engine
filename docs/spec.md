@@ -376,7 +376,8 @@ table.
   character.
 - A time budget and at least one timed event.
 - Simple turn-based combat, one mandatory and one optional fight.
-- Inventory without weight, a few items with modifiers.
+- Inventory with a few items with modifiers; weight is optional per
+  universe (`settings.carry`, built later).
 - Scenario ending with an evaluation.
 - Placeholder images, content in Czech, subtitles only (no narrator audio
   yet).
@@ -426,7 +427,6 @@ and app; the menu picks the campaign.
 - Main menu, save slots and settings: built (continue, new game, autosave
   after every action, three manual slots, export/import; settings with
   language, narrator toggle, voice, rate, volume). Polish later.
-- Weight or slots in the inventory.
 - TTS voice for the narrator: the research (`docs/tts-research.md`) points to
   ElevenLabs first; the voice id is still to be chosen after the listening
   test and recorded in `universe.yaml` under `narrator.tts`. Until then the

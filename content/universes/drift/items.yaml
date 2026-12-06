@@ -1,37 +1,46 @@
 - id: pulse-pistol
   name: { cs: "Pulzní pistole", en: "Pulse pistol" }
   kind: weapon
+  weight: 1.2
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 8 }
 - id: wrench
   name: { cs: "Montážní klíč", en: "Wrench" }
   kind: weapon
+  weight: 1.5
   weapon: { skill: brawling, damage: 2 }
 - id: stun-baton
   name: { cs: "Paralyzér", en: "Stun baton" }
   kind: weapon
+  weight: 0.8
   weapon: { skill: brawling, damage: 2 }
 - id: vac-suit
   name: { cs: "Skafandr", en: "Vac suit" }
   kind: armor
+  weight: 6
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
 - id: toolkit
   name: { cs: "Sada nářadí", en: "Toolkit" }
   kind: tool
+  weight: 3
   modifiers: [{ skill: repair, value: 15, carried: true }]
 - id: medkit
   name: { cs: "Lékárnička", en: "Medkit" }
   kind: consumable
+  weight: 0.5
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: power-cell
   name: { cs: "Energetický článek", en: "Power cell" }
   kind: consumable
+  weight: 0.4
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: power, delta: 3 }] }
 - id: keycard
   name: { cs: "Přístupová karta", en: "Keycard" }
   kind: misc
+  weight: 0.05
 - id: black-box
   name: { cs: "Záznam palubního deníku", en: "Ship log record" }
   kind: clue
+  weight: 1

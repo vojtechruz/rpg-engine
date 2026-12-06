@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
-import { sheetBudget, type CharacterSheet, type SheetBudget } from '@rpg-engine/core';
+import { carryBudget, carryLoad, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget } from '@rpg-engine/core';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { skillGroups } from '../content/skill-groups';
@@ -16,6 +16,7 @@ interface MemberView {
   archetype: Archetype;
   sheet: CharacterSheet;
   budget: SheetBudget;
+  carry: CarryState;
   /** The name as typed, empty when the archetype's name stands. */
   typedName: string;
 }
@@ -109,17 +110,25 @@ interface MemberView {
               </div>
             </div>
             <div class="stack">
-              <span class="muted small">{{ 'create.equipment' | ui }}</span>
+              <div class="row between">
+                <span class="muted small">{{ 'create.equipment' | ui }}</span>
+                @if (m.carry.enabled) {
+                  <span class="small" [class.error]="m.carry.overloaded">
+                    {{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}@if (m.carry.overloaded) { · {{ 'carry.overloaded' | ui }} }
+                  </span>
+                }
+              </div>
               <div class="cards">
                 <button type="button" class="card selectable" [class.selected]="m.sheet.kit === undefined" (click)="setKit(m.index, undefined)">
                   <strong>{{ 'create.asWritten' | ui }}</strong>
                   <span class="small">{{ itemsLine(m.archetype.items) }}</span>
+                  @if (m.carry.enabled) { <span class="muted small">{{ weightLine(m.archetype.items) }}</span> }
                 </button>
                 @for (k of m.archetype.kits; track k.id) {
                   <button type="button" class="card selectable" [class.selected]="m.sheet.kit === k.id" (click)="setKit(m.index, k.id)">
                     <strong>{{ k.name | t }}</strong>
                     @if (k.description) { <span class="small">{{ k.description | t }}</span> }
-                    <span class="muted small">{{ itemsLine(k.items) }}</span>
+                    <span class="muted small">{{ itemsLine(k.items) }}@if (m.carry.enabled) { · {{ weightLine(k.items) }} }</span>
                   </button>
                 }
               </div>
@@ -163,7 +172,9 @@ export class CharacterCreation {
         const archetype = universe.archetypes.find((a) => a.id === id);
         if (!archetype) return undefined;
         const sheet = sheets[index] ?? {};
-        return { index, archetype, sheet, budget: sheetBudget(universe, archetype, sheet), typedName: this.typedName(sheet) };
+        const budget = sheetBudget(universe, archetype, sheet);
+        const carry = carryBudget(universe, budget.attributes, sheetItems(archetype, sheet));
+        return { index, archetype, sheet, budget, carry, typedName: this.typedName(sheet) };
       })
       .filter((m): m is MemberView => m !== undefined);
   });
@@ -184,6 +195,12 @@ export class CharacterCreation {
     const counts = new Map<string, number>();
     for (const i of items) counts.set(i.item, (counts.get(i.item) ?? 0) + 1);
     return [...counts].map(([id, n]) => `${this.itemName(id)}${n > 1 ? ` ×${n}` : ''}`).join(', ') || this.ui.t('create.nothing');
+  }
+
+  protected weightLine(items: { item: string }[]): string {
+    const u = this.content.universe();
+    if (!u) return '';
+    return `${carryLoad(u, items)} ${u.settings.carry.unit ?? ''}`.trim();
   }
 
   private itemName(id: string): string {

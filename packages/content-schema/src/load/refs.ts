@@ -127,6 +127,8 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
   const ck = new Checker(file, idx);
   ck.ref('settings.primaryResource', 'resources', u.settings.primaryResource);
   ck.ref('settings.mentalResource', 'resources', u.settings.mentalResource);
+  ck.ref('settings.carry.attribute', 'attributes', u.settings.carry.attribute);
+  u.settings.carry.penalty.forEach((m, i) => ck.skillOrAll(`settings.carry.penalty[${i}].skill`, m.skill));
   u.skills.forEach((s, i) => {
     if (u.skillGroups.length > 0) ck.ref(`skills[${i}].group`, 'skillGroups', s.group);
     ck.ref(`skills[${i}].baseAttribute`, 'attributes', s.baseAttribute);

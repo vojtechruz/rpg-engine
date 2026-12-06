@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import type { CharacterState } from '@rpg-engine/core';
+import { carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
 import { skillGroups } from '../content/skill-groups';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
@@ -46,17 +46,33 @@ import { GameSessionService } from '../session/game-session.service';
             }
           </div>
           <div class="stack">
-            <span class="muted small">{{ 'party.inventory' | ui }}</span>
+            <div class="row between">
+              <span class="muted small">{{ 'party.inventory' | ui }}</span>
+              @if (carry(c); as w) {
+                @if (w.enabled) {
+                  <span class="small" [class.error]="w.overloaded">
+                    {{ 'carry.load' | ui: { load: w.load, capacity: w.capacity, unit: w.unit ?? '' } }}@if (w.overloaded) { · {{ 'carry.overloaded' | ui }} }
+                  </span>
+                }
+              }
+            </div>
             @for (e of c.inventory; track $index) {
               <div class="row between small">
-                <span>{{ session.itemName(e.item) | t }} @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }</span>
-                <span class="row">
+                <span>
+                  {{ session.itemName(e.item) | t }} @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
+                  @if (weightOf(e.item); as w) { <span class="muted"> · {{ w }} {{ unit() }}</span> }
+                </span>
+                <span class="row wrap">
                   @if (isConsumable(e.item)) {
                     <button type="button" class="btn small" (click)="session.useItem(c.id, e.item)">{{ 'party.use' | ui }}</button>
                   }
                   @if (isEquippable(e.item)) {
                     <button type="button" class="btn small subtle" (click)="session.equip(c.id, e.item, !e.equipped)">{{ (e.equipped ? 'party.unequip' : 'party.equip') | ui }}</button>
                   }
+                  @for (o of others(c); track o.id) {
+                    <button type="button" class="btn small subtle" (click)="session.giveItem(c.id, o.id, e.item)">{{ 'party.give' | ui: { name: o.name | t } }}</button>
+                  }
+                  <button type="button" class="btn small subtle" (click)="session.dropItem(c.id, e.item)">{{ 'party.drop' | ui }}</button>
                 </span>
               </div>
             }
@@ -71,6 +87,24 @@ export class PartyView {
   protected readonly session = inject(GameSessionService);
   protected readonly resources = computed(() => [...(this.session.universe()?.resources ?? [])].sort((a, b) => a.order - b.order));
   protected readonly groups = computed(() => skillGroups(this.session.universe()));
+
+  protected readonly unit = computed(() => this.session.universe()?.settings.carry.unit ?? '');
+
+  protected carry(c: CharacterState): CarryState | undefined {
+    const ctx = this.session.ctx();
+    return ctx ? carryState(ctx, c) : undefined;
+  }
+
+  protected weightOf(id: string): number {
+    const u = this.session.universe();
+    if (!u?.settings.carry.enabled) return 0;
+    return this.session.ctx()?.items.get(id)?.weight ?? 0;
+  }
+
+  /** The other living party members an item can be handed to. */
+  protected others(c: CharacterState): CharacterState[] {
+    return this.session.party().filter((o) => o.id !== c.id && !o.down);
+  }
 
   protected archetypeName(c: CharacterState) {
     return c.archetype !== undefined ? (this.session.ctx()?.archetypes.get(c.archetype)?.name ?? c.archetype) : '';

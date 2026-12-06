@@ -32,6 +32,11 @@
         "default": false,
         "type": "boolean"
       },
+      "weight": {
+        "default": 0,
+        "type": "number",
+        "minimum": 0
+      },
       "weapon": {
         "type": "object",
         "properties": {

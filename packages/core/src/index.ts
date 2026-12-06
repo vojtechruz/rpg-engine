@@ -4,6 +4,7 @@ export * from './registry.js';
 export * from './context.js';
 export * from './condition.js';
 export * from './character.js';
+export * from './carry.js';
 export * from './creation.js';
 export * from './check.js';
 export {

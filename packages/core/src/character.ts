@@ -1,4 +1,5 @@
 import type { Archetype, LocalizedText, PassiveModifier } from '@rpg-engine/content-schema';
+import { carryState } from './carry.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import { sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
@@ -43,6 +44,10 @@ export function effectiveSkill(ctx: EngineContext, state: GameState, c: Characte
       if (!m.carried && !entry.equipped) continue;
       if (applies(ctx, state, c, m, skill)) add(item.name, m.value);
     }
+  }
+  const carry = ctx.universe.settings.carry;
+  if (carry.enabled && carryState(ctx, c).overloaded) {
+    for (const m of carry.penalty) if (applies(ctx, state, c, m, skill)) add(carry.overloaded, m.value);
   }
   const value = Math.max(0, base + breakdown.reduce((s, l) => s + l.value, 0));
   return { base, value, breakdown };

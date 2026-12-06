@@ -56,6 +56,14 @@ perks and items (equipped items always, `carried: true` modifiers when merely
 carried), each filtered by its optional `when` condition. The breakdown names
 every source and the UI shows it before and after the roll.
 
+**Carrying** (`carry.ts`): when the universe enables `settings.carry`, item
+weights add up against `base + perPoint × attribute`. Over capacity the
+universe's penalty modifiers join every check, named by `carry.overloaded` in
+the breakdown; the load is read from the inventory on each check, so there is
+no state to keep in step. Picking things up is never refused. `dropItem`
+leaves an item behind for good (no location keeps a floor), `giveItem` hands
+it to another party member; both log the moves as item entries.
+
 The `skill` condition atom compares the **base** skill, not the effective one:
 conditions ask what a character knows, tools and wounds count only when
 rolling. Otherwise a lockpick set would grant a lockpicking perk.

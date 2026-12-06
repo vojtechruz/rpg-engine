@@ -3,7 +3,7 @@ import { Condition } from '../common/condition.js';
 import { Delta, Id, Percent } from '../common/ids.js';
 import { LanguageCode, LocalizedText } from '../common/text.js';
 import { Interaction } from '../scenario/interaction.js';
-import { Ability, Archetype, Attribute, Enemy, Item, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
+import { Ability, Archetype, Attribute, Enemy, Item, PassiveModifier, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
 
 export const OddsDisplay = z.enum(['bands', 'exact', 'hidden']);
 export type OddsDisplay = z.infer<typeof OddsDisplay>;
@@ -59,6 +59,26 @@ export const UniverseSettings = z.strictObject({
       skillRange: z.strictObject({ min: Percent.default(0), max: Percent.default(100) }).prefault({}),
       /** Step the creation controls move by. */
       step: z.number().int().min(1).default(5),
+    })
+    .prefault({}),
+  /**
+   * Encumbrance. A character carries `base + perPoint × attribute` of item
+   * `weight` (the attribute is optional); above that the `penalty` modifiers
+   * apply to every check until the load drops. Nothing is ever refused: a
+   * heavy party is a slow, clumsy party, not a stuck one. Off by default.
+   */
+  carry: z
+    .strictObject({
+      enabled: z.boolean().default(false),
+      base: z.number().min(0).default(0),
+      attribute: Id.optional(),
+      perPoint: z.number().min(0).default(0),
+      /** Modifiers while overloaded; `when` works as on any passive modifier. */
+      penalty: z.array(PassiveModifier).default([]),
+      /** Label of the penalty in check breakdowns. */
+      overloaded: LocalizedText.default('Overloaded'),
+      /** Unit shown after weights, e.g. `kg`. */
+      unit: z.string().optional(),
     })
     .prefault({}),
   /** Resource used by default for weapon and enemy damage. */

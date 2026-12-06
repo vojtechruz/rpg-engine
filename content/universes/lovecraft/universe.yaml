@@ -19,6 +19,15 @@ settings:
   showGlimpsedClues: true
   skillGrowth: true
   combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
+  # Weight in kilograms: 5 kg plus a quarter of Strength (15 kg at STR 40, 22.5 kg at STR 70). Over it, the body pays.
+  carry:
+    enabled: true
+    base: 5
+    attribute: strength
+    perPoint: 0.25
+    penalty: [{ skill: athletics, value: -20 }, { skill: stealth, value: -20 }, { skill: dodge, value: -10 }]
+    overloaded: { cs: "Přetížení", en: "Overloaded" }
+    unit: kg
   # Character creation: a few points on top of the archetype, nobody becomes a superhuman in 1920s Arkham.
   creation:
     attributePoints: 10
