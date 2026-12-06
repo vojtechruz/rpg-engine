@@ -63,7 +63,7 @@ asset_types:
   icon_status: { inherit: icon }
   icon_resource: { inherit: icon }
   icon_item_category: { inherit: icon }
-  icon_map_marker: { inherit: icon, max_colors: 1 }
+  icon_map_marker: { inherit: icon, max_colors: 1 }   # all icon types follow tokens → icons (filled placards, one motif, hard edges)
   ui_mock: { inherit: ui_mock }
   # dropped: map (the node map is drawn by the UI), ui_frame (all chrome is CSS)
   music_track: { inherit: music_track, length_s: [90, 150] }
@@ -78,11 +78,16 @@ icons:
   design_size: 64
   display_sizes: [16, 24, 32]
   padding: 6
-  line: monoline            # flat placard pictogram: uniform stroke, square ends, frontal, no shading
-  line_color: "#D9E1E8"     # color.base.text
-  stroke: 4                 # px at design size
+  construction: filled      # solid filled silhouette with at most one cut-out; a uniform stroke only where a fill cannot carry the meaning (round 1b, 2026-12-06)
+  fill_color: "#D9E1E8"     # color.base.text
+  line: none                # no outline around the shape
+  stroke: 4                 # px at design size, for the rare stroke-only glyph; square ends
   caps: square
-  max_colors: 2             # stroke plus one accent fill (primary for resources and buffs, accent for harm)
+  motifs_per_icon: 1        # nothing secondary: no stars, vapour, straps, extra tanks
+  max_inner_lines: 3
+  max_gauge_ticks: 4
+  edges: hard               # no glow, no bloom, no blur, no halo; alpha fringe removed at cut time
+  max_colors: 2             # fill plus at most one accent (primary for resources and buffs, accent for harm)
   accent_fills: ["#7FC7DC", "#E07A2F"]
   outline: false
   sheet_grid: [3, 2]        # generated as a sheet, cut with Pillow
@@ -211,7 +216,7 @@ production:
   model: gpt-image-2.5-sunburst
   explore_quality: medium
   final_quality: high
-  calibration: { round: 1, date: "2026-12-06", images_generated: 13, requests: 14, rejected_by_safety: 1 }
+  calibration: { round: "1 + 1b (icon sheet)", date: "2026-12-06", images_generated: 16, requests: 17, rejected_by_safety: 1 }
   audio_tool: "<deferred: not chosen>"
   audio_model: "<deferred>"
   voice_tool: elevenlabs

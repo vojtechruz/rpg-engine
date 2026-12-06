@@ -21,9 +21,11 @@ generation is weakest here, so the rules are strict.
 
 The UI icon family (close, settings, menu, narrator) is the engine's ([engine 04](../../04-iconography.md)).
 This chapter decides the universe's own families. Icons are the one place where the skin
-leaves the matte render of 01: they are **flat monoline pictograms in the manner of a safety
-placard**, declared by the `EXCEPTION for icons` sentence in the style block and confirmed by
-the status sheet winner of round 1.
+leaves the matte render of 01: they are **flat filled pictograms in the manner of a safety
+placard**, declared by the `EXCEPTION for icons` sentence in the style block. The round-1
+monoline sheet was rejected by the author (smeared, overdrawn: glow around the strokes,
+secondary elements, too many inner lines); round 1b (2026-12-06, icon sheet only, three
+variants) settled the rules below and the filled winner in canon.
 
 - **Families**: `attribute` (body, reflexes, mind, nerve, senses, presence), `skill` (systems,
   hacking, repair, first aid, zero-g, stealth, firearms, brawling, negotiation, composure),
@@ -33,11 +35,14 @@ the status sheet winner of round 1.
   one language; `map_marker` is the simplest (stroke only, no accent fill).
 - **Grid and sizes**: designed at 64 px in a 1024 px sheet (3 × 2 cells of about 341 px, cut and
   downsized with Pillow), 6 px padding, displayed at 16, 24 and 32 px.
-- **Construction**: silhouette first; a **uniform stroke of 4 px at 64 px with square ends**,
-  frontal view, no perspective, no shading, no gradient, no outline around the stroke; **frost
-  white (`text`) stroke with at most one accent fill**: ice cyan (`primary`) for resources,
-  buffs and information, signal orange (`accent`) for harm and hazard. Two colours per icon at
-  most, three on a sheet.
+- **Construction**: **one motif per icon, nothing secondary** (no stars, vapour, straps or
+  extra tanks); **solid filled silhouette in frost white (`text`) with at most one cut-out**,
+  and at most three inner lines in total; where a filled shape cannot carry the meaning a
+  uniform 4 px stroke with square ends is allowed, never mixed on one icon; frontal view, no
+  perspective, no shading, no gradient, no outline around the shape; **at most one accent per
+  icon**: ice cyan (`primary`) for resources, buffs and information, signal orange (`accent`)
+  for harm and hazard. **Every edge hard and crisp: no glow, no bloom, no blur, no halo**, so
+  the icon stays sharp on a dark surface at 16 px. Gauges show at most four ticks.
 - **Backgrounds**: none on the sheet. In the UI a status icon sits in a rectangular **tag**
   with its label (1 px border, `radius.sm`), a resource icon before its bar, an attribute or
   skill icon before its name; portraits carry their status icons on a small `surface` tile in
@@ -50,7 +55,9 @@ the status sheet winner of round 1.
   the 2 px `primary` ring; disabled drops to 40 % opacity and keeps its label; locked adds a
   small padlock glyph at the corner; cooldown n/a (the universe has none).
 - **Source of truth**: generated as a sheet per family batch, cut into PNG tiles named
-  `icon-<family>-<subject>.png`; the engine's UI icons are SVG in code.
+  `icon-<family>-<subject>.png`; at cut time the faint alpha fringe the model leaves outside
+  the shapes is removed with an alpha threshold (proposed to the engine's production chapter);
+  the engine's UI icons are SVG in code.
 
 ### Glyph plan per family
 
@@ -64,12 +71,12 @@ Exact, literal objects, no metaphors (the narrator's rule applies to icons too):
   rail; stealth = a crouched figure behind a panel edge; firearms = the pulse pistol
   silhouette; brawling = a fist; negotiation = two speech bubbles; composure = a spirit level
   with the bubble centred.
-- `status`: the round-1 sheet (dazed = helmet with three stars, suit breach = torso with a
-  crack and two air wisps in cyan, scar = body outline with an orange crack, overclocked =
-  gauge with the needle past the orange end, overloaded = backpack frame under a block, low
-  air = tank with one of four bars lit) plus out of charge = a cell with an empty outline.
-  *Overloaded* is the weakest glyph of the winner and is redrawn as a backpack with two down
-  arrows when the family is produced.
+- `status`: the round-1b sheet (dazed = a tilted helmet, suit breach = a suit torso with one
+  crack cut out, scar = a body with one orange diagonal line, overclocked = a gauge disc with
+  the needle past the orange end, overloaded = a pack with one orange down arrow above it, low
+  air = a tank with one cyan bar at the bottom) plus out of charge = a cell with an empty
+  outline. *Overloaded* is the weakest glyph of the winner (the pack still carries straps) and
+  is redrawn as a plain pack silhouette when the family is produced.
 - `resource`: health = a heart-rate line in a frame; suit power = a cell with a lit bar; air = a
   tank with a gauge.
 - `item_category`: weapon = the pistol silhouette; armour = the neck ring; tool = the wrench;
@@ -78,7 +85,7 @@ Exact, literal objects, no metaphors (the narrator's rule applies to icons too):
   square; locked = a square with a padlock; exit = a square with an arrow; combat = a square
   with the drone outline.
 
-Example: the status sheet winner in [`canon/style/icons-status.png`](canon/style/icons-status.png).
+Example: the status sheet winner of round 1b in [`canon/style/icons-status.png`](canon/style/icons-status.png).
 
 ## Machine block
 

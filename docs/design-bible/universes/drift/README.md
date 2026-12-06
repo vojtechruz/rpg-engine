@@ -19,7 +19,7 @@ here. Content: `content/universes/drift/`.
 an industrial-design visualisation, near-photoreal (3 of 10) with hard machined edges and no
 brush or grain; one cool white key light from the upper left against blue-black shadow and one
 small amber emergency light as a rim; pale scuffed alloy, dark polymer and grey webbing under
-frost; nothing poses, the threat is a lit tool tip. Icons are flat monoline placards. The UI
+frost; nothing poses, the threat is a lit tool tip. Icons are flat filled placards: one motif, hard edges, one accent. The UI
 is an instrument panel: hull-grey surfaces, 1 px seams, 2 px corners, no shadows, ice cyan for
 "you can act here", signal orange for "this will cost you", every number in monospace with
 its unit.
@@ -32,7 +32,7 @@ its unit.
 | 01 | [Visual style](01-visual-style.md): stylization, rendering, light, materials, characters, environments | decided (calibration round 1, 2026-12-06) |
 | 02 | [Colour](02-color.md): palette, values for the engine's semantic roles | decided |
 | 03 | [Asset types](03-asset-types.md): composition and background overrides per type | decided |
-| 04 | [Iconography](04-iconography.md): attribute, skill, status, resource, item-category and map-marker icons | decided (status sheet calibrated; other families planned, produced on demand) |
+| 04 | [Iconography](04-iconography.md): attribute, skill, status, resource, item-category and map-marker icons | decided (status sheet recalibrated in round 1b after the author's review; other families planned, produced on demand) |
 | 05 | [UI visual](05-ui-visual.md): theme: typography, surfaces, frames, control looks | decided on paper from the UI mock; confirmed when the theme is built in `apps/game` |
 | 11 | [Audio](11-audio.md): music, ambience, sound effects, UI sounds, voice, mix | decided on paper; audio calibration (A14) deferred |
 
@@ -82,7 +82,7 @@ Universe-owned topics from `framework/checklists/topics.md`. Engine topics are i
 | A13 Audio asset canon | decided (types, folders, records), [11](11-audio.md); `canon/audio/` empty until A14 |
 | A14 Audio calibration round | deferred: trigger is a music and SFX generator chosen and the narrator voice id pinned; test set listed in [11](11-audio.md) |
 | P02 Style block dated | decided, [style-block.md](style-block.md) |
-| P09 Calibration round done | decided: round 1 of 2026-12-06, 14 requests, 13 images at medium quality, winners in `canon/style/` |
+| P09 Calibration round done | decided: round 1 of 2026-12-06 (14 requests, 13 images) plus round 1b for the icon sheet (3 variants), all at medium quality, winners in `canon/style/` |
 | P11 Per-type style exceptions | decided: icons by an `EXCEPTION for icons` sentence inside the block, no other exception, [style-block.md](style-block.md), [04](04-iconography.md) |
 
 Status **calibrated**: every visual topic is decided from the round-1 winners and the audio
@@ -123,6 +123,9 @@ Found while writing this skin; decided here only as far as the skin can, impleme
    the engine decides how universe fonts are bundled and swapped on universe load.
 7. **Icon sheet cutting.** The engine needs one script that cuts a 3 × 2 sheet into
    `icon-<family>-<subject>.png` tiles (drd-game has one in its web app); both skins will use it.
-8. **Safety-filter note for production.** Weapon prompts can be refused by the image API
+8. **Alpha fringe cleanup for icons.** The image model leaves a faint low-alpha fringe outside
+   transparent shapes (measured in round 1b). The engine's 10 should allow an alpha threshold
+   at icon cut time as a permitted post-processing step and the sheet cutter should apply it.
+9. **Safety-filter note for production.** Weapon prompts can be refused by the image API
    (one refusal in this round). The engine's 10 should record the retry policy: describe the
    object as equipment with its tool-like details, never add realism words, keep the record.
