@@ -18,8 +18,41 @@ listed under `asset_types` as well.
 
 ## Prose
 
-<!-- Per used type: one paragraph plus a canon example link. -->
+The engine owns the **set** of asset types, their sizes and what the UI does with them, because
+the components render them. A universe overrides composition text and background colour in its
+own `03-asset-types.md` and `tokens.yaml -> asset_types`; it may not add or drop a type without
+a proposal.
+
+### Types in v1
+
+| Type | Inherits | Shown in | Size and aspect | Background | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `portrait` | portrait | party cards, character creation cards, dialogue panel, combat actor | 1024 x 1024, 1:1; displayed 96 and 256 px | flat colour from the universe (`surface_raised`) | one per archetype and named NPC; party members reuse the archetype portrait until named portraits exist |
+| `item` | item | inventory rows, kit cards | 1024 x 1024, 1:1; displayed 32 and 64 px | transparent | silhouette must read at 32 px |
+| `location` | location | the hub image with hotspots | 1536 x 1024, 3:2; displayed at the full main column | scene | **no characters** (the party is never drawn); leave calm areas for hotspots; horizon at one third |
+| `map` | map | the map screen behind the node overlay | 1536 x 1024, 3:2 | scene | low contrast overall so node cards read on top; no labels, no compass letters |
+| `enemy` | enemy | combat cards, 128 px | 1024 x 1024, 1:1 | transparent | full body or bust per universe; facing left towards the party column |
+| `icon_attribute`, `icon_skill`, `icon_status` | icon | attribute and skill rows, condition tags | sheet 1024 x 1024 cut to 64 px tiles | transparent | per universe (04); UI icons are not generated |
+
+Dropped: none of the framework defaults. Added: none (icon families are the default `icon`
+type with three names). The two sizes used are the generator's 1024 x 1024 and 1536 x 1024;
+the app serves them as they are in v1 and downsizes at build time once the asset count grows.
+
+### Shared camera and light
+
+Portrait, item and enemy share the key-light side the universe picks (`visual_style.key_light`)
+so they sit together in a party card next to an inventory and in a combat row facing enemies.
+Location and map share the universe's default time of day. Icons share the palette, never the
+rendering (they may be an EXCEPTION in the style block, 10).
+
+### Where the UI needs calm areas
+
+- `location`: hotspots are placed after generation (fractions of width and height in the
+  scenario YAML); the subject prompt names two or three calm regions so hotspots do not cover
+  the focal point.
+- `map`: nodes are 180 px cards; the image is a texture, not an illustration with a subject.
 
 ## Machine block
 
-`tokens.yaml` → `asset_types` lists the used types as `name: {inherit: default, overrides…}`.
+`tokens.yaml -> asset_types` in this folder (sizes, display sizes, folder per owner); universe
+`tokens.yaml -> asset_types` holds composition and background overrides only.

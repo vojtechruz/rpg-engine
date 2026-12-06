@@ -22,8 +22,81 @@ propagation candidate or a documented exception.
 
 ## Prose
 
-<!-- Skeleton diagram (ASCII or image in canon/ui/), zone table, screen list, breakpoint table. -->
+Source: the current app (`apps/game/src/app/shell`, `screens`) and the wireframes in
+`docs/wireframes/`. The layout is engine-wide; universes may not move zones.
+
+### Screen skeleton (in play)
+
+```
++---------------------------------------------------------------------------------+
+| topbar: scenario . act | act goals (met = struck through) | clock + deadline bar | nav |
++---------------------------------------------------------------------------------+
+| narrator_bar (only while a line is spoken: text twin + Stop)                    |
+| error_bar (only while an engine error waits to be dismissed)                    |
++------------------------------------------------+--------------------------------+
+| main_col (66 %)                                | side_col                       |
+| image or cards; description panel + exits      | focus panel (pending dialogue  |
+|                                                | or event) or the selected clue;|
+|                                                | the log                        |
++------------------------------------------------+--------------------------------+
+```
+
+| Zone | Contents | Never | Size |
+| --- | --- | --- | --- |
+| `topbar` | scenario and act names, act goals with progress, game clock with minutes to the deadline and a bar, navigation (Location, Map, Party, Narrator toggle, Settings, Menu) | actions that change game state | 56 px, fixed, never scrolls |
+| `narrator_bar` | the spoken line as text, Stop | anything else | one line, appears and disappears |
+| `error_bar` | the engine error and Dismiss | | one line |
+| `main_col` | the thing the screen is about: location image with hotspots, map image with nodes, party cards, enemy cards and the actor's actions | the log | 66 % of width, scrolls with the page |
+| `side_col` | what needs a decision now: the pending dialogue or event (focus panel), else the selected clue with its options, then the log | images | the rest, scrolls with the page |
+
+### Screens and variants
+
+| Screen | Route | Variant |
+| --- | --- | --- |
+| Main menu | `/` | two columns: actions left (Continue, New game, Back to game, Settings), campaign picker and saved games right; no topbar |
+| Character creation | `/create` | one column of member panels (archetype, name, attributes, skills, kit cards), start buttons at the top; no topbar |
+| Location (hub) | `/play` | full skeleton |
+| Map | `/play/map` | full skeleton; `main_col` is the map image with nodes, `side_col` the place description and timed events |
+| Party | `/play/party` | full skeleton; `main_col` holds one card per member with resources, conditions, skills and inventory; no side column |
+| Combat | replaces the hub while in combat | full skeleton; `main_col`: turn order, enemy cards, actor actions; `side_col`: party status and the fight log |
+| Ending | replaces the hub when the scenario ends | centred column: outcome, title, text, next step |
+| Settings | `/settings` | one column of fields grouped by Language, Narrator, Odds; reachable from the menu and the topbar |
+
+### Navigation model
+
+Hub and spokes inside a scenario: Location is the hub; Map and Party are tabs in the topbar
+and return to the hub with the same tab row; Combat and Ending take the hub's place when the
+engine enters those states and return to it when they end. Menu, Creation and Settings are
+outside play. The current place is always in the hub's description panel and on the map.
+
+Back and Escape: Escape clears the selected clue or target, otherwise does nothing in play;
+leaving a scenario is an explicit Menu action. Browser back follows the router between the
+routes above; a full page reload drops the in-memory session, and the menu's Continue
+restores the autosave, so no state is lost.
+
+### Modality
+
+Nothing is modal in v1. A pending dialogue or event takes the focus panel and disables the
+exits and clues until resolved; combat takes the whole main area. Confirmations (07) are the
+only dialogs, limited to one at a time.
+
+### Responsiveness
+
+| Breakpoint | Width | Layout |
+| --- | --- | --- |
+| minimum | 1024 | the two columns at 66/34, topbar in one row, clock column 260 px |
+| regular | 1280 | the reference frame |
+| wide | 1600 and up | `main_col` capped at 1100 px, the rest goes to the log |
+
+Below 1024 px the page scrolls horizontally. Stacking the columns and a drawer for the log
+are **deferred** (trigger: the first tablet or phone session the author wants to support).
+
+### Density and persistence
+
+One comfortable density, no setting. Persisted outside the save: interface and content
+language, narrator settings, odds display preference (all in `SettingsService`). Not
+persisted: selected clue or target, scroll positions.
 
 ## Machine block
 
-`tokens.yaml` → `layout` (zones, breakpoints, min viewport).
+`tokens.yaml -> layout` (zones, breakpoints, min viewport).

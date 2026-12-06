@@ -49,11 +49,43 @@ here.
 
 ## Prose
 
-<!-- Vision, music identity, state map table (state → cue → transition), SFX family notes,
-voice cast table (speaker → identity → source → canon sample), mix rules. -->
+Music identity, state map, ambience, SFX families, UI sounds, voice cast and calibration are
+each universe's chapter 11. The engine decides the **mix, platform and accessibility** rules
+every universe inherits, because the app implements them once.
+
+### Channels and mix
+
+Channels: master, music, ambience, effects, voice. Loudness targets (integrated LUFS):
+music -16, ambience -20, effects -14, voice -12. Music ducks -8 dB under narrator voice and
+returns over 500 ms. Default volumes: master 0.8, music 0.6, ambience 0.6, effects 0.8,
+voice 1.0. Mute and volumes live in settings, outside the save, and survive reloads.
+
+### Platform
+
+Audio starts only after the first user gesture (the narrator already behaves so). Formats:
+mp3 for narrator lines (already produced by `tools/narrator-tts`), ogg with m4a fallback for
+music and effects. Budget: 3 MB per music track, 40 MB per universe. Cues of the current
+scenario are preloaded on scenario start; music streams.
+
+### Accessibility
+
+Every informative cue has a visual twin (07): a narrator line is text in the narrator bar, a
+UI sound accompanies a visible state, music states mirror visible screens. The game is fully
+playable muted. Captions are the narrator bar; universes add no information by sound alone.
+
+### Narrator
+
+The narrator exists in the engine (`NarratorService`: settings for audio on and off, voice per
+language, rate; lines pre-generated per content language). A universe decides the voice
+identity in its `narrator` block and its 11; the engine shows the text, the Stop button and
+the toggle in the topbar.
+
+### Universe chapters
+
+- [lovecraft 11](universes/lovecraft/11-audio.md)
+- [drift 11](universes/drift/11-audio.md)
 
 ## Machine block
 
-`tokens.yaml` → `audio` (mood words, music identity fields, state map, mix levels, channels,
-formats) and `asset_types` for the audio types; `audio-style-block.md` for the prompt block;
-`canon/audio/` for reference tracks and voice samples.
+`tokens.yaml -> audio_platform` here (channels, loudness, ducking, formats, budget); the
+universe `tokens.yaml -> audio` holds identity, states, UI sounds, voice.

@@ -27,9 +27,8 @@ picked, do not invent a style on paper.
 
 ## Prose
 
-<!-- One subsection per bullet above, each ending with "Example:" and a canon image link. -->
-
-## Machine block
-
-`style-block.md` carries the prompt text derived from this chapter. `tokens.yaml` →
-`visual_style` holds the scalar values (stylization level, line, shading, light direction).
+Visual style is a universe decision. The engine adds no style of its own; see
+[lovecraft 01](universes/lovecraft/01-visual-style.md) and
+[drift 01](universes/drift/01-visual-style.md). The one engine-wide constraint comes from 03:
+portrait, item and enemy of a universe share its key-light side, and locations leave calm
+regions for hotspots.

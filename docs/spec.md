@@ -297,6 +297,9 @@ A rule for content authors and for the AI prompt:
   then.
 - Clue positions on an image are defined after the image is generated (tool or
   by hand).
+- Style, sizes, folders and generation records follow the design bible
+  (`docs/design-bible/`): asset types and production rules in the engine layer,
+  the style block and canon per universe.
 
 ### 7.5 Narrator (voice)
 

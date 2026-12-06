@@ -1,3 +1,10 @@
+# Canon (engine)
+
+The engine layer has no canon images or sounds. Each universe keeps its own canon under
+`../universes/<id>/canon/` with the index described by the framework template below.
+
+---
+
 # Canon
 
 Canonical reference assets: the images and sounds every later asset is checked against and

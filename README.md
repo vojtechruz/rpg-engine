@@ -11,6 +11,7 @@ scenarios are plugged.
 - [docs/content-model.md](docs/content-model.md): how content is written, validated and loaded
 - [docs/engine.md](docs/engine.md): the game core: state, actions, checks, time, acts
 - [docs/wireframes/](docs/wireframes/README.md): low-fidelity UI wireframes
+- [docs/design-bible/](docs/design-bible/README.md): visual, UX and audio rules: an engine layer (layout, behaviour, input, accessibility, asset types) and one skin per universe (`universes/<id>/`), built on the design-bible-framework submodule
 
 ## Repository layout
 
@@ -22,7 +23,7 @@ tools/scenario-gen        CLI that writes a scenario from a brief with Claude an
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  two universes (lovecraft, drift) with a campaign each (YAML) plus generated manifest.json
 schemas/                  generated JSON Schema, the contract for AI content generation
-docs/                     specification, content model, wireframes
+docs/                     specification, content model, wireframes, design bible
 ```
 
 Planned: AI generation of images under `tools/`.

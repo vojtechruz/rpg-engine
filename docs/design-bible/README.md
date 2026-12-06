@@ -1,7 +1,7 @@
 ---
 game: rpg-engine
 framework_version: 0.3.0
-status: draft            # draft | calibrated | stable
+status: draft            # draft | calibrated | stable; engine layer decided 2026-12-06, universes in progress
 last_updated: 2026-12-06
 ---
 
@@ -21,15 +21,15 @@ that must look and sound like different games, so the bible is split in two laye
 
 | Layer | Path | Owns |
 | --- | --- | --- |
-| Engine | `docs/design-bible/` (this folder) | platform and audience, legal, the **asset types** the UI renders, the **semantic colour roles** and **theme contract** (names, not values), the UI icon family, control structure, UX layout, UX behaviour, input, accessibility and motion, production rules, generation records |
-| Universe | `docs/design-bible/universes/<id>/` | vision and mood, references, visual style, palette and semantic colour **values**, per-type composition overrides, stat/skill/status icons, theme values (type, surfaces, frames, control looks), audio direction, canon images and sounds |
+| Engine | `docs/design-bible/` (this folder) | platform and audience, legal, the **asset types** the UI renders, the **semantic colour roles** and **theme contract** (names, not values), the UI icon family, control structure, UX layout, UX behaviour, input, accessibility and motion, audio mix and platform, production rules, generation records |
+| Universe | `docs/design-bible/universes/<id>/` | vision and mood, references, visual style, palette and semantic colour **values**, per-type composition overrides, attribute/skill/status icons, theme values (type, surfaces, frames, control looks), audio direction, canon images and sounds |
 
 A universe bible is a complete skin: it fills its own `tokens.yaml`, `style-block.md`,
 `audio-style-block.md` and `canon/`. The engine chapters say which decisions a universe may not
 change (zones, navigation, feedback hierarchy, input) and which it must provide (the theme
 contract below). The app reads a universe's theme tokens into CSS variables when it loads the
 universe; the wireframe look in `apps/game/src/styles.scss` is the fallback for a universe
-without a bible.
+without a bible. The engine has no style block and no canon of its own.
 
 This split is a candidate for the framework (`process/propagation.md`): "a game with
 pluggable settings" as a layout option for the template.
@@ -43,7 +43,8 @@ pluggable settings" as a layout option for the template.
 
 ### Theme contract
 
-Every universe `tokens.yaml` provides these values; the engine never invents them:
+Every universe `tokens.yaml` provides these values; the engine never invents them
+(machine form: `tokens.yaml -> theme_contract` here):
 
 - `color.base`: background, surface, surface_raised, text, text_muted, primary, secondary, accent, border.
 - `color.semantic`: positive, negative, neutral, info, success, warning, error;
@@ -53,49 +54,101 @@ Every universe `tokens.yaml` provides these values; the engine never invents the
 - `color.illustration`: max_saturation, value_range, allowed_accents.
 - `typography`: display, body, mono, scale, line_height, min_body.
 - `radius`, `elevation`.
-- `icons`: families and construction for the universe's stats, skills and statuses (the UI icon
-  family is the engine's).
-- `audio`: the whole block.
+- `icons`: families and construction for the universe's attributes, skills and statuses (the UI
+  icon family is the engine's).
+- `audio`: the whole block (identity, states, UI sounds, voice); mix and platform are the engine's.
 
-Token names in the engine chapters below refer to these keys; the values live in the universe.
+Token names in the engine chapters refer to these keys; the values live in the universe.
 
 ## Chapters
 
 | # | Chapter | Layer | State |
 | --- | --- | --- | --- |
-| 00 | [Overview](00-overview.md): audience, platform, scope, legal | engine (vision and mood per universe) | draft |
+| 00 | [Overview](00-overview.md): audience, platform, scope, legal | engine (vision and mood per universe) | decided |
 | 01 | [Visual style](01-visual-style.md) | universe | see universe bibles |
-| 02 | [Colour](02-color.md): semantic roles | engine roles, universe values | draft |
-| 03 | [Asset types](03-asset-types.md): the types the UI renders, sizes | engine (composition overrides per universe) | draft |
-| 04 | [Iconography](04-iconography.md): UI icon family | engine (stat/skill/status families per universe) | draft |
-| 05 | [UI visual](05-ui-visual.md): control structure, states | engine structure, universe theme | draft |
-| 06 | [UX layout](06-ux-layout.md): screen skeleton, zones, navigation, responsiveness | engine | draft |
-| 07 | [UX behaviour](07-ux-behavior.md): dialogs, feedback, validation, tooltips, defaults | engine | draft |
-| 08 | [Input](08-input.md): keyboard, mouse, touch, drag and drop, focus | engine | draft |
-| 09 | [Accessibility and motion](09-accessibility-motion.md) | engine | draft |
-| 10 | [Production](10-production.md): prompts, records, naming, acceptance | engine (canon per universe) | draft |
-| 11 | [Audio](11-audio.md) | universe (mix and platform rules engine) | draft |
+| 02 | [Colour](02-color.md): semantic roles | engine roles, universe values | decided (modes switch deferred) |
+| 03 | [Asset types](03-asset-types.md): the types the UI renders, sizes | engine (composition overrides per universe) | decided |
+| 04 | [Iconography](04-iconography.md): UI icon family | engine (stat/skill/status families per universe) | decided |
+| 05 | [UI visual](05-ui-visual.md): control structure, states | engine structure, universe theme | decided |
+| 06 | [UX layout](06-ux-layout.md): screen skeleton, zones, navigation, responsiveness | engine | decided (tablet and phone layouts deferred) |
+| 07 | [UX behaviour](07-ux-behavior.md): dialogs, feedback, validation, tooltips, defaults | engine | decided (dialog component, pinned tooltips, help deferred) |
+| 08 | [Input](08-input.md): keyboard, mouse, touch, drag and drop, focus | engine | decided (shortcuts and touch gestures deferred) |
+| 09 | [Accessibility and motion](09-accessibility-motion.md) | engine | decided (live regions, text-size setting deferred) |
+| 10 | [Production](10-production.md): prompts, records, naming, acceptance | engine (canon per universe) | decided |
+| 11 | [Audio](11-audio.md): mix, platform, accessibility | engine; identity per universe | decided |
 
 ## Topic states
 
 From `framework/checklists/topics.md`. Topics owned by a universe are marked *universe* here and
-get their state in the universe README. The rest are filled in as the engine chapters are written.
+get their state in the universe README.
 
 | Topic | Owner | State |
 | --- | --- | --- |
 | V01, V02 | universe | see universe bibles |
-| V03 Legal | engine | draft, [00](00-overview.md) |
+| V03 Legal | engine | decided, [00](00-overview.md) |
 | V04–V11 | universe | see universe bibles |
 | V12, V13 | universe | see universe bibles |
-| V14 Semantic colours | engine roles / universe values | draft, [02](02-color.md) |
-| V15 Dark/light modes | universe | see universe bibles |
-| V16, V17 Asset types | engine (composition per universe) | draft, [03](03-asset-types.md) |
-| V18, V19 Iconography | engine UI family / universe families | draft, [04](04-iconography.md) |
-| V20–V25 UI visual | engine structure / universe theme | draft, [05](05-ui-visual.md) |
-| U01–U27 | engine | draft, [06](06-ux-layout.md)–[09](09-accessibility-motion.md) |
+| V14 Semantic colours | engine roles / universe values | decided, [02](02-color.md) (rarity, damage types, factions n/a: not in the content model) |
+| V15 Dark/light modes | engine | decided, [02](02-color.md): one mode per universe; a switch deferred until a universe wants two |
+| V16, V17 Asset types | engine (composition per universe) | decided, [03](03-asset-types.md), [10](10-production.md) |
+| V18, V19 Iconography | engine UI family / universe families | decided, [04](04-iconography.md) |
+| V20 Typography | engine slots / universe faces | decided, [05](05-ui-visual.md) |
+| V21–V23 Surfaces, controls, illustration meets UI | engine structure / universe theme | decided, [05](05-ui-visual.md) |
+| V24 Spacing and decoration budget | engine | decided, [05](05-ui-visual.md) |
+| V25 Empty, loading, error visuals | engine structure / universe theme | decided, [05](05-ui-visual.md) |
+| U01 Screen skeleton | engine | decided, [06](06-ux-layout.md) |
+| U02 Screen list | engine | decided, [06](06-ux-layout.md) |
+| U03 Navigation, back, escape | engine | decided, [06](06-ux-layout.md) |
+| U04 Modality | engine | decided, [06](06-ux-layout.md): nothing modal but confirmations |
+| U05 Breakpoints | engine | decided, [06](06-ux-layout.md); tablet and phone deferred (trigger: first touch device to support) |
+| U06 Density and persistence | engine | decided, [06](06-ux-layout.md) |
+| U07 Dialog types | engine | decided on paper, [07](07-ux-behavior.md); component not built yet |
+| U08 Default and destructive actions | engine | decided, [07](07-ux-behavior.md) |
+| U09 Feedback hierarchy | engine | decided, [07](07-ux-behavior.md): log, no toasts |
+| U10 Validation | engine | decided, [07](07-ux-behavior.md) |
+| U11 Tooltips | engine | decided (hover and focus, 300 ms); pinning and links deferred (trigger: glossary) |
+| U12 Undo vs confirmation | engine | decided, [07](07-ux-behavior.md): no undo |
+| U13 Selection | engine | decided, [07](07-ux-behavior.md) |
+| U14 Empty, loading, error behaviour | engine | decided, [07](07-ux-behavior.md) |
+| U15 Save and autosave | engine | decided, [07](07-ux-behavior.md) |
+| U16 Help | engine | deferred, [07](07-ux-behavior.md) (trigger: glossary) |
+| U17 Primary input | engine | decided, [08](08-input.md) |
+| U18 Keyboard | engine | decided, [08](08-input.md); Alt+digit shortcuts deferred until shown in the UI |
+| U19 Mouse | engine | decided, [08](08-input.md) |
+| U20 Drag and drop | engine | n/a, [08](08-input.md): buttons instead |
+| U21 Touch | engine | decided targets, gestures deferred, [08](08-input.md) |
+| U22 Text input | engine | decided, [08](08-input.md) |
+| U23 Contrast and colour independence | engine | decided, [09](09-accessibility-motion.md) |
+| U24 Text scaling | engine | decided (browser zoom), setting deferred, [09](09-accessibility-motion.md) |
+| U25 Reduced motion and timing | engine | decided, [09](09-accessibility-motion.md) |
+| U26 Screen readers | engine | decided scope; live regions deferred (trigger: first screen-reader test) |
+| U27 Motion language | engine | decided, [09](09-accessibility-motion.md) |
 | A01–A09, A13, A14 | universe | see universe bibles |
-| A10 Mix, A11 Platform, A12 Audio accessibility | engine | draft, [11](11-audio.md) |
-| P01–P11 | engine (P09 calibration per universe) | draft, [10](10-production.md) |
+| A10 Mix | engine | decided, [11](11-audio.md) |
+| A11 Platform | engine | decided, [11](11-audio.md) |
+| A12 Audio accessibility | engine | decided, [09](09-accessibility-motion.md), [11](11-audio.md) |
+| P01 Tool, model, licence | engine | decided, [10](10-production.md) |
+| P02 Style block | universe | see universe bibles (the engine has none) |
+| P03 Prompt template | engine | decided, [10](10-production.md) |
+| P04 Canon index | universe | see universe bibles |
+| P05 Folders and naming | engine | decided, [10](10-production.md) |
+| P06 Regeneration | engine | decided, [10](10-production.md) |
+| P07 Acceptance | engine | decided, [10](10-production.md) |
+| P08 Post-processing | engine | decided, [10](10-production.md) |
+| P09 Calibration | universe | see universe bibles |
+| P10 framework_version and adoption row | engine | decided: 0.3.0, row in `framework/adoption.md` |
+| P11 Per-type exceptions | universe | see universe bibles |
+
+## Known gaps between the bible and the app
+
+Decisions above that the app does not implement yet, kept here so they are not mistaken for
+decisions still open:
+
+- no theme loader: universe tokens are not yet read into CSS variables (the wireframe grey is
+  what every universe shows today);
+- no dialog component: deleting a save and dropping an item have no confirmation;
+- no UI icon set: navigation and actions are text buttons;
+- universe-relative image paths are not verified in the loader.
 
 ## Canon
 
