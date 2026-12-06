@@ -2,8 +2,8 @@
 game: rpg-engine
 universe: gaslight
 framework_version: 0.3.0
-status: draft            # draft | calibrated | stable
-last_updated: 2026-12-06
+status: calibrated        # draft | calibrated | stable
+last_updated: 2026-12-07
 ---
 
 # Design bible: Under the Gaslight (gaslight)
@@ -15,36 +15,36 @@ investigators' tools; cellars, crypts and lodges centuries older than anything i
 World beneath them. Investigators with health and composure, odds shown as bands, clues that
 can be glimpsed before they are found, skills that grow. The narrator is a human voice: the
 department's reader of cases, dry, precise, faintly amused. (Working title; the author may
-rename the universe before the content stub is written.)
+rename the universe.)
 
 This is the **universe layer** of the rpg-engine bible (see [the engine README](../../README.md)
 for the split). It is a complete skin: visual style, palette, icons, theme values, audio and
 canon. Screen layout, behaviour, input and accessibility are the engine's and are not decided
-here. Content: `content/universes/gaslight/` (stub to be written).
+here. Content: `content/universes/gaslight/` (stub).
 
-**Mood: old · gaslit · veiled.** Style hypothesis in one paragraph: a dark oil painting with
-layered glazes in the manner of a nineteenth-century nocturne; warm umber shadows over a
+**Mood: old · gaslit · veiled.** Style in one paragraph: a dark oil painting with layered
+glazes in the manner of a nineteenth-century nocturne; warm umber shadows glowing over a
 brown ground, gas-lamp halos in green-grey fog, wet cobbles throwing the light back, brass
-rubbed bright by hands; one small ether-violet accent reserved for the occult. Icons are flat
-letterpress printer's ornaments, one closed bone-white silhouette each. The period was chosen
-from pictures on 2026-12-06 (five candidate periods, see [00](00-overview.md)); the style is
-a draft until calibration round 1.
+rubbed bright by hands; one small matte ether-violet object reserved for the occult. Icons
+are flat bone-white letterpress ornaments with engraved cuts. The period was chosen from
+pictures on 2026-12-06 (five candidate periods, see [00](00-overview.md)); the style was
+calibrated in two rounds on 2026-12-06/07 (eight winners in [canon/](canon/README.md)).
 
 ## Chapters
 
 | # | Chapter | State |
 | --- | --- | --- |
 | 00 | [Overview](00-overview.md): vision, mood, lineage, references, anti-references, legal, period decision | decided (2026-12-06) |
-| 01 | Visual style | draft: hypothesis in [style-block.md](style-block.md); written from the calibration winners |
-| 02 | Colour | draft: palette hypothesis in the style block; semantic values with 01 |
-| 03 | Asset types: composition and background overrides per type | draft: phrasings in the style block |
-| 04 | Iconography | draft: letterpress ornaments, to be calibrated |
-| 05 | UI visual: theme | not started |
-| 11 | Audio | not started (decided on paper later; calibration deferred) |
+| 01 | [Visual style](01-visual-style.md): written from the calibration winners | calibrated (2026-12-07) |
+| 02 | [Colour](02-color.md): base, illustration and semantic values, contrast checked | decided (2026-12-07) |
+| 03 | [Asset types](03-asset-types.md): composition and background overrides per type | decided (2026-12-07) |
+| 04 | [Iconography](04-iconography.md): letterpress ornaments, families and subjects | calibrated (2026-12-07) |
+| 05 | [UI visual](05-ui-visual.md): the theme (fonts, frames, controls) from the UI mock | decided (2026-12-07); first themed screenshot pending |
+| 11 | [Audio](11-audio.md): identity, state map, ambience, UI sounds, voice | decided on paper (2026-12-07); calibration deferred |
 
-Machine-readable half: `tokens.yaml` (not written yet; will follow the theme contract in the
-engine README), [`style-block.md`](style-block.md) (dated draft), `audio-style-block.md`
-(not written yet).
+Machine-readable half: [`tokens.yaml`](tokens.yaml) (fills the theme contract of the engine
+README; built into `apps/game/public/themes/gaslight.json`), [`style-block.md`](style-block.md)
+(calibrated 2026-12-07), [`audio-style-block.md`](audio-style-block.md) (draft).
 
 ## Topic states
 
@@ -54,23 +54,34 @@ Universe-owned topics from `framework/checklists/topics.md`. Engine topics are i
 | --- | --- |
 | V01 Vision sentence and three mood words | decided, [00](00-overview.md) |
 | V02 Genre lineage, references, anti-references | decided, [00](00-overview.md) (references described, no copies stored) |
-| V04–V11 Visual style | draft, calibration round 1 pending |
-| V12–V15 Colour | draft |
-| V17 Composition overrides per type | draft, [style-block.md](style-block.md) |
-| V18, V19 Iconography | draft |
-| V20–V25 UI visual | not started |
-| A01–A09, A13, A14 Audio | not started |
-| P02 Style block dated | draft dated 2026-12-06 |
-| P04 Canon index | not started (`canon/` empty) |
-| P09 Calibration round done | pending |
-| P11 Per-type style exceptions | draft: icons and transparent types inside the block |
+| V04–V11 Visual style | calibrated, [01](01-visual-style.md) (the non-human creature not yet calibrated) |
+| V12–V15 Colour | decided, [02](02-color.md) (one mode; light mode deferred with the engine) |
+| V17 Composition overrides per type | decided, [03](03-asset-types.md) |
+| V18, V19 Iconography | calibrated, [04](04-iconography.md) (one mixed sheet; per-family sheets with the content) |
+| V20–V25 UI visual | decided, [05](05-ui-visual.md) |
+| A01–A09, A13 Audio | decided on paper, [11](11-audio.md) |
+| A14 Audio calibration | deferred (trigger: an audio tool is chosen or the framework gains an audio generator) |
+| P02 Style block dated | calibrated 2026-12-07 |
+| P04 Canon index | [canon/README.md](canon/README.md), eight entries |
+| P09 Calibration round done | rounds 1–2 done (2026-12-06/07), 8 images at medium quality plus 15 exploration images |
+| P11 Per-type style exceptions | decided: icons and transparent types inside the block |
 
 ## Canon
 
-`canon/` does not exist yet. Candidates from the period exploration (scratchpad): the street
-outside the department's gate c. 1888 and the investigator's portrait c. 1888, both made with
-the neutral exploration block; they are promoted only if they survive calibration round 1
-next to the item, enemy and icon sheet.
+[canon/README.md](canon/README.md): street, reading room, two portraits, lantern, lodge member,
+icon sheet, UI mock, each with its `.gen.json`. The exploration images were made with the
+neutral exploration block; the record of each says so.
+
+## Deferred
+
+- The non-human enemy (what is under the city) and the river: no canon image; the first
+  scenario that needs them generates them with the style block and `--ref canon/style/enemy.png`
+  / `location.png`, and the winner joins the canon index.
+- Per-family icon sheets (attribute, skill, status, clue): subjects are listed in 04; the mixed
+  calibration sheet is the `--ref`.
+- Audio calibration (A14) and the narrator's voice id.
+- A light "daylight ledger" theme (02) when the engine supports a second mode.
+- The first themed screenshots of the menu and the location screen for `canon/ui/`.
 
 ## Proposals for the engine layer
 

@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-06T20:27:30+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "scratchpad/periods/style-draft.md (neutral exploration block, 2026-12-06)",
+  "style": "Dark oil painting with layered glazes on canvas: deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, visible but fine canvas weave. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key dusk in thick fog, chiaroscuro, one or two warm lamp sources with soft halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white. Palette: lamp black #0E0C0B, raw umber #3A2A1E, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, Prussian blue-green #22343A; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames. Materials: wet soot-stained brick and stone, black iron railings, wet cobbles, wool, brass, old glass. Sober and quiet: no monsters, no tentacles, no glowing eyes, no lens flare, no lightning. Absolutely NO text, letters, numbers, signs that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Wide establishing shot, horizon at one third, London, the narrow street outside the iron gate of the Royal university's department of the supernatural at dusk in thick fog; the gatehouse of dark soot-stained stone on the right, terraced houses receding into the fog on the left, wet cobbles in the foreground, two or three small passers-by as silhouettes for scale, no faces, no text or lettering on any sign or plate. Period: high Victorian London around 1888: a full gas-lit metropolis, ornate cast-iron gas lamps with crown-topped lanterns every few yards, polychrome brick Gothic Revival gatehouse with carved stone, telegraph wires crossing overhead, a hansom cab with its driver high at the back, an omnibus with an outside stair in the fog, passers-by in bowler hats, Ulster coats, bustle dresses, a policeman with a bullseye lantern, a pillar box, iron railings over the stairs to an Underground station at the corner with steam and gaslight rising from it.",
+  "prompt": "Dark oil painting with layered glazes on canvas: deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, visible but fine canvas weave. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key dusk in thick fog, chiaroscuro, one or two warm lamp sources with soft halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white. Palette: lamp black #0E0C0B, raw umber #3A2A1E, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, Prussian blue-green #22343A; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames. Materials: wet soot-stained brick and stone, black iron railings, wet cobbles, wool, brass, old glass. Sober and quiet: no monsters, no tentacles, no glowing eyes, no lens flare, no lightning. Absolutely NO text, letters, numbers, signs that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nWide establishing shot, horizon at one third, London, the narrow street outside the iron gate of the Royal university's department of the supernatural at dusk in thick fog; the gatehouse of dark soot-stained stone on the right, terraced houses receding into the fog on the left, wet cobbles in the foreground, two or three small passers-by as silhouettes for scale, no faces, no text or lettering on any sign or plate. Period: high Victorian London around 1888: a full gas-lit metropolis, ornate cast-iron gas lamps with crown-topped lanterns every few yards, polychrome brick Gothic Revival gatehouse with carved stone, telegraph wires crossing overhead, a hansom cab with its driver high at the back, an omnibus with an outside stair in the fog, passers-by in bowler hats, Ulster coats, bustle dresses, a policeman with a bullseye lantern, a pillar box, iron railings over the stairs to an Underground station at the corner with steam and gaslight rising from it.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 556,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 556
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 899
+  },
+  "notes": "Period exploration image (2026-12-06), made with the neutral exploration block (scratchpad style-draft.md) that fixed only the medium; chosen by the author as the period and kept as the location winner of calibration round 1 next to the round-1 images.",
+  "output": "location.png",
+  "sha256": "77268b3ffb57d7bdceee528fef72cac2878bbebb4c0632c1c73c209b786759b0",
+  "asset_type": "location",
+  "canon_id": "style-location",
+  "bible_version": "calibrated 2026-12-07, rounds 1-2"
+}
