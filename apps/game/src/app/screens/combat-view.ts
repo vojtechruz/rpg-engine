@@ -5,6 +5,7 @@ import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
+import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
@@ -50,7 +51,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 <div class="portrait"></div>
                 <strong>{{ e.name | t }} @if (sameKind(e) > 1) { {{ e.state.index }} }</strong>
                 <span class="small">{{ 'combat.health' | ui }} {{ e.state.health }} / {{ e.state.maxHealth }}@if (e.enemy.armor) { · {{ 'combat.armor' | ui: { n: e.enemy.armor } }} }@if (e.enemy.fleeModifier) { · {{ 'combat.fleeMod' | ui: { n: e.enemy.fleeModifier } }} }</span>
-                <div class="bar"><div class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></div></div>
+                <div [class]="'bar ' + barState(e.state.health, e.state.maxHealth)"><div class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></div></div>
                 @if (e.state.down) { <span class="muted small">{{ 'common.down' | ui }}</span> }
               </button>
             }
@@ -132,6 +133,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
   `,
 })
 export class CombatView {
+  protected readonly barState = barState;
   protected readonly session = inject(GameSessionService);
   protected readonly targetId = signal<string | undefined>(undefined);
   protected readonly target = computed<EnemyView | undefined>(() => {

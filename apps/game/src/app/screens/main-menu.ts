@@ -63,7 +63,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
                   <button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button>
                 }
                 <button type="button" class="btn" [disabled]="!content.ready()" (click)="load(record)">{{ 'menu.load' | ui }}</button>
-                <button type="button" class="btn subtle" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
+                <button type="button" class="btn danger" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
               </div>
             } @else {
               <div class="row gap slot empty">

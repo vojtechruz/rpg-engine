@@ -113,7 +113,7 @@ const SAMPLE: Record<string, string> = {
           } @else {
             <div class="row gap">
               <span class="small">{{ 'set.confirmDelete' | ui: { n: saves.saves().length } }}</span>
-              <button type="button" class="btn" (click)="deleteAll()">{{ 'set.delete' | ui }}</button>
+              <button type="button" class="btn danger" (click)="deleteAll()">{{ 'set.delete' | ui }}</button>
               <button type="button" class="btn subtle" (click)="confirmDelete.set(false)">{{ 'set.cancel' | ui }}</button>
             </div>
           }

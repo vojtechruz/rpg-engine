@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
 import { skillGroups } from '../content/skill-groups';
+import { barState } from '../theme/bar-state';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
@@ -23,7 +24,9 @@ import { GameSessionService } from '../session/game-session.service';
                 <span>{{ r.name | t }}</span>
                 <span>{{ c.resources[r.id]?.current }} / {{ c.resources[r.id]?.max }}</span>
               </div>
-              <div class="bar"><div class="fill" [style.width.%]="((c.resources[r.id]?.current ?? 0) / (c.resources[r.id]?.max || 1)) * 100"></div></div>
+              <div class="bar" [class]="'bar ' + barState(c.resources[r.id]?.current ?? 0, c.resources[r.id]?.max ?? 0)" [class.mental]="r.id === mentalResource()">
+                <div class="fill" [style.width.%]="((c.resources[r.id]?.current ?? 0) / (c.resources[r.id]?.max || 1)) * 100"></div>
+              </div>
             }
           </div>
           @if (c.conditions.length || c.perks.length) {
@@ -72,7 +75,7 @@ import { GameSessionService } from '../session/game-session.service';
                   @for (o of others(c); track o.id) {
                     <button type="button" class="btn small subtle" (click)="session.giveItem(c.id, o.id, e.item)">{{ 'party.give' | ui: { name: o.name | t } }}</button>
                   }
-                  <button type="button" class="btn small subtle" (click)="session.dropItem(c.id, e.item)">{{ 'party.drop' | ui }}</button>
+                  <button type="button" class="btn small danger" (click)="session.dropItem(c.id, e.item)">{{ 'party.drop' | ui }}</button>
                 </span>
               </div>
             }
@@ -89,6 +92,9 @@ export class PartyView {
   protected readonly groups = computed(() => skillGroups(this.session.universe()));
 
   protected readonly unit = computed(() => this.session.universe()?.settings.carry.unit ?? '');
+  /** The resource whose bar takes the `mental` colours; every other bar takes `health`. */
+  protected readonly mentalResource = computed(() => this.session.universe()?.settings.mentalResource);
+  protected readonly barState = barState;
 
   protected carry(c: CharacterState): CarryState | undefined {
     const ctx = this.session.ctx();

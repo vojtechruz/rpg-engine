@@ -37,6 +37,13 @@ CLI uses. Regenerate the manifest after adding content files:
 npm run content:manifest
 ```
 
+The same hooks build the universe skins: `apps/game/scripts/build-themes.ts`
+turns each `docs/design-bible/universes/<id>/tokens.yaml` into
+`apps/game/public/themes/<id>.json` (checked against the theme contract,
+merged over the engine defaults) and bundles the universe's `@fontsource`
+fonts; the app applies the skin of the loaded universe as CSS variables and
+falls back to the grey wireframe for a universe without one.
+
 ## Getting started
 
 ```powershell

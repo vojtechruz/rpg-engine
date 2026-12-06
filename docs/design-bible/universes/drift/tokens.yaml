@@ -109,7 +109,7 @@ typography:
   display_transform: uppercase
   display_tracking_em: 0.06
   numbers: tabular          # font-variant-numeric: tabular-nums wherever numbers align
-  sources: fontsource       # @fontsource/ibm-plex-sans, @fontsource/ibm-plex-sans-condensed, @fontsource/ibm-plex-mono (OFL)
+  sources: ["@fontsource/ibm-plex-sans-condensed", "@fontsource/ibm-plex-sans", "@fontsource/ibm-plex-mono"]   # OFL; bundled by apps/game/scripts/build-themes.ts
 
 radius: { sm: 0, md: 2, lg: 4 }
 elevation: { levels: 3, shadows: false, raised_top_edge: "#4F6273" }   # elevation by surface step; raised panels may add a 1 px top edge

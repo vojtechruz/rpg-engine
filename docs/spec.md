@@ -349,6 +349,25 @@ English; the player can pin it (play Czech content with an English interface
 or the other way round). Czech and English ship; a new language is one more
 table.
 
+### 7.7 Theme loader
+
+The look of the app belongs to the universe: its design bible skin
+(`docs/design-bible/universes/<id>/tokens.yaml`) fills the engine's theme
+contract (colour roles, type faces and scale, radius, elevation, optional
+`controls`). At build time `apps/game/scripts/build-themes.ts` (run with the
+content sync before start, build and test) validates every skin against the
+contract, fails the build naming a missing key, merges `controls` over the
+engine defaults, copies the universe's `@fontsource` font files out of the
+installed packages (no remote font CDN) and writes `themes/<id>.json` next to
+the content. In the app `ThemeService` reacts to the loaded universe: it
+fetches that file and sets the tokens as CSS custom properties and `data-*`
+attributes on the document root and links the font stylesheets, so switching
+the campaign on the menu switches the skin without a reload. `styles.scss`
+holds the engine's control structure and reads only those properties; its
+`:root` values are the grey wireframe, which a universe without a skin keeps.
+The build also prints the colour pairs of a skin that miss the contrast ratios
+of the bible (09); fixing them is the universe's decision.
+
 ## 8. Technology
 
 - **TypeScript** everywhere.
