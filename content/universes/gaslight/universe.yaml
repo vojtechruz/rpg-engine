@@ -1,0 +1,52 @@
+# Third universe: investigative cosmic horror in London around 1888. A small department of a
+# Royal university that looks into what the rest of the university refuses to name. Content
+# stub written with the design bible skin (docs/design-bible/universes/gaslight/); the first
+# real campaign fills it in.
+id: gaslight
+name: { cs: "Pod plynovou lampou", en: "Under the Gaslight" }
+description:
+  cs: Londýn roku 1888. Plynové lampy, mlha, drožky a katedra, která vyšetřuje to, co univerzita odmítá pojmenovat. Každý případ vede dolů a zpátky v čase.
+  en: London, 1888. Gas lamps, fog, hansom cabs and a department that investigates what the university refuses to name. Every case leads downward and backward in time.
+defaultLanguage: cs
+languages: [cs, en]
+settings:
+  primaryResource: health
+  mentalResource: composure
+  oddsDisplay: { investigation: bands, combat: exact }
+  oddsBands:
+    - { cs: "Velmi nepravděpodobné", en: "Very unlikely" }
+    - { cs: "Nepravděpodobné", en: "Unlikely" }
+    - { cs: "Vyrovnané", en: "Even" }
+    - { cs: "Pravděpodobné", en: "Likely" }
+    - { cs: "Téměř jisté", en: "Almost certain" }
+  showGlimpsedClues: true
+  skillGrowth: true
+  combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
+  # Weight in kilograms: an Ulster coat, a lantern and a camera add up fast.
+  carry:
+    enabled: true
+    base: 5
+    attribute: vigour
+    perPoint: 0.25
+    penalty: [{ skill: athletics, value: -20 }, { skill: stealth, value: -20 }, { skill: evasion, value: -10 }]
+    overloaded: { cs: "Přetížení", en: "Overloaded" }
+    unit: kg
+  # Character creation: a few points on top of the archetype; the department hires people, not heroes.
+  creation:
+    attributePoints: 10
+    attributeShift: 15
+    attributeRange: { min: 15, max: 90 }
+    skillPoints: 40
+    skillShift: 25
+    skillRange: { min: 5, max: 85 }
+    step: 5
+narrator:
+  name: { cs: "Čtenář případů", en: "Reader of cases" }
+  voice: human, low-mid register, dry, precise and faintly amused; clipped sentences with exact pauses; never theatrical, never a whisper
+  style: reads the case file aloud before the party goes out; short sentences, exact times and places, the amusement is in the timing
+  # Settings for tools/narrator-tts. The ElevenLabs voice id is still to be picked (design bible 11).
+  tts:
+    elevenlabs: { voice: "", model: eleven_v3, stability: 0.7, similarity_boost: 0.75, style: 0.15, speed: 0.95 }
+    google: { voice: Charon, model: chirp3-hd, speakingRate: 0.95 }
+    azure: { voice: cs-CZ-AntoninNeural, rate: "-5%", pitch: "0st" }
+    piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }

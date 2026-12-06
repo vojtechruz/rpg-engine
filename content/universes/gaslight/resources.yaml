@@ -1,0 +1,13 @@
+- id: health
+  name: { cs: "Zdraví", en: "Health" }
+  defaultMax: 10
+  onDepleted: defeat
+  traumaCondition: old-wound
+  order: 1
+- id: composure
+  name: { cs: "Rozvaha", en: "Composure" }
+  description: { cs: "Co vám zbývá z klidu, když se za závojem něco pohne. Na nule katedra píše jinému.", en: "What is left of your calm when something moves behind the veil. At zero the department writes to someone else." }
+  defaultMax: 10
+  onDepleted: defeat
+  traumaCondition: nightmares
+  order: 2

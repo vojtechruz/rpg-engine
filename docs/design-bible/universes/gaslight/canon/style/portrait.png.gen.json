@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-06T20:39:56+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "scratchpad/periods/style-draft.md (neutral exploration block, 2026-12-06)",
+  "style": "Dark oil painting with layered glazes on canvas: deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, visible but fine canvas weave. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key dusk in thick fog, chiaroscuro, one or two warm lamp sources with soft halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white. Palette: lamp black #0E0C0B, raw umber #3A2A1E, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, Prussian blue-green #22343A; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames. Materials: wet soot-stained brick and stone, black iron railings, wet cobbles, wool, brass, old glass. Sober and quiet: no monsters, no tentacles, no glowing eyes, no lens flare, no lightning. Absolutely NO text, letters, numbers, signs that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Portrait of the same investigator in every period: a woman in her early thirties, long narrow pale face, dark hair, grey eyes, a thin old scar through the left eyebrow, tired and attentive expression, lips closed, looking slightly past the viewer. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat dark umber background, no scene, no props. Period dress around 1888: hair up in a tight bun with a short curled fringe, a small dark felt hat with a short net veil pushed up, a tailored black high-collared jacket with a dense row of jet buttons, a cameo brooch at the throat; gaslight from the lower left.",
+  "prompt": "Dark oil painting with layered glazes on canvas: deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, visible but fine canvas weave. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key dusk in thick fog, chiaroscuro, one or two warm lamp sources with soft halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white. Palette: lamp black #0E0C0B, raw umber #3A2A1E, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, Prussian blue-green #22343A; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames. Materials: wet soot-stained brick and stone, black iron railings, wet cobbles, wool, brass, old glass. Sober and quiet: no monsters, no tentacles, no glowing eyes, no lens flare, no lightning. Absolutely NO text, letters, numbers, signs that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nPortrait of the same investigator in every period: a woman in her early thirties, long narrow pale face, dark hair, grey eyes, a thin old scar through the left eyebrow, tired and attentive expression, lips closed, looking slightly past the viewer. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat dark umber background, no scene, no props. Period dress around 1888: hair up in a tight bun with a short curled fringe, a small dark felt hat with a short net veil pushed up, a tailored black high-collared jacket with a dense row of jet buttons, a cameo brooch at the throat; gaslight from the lower left.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 489,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 489
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 928
+  },
+  "notes": "Period exploration image (2026-12-06), neutral exploration block; kept as the portrait winner of calibration round 1 (the round-1 porter portrait confirmed the family resemblance).",
+  "output": "portrait.png",
+  "sha256": "81c15bbb5ea8e40e529e2654455387f3dcec46107c427574861dd52d3d5e1833",
+  "asset_type": "portrait",
+  "canon_id": "style-portrait",
+  "bible_version": "calibrated 2026-12-07, rounds 1-2"
+}

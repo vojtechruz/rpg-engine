@@ -1,0 +1,6 @@
+- id: steady-aim
+  name: { cs: "Zamířit", en: "Steady aim" }
+  description: { cs: "Střelné zbraně +20 do konce scény.", en: "Firearms +20 until the end of the scene." }
+  usableIn: both
+  effects:
+    - { type: addCondition, condition: aiming, who: actor }

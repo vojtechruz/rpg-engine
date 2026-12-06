@@ -1,0 +1,253 @@
+# Machine-readable half of the gaslight universe bible (Under the Gaslight).
+# Values here are the single source for prompts (via style-block.md), the universe's CSS
+# variables and asset pipelines. Chapters refer to token names, never to raw values.
+# Keys follow the theme contract of docs/design-bible/README.md; colour and visual_style
+# values are confirmed by the calibration winners of rounds 1-2, 2026-12-06/07 (canon/style/).
+# Layout, behaviour, input, accessibility and motion tokens are the engine's
+# (docs/design-bible/tokens.yaml) and are not repeated here.
+
+overview:
+  game: "rpg-engine"
+  universe: "gaslight"
+  title: "Under the Gaslight"
+  mood: ["old", "gaslit", "veiled"]
+  platform: web
+  min_viewport: { width: 1024, height: 640 }   # the engine's value (06-ux-layout) wins; repeated here for the contract shape
+
+visual_style:
+  stylization: 4                # 1 photoreal … 10 graphic
+  line: none                    # oil: forms are built from glazes, no drawn line anywhere
+  shading: glazed               # thin transparent glazes over a warm ground, soft blended edges, a few impasto highlights
+  texture: canvas               # fine canvas weave in the dark passages, matte varnish
+  tint: warm-umber              # one warm family over the whole image; the fog is the only large cold area
+  key_light: lamp-in-scene      # a gas or oil lamp inside the picture; portraits: lower left
+  default_time: night-fog       # dusk or night in fog; daylight is a pale foggy sky and soot
+  occult_accent: one            # exactly one small ether-violet element per image where the occult is present, never more
+
+color:
+  base:
+    background: "#0E0C0B"       # lamp black: page, darkness, map ground
+    surface: "#1A1512"          # soot brown: panels, portrait background
+    surface_raised: "#2A221C"   # raised panels, dialogs, hovered rows, icon discs
+    text: "#D8CFBD"             # bone white
+    text_muted: "#9A9082"       # faded bone: secondary text, disabled labels (4.97:1 on surface_raised)
+    primary: "#E2B45A"          # gaslight yellow: primary button, focus ring, selection, the lamp
+    secondary: "#5E6B63"        # fog green-grey: secondary controls, quiet borders of images, cool fill
+    accent: "#8C7FB0"           # ether violet: the one occult colour; composure events, the lodges, never a control
+    border: "#3A2F27"           # hairlines, dividers (dark oak)
+  illustration:
+    max_saturation: 0.55        # except the lamp flames and the single ether-violet accent
+    value_range: [0.03, 0.92]   # no pure black, almost no pure white
+    allowed_accents: ["#E2B45A", "#8C7FB0", "#6E2A24", "#5E6B63"]   # lamp, ether, oxblood, fog
+  semantic:
+    positive: "#8FA67A"         # healing, gain (moss)
+    negative: "#E07A6A"         # damage, loss (brick; 6.2:1 on surface)
+    neutral: "#9A9082"
+    info: "#9FB0A8"             # pale fog
+    success: "#8FA67A"
+    warning: "#E2B45A"          # = primary lamp
+    error: "#E07A6A"            # = negative
+    health: { full: "#8FA67A", low: "#E2B45A", critical: "#E07A6A" }
+    mental: { full: "#A89CCB", low: "#C08BC0", critical: "#DE7FA6" }   # composure: ether lavender to dim rose
+    check:                      # outcome of a skill check in the log (second cue: label and mark)
+      critical: "#F0CF7A"       # bright lamp
+      success: "#8FA67A"
+      partial: "#E2B45A"
+      failure: "#E07A6A"
+      fumble: "#F2A598"         # lighter brick plus a tinted row and the torn-ledger mark
+    clue:                       # hotspot ring on the location image (second cue: ring style and glyph)
+      glimpsed: "#6F7F76"       # dashed ring, no glyph (4.3:1 on surface, UI contrast)
+      available: "#E2B45A"      # solid lamp ring, question glyph
+      resolved: "#9A9082"       # thin ring, check glyph, 60 % opacity
+    # rarity: n/a, the universe has no rarity tiers (item kinds are told by the icon family)
+    # damage types and factions: n/a (02)
+  modes: [dark]                 # one gaslit dark theme; a "daylight ledger" light theme is deferred
+
+asset_types:
+  # name: { inherit: <default from framework/defaults/asset-types.yaml>, <overrides> }
+  portrait: { inherit: portrait, background: flat, background_color: "#1A1512", display_sizes: [48, 96, 256] }
+  item: { inherit: item, composition: "single object centred, slight three-quarter top-down view, oil study cut out, painted not rendered with visible brushstrokes, no hands, no scene, no ground shadow, generous margin" }
+  location: { inherit: location, composition: "wide establishing shot, horizon at one third, one lamp inside the scene named in the prompt, something older beneath or behind the scene, no characters unless stated" }
+  enemy: { inherit: enemy, composition: "full body, three-quarter view, facing left, readable silhouette, feet on the ground, generous margin, nothing glowing" }
+  icon_attribute: { inherit: icon, sheet_grid: [3, 2] }
+  icon_skill: { inherit: icon, sheet_grid: [3, 2] }
+  icon_status: { inherit: icon, sheet_grid: [3, 2] }
+  icon_clue: { inherit: icon, sheet_grid: [3, 1] }
+  ui_mock: { inherit: ui_mock, composition: "engine zones in reading order, blank bone-white label bars where text would be, paintings inside the frames in the oil medium, chrome flat and matte" }
+  # dropped: map (the engine draws the node map), ui_frame (the theme is CSS)
+  music_track: { inherit: music_track, length_s: [90, 150] }
+  stinger: { inherit: stinger }
+  ambience: { inherit: ambience }
+  sfx: { inherit: sfx }
+  ui_sound: { inherit: ui_sound }
+  voice_line: { inherit: voice_line, folder: "content/campaigns/<campaign>/scenarios/<scenario>/audio/<lang>", name: "<key-with-dashes>.mp3" }
+
+icons:
+  families: [attribute, skill, status, clue]   # the UI control family is the engine's (04)
+  design_size: 64
+  display_sizes: [16, 24, 32]
+  padding: 6
+  construction: letterpress     # flat letterpress printer's ornaments: one closed solid shape per icon, engraved inner cuts
+  motifs_per_icon: 1            # no secondary elements beside the shape
+  max_cuts: 5                   # engraved inner cuts allowed (vessels of the heart, lid of the eye); no outline, no texture
+  edge: hard                    # hard edges, no glow, bloom, halo or vignette (alpha cleanup after generation)
+  stroke: 0                     # filled shapes, no stroke
+  outline: false
+  line: none
+  max_colors: 2
+  colors: { shape: "#D8CFBD", accent: "#E2B45A" }   # bone white for the ornament, at most one small gaslight-yellow accent (a flame)
+  post_processing: alpha_cleanup_40   # Pillow: alpha < 40 -> 0, rest rescaled, before cutting
+  background: none              # bare on panels; a surface_raised disc only on portraits and the map
+  state_color_on: disc          # semantic colour sits on the disc or badge, never inside the icon
+  sheet_grid: [3, 2]
+  source: png_sheet_cut         # generated as a sheet per family, cut with Pillow; the UI family is SVG in code
+
+typography:
+  display: "'Old Standard TT', 'Times New Roman', Georgia, serif"       # titles, location names, dialog titles, endings: a nineteenth-century Modern face
+  body: "'Crimson Pro', Georgia, 'Times New Roman', serif"              # narration, descriptions, labels, buttons
+  mono: "'Cutive Mono', 'Courier New', Consolas, monospace"             # the check log: the department's typewritten ledger
+  scale: { xs: 12, sm: 14, md: 17, lg: 21, xl: 28, xxl: 40 }           # Crimson Pro has a small x-height; md and lg one step up
+  line_height: 1.5
+  min_body: 15
+  weights: { body: 400, strong: 600, display: 400 }
+  display_italic_for: [location_name, narration_lead]
+  numbers: tabular              # font-variant-numeric: tabular-nums wherever numbers align
+  letter_case: sentence         # no all-caps labels; small caps only in the display face for act titles
+  sources: ["@fontsource/old-standard-tt", "@fontsource/crimson-pro", "@fontsource/cutive-mono"]   # OFL; bundled by apps/game/scripts/build-themes.ts
+
+spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48] }
+radius: { sm: 0, md: 2, lg: 3 }                 # a brass plate's corners: nearly square
+elevation: { levels: 3, shadow: none, step: surface }   # background → surface → surface_raised, hairline borders, no drop shadows
+
+controls:                       # engine contract keys (docs/design-bible/tokens.yaml → controls_defaults); other looks in control_looks
+  hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }   # a brass ring on the painting, as in the UI mock
+  map_node: { width: 180, border: 2 }
+  resource_bar: { style: continuous, height: 6 }
+  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error }
+  button: { height: 36, big: 48, small: 26, danger: outline }
+  focus_ring: { width: 2, offset: 1, color: primary }
+  placeholder: { frame: solid, show_file_name: true }
+  portrait_frame: double        # dark oak edge with a brass fillet inside: the two hairlines of the mock's frames
+  location_frame: line          # one hairline; the hotspot rings are the only chrome on the painting
+
+control_looks:                  # universe prose values read by 05 (not part of the loader contract)
+  height_rail: 44
+  border: 1                     # px, color.base.border
+  disabled_opacity: 0.4
+  hover: surface_step           # fill goes one surface step lighter
+  primary: { fill: primary, text: background }          # lamp button, lamp-black text (10.1:1)
+  danger: { fill: none, border: error, text: error }    # outlined, never filled
+  secondary: { fill: surface_raised, border: border, text: text }
+  tab_indicator: { width: 2, color: primary, position: bottom }
+  bar: { height: 6, track: surface_raised, radius: 0 }  # health and composure bars
+  brass_hairline: primary_at_35 # the engraved-plate feel: primary at 35 % opacity as the second hairline of double frames and panel headers
+
+illustration_meets_ui:
+  portrait: framed_square       # own flat surface background, double hairline (oak and brass), no vignette
+  location: hard_crop           # 3:2, 1 px border; hotspot rings drawn over the image
+  item_enemy: bare              # transparent PNGs sit on the panel surface
+  chrome_over_images: hotspots_and_status_disc_only
+  decoration: hairlines_and_brass_fillet   # two hairlines at most; no textures, no corner flourishes in CSS; the ornament is in the icons
+
+states:
+  empty: muted_line             # one sentence in text_muted, no illustration
+  loading: pulsing_hairline     # hairline in primary pulsing at the engine's slow duration
+  error_inline: under_field     # text in semantic.error with the cross mark
+  error_blocking: dialog
+  missing_image: placeholder    # flat surface, a faint letterpress mark in text_muted, the subject name
+
+audio:
+  mood: ["hushed", "ticking", "deep"]
+  music:
+    instruments: ["solo cello and viola in long bowed tones", "harmonium or reed organ", "a parlour upright piano, dry and close", "bass clarinet", "a musical box heard through a wall", "tubular bell or a distant church clock", "a barrel organ far down the street as texture"]
+    never: ["drum kit or steady percussion", "electric guitar", "synthesiser leads or pads", "brass fanfares", "choir or any sung voice", "orchestral tutti", "sound effects inside music"]
+    tempo_bpm: [54, 76]
+    tonality: "minor, chromatic Victorian parlour harmony over a slow repeating bass, one element heard from too far away in every cue"
+    texture: chamber            # two to four voices
+    production: acoustic        # close for the near instrument, the rest behind a wall; dry, narrow stereo
+    transition: crossfade       # cut | crossfade | end_of_phrase | layered
+    crossfade_ms: 2500
+    combat_enter: cut_fade_in_300ms
+    loop_max_min: 5
+    takes_per_state: 2
+    silence_gaps_s: [10, 20]    # in exploration-night and tension cues
+  states:                       # game state → cue id (null = silence by design)
+    menu: music-menu
+    exploration: null           # day, street, department: ambience and narrator only
+    exploration_night: music-exploration-night
+    tension: music-tension      # deadline within two hours, or the scenario's tension flags
+    combat: music-combat
+    boss: null                  # no boss state; combats share music-combat
+    safe_place: null            # rest before a scenario: the reading-room clock only
+    victory: stinger-victory
+    defeat: stinger-defeat
+    sanity_loss: stinger-composure
+    clue_resolved: stinger-clue
+    ending: music-ending
+  stingers_min_gap_s: 10
+  ambience:                     # location type → bed id (11)
+    street: ambience-street
+    reading_room: ambience-reading-room
+    undercroft: ambience-undercroft
+    drawing_room: ambience-drawing-room
+    lodge: ambience-lodge
+    river_stair: ambience-river-stair
+    mortuary: ambience-mortuary
+    underground: ambience-underground
+    churchyard: ambience-churchyard
+    docks: ambience-docks
+    railway: ambience-railway
+    country_house: ambience-country-house
+    under_music_db: -6
+  ui_sounds:                    # feedback level or interaction → sound id (null = silent)
+    info: null
+    success: ui-success
+    warning: ui-warning
+    error: ui-error
+    destructive_confirm: ui-warning
+    click: ui-click
+    open: ui-open
+    close: ui-close
+    hover: null
+    drag: null
+    drop: null
+    check_critical: ui-success+bell
+    check_fumble: ui-error+ledger-tear
+  sfx_variants_per_action: 3
+  voice:
+    narrator: true
+    npc: none                   # none | barks | full
+    source: tts                 # recorded | tts | generated
+    provider: elevenlabs
+    model: eleven_v3
+    voice_id: null              # to be chosen by the author (see 11, what to listen for); settings in universe.yaml → narrator.tts
+    fallbacks: [google-chirp3-hd, azure-cs-CZ-AntoninNeural, piper-cs_CZ-jirka-medium]
+    identity: "human, low-mid register, dry, precise and faintly amused, the department's reader of cases; clipped sentences, exact pauses at full stops, never theatrical, never a whisper, pace 0.95, no vibrato, a small quiet room"
+    languages: [cs, en]
+    captions: true
+    speaker_labels: true
+  mix:                          # universe values for the engine's mix rules (11)
+    loudness_lufs: { music: -18, ambience: -23, sfx: -16, voice: -14 }
+    duck_music_under_voice_db: -10
+    channels: [master, music, ambience, effects, voice]
+    default_volume: { master: 0.8, music: 0.5, ambience: 0.7, effects: 0.7, voice: 1.0 }
+  platform:
+    formats: [ogg, m4a]
+    start_on: first_interaction
+    budget_mb: { per_track: 3, total: 40 }
+
+production:                     # universe values; the rules are the engine's (10-production)
+  tool: openai-images-api
+  model: gpt-image-2.5-sunburst
+  explore_quality: medium
+  final_quality: high
+  audio_tool: deferred          # chosen at the audio round (11)
+  audio_model: deferred
+  voice_tool: tools/narrator-tts
+  style_file: docs/design-bible/universes/gaslight/style-block.md
+  canon: docs/design-bible/universes/gaslight/canon
+  folders:                      # campaign art lives next to its scenario (images/<id>.png); universe-wide art per the engine
+    campaign_specific: content/campaigns/<campaign>/scenarios/<scenario>/images
+    voice_line: content/campaigns/<campaign>/scenarios/<scenario>/audio/<lang>
+  name_pattern: "<type>-<subject>[-<variant>].png"
+  audio_name_pattern: "<type>-<subject>[-<variant>].<format>"

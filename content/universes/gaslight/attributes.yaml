@@ -1,0 +1,6 @@
+- { id: vigour, name: { cs: "Síla", en: "Vigour" }, abbreviation: VIG }
+- { id: dexterity, name: { cs: "Obratnost", en: "Dexterity" }, abbreviation: DEX }
+- { id: learning, name: { cs: "Vzdělání", en: "Learning" }, abbreviation: LRN }
+- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV }
+- { id: observation, name: { cs: "Postřeh", en: "Observation" }, abbreviation: OBS }
+- { id: bearing, name: { cs: "Vystupování", en: "Bearing" }, abbreviation: BRG }

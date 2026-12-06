@@ -1,0 +1,20 @@
+- id: fog-thickens
+  weight: 3
+  triggers: [travel]
+  interaction:
+    type: describe
+    text: { cs: "Mlha zhoustne tak, že lampy visí ve tmě bez sloupů. Drožkář zpomalí na krok.", en: "The fog thickens until the lamps hang in the dark without posts. The cabman slows to a walk." }
+    effects: [{ type: passTime, minutes: 10 }]
+- id: hansom-too-close
+  weight: 1
+  triggers: [travel]
+  interaction:
+    type: check
+    text: { cs: "Z mlhy vyjede drožka. Kůň vás vidí dřív než kočí.", en: "A hansom comes out of the fog. The horse sees you before the driver does." }
+    check:
+      skill: evasion
+      outcomes:
+        success: { text: { cs: "Uskočíte k zábradlí. Kočí zakleje a zmizí.", en: "You jump to the railings. The driver swears and is gone." } }
+        failure:
+          text: { cs: "Oj vás zasáhne do ramene.", en: "The shaft catches you in the shoulder." }
+          effects: [{ type: changeResource, resource: health, delta: -1 }]

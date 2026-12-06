@@ -11,10 +11,10 @@ describe('example content', () => {
   it('loads without errors or warnings', () => {
     const result = loadContentRoot(root);
     expect(result.issues.map(formatIssue)).toEqual([]);
-    expect([...result.universes.keys()].sort()).toEqual(['drift', 'lovecraft']);
-    expect([...result.campaigns.keys()].sort()).toEqual(['cold-start', 'missing-scholar']);
-    expect([...result.scenarios.keys()].sort()).toEqual(['dead-signal', 'the-missing-scholar', 'the-old-harbor', 'the-orders-archive']);
-    expect(result.manifest.campaigns.map((c) => c.id).sort()).toEqual(['cold-start', 'missing-scholar']);
+    expect([...result.universes.keys()].sort()).toEqual(['drift', 'gaslight', 'lovecraft']);
+    expect([...result.campaigns.keys()].sort()).toEqual(['cold-start', 'missing-scholar', 'river-stair']);
+    expect([...result.scenarios.keys()].sort()).toEqual(['dead-signal', 'new-file', 'the-missing-scholar', 'the-old-harbor', 'the-orders-archive']);
+    expect(result.manifest.campaigns.map((c) => c.id).sort()).toEqual(['cold-start', 'missing-scholar', 'river-stair']);
   });
 
   it('merges universe entity files into the universe', () => {

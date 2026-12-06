@@ -1,0 +1,11 @@
+id: river-stair
+universe: gaslight
+name: { cs: "Schody k řece", en: "The River Stair" }
+summary:
+  cs: Rejstřík případů má novou složku a katedra nikoho, kdo by ji otevřel. Kromě vás.
+  en: The case index has a new file and the department has nobody to open it. Except you.
+# A stub campaign so the menu can load the universe; after the drift example.
+order: 20
+start: new-file
+nodes:
+  - scenario: new-file

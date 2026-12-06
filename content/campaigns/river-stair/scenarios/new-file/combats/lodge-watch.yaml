@@ -1,0 +1,14 @@
+id: lodge-watch
+intro:
+  cs: Zvedne hůl, ne aby pozdravil. Mlha pod schody se pohne, jako by se dívala.
+  en: He raises the cane, not in greeting. The fog below the steps moves as if it were watching.
+enemies:
+  - { enemy: lodge-member, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Mokré schody", en: "Wet steps" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: watcher-down }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
