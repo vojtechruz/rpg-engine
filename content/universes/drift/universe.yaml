@@ -14,6 +14,8 @@ settings:
   showGlimpsedClues: false
   skillGrowth: false
   combat: { fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
+  # A crew is trained, not built: small adjustments only, and a larger step.
+  creation: { attributePoints: 5, attributeShift: 10, skillPoints: 20, skillShift: 15, skillRange: { min: 10, max: 80 }, step: 5 }
 narrator:
   name: { cs: "Palubní systém", en: "Station system" }
   voice: calm, synthetic, androgynous voice; precise diction; polite like a flight computer, never menacing

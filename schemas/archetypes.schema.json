@@ -11,7 +11,7 @@
         "$ref": "#/$defs/__schema1"
       },
       "description": {
-        "$ref": "#/$defs/__schema1"
+        "$ref": "#/$defs/__schema2"
       },
       "portrait": {
         "type": "string",
@@ -23,7 +23,7 @@
           "$ref": "#/$defs/__schema0"
         },
         "additionalProperties": {
-          "$ref": "#/$defs/__schema2"
+          "$ref": "#/$defs/__schema3"
         }
       },
       "skills": {
@@ -32,7 +32,7 @@
           "$ref": "#/$defs/__schema0"
         },
         "additionalProperties": {
-          "$ref": "#/$defs/__schema2"
+          "$ref": "#/$defs/__schema3"
         }
       },
       "perks": {
@@ -53,18 +53,35 @@
         "default": [],
         "type": "array",
         "items": {
+          "$ref": "#/$defs/__schema4"
+        }
+      },
+      "kits": {
+        "default": [],
+        "type": "array",
+        "items": {
           "type": "object",
           "properties": {
-            "item": {
+            "id": {
               "$ref": "#/$defs/__schema0"
             },
-            "equipped": {
-              "default": false,
-              "type": "boolean"
+            "name": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "description": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "items": {
+              "default": [],
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema4"
+              }
             }
           },
           "required": [
-            "item"
+            "id",
+            "name"
           ],
           "additionalProperties": false
         }
@@ -115,9 +132,28 @@
       ]
     },
     "__schema2": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "__schema3": {
       "type": "integer",
       "minimum": 0,
       "maximum": 100
+    },
+    "__schema4": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "equipped": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "item"
+      ],
+      "additionalProperties": false
     }
   }
 }

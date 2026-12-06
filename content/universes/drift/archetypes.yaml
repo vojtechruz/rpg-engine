@@ -19,6 +19,15 @@
     - { item: vac-suit, equipped: true }
     - { item: pulse-pistol, equipped: true }
     - { item: medkit }
+  kits:
+    - id: boarding-party
+      name: { cs: "Výsadek", en: "Boarding party" }
+      description: { cs: "Obušek a dvě lékárničky místo pistole.", en: "A stun baton and two medkits instead of the pistol." }
+      items:
+        - { item: vac-suit, equipped: true }
+        - { item: stun-baton, equipped: true }
+        - { item: medkit }
+        - { item: medkit }
   resources: { health: 10 }
 - id: medic
   name: { cs: "Lékař", en: "Medic" }

@@ -1,5 +1,6 @@
 import type { LocalizedText, Option } from '@rpg-engine/content-schema';
 import { createCharacter } from './character.js';
+import type { CharacterSheet } from './creation.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import {
@@ -34,6 +35,8 @@ export interface PartyMember {
   name?: LocalizedText | undefined;
   main?: boolean | undefined;
   controlled?: 'player' | 'story' | undefined;
+  /** The player's changes to the archetype from character creation. */
+  sheet?: CharacterSheet | undefined;
 }
 
 export interface StartOptions {
@@ -73,6 +76,7 @@ export function start(ctx: EngineContext, opts: StartOptions): ActionResult {
       name: m.name,
       main: m.main ?? (!hasMain && i === 0),
       controlled: m.controlled,
+      sheet: m.sheet,
     });
   });
   openScenario(ctx, state);

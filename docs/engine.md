@@ -40,6 +40,17 @@ resources at their maximum (archetype override or the universe default),
 starting perks, abilities (including those perks grant) and items. The first
 party member is `main` unless the caller marks another one.
 
+**Character creation** is a `CharacterSheet` on each `PartyMember` passed to
+`start`: a name, final attribute and skill values, a `kit` id. `sheetBudget`
+(`creation.ts`) resolves a sheet against the archetype and the universe's
+`settings.creation`: points spent above the archetype, refunded below it,
+every value within its range and within the allowed shift, the kit one of the
+archetype's. It returns the final values, the points left and the issues; the
+app calls it on every click and `createCharacter` refuses a sheet with issues
+(`invalid-sheet`), so the screen and the engine agree by construction. A skill
+without its own archetype value follows the moved attribute. A chosen kit
+replaces the archetype's `items`.
+
 **Effective skill** = base skill + passive modifiers from status conditions,
 perks and items (equipped items always, `carried: true` modifiers when merely
 carried), each filtered by its optional `when` condition. The breakdown names

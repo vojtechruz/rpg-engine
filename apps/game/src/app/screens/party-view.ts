@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import type { Skill, SkillGroup } from '@rpg-engine/content-schema';
 import type { CharacterState } from '@rpg-engine/core';
+import { skillGroups } from '../content/skill-groups';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
 
@@ -69,19 +69,7 @@ import { GameSessionService } from '../session/game-session.service';
 export class PartyView {
   protected readonly session = inject(GameSessionService);
   protected readonly resources = computed(() => [...(this.session.universe()?.resources ?? [])].sort((a, b) => a.order - b.order));
-  protected readonly groups = computed<{ group: SkillGroup; skills: Skill[] }[]>(() => {
-    const u = this.session.universe();
-    if (!u) return [];
-    const groups: SkillGroup[] = [...u.skillGroups].sort((a, b) => a.order - b.order);
-    const known = new Set(groups.map((g) => g.id));
-    for (const s of u.skills) {
-      if (!known.has(s.group)) {
-        known.add(s.group);
-        groups.push({ id: s.group, name: s.group, order: 99 });
-      }
-    }
-    return groups.map((group) => ({ group, skills: u.skills.filter((s) => s.group === group.id) })).filter((g) => g.skills.length > 0);
-  });
+  protected readonly groups = computed(() => skillGroups(this.session.universe()));
 
   protected archetypeName(c: CharacterState) {
     return c.archetype !== undefined ? (this.session.ctx()?.archetypes.get(c.archetype)?.name ?? c.archetype) : '';

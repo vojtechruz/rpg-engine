@@ -19,6 +19,15 @@ settings:
   showGlimpsedClues: true
   skillGrowth: true
   combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
+  # Character creation: a few points on top of the archetype, nobody becomes a superhuman in 1920s Arkham.
+  creation:
+    attributePoints: 10
+    attributeShift: 15
+    attributeRange: { min: 15, max: 90 }
+    skillPoints: 40
+    skillShift: 25
+    skillRange: { min: 5, max: 85 }
+    step: 5
 narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: deep, dramatic, slightly weary male voice; unhurried; Darkest Dungeon narrator as reference

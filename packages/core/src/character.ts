@@ -1,6 +1,8 @@
 import type { Archetype, LocalizedText, PassiveModifier } from '@rpg-engine/content-schema';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
+import { sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
+import { EngineError } from './effects.js';
 import type { CharacterState, CheckBreakdownLine, GameState } from './state.js';
 
 export interface SkillValue {
@@ -61,19 +63,20 @@ export function bestRoller(ctx: EngineContext, state: GameState, skill: string):
   return best;
 }
 
-/** Builds a fresh character from an archetype. Resource maxima default from the universe. */
+/**
+ * Builds a fresh character from an archetype and the player's sheet (name,
+ * attribute and skill changes within the universe's creation rules, a kit).
+ * An invalid sheet throws `invalid-sheet`. Resource maxima default from the universe.
+ */
 export function createCharacter(
   ctx: EngineContext,
   archetype: Archetype,
-  opts: { id: string; name?: LocalizedText | undefined; main?: boolean | undefined; controlled?: 'player' | 'story' | undefined },
+  opts: { id: string; name?: LocalizedText | undefined; main?: boolean | undefined; controlled?: 'player' | 'story' | undefined; sheet?: CharacterSheet | undefined },
 ): CharacterState {
-  const skills: Record<string, number> = {};
-  for (const skill of ctx.universe.skills) {
-    const fromArchetype = archetype.skills[skill.id];
-    if (fromArchetype !== undefined) skills[skill.id] = fromArchetype;
-    else if (skill.baseAttribute !== undefined) skills[skill.id] = archetype.attributes[skill.baseAttribute] ?? 0;
-    else skills[skill.id] = 0;
-  }
+  const sheet = opts.sheet ?? {};
+  const budget = sheetBudget(ctx.universe, archetype, sheet);
+  if (budget.issues.length > 0) throw new EngineError('invalid-sheet', budget.issues.map((i) => i.message).join('; '));
+  const skills = budget.skills;
   const resources: Record<string, { current: number; max: number }> = {};
   for (const r of ctx.universe.resources) {
     const max = archetype.resources[r.id] ?? r.defaultMax;
@@ -81,11 +84,11 @@ export function createCharacter(
   }
   const c: CharacterState = {
     id: opts.id,
-    name: opts.name ?? archetype.name,
+    name: sheet.name ?? opts.name ?? archetype.name,
     archetype: archetype.id,
     controlled: opts.controlled ?? 'player',
     main: opts.main ?? false,
-    attributes: { ...archetype.attributes },
+    attributes: budget.attributes,
     skills,
     skillXp: {},
     resources,
@@ -97,7 +100,7 @@ export function createCharacter(
     down: false,
   };
   if (archetype.portrait !== undefined) c.portrait = archetype.portrait;
-  for (const i of archetype.items) {
+  for (const i of sheetItems(archetype, sheet)) {
     const stackable = ctx.items.get(i.item)?.stackable ?? false;
     const existing = stackable ? c.inventory.find((e) => e.item === i.item) : undefined;
     if (existing) existing.quantity += 1;

@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./screens/main-menu').then((m) => m.MainMenu) },
+  { path: 'create', loadComponent: () => import('./screens/character-creation').then((m) => m.CharacterCreation) },
   {
     path: 'play',
     loadComponent: () => import('./shell/game-shell').then((m) => m.GameShell),

@@ -159,6 +159,7 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     a.perks.forEach((p, pi) => ck.ref(`archetypes[${i}].perks[${pi}]`, 'perks', p));
     a.abilities.forEach((ab, ai) => ck.ref(`archetypes[${i}].abilities[${ai}]`, 'abilities', ab));
     a.items.forEach((it, ii) => ck.ref(`archetypes[${i}].items[${ii}].item`, 'items', it.item));
+    a.kits.forEach((kit, ki) => kit.items.forEach((it, ii) => ck.ref(`archetypes[${i}].kits[${ki}].items[${ii}].item`, 'items', it.item)));
   });
   ck.nodes(collectUniverseNodes(u));
   return ck.issues;

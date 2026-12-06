@@ -41,6 +41,26 @@ export const UniverseSettings = z.strictObject({
       travelEventChance: Percent.default(20),
     })
     .prefault({}),
+  /**
+   * Character creation: what the player may change on an archetype before a
+   * new game. Points are spent one per step above the archetype's value and
+   * refunded one per step below it; every value stays within its range and
+   * within `shift` of the archetype. With `enabled: false` the party starts
+   * from the archetypes as written (a name and a kit may still be picked).
+   */
+  creation: z
+    .strictObject({
+      enabled: z.boolean().default(true),
+      attributePoints: z.number().int().min(0).default(0),
+      attributeShift: z.number().int().min(0).default(10),
+      attributeRange: z.strictObject({ min: Percent.default(1), max: Percent.default(100) }).prefault({}),
+      skillPoints: z.number().int().min(0).default(0),
+      skillShift: z.number().int().min(0).default(20),
+      skillRange: z.strictObject({ min: Percent.default(0), max: Percent.default(100) }).prefault({}),
+      /** Step the creation controls move by. */
+      step: z.number().int().min(1).default(5),
+    })
+    .prefault({}),
   /** Resource used by default for weapon and enemy damage. */
   primaryResource: Id,
   /** Resource used for mental damage, if the universe has one. */

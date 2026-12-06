@@ -133,7 +133,16 @@ export const Enemy = z.strictObject({
 });
 export type Enemy = z.infer<typeof Enemy>;
 
-/** Predefined character build. */
+const ArchetypeItem = z.strictObject({ item: Id, equipped: z.boolean().default(false) });
+
+/** Alternative starting equipment the player may pick at character creation instead of the archetype's `items`. */
+export const ArchetypeKit = z.strictObject({
+  ...Named,
+  items: z.array(ArchetypeItem).default([]),
+});
+export type ArchetypeKit = z.infer<typeof ArchetypeKit>;
+
+/** Predefined character build: the starting point of character creation. */
 export const Archetype = z.strictObject({
   ...Named,
   portrait: AssetPath.optional(),
@@ -141,7 +150,9 @@ export const Archetype = z.strictObject({
   skills: z.record(Id, Percent),
   perks: z.array(Id).default([]),
   abilities: z.array(Id).default([]),
-  items: z.array(z.strictObject({ item: Id, equipped: z.boolean().default(false) })).default([]),
+  /** Default equipment; `kits` are the alternatives offered at creation. */
+  items: z.array(ArchetypeItem).default([]),
+  kits: z.array(ArchetypeKit).default([]),
   resources: z.record(Id, z.number().int().min(1)).default({}),
 });
 export type Archetype = z.infer<typeof Archetype>;

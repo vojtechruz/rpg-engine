@@ -144,7 +144,8 @@ condition), status conditions (modifiers, duration, resource max deltas),
 abilities, perks (`requirement` condition, modifiers, granted abilities),
 items (weapon, armor, consumable, tool, clue, misc; modifiers while equipped or
 carried; script hooks), enemies (attacks, armor, flee modifier, counters they
-feed, loot), archetypes (starting values, perks, items), random events (weighted
+feed, loot), archetypes (starting values, perks, items and alternative equipment
+`kits`), random events (weighted
 deck with triggers and conditions) and settings:
 
 - `oddsDisplay` per context (`bands`, `exact`, `hidden`) and the band labels,
@@ -153,6 +154,10 @@ deck with triggers and conditions) and settings:
 - `combat`: flee skill, unarmed skill and damage, guard modifier, travel
   event chance,
 - `primaryResource`, `mentalResource`,
+- `creation`: what character creation may change on an archetype: `enabled`,
+  `attributePoints` and `skillPoints` on top of the archetype (lowering a
+  value refunds), `attributeShift` / `skillShift` (how far from the
+  archetype), `attributeRange` / `skillRange`, `step`,
 - `narrator`: voice and style description, and `tts.<provider>` settings (voice id, model, provider keys) for `tools/narrator-tts`.
 
 ## Validation layers

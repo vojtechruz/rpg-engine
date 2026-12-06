@@ -10,6 +10,17 @@
     - { item: wool-coat, equipped: true }
     - { item: lockpick-set }
     - { item: lantern }
+  kits:
+    - id: quiet-hands
+      name: { cs: "Tiché ruce", en: "Quiet hands" }
+      description: { cs: "Bez revolveru. Nůž, paklíče, lucerna a dva obvazy.", en: "No revolver. A knife, the picks, a lantern and two bandages." }
+      items:
+        - { item: knife, equipped: true }
+        - { item: wool-coat, equipped: true }
+        - { item: lockpick-set }
+        - { item: lantern }
+        - { item: bandage }
+        - { item: bandage }
 - id: fighter
   name: { cs: "Bojovník", en: "Fighter" }
   description: { cs: "Vrátil se z války a zjistil, že neskončila.", en: "Came back from the war and found it had not ended." }
@@ -19,6 +30,14 @@
     - { item: knife, equipped: true }
     - { item: bandage }
     - { item: bandage }
+  kits:
+    - id: service-revolver
+      name: { cs: "Služební revolver", en: "Service revolver" }
+      description: { cs: "Revolver z války místo nože. Jeden obvaz.", en: "The revolver from the war instead of the knife. One bandage." }
+      items:
+        - { item: revolver, equipped: true }
+        - { item: wool-coat, equipped: true }
+        - { item: bandage }
   resources: { health: 12 }
 - id: mystic
   name: { cs: "Mystička", en: "Mystic" }
@@ -27,3 +46,10 @@
   skills: { spot: 45, occultism: 70, library-use: 60, lockpicking: 20, persuasion: 45, intimidation: 25, firearms: 30, melee: 25, dodge: 35, stealth: 40, medicine: 30, athletics: 25 }
   items:
     - { item: whisky }
+  kits:
+    - id: lantern-bearer
+      name: { cs: "Nositelka lucerny", en: "Lantern bearer" }
+      description: { cs: "Lucerna a nůž místo whisky. Střízlivá cesta.", en: "A lantern and a knife instead of the whisky. The sober road." }
+      items:
+        - { item: lantern }
+        - { item: knife, equipped: true }

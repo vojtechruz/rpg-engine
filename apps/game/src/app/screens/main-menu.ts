@@ -4,6 +4,7 @@ import { formatIssue } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { PartyDraftService } from '../session/party-draft.service';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 
 @Component({
@@ -85,7 +86,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
         <div class="panel">
           <div class="row between">
             <strong>Party for a new campaign</strong>
-            <span class="muted small">pick {{ partySize().min }}–{{ partySize().max }} archetypes · the first one is the main character</span>
+            <span class="muted small">pick {{ partySize().min }}–{{ partySize().max }} archetypes · the first one is the main character · names, points and kits come next</span>
           </div>
           <div class="cards">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
@@ -125,6 +126,7 @@ export class MainMenu {
   protected readonly content = inject(ContentService);
   protected readonly session = inject(GameSessionService);
   protected readonly saves = inject(SaveService);
+  private readonly draft = inject(PartyDraftService);
   private readonly router = inject(Router);
   protected readonly format = formatIssue;
   protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
@@ -154,12 +156,10 @@ export class MainMenu {
     this.selected.update((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
   }
 
+  /** Hands the picked archetypes to the character creation screen, which starts the game. */
   protected async newGame(): Promise<void> {
-    await this.content.loadStart();
-    const party = this.validSelection();
-    if (this.session.start(party.map((archetype, i) => ({ archetype, main: i === 0 })))) {
-      await this.router.navigateByUrl('/play');
-    }
+    this.draft.begin(this.validSelection());
+    await this.router.navigateByUrl('/create');
   }
 
   protected async resume(): Promise<void> {

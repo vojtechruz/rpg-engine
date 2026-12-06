@@ -397,7 +397,8 @@ and app; the menu picks the campaign.
    picks the next scenario, the party walks on with skills, items, traumas and
    flags; the example campaign has three scenarios (the old harbor, then the
    Order's archive).
-3. Character creation and archetypes as universe data.
+3. Character creation and archetypes as universe data. Done: a name, point
+   buy on top of the archetype within `settings.creation`, equipment kits.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The scenario
    generator exists (`tools/scenario-gen`) and wrote the campaign's third

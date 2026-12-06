@@ -82,6 +82,7 @@ for other branches are switched off; they can be turned on under
 - Angular CLI (esbuild + Vite), Vitest
 - Zod for content schemas and validation, `yaml` for parsing
 - Campaigns: a graph of scenarios; the ending of one picks the next and the party carries its skills, items, traumas and story flags over, with a rest between scenarios when the campaign says so. The example campaign has three scenarios; the third (the Order's archive) was written by the scenario generator
+- Character creation: the menu picks archetypes, the next screen names them, moves attribute and skill points within the universe's rules (`settings.creation`) and picks an equipment kit; the core validates the sheet
 - Content: `lovecraft` (investigative horror, the main example) and `drift` (hard sci-fi on a derelict station, a stub that proves the core is world-agnostic: no sanity, other attributes, skills and resources). The menu picks the campaign; the choice is remembered in the browser
 - No backend for now, saves live in the browser (IndexedDB: autosave after every action, three manual slots, JSON export/import); settings in localStorage
 - Scenario generator: `npm run scenario:generate -- --universe <id> --campaign <id> --id <id> --brief "..."` asks Claude for the files, validates them with the loader and sends the issues back until the scenario loads; the key comes from `ANTHROPIC_API_KEY` or `ant auth login` (see `docs/scenario-gen.md`)
