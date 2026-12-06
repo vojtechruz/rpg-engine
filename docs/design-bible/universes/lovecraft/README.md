@@ -20,7 +20,8 @@ grainy paper with a thin cold grey-blue wash, like a toned photographic print; o
 kerosene lamp from the lower left and cold fog from above; one cold grey-sepia tone family
 with at most one small tide-green accent reserved for what does not belong; 1920s New England
 drawn quietly, with one thing in every picture that is wrong. Icons are flat old-paper stamp
-marks. Calibrated on 2026-12-06 in two rounds (14 images, five winners in `canon/style/`).
+marks, one closed silhouette each. Calibrated on 2026-12-06 in three rounds (17 images, five
+winners in `canon/style/`; round 3 redid the icon sheet after the author's feedback).
 
 ## Chapters
 
@@ -30,7 +31,7 @@ marks. Calibrated on 2026-12-06 in two rounds (14 images, five winners in `canon
 | 01 | [Visual style](01-visual-style.md): stylization, rendering, light, materials, characters, environments | decided (calibration rounds 1–2, 2026-12-06) |
 | 02 | [Colour](02-color.md): palette, values for the engine's semantic roles | decided (light theme deferred) |
 | 03 | [Asset types](03-asset-types.md): composition and background overrides per type | decided (`ui_mock` deferred) |
-| 04 | [Iconography](04-iconography.md): attribute, skill and status icons | decided (status sheet calibrated; other families follow its rules) |
+| 04 | [Iconography](04-iconography.md): attribute, skill and status icons | decided (status sheet recalibrated in round 3 after author feedback; other families follow its rules) |
 | 05 | [UI visual](05-ui-visual.md): theme: typography, surfaces, frames, control looks | decided on paper (no themed screenshot yet) |
 | 11 | [Audio](11-audio.md): music, ambience, sound effects, UI sounds, voice, mix | decided on paper; calibration (A14) deferred |
 
@@ -78,7 +79,7 @@ Universe-owned topics from `framework/checklists/topics.md`. Engine topics are i
 | A13 Audio asset canon | decided: types, folders and records in [11](11-audio.md) and `tokens.yaml`; `canon/audio/` fills at the audio round |
 | A14 Audio calibration round | deferred: trigger is an audio tool for music and effects (or a framework audio generator) and the chosen narrator voice id; test set listed in [11](11-audio.md) |
 | P02 Style block dated | decided, [style-block.md](style-block.md) |
-| P09 Calibration round done | decided: rounds 1–2 of 2026-12-06, 14 images, winners in `canon/style/` |
+| P09 Calibration round done | decided: rounds 1–3 of 2026-12-06, 17 images (round 3: icon sheet only, three variants), winners in `canon/style/` |
 | P11 Per-type style exceptions | decided: icons are stamp marks by an `EXCEPTION for icons` sentence inside the block; no other exception, [style-block.md](style-block.md), [04](04-iconography.md) |
 
 Status **calibrated**: every visual topic is decided from the winners, the theme is on paper

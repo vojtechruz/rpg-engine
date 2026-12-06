@@ -27,11 +27,13 @@ Only approved assets live here, each with its `.gen.json`.
 | style-item | item | style/item.png | calibration winner, round 2 (2026-12-06): kerosene hand lantern, tarnished brass, sooted globe, small dim flame contained in the glass, salt crust on the base; charcoal study on transparent background | every item |
 | style-location | location | style/location.png | calibration winner, round 1 (2026-12-06): Professor Wright's house on the hill in sea fog, shutters closed by day, iron fence, town roofs and harbour below, a tide line of damp on the clapboard; 3:2 | every location |
 | style-enemy | enemy | style/enemy.png | calibration winner, round 2 (2026-12-06): the Hound of the Order, gaunt, eyeless long skull, mouth closed, one joint too many in the hind legs, tide-green ridge along the spine; charcoal silhouette on transparent background | every enemy and creature |
-| style-icon-status | icon_status | style/icons-status.png | calibration winner, round 1 (2026-12-06): condition sheet (shaken, wounded, old wound, nightmares, aiming, overloaded), flat two-colour stamp marks in old paper and lamp brass, 3 × 2 | every icon sheet of every family (attribute, skill, status, clue) |
+| style-icon-status | icon_status | style/icons-status.png | calibration winner, round 3 (2026-12-06, after author feedback): condition sheet (shaken, wounded, old wound, nightmares, aiming, overloaded), one closed old-paper stamp silhouette per icon with at most two cuts, no accent, hard edges after alpha cleanup, 3 × 2 | every icon sheet of every family (attribute, skill, status, clue) |
 
 Rejected in calibration (not stored): round-1 lantern and hound, both glossy 3D renders that
 failed the family resemblance test; they are the reason for the transparent-types sentence in
-`style-block.md`. The contact sheets stayed in the scratchpad.
+`style-block.md`. The round-1 icon sheet (secondary elements beside the motifs, a soft halo)
+was replaced by the round-3 winner at the author's request. The contact sheets stayed in the
+scratchpad.
 
 Rules: an object gets an ID the first time it appears in a second image; a speaker gets one the
 first time it has a second line. The description lists the details that must stay the same

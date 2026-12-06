@@ -86,12 +86,16 @@ icons:
   design_size: 64
   display_sizes: [16, 24, 32]
   padding: 6
-  construction: stamp           # flat rubber-stamp or woodcut marks, solid shapes, rough edges
+  construction: stamp           # flat rubber-stamp marks: one closed solid shape per icon
+  motifs_per_icon: 1            # no secondary elements beside the shape
+  max_cuts: 2                   # at most two cuts inside the silhouette, no texture detail
+  edge: subtle_stamped          # hard edges, no glow, bloom, halo or vignette
   stroke: 0                     # filled shapes, no stroke
   outline: false
   line: none
   max_colors: 2
-  colors: { shape: "#D9D2C3", detail: "#D8B36A" }   # old paper for the mark, lamp brass for one detail
+  colors: { shape: "#D9D2C3", accent: "#D8B36A" }   # old paper for the mark, at most one small lamp-brass accent (optional)
+  post_processing: alpha_cleanup_40   # Pillow: alpha < 40 -> 0, rest rescaled, before cutting
   background: none              # bare on panels; a surface_raised disc only on portraits and the map
   state_color_on: disc          # semantic colour sits on the disc or badge, never inside the icon
   sheet_grid: [3, 2]
