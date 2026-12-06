@@ -18,7 +18,31 @@ listed under `asset_types` as well.
 
 ## Prose
 
-<!-- Per used type: one paragraph plus a canon example link. -->
+The type set, sizes, folders and naming are the engine's ([engine 03](../../03-asset-types.md),
+defaults in `framework/defaults/asset-types.yaml`). This chapter decides only how *Silent Orbit*
+composes and backgrounds each type; the overrides are listed in `tokens.yaml` → `asset_types`.
+
+| Type | Used for | Drift overrides |
+| --- | --- | --- |
+| portrait | party cards, character creation, turn order | background flat `color.base.surface`; **helmet off**, grey neck ring and chest plate in frame; three-quarter view, eye level; cool key from upper left, amber rim from the right |
+| item | inventory, loot, the equipment of an archetype | transparent; slight three-quarter top-down view; **no ground shadow**; cases and kits shown open so the contents read; weapons diagonal lower-left to upper-right; prompts describe weapons as compact station sidearms and tools (a plain "pistol" prompt was refused once by the safety system, see the item record) |
+| location | the location image with clue hotspots | 3:2; eye level down the room's axis; the scenario's clue objects placed roughly at their YAML positions so hotspots sit on real things; no characters; one working lamp and one amber or red practical light per room |
+| enemy | combat cards | transparent; full body, facing left; machines with the threatening tool extended and lit; humans with the visor down |
+| icon (families of 04) | attribute, skill, status, resource, item category, map marker | generated as a 3 × 2 sheet under the icon exception of the style block and cut; see 04 |
+| ui_mock | calibration and `canon/ui` only, never shipped | default |
+
+Dropped for this universe: `map` as an image (the node map is drawn by the UI on a flat
+`background` panel; if the engine ever adds a map background type, drift would use a monoline
+deck plan under the icon exception), `ui_frame` (all chrome is CSS, see 05).
+
+Shared camera and light: portraits and enemies use the same eye-level view and the same
+upper-left cool key with the amber rim, so a combat screen with two drones and three crew
+cards reads as one room. Items use a slight top-down view on transparency so they sit on any
+panel; their light is the same key, which is why the pistol's slide and the neck ring of a
+portrait match.
+
+Audio types used (`music_track`, `stinger`, `ambience`, `sfx`, `ui_sound`, `voice_line`) are
+decided in [11](11-audio.md) and listed under `asset_types` as well.
 
 ## Machine block
 

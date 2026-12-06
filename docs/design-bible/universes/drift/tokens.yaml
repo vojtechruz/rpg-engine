@@ -1,165 +1,225 @@
-# Machine-readable half of the design bible.
+# Machine-readable half of the design bible: universe layer for `drift` (Silent Orbit).
 # Values here are the single source for prompts (via style-block.md), CSS variables and
 # asset pipelines. Chapters refer to token names, never to raw values.
-# Every value below is a placeholder to replace; keys are the framework's contract.
+# Keys follow the theme contract in docs/design-bible/README.md; colour and visual_style values
+# are confirmed by the calibration winners of round 1, 2026-12-06 (canon/style/); see 01, 02.
+# Engine-owned blocks (layout, behavior, input, accessibility, motion, spacing) live in
+# docs/design-bible/tokens.yaml and are not repeated here.
 
 overview:
-  game: "<game name>"
-  mood: ["<adjective>", "<adjective>", "<adjective>"]
-  platform: web
-  min_viewport: { width: 1024, height: 640 }
+  game: "rpg-engine"
+  universe: "drift"
+  name: "Silent Orbit"
+  mood: ["cold", "exact", "quiet"]
+  platform: web               # engine decision; repeated for the framework contract
+  min_viewport: { width: 1024, height: 640 }   # engine decision; repeated for the framework contract
 
 visual_style:
-  stylization: 6            # 1 photoreal … 10 graphic
-  line: none                # none | thin | variable
-  shading: soft             # flat | two-tone | soft | textured
-  texture: none             # none | canvas | grain | paper
-  key_light: upper-left
-  default_time: dusk
+  stylization: 3            # 1 photoreal … 10 graphic; hypothesis said 4, the winners are a near-photoreal matte render
+  line: none                # illustrations: no outline (icons are the exception, see icons.line)
+  shading: soft             # smooth controlled gradients, hard planar edges, no brush, no grain
+  texture: none
+  key_light: upper-left     # cool white work or helmet lamp, no fill
+  rim_light: right          # one small amber emergency light (color.base.accent)
+  default_time: dark        # the station is unlit; there is no daylight in the universe
 
 color:
   base:
-    background: "#000000"
-    surface: "#000000"
-    surface_raised: "#000000"
-    text: "#000000"
-    text_muted: "#000000"
-    primary: "#000000"
-    secondary: "#000000"
-    accent: "#000000"
-    border: "#000000"
+    background: "#0A0E13"       # void blue-black: page, shadow side of every image, map panel
+    surface: "#121820"          # hull panel: panels, portrait background
+    surface_raised: "#1B232D"   # raised panels, dialogs, buttons
+    text: "#D9E1E8"             # frost white; also the icon stroke
+    text_muted: "#8794A1"       # fogged white: secondary text, units (5.1:1 on surface_raised)
+    primary: "#7FC7DC"          # ice cyan: instrument light; primary button, focus ring, selection, active hotspot
+    secondary: "#4F6273"        # steel: quiet controls, inactive borders, unlit lamps
+    accent: "#E07A2F"           # signal orange: emergency light, hazard paint; danger controls
+    border: "#2C3744"           # panel seam
   illustration:
-    max_saturation: 0.8
-    value_range: [0.05, 0.95]
-    allowed_accents: ["#000000"]
+    max_saturation: 0.70        # except instrument, emergency and tool-tip lights
+    value_range: [0.04, 0.92]
+    allowed_accents: ["#7FC7DC", "#E07A2F", "#6E7B88", "#5FB89A"]   # ice cyan, signal orange, hull grey, dull teal status light
   semantic:
-    positive: "#000000"
-    negative: "#000000"
-    neutral: "#000000"
-    info: "#000000"
-    success: "#000000"
-    warning: "#000000"
-    error: "#000000"
-    rarity: { common: "#000000", uncommon: "#000000", rare: "#000000", legendary: "#000000" }
-    health: { full: "#000000", low: "#000000", critical: "#000000" }
-  modes: [dark]             # dark | light | both
+    positive: "#6FCBA8"         # healing, power gained, air (teal)
+    negative: "#F0825E"         # damage, power lost, minutes spent (hot salmon; darker than positive)
+    neutral: "#8794A1"
+    info: "#7FC7DC"
+    success: "#6FCBA8"
+    warning: "#F0C45A"          # amber; the lightest of the ladder
+    error: "#F0825E"
+    health: { full: "#6FCBA8", low: "#F0C45A", critical: "#F0604A" }   # also the clock ladder: >60 min, <60, <30
+    check: { critical: "#BFEFFF", success: "#6FCBA8", partial: "#F0C45A", failure: "#F0825E", fumble: "#C94A3C" }
+    clue: { glimpsed: "#4F6273", available: "#7FC7DC", resolved: "#5A7A72" }   # glimpsed is never rendered here (showGlimpsedClues: false)
+    # mental: omitted, the universe has no mental resource (health only)
+    # rarity: omitted, items have kinds, not tiers
+  modes: [dark]             # one dark theme; the station has no lit state
 
 asset_types:
-  # name: { inherit: <default from framework/defaults/asset-types.yaml>, <overrides> }
-  portrait: { inherit: portrait }
-  item: { inherit: item }
-  location: { inherit: location }
-  enemy: { inherit: enemy }
+  portrait: { inherit: portrait, background: flat, background_color: "#121820", display_sizes: [48, 96, 256], composition: "bust, three-quarter view, eye level, helmet off, neck ring and chest plate in frame, subject centred with generous margin, no hands" }
+  item: { inherit: item, composition: "single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, cases shown open, generous margin" }
+  location: { inherit: location, composition: "wide establishing shot at eye level down the room's axis, clue objects placed at their scenario positions, one working lamp and one amber or red practical light, no characters unless stated" }
+  enemy: { inherit: enemy, composition: "full body, three-quarter view, facing left, machines with the tool extended and its tip lit, humans with the visor down, readable silhouette, generous margin" }
+  icon_attribute: { inherit: icon }
+  icon_skill: { inherit: icon }
   icon_status: { inherit: icon }
-  music_track: { inherit: music_track }
+  icon_resource: { inherit: icon }
+  icon_item_category: { inherit: icon }
+  icon_map_marker: { inherit: icon, max_colors: 1 }   # all icon types follow tokens → icons (filled placards, one motif, hard edges)
+  ui_mock: { inherit: ui_mock }
+  # dropped: map (the node map is drawn by the UI), ui_frame (all chrome is CSS)
+  music_track: { inherit: music_track, length_s: [90, 150] }
+  stinger: { inherit: stinger, length_s: [4, 8] }
+  ambience: { inherit: ambience, length_s: [90, 120] }
   sfx: { inherit: sfx }
-  ui_sound: { inherit: ui_sound }
+  ui_sound: { inherit: ui_sound, length_s: [0.05, 0.4] }
+  voice_line: { inherit: voice_line, folder: "content/campaigns/<campaign>/scenarios/<scenario>/audio/<lang>", name: "<line-id>.mp3" }
 
 icons:
-  families: [stat, status, skill, item_category, map_marker, ui]
+  families: [attribute, skill, status, resource, item_category, map_marker]   # the ui family is the engine's
   design_size: 64
   display_sizes: [16, 24, 32]
   padding: 6
-  stroke: 4                 # px at design size; 0 for filled shapes
-  max_colors: 3
-  outline: true
+  construction: filled      # solid filled silhouette with at most one cut-out; a uniform stroke only where a fill cannot carry the meaning (round 1b, 2026-12-06)
+  fill_color: "#D9E1E8"     # color.base.text
+  line: none                # no outline around the shape
+  stroke: 4                 # px at design size, for the rare stroke-only glyph; square ends
+  caps: square
+  motifs_per_icon: 1        # nothing secondary: no stars, vapour, straps, extra tanks
+  max_inner_lines: 3
+  max_gauge_ticks: 4
+  edges: hard               # no glow, no bloom, no blur, no halo; alpha fringe removed at cut time
+  max_colors: 2             # fill plus at most one accent (primary for resources and buffs, accent for harm)
+  accent_fills: ["#7FC7DC", "#E07A2F"]
+  outline: false
+  sheet_grid: [3, 2]        # generated as a sheet, cut with Pillow
+  background: none          # the UI places icons in tags, before labels, or on a surface tile over a portrait
+  states:
+    hover: border_to_text_muted
+    active: primary_ring
+    disabled_opacity: 0.4
+    locked: padlock_badge
 
 typography:
-  display: "<font>"
-  body: "<font>"
-  mono: "<font>"
+  display: "'IBM Plex Sans Condensed', 'Segoe UI', system-ui, sans-serif"   # 600, capitals, 6% tracking: status bar labels, panel titles, tabs
+  body: "'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif"
+  mono: "'IBM Plex Mono', Consolas, 'Cascadia Mono', monospace"             # every number with a unit: clock, odds, kg, health, power
   scale: { xs: 12, sm: 14, md: 16, lg: 20, xl: 28, xxl: 40 }
   line_height: 1.4
   min_body: 14
+  weights: { body: 400, strong: 600, display: 600 }
+  display_transform: uppercase
+  display_tracking_em: 0.06
+  numbers: tabular          # font-variant-numeric: tabular-nums wherever numbers align
+  sources: fontsource       # @fontsource/ibm-plex-sans, @fontsource/ibm-plex-sans-condensed, @fontsource/ibm-plex-mono (OFL)
 
-spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48] }
-radius: { sm: 2, md: 4, lg: 8 }
-elevation: { levels: 3 }
+radius: { sm: 0, md: 2, lg: 4 }
+elevation: { levels: 3, shadows: false, raised_top_edge: "#4F6273" }   # elevation by surface step; raised panels may add a 1 px top edge
 
-layout:
-  zones: [status_bar, main, page_bar, command_rail]
-  breakpoints: { compact: 1024, regular: 1280, wide: 1600 }
+controls:
+  height: 36                # buttons, inputs, tabs
+  height_rail: 44           # exits, rail buttons, party cards
+  border: 1                 # px, color.base.border
+  disabled_opacity: 0.4
+  hover_border: text_muted
+  active_ring: { width: 2, color: primary }
+  primary_text: background  # text token on the filled primary button (10.2:1)
+  danger_fill: accent
+  danger_text: background   # text token on the filled danger button (6.5:1)
+  tabs: display_caps_underline
+  toggle_indicator: lamp    # 6 px square: primary on, secondary off, accent alarm
+  resource_bar: { style: segmented, segment_px: 8, gap_px: 2, ends: square }
+  tag: { radius: 0, border: 1, size: xs, transform: uppercase }
+  hotspot: { diameter: 44, stroke: 2, core: surface, available: clue.available, active: primary, resolved: clue.resolved, glimpsed: hidden }
+  clock_ladder: { normal: text, low_under_min: 60, low: health.low, critical_under_min: 30, critical: health.critical }
+  decoration: { ornament: none, hazard_band: { height: 4, where: destructive_or_blocking_dialog_top, max_per_screen: 1 } }
 
-behavior:
-  toast_ms: 4000
-  tooltip_delay_ms: 300
-  tooltip_pin: true
-  tooltip_links: true
-  dialog_stack_max: 2
-
-input:
-  min_touch_target: 44
-  drag_threshold_px: 6
-  shortcuts: { escape: back, i: inventory, m: map }
-
-accessibility:
-  contrast_text: 4.5
-  contrast_ui: 3.0
-  text_scale: [1.0, 1.5]
-
-motion:
-  durations_ms: { fast: 120, normal: 200, slow: 320 }
-  easing: ease-out
-  reduced_motion: respect
+states:
+  empty: muted_line         # one sentence in text_muted, no illustration
+  loading: sweeping_hairline # 1 px primary hairline sweeping along the panel top at motion slow; static under reduced motion
+  error_inline: under_field # text in semantic.error with the cross icon
+  error_blocking: dialog    # engine dialog with the hazard band
+  missing_image: placeholder # flat surface, category glyph in text_muted, subject name
 
 audio:
-  mood: ["<adjective>", "<adjective>", "<adjective>"]
+  mood: ["sparse", "metallic", "steady"]
+  silence_policy: "vacuum is silent; outside the suit only conducted low thuds; exploration music has built-in gaps"
   music:
-    instruments: ["<instrument>", "<instrument>"]
-    never: ["<instrument or element that never plays>"]
-    tempo_bpm: [60, 90]
-    tonality: "<minor modal | major | atonal …>"
-    texture: "<solo | chamber | layered | orchestral>"
-    production: "<acoustic | electronic | hybrid>"
-    transition: crossfade          # cut | crossfade | end_of_phrase | layered
-    crossfade_ms: 2000
-    loop_max_min: 4                # minutes a loop may run before variation kicks in
-  states:                          # game state → cue id (null = silence by design)
+    instruments: ["sine and triangle drones", "detuned analogue-style pad", "filtered noise bed", "soft sub-bass pulse", "processed struck and bowed metal (pipe, plate, rod)", "electrical hum and relay clicks as percussion"]
+    never: ["drum kit", "electric guitar", "orchestral strings", "choir", "piano melody", "brass", "acoustic folk instruments", "vocals"]
+    tempo_bpm: [50, 70]              # pulseless by default; a pulse only in combat and the tension layers
+    tonality: "static minor-modal centre (Aeolian or Dorian), open fifths and minor seconds against a drone, at most one chord change per minute, no melody longer than four notes"
+    texture: "layered thin (two to four simple layers)"
+    production: "electronic, dry and close, one long quiet metallic reverb on the struck-metal layer only, mono-compatible"
+    transition: layered              # vertical layering inside exploration; crossfade between unrelated cues
+    crossfade_ms: 3000
+    loop_max_min: 6                  # exploration contains silence gaps; then the alternate take
+    family_test: "a steady low drone, one slow filtered motion, a metallic resonance somewhere, no beat unless it is combat, no melody you could hum"
+  states:                            # game state → cue id (null = silence by design)
     menu: music-menu
-    exploration: music-exploration
-    tension: null
+    exploration: music-exploration   # plus music-exploration-b as the alternate take after loop_max_min
+    tension: layer-tension           # added over exploration under 60 min of air or after a blocking clue fails
+    deadline_low: layer-deadline     # added under 30 min of air; pitch step at 10 min
     combat: music-combat
-    victory: stinger-victory
+    victory: stinger-victory         # the signal-sent ending uses the 8 s version followed by ambience-module-live
     defeat: stinger-defeat
-  ui_sounds:                       # feedback level → sound id (null = silent)
+    safe_place: null
+    boss: null
+    cutscene: null
+  layers: { tension: "sub-bass pulse at 60 bpm", deadline: "metallic tick every 10 s; up a minor second at 10 min left" }
+  ambience:                          # location type → bed; ambience-suit is always present
+    suit: ambience-suit
+    pressurised_module: ambience-module
+    outer_ring: ambience-ring
+    zero_g_hall: ambience-reactor
+    map: ambience-suit
+    power_restored: ambience-module-live
+  ui_sounds:                         # feedback level → sound id (null = silent)
     info: null
-    success: ui-success
-    warning: ui-warning
-    error: ui-error
-    destructive_confirm: ui-warning
+    success: ui-success              # two tones up a fifth
+    warning: ui-warning              # one mid tone, twice
+    error: ui-error                  # two tones down a minor second
+    destructive_confirm: ui-confirm-low
+    check_critical: ui-success-high
+    check_partial: ui-success-partial
+    check_failure: ui-error
+    check_fumble: ui-error-low
+    press: ui-press                  # soft relay click
+    open: ui-open
+    close: ui-close
+    hover: null
+  sfx_families: [suit, movement, tools, weapons, machinery, damage]
   sfx_variants_per_action: 3
   voice:
-    narrator: false
-    npc: none                      # none | barks | full
-    source: tts                    # recorded | tts | generated
+    narrator: true
+    narrator_id: station-system
+    npc: none                        # crew and NPCs are text only
+    source: tts
+    tts: { provider: elevenlabs, model: eleven_v3, voice_id: "", stability: 0.8, similarity_boost: 0.7, style: 0.1, speed: 1.0 }   # voice_id pinned by the author; mirrors content/universes/drift/universe.yaml → narrator.tts
+    identity: "calm, synthetic, androgynous; precise diction; polite like a flight computer, never menacing; status reports in numbers and units; even pace, flat intonation with a slight terminal fall, no breathiness"
+    delivery: { ships_clean: true, playback_colour: "band-pass 200 Hz to 7 kHz, light early reflection" }
+    languages: [cs, en]
     captions: true
-  mix:
+    placeholder: "current files under content/campaigns/cold-start/scenarios/dead-signal/audio were generated with Piper cs_CZ-jirka-medium on 2026-12-05; not canon"
+  mix:                               # targets and ducking rules are the engine's; these are the universe defaults it allows
     loudness_lufs: { music: -16, ambience: -20, sfx: -14, voice: -12 }
-    duck_music_under_voice_db: -8
+    duck_music_under_voice_db: -10
+    duck_ambience_under_voice_db: -4
     channels: [master, music, ambience, effects, voice]
-    default_volume: { master: 0.8, music: 0.6, ambience: 0.6, effects: 0.8, voice: 1.0 }
-  platform:
+    default_volume: { master: 0.8, music: 0.5, ambience: 0.7, effects: 0.8, voice: 1.0 }
+  platform:                          # engine decision; repeated for the framework contract
     formats: [ogg, m4a]
     start_on: first_interaction
     budget_mb: { per_track: 3, total: 40 }
+  calibration: { round: none, status: deferred, trigger: "music and SFX generator chosen and narrator voice id pinned" }
 
 production:
   tool: openai-images-api
   model: gpt-image-2.5-sunburst
-  audio_tool: "<generator or library>"
-  audio_model: "<model or voice set>"
-  folders:
-    portrait: assets/portraits
-    item: assets/items
-    location: assets/locations
-    enemy: assets/enemies
-    icon: assets/icons
-    ui: assets/ui
-    music_track: assets/audio/music
-    stinger: assets/audio/music
-    ambience: assets/audio/ambience
-    sfx: assets/audio/sfx
-    ui_sound: assets/audio/ui
-    voice_line: assets/audio/voice
-  name_pattern: "<type>-<subject>[-<variant>].png"
-  audio_name_pattern: "<type>-<subject>[-<variant>].<format>"
+  explore_quality: medium
+  final_quality: high
+  calibration: { round: "1 + 1b (icon sheet)", date: "2026-12-06", images_generated: 16, requests: 17, rejected_by_safety: 1 }
+  audio_tool: "<deferred: not chosen>"
+  audio_model: "<deferred>"
+  voice_tool: elevenlabs
+  voice_model: eleven_v3
+  # folders and naming are the engine's (docs/design-bible/tokens.yaml → production); voice lines
+  # already live next to their scenario (see asset_types.voice_line above).
