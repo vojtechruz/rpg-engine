@@ -1,0 +1,3 @@
+[submodule "docs/design-bible/framework"]
+	path = docs/design-bible/framework
+	url = https://github.com/vojtechruz/design-bible-framework

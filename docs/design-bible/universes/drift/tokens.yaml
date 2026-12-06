@@ -1,0 +1,165 @@
+# Machine-readable half of the design bible.
+# Values here are the single source for prompts (via style-block.md), CSS variables and
+# asset pipelines. Chapters refer to token names, never to raw values.
+# Every value below is a placeholder to replace; keys are the framework's contract.
+
+overview:
+  game: "<game name>"
+  mood: ["<adjective>", "<adjective>", "<adjective>"]
+  platform: web
+  min_viewport: { width: 1024, height: 640 }
+
+visual_style:
+  stylization: 6            # 1 photoreal … 10 graphic
+  line: none                # none | thin | variable
+  shading: soft             # flat | two-tone | soft | textured
+  texture: none             # none | canvas | grain | paper
+  key_light: upper-left
+  default_time: dusk
+
+color:
+  base:
+    background: "#000000"
+    surface: "#000000"
+    surface_raised: "#000000"
+    text: "#000000"
+    text_muted: "#000000"
+    primary: "#000000"
+    secondary: "#000000"
+    accent: "#000000"
+    border: "#000000"
+  illustration:
+    max_saturation: 0.8
+    value_range: [0.05, 0.95]
+    allowed_accents: ["#000000"]
+  semantic:
+    positive: "#000000"
+    negative: "#000000"
+    neutral: "#000000"
+    info: "#000000"
+    success: "#000000"
+    warning: "#000000"
+    error: "#000000"
+    rarity: { common: "#000000", uncommon: "#000000", rare: "#000000", legendary: "#000000" }
+    health: { full: "#000000", low: "#000000", critical: "#000000" }
+  modes: [dark]             # dark | light | both
+
+asset_types:
+  # name: { inherit: <default from framework/defaults/asset-types.yaml>, <overrides> }
+  portrait: { inherit: portrait }
+  item: { inherit: item }
+  location: { inherit: location }
+  enemy: { inherit: enemy }
+  icon_status: { inherit: icon }
+  music_track: { inherit: music_track }
+  sfx: { inherit: sfx }
+  ui_sound: { inherit: ui_sound }
+
+icons:
+  families: [stat, status, skill, item_category, map_marker, ui]
+  design_size: 64
+  display_sizes: [16, 24, 32]
+  padding: 6
+  stroke: 4                 # px at design size; 0 for filled shapes
+  max_colors: 3
+  outline: true
+
+typography:
+  display: "<font>"
+  body: "<font>"
+  mono: "<font>"
+  scale: { xs: 12, sm: 14, md: 16, lg: 20, xl: 28, xxl: 40 }
+  line_height: 1.4
+  min_body: 14
+
+spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48] }
+radius: { sm: 2, md: 4, lg: 8 }
+elevation: { levels: 3 }
+
+layout:
+  zones: [status_bar, main, page_bar, command_rail]
+  breakpoints: { compact: 1024, regular: 1280, wide: 1600 }
+
+behavior:
+  toast_ms: 4000
+  tooltip_delay_ms: 300
+  tooltip_pin: true
+  tooltip_links: true
+  dialog_stack_max: 2
+
+input:
+  min_touch_target: 44
+  drag_threshold_px: 6
+  shortcuts: { escape: back, i: inventory, m: map }
+
+accessibility:
+  contrast_text: 4.5
+  contrast_ui: 3.0
+  text_scale: [1.0, 1.5]
+
+motion:
+  durations_ms: { fast: 120, normal: 200, slow: 320 }
+  easing: ease-out
+  reduced_motion: respect
+
+audio:
+  mood: ["<adjective>", "<adjective>", "<adjective>"]
+  music:
+    instruments: ["<instrument>", "<instrument>"]
+    never: ["<instrument or element that never plays>"]
+    tempo_bpm: [60, 90]
+    tonality: "<minor modal | major | atonal …>"
+    texture: "<solo | chamber | layered | orchestral>"
+    production: "<acoustic | electronic | hybrid>"
+    transition: crossfade          # cut | crossfade | end_of_phrase | layered
+    crossfade_ms: 2000
+    loop_max_min: 4                # minutes a loop may run before variation kicks in
+  states:                          # game state → cue id (null = silence by design)
+    menu: music-menu
+    exploration: music-exploration
+    tension: null
+    combat: music-combat
+    victory: stinger-victory
+    defeat: stinger-defeat
+  ui_sounds:                       # feedback level → sound id (null = silent)
+    info: null
+    success: ui-success
+    warning: ui-warning
+    error: ui-error
+    destructive_confirm: ui-warning
+  sfx_variants_per_action: 3
+  voice:
+    narrator: false
+    npc: none                      # none | barks | full
+    source: tts                    # recorded | tts | generated
+    captions: true
+  mix:
+    loudness_lufs: { music: -16, ambience: -20, sfx: -14, voice: -12 }
+    duck_music_under_voice_db: -8
+    channels: [master, music, ambience, effects, voice]
+    default_volume: { master: 0.8, music: 0.6, ambience: 0.6, effects: 0.8, voice: 1.0 }
+  platform:
+    formats: [ogg, m4a]
+    start_on: first_interaction
+    budget_mb: { per_track: 3, total: 40 }
+
+production:
+  tool: openai-images-api
+  model: gpt-image-2.5-sunburst
+  audio_tool: "<generator or library>"
+  audio_model: "<model or voice set>"
+  folders:
+    portrait: assets/portraits
+    item: assets/items
+    location: assets/locations
+    enemy: assets/enemies
+    icon: assets/icons
+    ui: assets/ui
+    music_track: assets/audio/music
+    stinger: assets/audio/music
+    ambience: assets/audio/ambience
+    sfx: assets/audio/sfx
+    ui_sound: assets/audio/ui
+    voice_line: assets/audio/voice
+  name_pattern: "<type>-<subject>[-<variant>].png"
+  audio_name_pattern: "<type>-<subject>[-<variant>].<format>"
