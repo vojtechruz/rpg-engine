@@ -23,10 +23,11 @@ generated JSON Schema files under `schemas/`.
 ```
 content/
   universes/<universe-id>/
-    universe.yaml        manifest: id, name, languages, settings, narrator
+    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml
+    images/scenes/       the paintings `scenes` names, relative to the universe folder
   campaigns/<campaign-id>/
     campaign.yaml        graph of scenarios with branch conditions; `order` places it in the menu
     scenarios/<scenario-id>/

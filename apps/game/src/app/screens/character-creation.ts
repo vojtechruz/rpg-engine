@@ -43,7 +43,7 @@ interface MemberView {
         @if (rules()?.enabled) {
           <button class="btn big" type="button" (click)="beginAsWritten()"><strong>{{ 'create.beginAsWritten' | ui }}</strong><span class="muted">{{ 'create.asWrittenHint' | ui }}</span></button>
         }
-        <a routerLink="/" class="btn big" (click)="draft.clear()"><strong>{{ 'menu.backToMenu' | ui }}</strong><span class="muted">{{ 'create.pickOthers' | ui }}</span></a>
+        <a routerLink="/menu" class="btn big" (click)="draft.clear()"><strong>{{ 'menu.backToMenu' | ui }}</strong><span class="muted">{{ 'create.pickOthers' | ui }}</span></a>
         @if (rules(); as r) {
           <p class="muted small">
             @if (r.enabled) {
@@ -182,7 +182,7 @@ export class CharacterCreation {
 
   constructor() {
     // Landing here without a draft (a reload, a typed URL) goes back to the menu.
-    if (this.draft.archetypes().length === 0) void this.router.navigateByUrl('/');
+    if (this.draft.archetypes().length === 0) void this.router.navigateByUrl('/menu');
   }
 
   protected pointsLine(b: SheetBudget): string {

@@ -68,14 +68,16 @@ Images belong to the content they illustrate and travel with it:
 
 | Owner | Folder | Types |
 | --- | --- | --- |
-| universe | `content/universes/<id>/images/<type>s/` | portrait (archetypes), item, enemy, icon sheets |
+| universe | `content/universes/<id>/images/<type>s/` | portrait (archetypes), item, enemy, icon sheets, scene (title and settings pools, `scene-<screen>-<subject>.webp`) |
 | scenario | `content/campaigns/<c>/scenarios/<s>/images/<type>s/` | location, map, portrait (NPCs) |
 
-Names `<type>-<subject>[-<variant>].png`, lowercase ASCII with hyphens; the `.gen.json` sits
-next to the image with the same stem. Content YAML references the path relative to its owning
-folder (`AssetPath`); the loader resolves scenario paths today, and universe-relative paths
-are to be verified when the first universe image lands. Committed: final image and record;
-drafts and contact sheets stay in the scratchpad.
+Names `<type>-<subject>[-<variant>].png` (scenes `.webp`, see 03), lowercase ASCII with
+hyphens; the `.gen.json` sits next to the image with the same stem (`scene-x.webp.gen.json`
+is the generator's PNG record plus `shipped: webp q85`). Content YAML references the path
+relative to its owning folder (`AssetPath`); the loader resolves scenario paths and the app
+resolves universe scene paths (`content/<universe dir>/<image>`); the content test checks
+that every declared scene file exists. Committed: final image and record; drafts, the full
+PNG of a scene and contact sheets stay in the scratchpad.
 
 ### Regeneration policy
 

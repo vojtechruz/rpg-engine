@@ -2,7 +2,7 @@
 game: rpg-engine
 framework_version: 0.3.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper
-last_updated: 2026-12-06
+last_updated: 2026-12-07
 ---
 
 # Design bible: rpg-engine
@@ -152,7 +152,8 @@ decisions still open:
 
 - no dialog component: deleting a save and dropping an item have no confirmation;
 - no UI icon set: navigation and actions are text buttons;
-- universe-relative image paths are not verified in the loader;
+- universe-relative image paths other than scenes (archetype portraits, items, enemies) are not
+  verified in the loader; the scene paths are checked by the content test;
 - the theme loader reads only the contract: the extra `controls` keys both skins wrote before
   05 named the block (button looks, tag, tabs, toggle, clock ladder, decoration) are reported
   by the build and ignored until a universe moves them to the contract keys or the engine
@@ -173,8 +174,9 @@ the refusal policy ([10](10-production.md)), map backgrounds as the `map` type
 
 Candidates for the framework (`framework/process/propagation.md`), not yet proposed there:
 the engine/universe split itself, an optional `controls` block in the template contract, the
-extended audio state list with layers, a `music_layer` asset type, and the alpha threshold as
-a permitted post-processing step.
+extended audio state list with layers, a `music_layer` asset type, the alpha threshold as a
+permitted post-processing step, and the `scene` asset type with the quiet-third rule
+(2026-12-07; northward added the same type independently, which is the propagation trigger).
 
 ## Canon
 

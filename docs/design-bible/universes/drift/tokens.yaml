@@ -58,6 +58,7 @@ asset_types:
   item: { inherit: item, composition: "single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, cases shown open, generous margin" }
   location: { inherit: location, composition: "wide establishing shot at eye level down the room's axis, clue objects placed at their scenario positions, one working lamp and one amber or red practical light, no characters unless stated" }
   enemy: { inherit: enemy, composition: "full body, three-quarter view, facing left, machines with the tool extended and its tip lit, humans with the visor down, readable silhouette, generous margin" }
+  scene: { inherit: scene, composition: "as location, the subject in the left two thirds, the right third void, a dark bulkhead or dark lockers, no characters" }
   icon_attribute: { inherit: icon }
   icon_skill: { inherit: icon }
   icon_status: { inherit: icon }

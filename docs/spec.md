@@ -446,9 +446,13 @@ and app; the menu picks the campaign.
 
 - Localization depth beyond Czech and English (see 7.6): the interface
   dictionary is in place, more languages are content work.
-- Main menu, save slots and settings: built (continue, new game, autosave
-  after every action, three manual slots, export/import; settings with
-  language, narrator toggle, voice, rate, volume). Polish later.
+- Main menu, save slots and settings: built. The first screen picks the
+  universe; each universe has its own title screen (one of its title
+  paintings behind a panel: continue, new campaign with the party pick,
+  saved games with export/import, settings, change world), and the
+  settings screen stands on one of its settings paintings (language,
+  narrator toggle, voice, rate, volume, saves). The painting is drawn
+  once per opening from `universe.yaml -> scenes`.
 - TTS voice for the narrator: the research (`docs/tts-research.md`) points to
   ElevenLabs first; the voice id is still to be chosen after the listening
   test and recorded in `universe.yaml` under `narrator.tts`. Until then the

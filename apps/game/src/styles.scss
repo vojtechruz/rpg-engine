@@ -277,3 +277,44 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+/* Screens outside play (06): the title and the settings stand on a scene painting of the universe (03 `scene`), one solid panel over its quiet right third. */
+.scene-screen { position: relative; display: flex; justify-content: flex-end; align-items: center; min-height: 100vh; padding: var(--space-6) 5vw; background: var(--color-background); overflow: hidden; }
+.scene-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
+.scene-panel {
+  position: relative; display: flex; flex-direction: column; gap: var(--space-3); width: min(30rem, 92vw); max-height: calc(100vh - 2 * var(--space-6)); overflow: auto;
+  padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+  box-shadow: inset 0 1px 0 var(--surface-raised-edge), var(--shadow-raised), 0 24px 48px rgb(0 0 0 / 0.45);
+  &.wide { width: min(54rem, 92vw); }
+  .panel { background: var(--color-surface-raised); }
+  .btn.big { width: 100%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-image { animation: scene-in var(--motion-slow) var(--motion-easing) both; }
+  .scene-panel { animation: scene-in var(--motion-normal) var(--motion-easing) var(--motion-normal) both; }
+}
+@keyframes scene-in { from { opacity: 0; } }
+
+/* The title panel: the universe's name as the wordmark in the display face, a rule with the campaign, the tagline, stacked actions. */
+.title-head { display: flex; flex-direction: column; gap: var(--space-2); text-align: center; }
+.eyebrow { font-size: var(--text-xs); letter-spacing: 0.18em; text-transform: uppercase; }
+.wordmark { margin: 0; font-size: var(--text-xxl); line-height: 1.1; text-wrap: balance; }
+.rule {
+  display: flex; align-items: center; gap: var(--space-3); color: var(--color-text-muted); font-size: var(--text-xs); letter-spacing: 0.18em; text-transform: uppercase;
+  &::before, &::after { content: ''; flex: 1; border-top: 1px solid var(--color-border); }
+}
+.tagline { margin: 0; font-style: italic; color: var(--color-text-muted); text-wrap: balance; }
+.title-actions { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+
+/* The world picker (06): one card per universe with its title painting; the last played one is marked in words, not colour. */
+.worlds-screen { display: flex; flex-direction: column; gap: var(--space-5); max-width: 1100px; margin: 0 auto; padding: var(--space-7) var(--space-5); }
+.worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-5); }
+.world {
+  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: inherit; text-decoration: none;
+  transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
+  &:hover { border-color: var(--color-primary); background: var(--color-surface-raised); }
+  img, .world-image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% center; }
+  .world-image.placeholder { border-bottom: 2px dashed var(--color-border); background: var(--color-surface-raised); }
+  .world-text { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--panel-padding) var(--space-4) var(--space-4); }
+  .world-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); text-transform: var(--display-transform); letter-spacing: var(--display-tracking); }
+}

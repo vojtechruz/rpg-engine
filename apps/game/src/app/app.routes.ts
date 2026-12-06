@@ -1,7 +1,11 @@
 import { Routes } from '@angular/router';
+import { storedUniverse } from './content/content.service';
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./screens/main-menu').then((m) => m.MainMenu) },
+  { path: '', loadComponent: () => import('./screens/universe-select').then((m) => m.UniverseSelect) },
+  { path: 'u/:universe', loadComponent: () => import('./screens/title-screen').then((m) => m.TitleScreen) },
+  // "Back to the menu" from anywhere: the title of the universe played last, else the world picker.
+  { path: 'menu', redirectTo: () => (storedUniverse() ? `/u/${storedUniverse()}` : '/') },
   { path: 'create', loadComponent: () => import('./screens/character-creation').then((m) => m.CharacterCreation) },
   {
     path: 'play',

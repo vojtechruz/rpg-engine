@@ -29,6 +29,7 @@ composes and backgrounds each type; the overrides are listed in `tokens.yaml` â†
 | location | the location image with clue hotspots | 3:2; eye level down the room's axis; the scenario's clue objects placed roughly at their YAML positions so hotspots sit on real things; no characters; one working lamp and one amber or red practical light per room |
 | enemy | combat cards | transparent; full body, facing left; machines with the threatening tool extended and lit; humans with the visor down |
 | icon (families of 04) | attribute, skill, status, resource, item category, map marker | generated as a 3 Ã— 2 sheet under the icon exception of the style block and cut; see 04 |
+| scene | the title screen (pool: the station from the shuttle window, the docking spine, the observation deck) and the settings screen (the maintenance console, the suit rack); `universe.yaml -> scenes`, files in `content/universes/drift/images/scenes/` | the location light (one cool work lamp, one amber practical), 3:2; the subject in the left two thirds, the right third void, a dark bulkhead or dark lockers; no characters (2026-12-07, one variant each, not canon) |
 | ui_mock | calibration and `canon/ui` only, never shipped | default |
 
 Dropped for this universe: `map` as an image (the node map is drawn by the UI on a flat

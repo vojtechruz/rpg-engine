@@ -53,21 +53,27 @@ Source: the current app (`apps/game/src/app/shell`, `screens`) and the wireframe
 
 | Screen | Route | Variant |
 | --- | --- | --- |
-| Main menu | `/` | two columns: actions left (Continue, New game, Back to game, Settings), campaign picker and saved games right; no topbar |
+| World picker | `/` | a centred column: the game's title, one card per universe (its title painting, name, description, campaign count, "last played" in words), Back to the game while one runs, Settings; wears the skin of the universe loaded last; no topbar |
+| Title | `/u/:universe` | `scene-screen`: one of the universe's title paintings full-bleed with one solid panel over its quiet right third; in the panel the universe's name as the wordmark in the display face, a rule with the campaign's name, the description as the tagline, the campaign picker when the universe has more than one, then stacked big buttons: Continue (this universe's autosave), New campaign, Back to the game, Saved games, Settings, Change world. New campaign swaps the panel for the party pick (archetype cards, Next goes to Creation), Saved games for the slot list with export and import; Back returns to the menu panel. A universe without scenes gets the panel on its background colour |
 | Character creation | `/create` | one column of member panels (archetype, name, attributes, skills, kit cards), start buttons at the top; no topbar |
 | Location (hub) | `/play` | full skeleton |
 | Map | `/play/map` | full skeleton; `main_col` is the map image with nodes, `side_col` the place description and timed events |
 | Party | `/play/party` | full skeleton; `main_col` holds one card per member with resources, conditions, skills and inventory; no side column |
 | Combat | replaces the hub while in combat | full skeleton; `main_col`: turn order, enemy cards, actor actions; `side_col`: party status and the fight log |
 | Ending | replaces the hub when the scenario ends | centred column: outcome, title, text, next step |
-| Settings | `/settings` | one column of fields grouped by Language, Narrator, Odds; reachable from the menu and the topbar |
+| Settings | `/settings` | `scene-screen` with the wide panel on one of the loaded universe's settings paintings (its title pool when it has none): a heading, Back to the game, Back to the menu, Reset, then the field groups Language, Narrator, Saves; reachable from the title, the world picker and the topbar |
 
 ### Navigation model
 
 Hub and spokes inside a scenario: Location is the hub; Map and Party are tabs in the topbar
 and return to the hub with the same tab row; Combat and Ending take the hub's place when the
-engine enters those states and return to it when they end. Menu, Creation and Settings are
-outside play. The current place is always in the hub's description panel and on the map.
+engine enters those states and return to it when they end. The world picker, the title,
+Creation and Settings are outside play: World picker -> Title -> Creation -> Location is a
+straight line, and every "Back to the menu" goes through `/menu`, which redirects to the title
+of the universe loaded last in this browser (the world picker when none). The painting a
+scene screen shows is drawn once per universe and screen when the page opens and kept while
+it lives, so moving between the picker, the title and the settings does not reshuffle it.
+The current place is always in the hub's description panel and on the map.
 
 Back and Escape: Escape clears the selected clue or target, otherwise does nothing in play;
 leaving a scenario is an explicit Menu action. Browser back follows the router between the

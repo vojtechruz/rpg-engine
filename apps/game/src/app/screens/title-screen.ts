@@ -1,51 +1,55 @@
-import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
+import { LanguageService } from '../content/language.service';
+import { pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
-import { LanguageService } from '../content/language.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
+import { SceneScreen } from './scene-screen';
 
+/** What the title panel shows: the menu, the party pick for a new campaign, or the saved games. */
+type Panel = 'menu' | 'party' | 'saves';
+
+/**
+ * The title screen of one universe (design bible 06, screen "Title"): one of the universe's
+ * title paintings behind a panel with its name as the wordmark, the campaign, and the actions
+ * (continue, new campaign, back to the game, saved games, settings, change world). The party
+ * pick and the saves swap into the same panel; character creation starts from the party pick.
+ */
 @Component({
-  selector: 'app-main-menu',
-  imports: [TextPipe, UiPipe, RouterLink],
+  selector: 'app-title-screen',
+  imports: [TextPipe, UiPipe, RouterLink, SceneScreen],
   template: `
-    <main class="menu">
-      <section class="menu-left">
-        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
-        <h1>{{ 'app.title' | ui }}<br /><small>{{ 'app.subtitle' | ui }}</small></h1>
-        @if (content.campaigns().length > 1) {
-          <label class="field">
-            <span class="muted small">{{ 'menu.campaign' | ui }}</span>
-            <select (change)="pickCampaign($event)" [disabled]="content.loading()">
-              @for (c of content.campaigns(); track c.id) {
-                <option [value]="c.id" [selected]="c.id === content.campaignId()">{{ c.name | t }}</option>
-              }
-            </select>
-          </label>
+    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'">
+      @switch (panel()) {
+        @case ('party') {
+          <div class="row between">
+            <strong>{{ 'menu.partyTitle' | ui }}</strong>
+            <span class="muted small">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</span>
+          </div>
+          <div class="cards">
+            @for (a of content.universe()?.archetypes ?? []; track a.id) {
+              <button type="button" class="card selectable" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
+                <div class="portrait"></div>
+                <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
+                <span class="small">{{ a.description | t }}</span>
+                <span class="muted small">{{ skillSummary(a.skills) }}</span>
+              </button>
+            }
+          </div>
+          <div class="row gap">
+            <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">
+              {{ 'title.next' | ui }} <span class="muted">{{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
+            </button>
+            <button type="button" class="btn subtle" (click)="panel.set('menu')">{{ 'title.back' | ui }}</button>
+          </div>
         }
-        @if (autosave(); as auto) {
-          <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
-            <strong>{{ 'menu.continue' | ui }}</strong>
-            <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
-          </button>
-        }
-        <button class="btn big" type="button" [class.primary]="!autosave()" (click)="newGame()" [disabled]="!canStart()">
-          <strong>{{ 'menu.newCampaign' | ui }}</strong>
-          <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · {{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
-        </button>
-        @if (session.running()) {
-          <button class="btn big" type="button" (click)="resume()"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></button>
-        }
-        <a routerLink="/settings" class="btn big"><strong>{{ 'menu.settings' | ui }}</strong><span class="muted">{{ 'menu.settingsHint' | ui }}</span></a>
-        <span class="muted small">{{ 'menu.footer' | ui }}</span>
-      </section>
-      <section class="menu-right stack gap">
-        <div class="panel">
+        @case ('saves') {
           <div class="row between">
             <strong>{{ 'menu.savedGames' | ui }}</strong>
             <span class="muted small">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</span>
@@ -55,7 +59,7 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
               <div class="row gap slot" [class.focus]="id === 'autosave'">
                 <div class="thumb"></div>
                 <div class="stack grow small">
-                  <strong>{{ record.label }}</strong>
+                  <strong>{{ record.label }} @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</strong>
                   <span>{{ describe(record) }}</span>
                   <span class="muted">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
                 </div>
@@ -75,37 +79,56 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
               </div>
             }
           }
-          <div class="row gap">
+          <div class="row gap wrap">
             <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">{{ 'menu.export' | ui }}</button>
             <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">{{ 'menu.import' | ui }}</button>
             <input #file type="file" accept="application/json,.json" hidden (change)="importSave($event)" />
             @if (saves.error(); as e) { <span class="error small">{{ e }}</span> }
             @if (session.error(); as e) { <span class="error small">{{ e }}</span> }
+            <span class="grow"></span>
+            <button type="button" class="btn subtle" (click)="panel.set('menu')">{{ 'title.back' | ui }}</button>
           </div>
-        </div>
-        <div class="panel">
-          <div class="row between">
-            <strong>{{ 'menu.partyTitle' | ui }}</strong>
-            <span class="muted small">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</span>
-          </div>
-          <div class="cards">
-            @for (a of content.universe()?.archetypes ?? []; track a.id) {
-              <button type="button" class="card selectable" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
-                <div class="portrait"></div>
-                <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
-                <span class="small">{{ a.description | t }}</span>
-                <span class="muted small">{{ skillSummary(a.skills) }}</span>
+        }
+        @default {
+          <header class="title-head">
+            <span class="muted eyebrow">{{ 'common.universe' | ui }}</span>
+            <h1 class="wordmark">{{ world()?.name | t }}</h1>
+            <div class="rule" aria-hidden="true"><span>{{ content.campaign()?.name | t }}</span></div>
+            <p class="tagline">{{ world()?.description | t }}</p>
+          </header>
+          @if (campaigns().length > 1) {
+            <label class="field">
+              <span class="muted small">{{ 'menu.campaign' | ui }}</span>
+              <select (change)="pickCampaign($event)" [disabled]="content.loading()">
+                @for (c of campaigns(); track c.id) {
+                  <option [value]="c.id" [selected]="c.id === content.campaignId()">{{ c.name | t }}</option>
+                }
+              </select>
+            </label>
+          }
+          <nav class="title-actions">
+            @if (autosave(); as auto) {
+              <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
+                <strong>{{ 'menu.continue' | ui }}</strong>
+                <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
               </button>
             }
-          </div>
-        </div>
-        <div class="panel">
-          <strong>{{ 'menu.content' | ui }}</strong>
+            <button class="btn big" type="button" [class.primary]="!autosave()" (click)="panel.set('party')" [disabled]="!content.ready()">
+              <strong>{{ 'menu.newCampaign' | ui }}</strong>
+              <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · {{ 'title.newCampaignHint' | ui }}</span>
+            </button>
+            @if (session.running()) {
+              <button class="btn big" type="button" (click)="resume()"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></button>
+            }
+            <button class="btn big" type="button" (click)="panel.set('saves')">
+              <strong>{{ 'menu.savedGames' | ui }}</strong>
+              <span class="muted">{{ 'title.savesLine' | ui: { n: saves.saves().length } }}</span>
+            </button>
+            <a routerLink="/settings" class="btn big"><strong>{{ 'menu.settings' | ui }}</strong><span class="muted">{{ 'menu.settingsHint' | ui }}</span></a>
+            <a routerLink="/" class="btn big subtle"><strong>{{ 'title.changeWorld' | ui }}</strong><span class="muted">{{ 'title.changeWorldHint' | ui }}</span></a>
+          </nav>
           @if (content.loading()) {
-            <p>{{ 'menu.loadingContent' | ui }}</p>
-          } @else if (content.ready()) {
-            <p>{{ 'menu.contentLine' | ui: { universe: content.universe()?.name | t, scenario: content.scenario()?.name | t, locations: content.scenario()?.locations?.length, acts: content.scenario()?.acts?.length } }}</p>
-            <p class="muted">{{ content.scenario()?.summary | t }}</p>
+            <p class="muted small">{{ 'menu.loadingContent' | ui }}</p>
           }
           @if (content.issues().length > 0) {
             <ul class="issues">
@@ -114,12 +137,16 @@ import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../sess
               }
             </ul>
           }
-        </div>
-      </section>
-    </main>
+          <span class="muted small">{{ 'menu.footer' | ui }}</span>
+        }
+      }
+    </app-scene-screen>
   `,
 })
-export class MainMenu {
+export class TitleScreen {
+  /** The universe id from the route (`/u/:universe`). */
+  readonly universe = input.required<string>();
+
   protected readonly content = inject(ContentService);
   protected readonly session = inject(GameSessionService);
   protected readonly saves = inject(SaveService);
@@ -130,21 +157,54 @@ export class MainMenu {
   protected readonly format = formatIssue;
   protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
+  protected readonly panel = signal<Panel>('menu');
   protected readonly selected = signal<string[]>(['investigator', 'fighter']);
+  protected readonly world = computed(() => this.content.universes().find((u) => u.id === this.universe()));
+  protected readonly campaigns = computed(() => this.content.campaignsOf(this.universe()));
+  protected readonly scene = computed(() => {
+    const w = this.world();
+    return w ? pickScene(w.id, 'title', scenePool(w.scenes, 'title')) : undefined;
+  });
+  protected readonly sceneSrc = computed(() => {
+    const w = this.world();
+    const s = this.scene();
+    return w && s ? sceneUrl(w.dir, s) : undefined;
+  });
+  protected readonly sceneAlt = computed(() => {
+    const s = this.scene();
+    return s ? resolveText(s.alt, this.language.current(), this.language.fallback()) : '';
+  });
   protected readonly partySize = computed(() => this.content.scenario()?.partySize ?? { min: 1, max: 4 });
-  protected readonly autosave = computed(() => this.saves.saves().find((s) => s.id === AUTOSAVE_ID));
+  /** The autosave, when it belongs to this universe; another world's autosave waits in the saves panel. */
+  protected readonly autosave = computed(() => {
+    const auto = this.saves.saves().find((s) => s.id === AUTOSAVE_ID);
+    return auto && auto.summary.universeId === this.universe() ? auto : undefined;
+  });
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;
     return this.content.ready() && n >= this.partySize().min && n <= this.partySize().max;
   });
 
   constructor() {
-    void this.content.loadDefault();
+    // Another universe in the route: load it (through one of its campaigns) and start from the menu panel.
+    effect(() => {
+      const id = this.universe();
+      untracked(() => {
+        this.panel.set('menu');
+        void this.enter(id);
+      });
+    });
     // A new universe brings its own archetypes: when none of the picked ones exist in it, start from its first two.
     effect(() => {
       const ids = (this.content.universe()?.archetypes ?? []).map((a) => a.id);
       if (ids.length > 0 && !this.selected().some((id) => ids.includes(id))) this.selected.set(ids.slice(0, 2));
     });
+  }
+
+  /** Loads the universe; an id the content does not know goes back to the world picker. */
+  private async enter(id: string): Promise<void> {
+    const ok = await this.content.loadUniverse(id);
+    if (!ok && this.universe() === id) await this.router.navigateByUrl('/');
   }
 
   protected pickCampaign(event: Event): void {

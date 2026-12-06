@@ -40,7 +40,7 @@ import { ThemeService } from '../theme/theme.service';
             {{ (narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui }}
           </button>
           <a routerLink="/settings" class="btn subtle">{{ 'menu.settings' | ui }}</a>
-          <a routerLink="/" class="btn subtle">{{ 'shell.menu' | ui }}</a>
+          <a routerLink="/menu" class="btn subtle">{{ 'shell.menu' | ui }}</a>
         </nav>
       </header>
       @if (narrator.current(); as line) {
@@ -67,7 +67,7 @@ import { ThemeService } from '../theme/theme.service';
                 {{ (continuing() ? 'common.loading' : 'ending.continue') | ui }}@if (step.restBefore) { <span class="muted"> {{ 'ending.restFirst' | ui }}</span> }
               </button>
             }
-            <a routerLink="/" class="btn" [class.primary]="!session.nextStep()" (click)="session.quit()">{{ 'menu.backToMenu' | ui }}</a>
+            <a routerLink="/menu" class="btn" [class.primary]="!session.nextStep()" (click)="session.quit()">{{ 'menu.backToMenu' | ui }}</a>
           </div>
         </main>
       } @else if (session.inCombat()) {
@@ -78,7 +78,7 @@ import { ThemeService } from '../theme/theme.service';
     } @else {
       <main class="screen centered">
         <p>{{ 'shell.noScenario' | ui }}</p>
-        <a routerLink="/" class="btn">{{ 'menu.backToMenu' | ui }}</a>
+        <a routerLink="/menu" class="btn">{{ 'menu.backToMenu' | ui }}</a>
       </main>
     }
   `,
@@ -100,7 +100,7 @@ export class GameShell {
   });
 
   constructor() {
-    if (!this.session.running()) void this.router.navigateByUrl('/');
+    if (!this.session.running()) void this.router.navigateByUrl('/menu');
   }
 
   /** Carries the party into the next scenario of the campaign and shows its first location. */

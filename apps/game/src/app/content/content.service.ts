@@ -13,6 +13,8 @@ import {
   type Scenario,
   type Sources,
   type Universe,
+  UniverseManifest,
+  type UniverseScenes,
 } from '@rpg-engine/content-schema';
 
 /** A campaign the menu offers, with what it shows before anything else is loaded. */
@@ -26,7 +28,18 @@ export interface CampaignChoice {
   campaign?: Campaign;
 }
 
+/** A universe the world picker offers, read from its `universe.yaml` before anything else is loaded. */
+export interface UniverseChoice {
+  id: string;
+  /** Folder under `content/`, the base of its scene images. */
+  dir: string;
+  name: LocalizedText;
+  description?: LocalizedText;
+  scenes?: UniverseScenes;
+}
+
 const CAMPAIGN_KEY = 'rpg-engine.campaign';
+const UNIVERSE_KEY = 'rpg-engine.universe';
 
 /**
  * Fetches content shipped as static files under `content/` and assembles it
@@ -42,6 +55,8 @@ export class ContentService {
   private readonly base = 'content/';
 
   readonly manifest = signal<ContentManifest | undefined>(undefined);
+  /** Every universe in the content, in manifest order. */
+  readonly universes = signal<UniverseChoice[]>([]);
   /** Every campaign in the content, in manifest order. */
   readonly campaigns = signal<CampaignChoice[]>([]);
   /** The loaded (or loading) campaign. */
@@ -55,6 +70,11 @@ export class ContentService {
   readonly issues = signal<Issue[]>([]);
   readonly loading = signal(false);
   readonly ready = computed(() => this.universe() !== undefined && this.scenario() !== undefined);
+  /** The loaded universe as the world picker knows it (folder, scenes). */
+  readonly universeChoice = computed(() => {
+    const id = this.universe()?.id;
+    return id === undefined ? undefined : this.universes().find((u) => u.id === id);
+  });
 
   private manifestRequest: Promise<ContentManifest | undefined> | undefined;
   private current: Promise<void> | undefined;
@@ -94,6 +114,33 @@ export class ContentService {
     }
   }
 
+  /** The universes of the content, once the manifest is read. */
+  async listUniverses(): Promise<UniverseChoice[]> {
+    await this.ensureManifest();
+    return this.universes();
+  }
+
+  /** The campaigns of one universe, in manifest order. */
+  campaignsOf(universeId: string): CampaignChoice[] {
+    return this.campaigns().filter((c) => c.universeId === universeId);
+  }
+
+  /**
+   * Loads a universe for its title screen through one of its campaigns: the campaign picked
+   * last time when it belongs to the universe, else the universe's first. Resolves to false
+   * when the content has no such universe or no campaign for it.
+   */
+  async loadUniverse(universeId: string): Promise<boolean> {
+    await this.ensureManifest();
+    const mine = this.campaignsOf(universeId);
+    const first = mine[0];
+    if (!first) return false;
+    const remembered = this.campaignId() ?? storedCampaign();
+    const id = mine.some((c) => c.id === remembered) ? remembered : first.id;
+    await this.loadCampaign(id);
+    return this.universe()?.id === universeId;
+  }
+
   /** Loads the start scenario of the current (or remembered) campaign, for a new game. */
   async loadStart(): Promise<void> {
     await this.ensureManifest();
@@ -120,7 +167,12 @@ export class ContentService {
       try {
         const manifest = ContentManifest.parse(await firstValueFrom(this.http.get(`${this.base}manifest.json`)));
         this.manifest.set(manifest);
-        this.campaigns.set(await Promise.all(manifest.campaigns.map((c) => this.describeCampaign(c))));
+        const [universes, campaigns] = await Promise.all([
+          Promise.all(manifest.universes.map((u) => this.describeUniverse(u))),
+          Promise.all(manifest.campaigns.map((c) => this.describeCampaign(c))),
+        ]);
+        this.universes.set(universes);
+        this.campaigns.set(campaigns);
         return manifest;
       } catch (err) {
         this.issues.set([{ level: 'error', file: 'manifest.json', path: '', message: err instanceof Error ? err.message : String(err) }]);
@@ -128,6 +180,19 @@ export class ContentService {
       }
     })();
     return this.manifestRequest;
+  }
+
+  /** Reads `universe.yaml` for the world picker; a broken file still lists the universe by id. */
+  private async describeUniverse(entry: ContentManifest['universes'][number]): Promise<UniverseChoice> {
+    const fallback: UniverseChoice = { id: entry.id, dir: entry.dir, name: entry.id };
+    try {
+      const text = await firstValueFrom(this.http.get(`${this.base}${entry.dir}/universe.yaml`, { responseType: 'text' }));
+      const parsed = UniverseManifest.safeParse(parseYamlText(text, 'universe.yaml', []));
+      if (!parsed.success) return fallback;
+      return { ...fallback, name: parsed.data.name, description: parsed.data.description, scenes: parsed.data.scenes };
+    } catch {
+      return fallback;
+    }
   }
 
   /** Reads `campaign.yaml` for the menu; a broken file still lists the campaign by id. */
@@ -169,6 +234,7 @@ export class ContentService {
       this.scenario.set(scenarioResult.data);
       this.scenarioDir.set(scenarioEntry.dir);
       rememberCampaign(campaign.id);
+      if (universeResult.data) rememberUniverse(universeResult.data.id);
     } finally {
       this.loading.set(false);
     }
@@ -179,6 +245,23 @@ export class ContentService {
       files.map(async (f) => [f, await firstValueFrom(this.http.get(`${this.base}${dir}/${f}`, { responseType: 'text' }))] as const),
     );
     return Object.fromEntries(entries);
+  }
+}
+
+/** The universe loaded last in this browser: the `/menu` redirect and the world picker read it. */
+export function storedUniverse(): string | undefined {
+  try {
+    return typeof localStorage === 'undefined' ? undefined : (localStorage.getItem(UNIVERSE_KEY) ?? undefined);
+  } catch {
+    return undefined;
+  }
+}
+
+function rememberUniverse(id: string): void {
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.setItem(UNIVERSE_KEY, id);
+  } catch {
+    // Private mode or a full store: the choice just is not remembered.
   }
 }
 

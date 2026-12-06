@@ -1,7 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { resolveText } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
+import { pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
@@ -9,28 +11,34 @@ import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
 import { SettingsService } from '../settings/settings.service';
+import { SceneScreen } from './scene-screen';
 
 const SAMPLE: Record<string, string> = {
   cs: 'Dům dýchá pomalu. Jako něco, co spí.',
   en: 'The house breathes slowly. Like something asleep.',
 };
 
-/** Player preferences: content language, narrator voice, saves kept in this browser. */
+/**
+ * Player preferences: content language, narrator voice, saves kept in this browser. Stands on
+ * one of the loaded universe's settings paintings (design bible 06, screen "Settings").
+ */
 @Component({
   selector: 'app-settings-view',
-  imports: [RouterLink, TextPipe, UiPipe],
+  imports: [RouterLink, TextPipe, UiPipe, SceneScreen],
   template: `
-    <main class="menu">
-      <section class="menu-left">
-        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
-        <h1>{{ 'set.title' | ui }}<br /><small>{{ 'set.subtitle' | ui }}</small></h1>
+    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="true">
+      <header class="title-head">
+        <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
+        <h1 class="wordmark">{{ 'set.title' | ui }}</h1>
+        <div class="rule" aria-hidden="true"><span>{{ 'set.subtitle' | ui }}</span></div>
+      </header>
+      <div class="row gap wrap">
         @if (session.running()) {
-          <a routerLink="/play" class="btn big primary"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></a>
+          <a routerLink="/play" class="btn primary">{{ 'menu.backToGame' | ui }} <span class="muted">{{ session.clockText() }}</span></a>
         }
-        <a routerLink="/" class="btn big" [class.primary]="!session.running()"><strong>{{ 'menu.backToMenu' | ui }}</strong></a>
-        <button type="button" class="btn" (click)="settings.reset()">{{ 'set.reset' | ui }}</button>
-      </section>
-      <section class="menu-right stack gap">
+        <a routerLink="/menu" class="btn" [class.primary]="!session.running()">{{ 'menu.backToMenu' | ui }}</a>
+        <button type="button" class="btn subtle" (click)="settings.reset()">{{ 'set.reset' | ui }}</button>
+      </div>
         <div class="panel">
           <div class="row between"><strong>{{ 'set.language' | ui }}</strong><span class="muted small">{{ 'set.languageHint' | ui }}</span></div>
           <label class="field">
@@ -118,8 +126,7 @@ const SAMPLE: Record<string, string> = {
             </div>
           }
         </div>
-      </section>
-    </main>
+    </app-scene-screen>
   `,
 })
 export class SettingsView {
@@ -141,6 +148,20 @@ export class SettingsView {
   protected readonly autoVoice = computed(() => this.narrator.voicesFor(this.language.current())[0]?.name);
   protected readonly sample = computed(() => SAMPLE[this.language.current()] ?? SAMPLE['en'] ?? '');
   protected readonly saveNames = computed(() => this.saves.saves().map((r) => r.label).join(', ') || this.ui.t('set.none'));
+  /** One of the universe's settings paintings (its title pool when it has none), kept for this opening. */
+  protected readonly scene = computed(() => {
+    const w = this.content.universeChoice();
+    return w ? pickScene(w.id, 'settings', scenePool(w.scenes, 'settings')) : undefined;
+  });
+  protected readonly sceneSrc = computed(() => {
+    const w = this.content.universeChoice();
+    const s = this.scene();
+    return w && s ? sceneUrl(w.dir, s) : undefined;
+  });
+  protected readonly sceneAlt = computed(() => {
+    const s = this.scene();
+    return s ? resolveText(s.alt, this.language.current(), this.language.fallback()) : '';
+  });
 
   constructor() {
     void this.content.loadDefault();

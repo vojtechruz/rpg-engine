@@ -34,3 +34,22 @@ narrator:
     google: { voice: Kore, model: chirp3-hd, speakingRate: 1.0 }
     azure: { voice: cs-CZ-VlastaNeural, rate: "0%", pitch: "0st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.0, sentenceSilence: 0.5 }
+# Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
+scenes:
+  title:
+    - id: station-approach
+      image: images/scenes/scene-title-station-approach.webp
+      alt: { cs: "Opuštěná stanice Kessler-4 z okna přilétajícího raketoplánu: temný prstenec s jedním oranžovým nouzovým světlem, noční strana planety pod ní.", en: "The derelict station Kessler-4 from the window of an approaching shuttle: a dark ring with one amber emergency light, the planet's night side below." }
+    - id: docking-spine
+      image: images/scenes/scene-title-docking-spine.webp
+      alt: { cs: "Dlouhá chodba dokovací páteře: námraza na madlech, jedna fungující lampa v dálce, zaschlá stopa chladiva na roštu.", en: "A long corridor of the docking spine: frost on the handrails, one working lamp far away, a dried coolant trail on the grating." }
+    - id: observation-deck
+      image: images/scenes/scene-title-observation-deck.webp
+      alt: { cs: "Vyhlídková paluba: slunce právě vychází nad okrajem planety za vysokým zamrzlým oknem, dlouhé stíny, připoutané bedny.", en: "The observation deck: the sun just clearing the planet's limb through a tall frosted window, long shadows, strapped-down crates." }
+  settings:
+    - id: maintenance-console
+      image: images/scenes/scene-settings-maintenance-console.webp
+      alt: { cs: "Údržbová konzole zblízka: fyzické přepínače, jedna svítící obrazovka s prostým schématem, prázdné štítky, rukavice položená na panelu.", en: "A maintenance console close up: physical switches, one lit screen with a plain diagram, blank label plates, a glove resting on the panel." }
+    - id: suit-rack
+      image: images/scenes/scene-settings-suit-rack.webp
+      alt: { cs: "Skafandr na stojanu ve skafandrové místnosti: helma na polici, opasek s nářadím, popruhy, jedna pracovní lampa.", en: "A vac-suit on its rack in the suit room: the helmet on the shelf, a tool belt, webbing straps, one work lamp." }

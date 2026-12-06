@@ -47,3 +47,22 @@ narrator:
     google: { voice: Charon, model: chirp3-hd, speakingRate: 0.9 }
     azure: { voice: cs-CZ-AntoninNeural, rate: "-10%", pitch: "-2st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.15 }
+# Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
+scenes:
+  title:
+    - id: harbour-dusk
+      image: images/scenes/scene-title-harbour-dusk.webp
+      alt: { cs: "Kingsportský přístav za soumraku: rybářské lodě u mokrého mola, jedno osvětlené okno, mlha táhnoucí od moře.", en: "Kingsport harbour at dusk: fishing boats at the wet quay, one lit window, fog rolling in from the sea." }
+    - id: street-fog
+      image: images/scenes/scene-title-street-fog.webp
+      alt: { cs: "Úzká ulice prkenných domů stoupající do kopce v mlze, mokré dlažební kostky, jedna lampa a jedno rozsvícené podkrovní okno.", en: "A narrow street of clapboard houses climbing the hill in fog, wet cobbles, one lamp and one lit attic window." }
+    - id: shore-morning
+      image: images/scenes/scene-title-shore-morning.webp
+      alt: { cs: "Šedé ráno na oblázkovém břehu pod městem, vytažená veslice, stopy v písku vedoucí do vody.", en: "A grey morning on the shingle shore below the town, a rowing boat pulled up, prints in the sand leading into the water." }
+  settings:
+    - id: study-desk
+      image: images/scenes/scene-settings-study-desk.webp
+      alt: { cs: "Stůl vyšetřovatele v noci u petrolejové lampy: zápisník, kapesní hodinky, tabulka přílivu, revolver pod složenými novinami.", en: "The investigator's desk at night by a kerosene lamp: a notebook, a pocket watch, a tide table, a revolver under a folded newspaper." }
+    - id: archive-shelf
+      image: images/scenes/scene-settings-archive-shelf.webp
+      alt: { cs: "Univerzitní archiv ve světle lampy: dlouhý dubový stůl, lístkové zásuvky, folianty, žebřík, jedna zásuvka vytažená a prázdná.", en: "The university archive by lamplight: a long oak table, card-index drawers, folios, a ladder, one drawer pulled out and empty." }

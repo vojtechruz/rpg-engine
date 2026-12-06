@@ -64,6 +64,7 @@ asset_types:
   icon_attribute: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
   icon_skill: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
   icon_status: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
+  scene: { inherit: location, display_sizes: [1536], owner: [universe], format: webp, quiet_region: right_third, pools: [title, settings] }
 
 # UI icon family (04): engine-owned, never generated.
 icons_ui:
@@ -84,7 +85,7 @@ layout:
   main_col_max: 1100
   breakpoints: { minimum: 1024, regular: 1280, wide: 1600 }
   below_minimum: horizontal_scroll
-  screens: [menu, create, location, map, party, combat, ending, settings]
+  screens: [worlds, title, create, location, map, party, combat, ending, settings]
 
 behavior:
   toasts: false

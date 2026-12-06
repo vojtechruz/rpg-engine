@@ -33,10 +33,15 @@ a proposal.
 | `map` | map | the map screen behind the node overlay | 1536 x 1024, 3:2 | scene | low contrast overall so node cards read on top; no labels, no compass letters |
 | `enemy` | enemy | combat cards, 128 px | 1024 x 1024, 1:1 | transparent | full body or bust per universe; facing left towards the party column |
 | `icon_attribute`, `icon_skill`, `icon_status` | icon | attribute and skill rows, condition tags | sheet 1024 x 1024 cut to 64 px tiles | transparent | per universe (04); UI icons are not generated |
+| `scene` | location | full-bleed behind the title panel and the settings panel (06) | 1536 x 1024, 3:2; displayed full-bleed, cropped to the viewport | scene | same camera family as `location`, people allowed; the **right third kept quiet** (sky, fog, water, a dark wall) so the one panel can cover it; a pool per screen in `universe.yaml -> scenes`, one drawn per opening; shipped as WebP q85 (the one non-PNG type) |
 
-Dropped: none of the framework defaults. Added: none (icon families are the default `icon`
-type with three names). The two sizes used are the generator's 1024 x 1024 and 1536 x 1024;
-the app serves them as they are in v1 and downsizes at build time once the asset count grows.
+Dropped: none of the framework defaults. Added: `scene` (2026-12-07; icon families are the
+default `icon` type with three names). northward added the same type for its title, settings
+and prologue screens, so it is a propagation candidate for the framework defaults. The two
+sizes used are the generator's 1024 x 1024 and 1536 x 1024; the app serves them as they are
+in v1 and downsizes at build time once the asset count grows; scenes are the exception and
+ship as WebP (quality 85, about 150 to 300 KB) because five to ten of them travel with every
+universe.
 
 ### Shared camera and light
 
@@ -51,6 +56,9 @@ rendering (they may be an EXCEPTION in the style block, 10).
   scenario YAML); the subject prompt names two or three calm regions so hotspots do not cover
   the focal point.
 - `map`: nodes are 180 px cards; the image is a texture, not an illustration with a subject.
+- `scene`: the panel sits over the right third at every viewport (`object-position: 30%`
+  keeps the subject on the left when the picture is cropped), so the subject prompt names
+  what the right third holds and it is never the subject.
 
 ### Decisions from the universe skins (2026-12-06)
 

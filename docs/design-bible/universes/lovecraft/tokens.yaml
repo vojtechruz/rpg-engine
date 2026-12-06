@@ -68,6 +68,7 @@ asset_types:
   portrait: { inherit: portrait, background: flat, background_color: "#1E2327", display_sizes: [48, 96, 256] }
   item: { inherit: item, composition: "single object centred, slight three-quarter top-down view, charcoal study cut out, no hands, no scene, no ground shadow, generous margin" }
   location: { inherit: location, composition: "wide establishing shot, horizon at one third, fog as depth, one wrong detail, no characters unless stated" }
+  scene: { inherit: scene, composition: "as location, the subject in the left two thirds, the right third fog over water, blank sky or a dark panelled wall, one wrong detail" }
   enemy: { inherit: enemy, composition: "full body, three-quarter view, facing left, mostly silhouette with lost edges, feet on the ground, generous margin" }
   icon_attribute: { inherit: icon, sheet_grid: [3, 2] }
   icon_skill: { inherit: icon, sheet_grid: [3, 2] }

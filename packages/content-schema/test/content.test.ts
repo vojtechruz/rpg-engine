@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { formatIssue, lintScenario, loadContentRoot, loadScenario, loadUniverse, validateScenarioRefs } from '../src/node.js';
@@ -21,6 +22,16 @@ describe('example content', () => {
     expect(u.skills.length).toBeGreaterThan(5);
     expect(u.archetypes.map((a) => a.id)).toContain('investigator');
     expect(u.settings.degrees.criticalDivisor).toBe(5);
+  });
+
+  it('the scene paintings a universe declares are in its folder', () => {
+    const result = loadContentRoot(root);
+    expect([...result.universes.values()].filter((u) => u.scenes).length).toBeGreaterThan(0);
+    for (const [id, u] of result.universes) {
+      for (const scene of [...(u.scenes?.title ?? []), ...(u.scenes?.settings ?? [])]) {
+        expect(existsSync(resolve(root, 'universes', id, scene.image)), `${id}: ${scene.image}`).toBe(true);
+      }
+    }
   });
 
   it('collects locations from one file per place', () => {

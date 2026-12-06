@@ -113,6 +113,25 @@ export const RandomEvent = z.strictObject({
 });
 export type RandomEvent = z.infer<typeof RandomEvent>;
 
+/** A full-bleed painting behind a screen outside play (the title, the settings; design bible 03 `scene`). */
+export const Scene = z.strictObject({
+  id: Id,
+  /** Path relative to the universe folder, e.g. `images/scenes/scene-title-harbour-dusk.webp`. */
+  image: z.string().min(1),
+  /** What the picture shows, for assistive technology and for a missing file. */
+  alt: LocalizedText,
+});
+export type Scene = z.infer<typeof Scene>;
+
+/** The pools of scene paintings a universe draws from, one at random each time the game opens (design bible 06). */
+export const UniverseScenes = z.strictObject({
+  /** Behind the title panel. */
+  title: z.array(Scene).min(1),
+  /** Behind the settings panel; empty means the title pool serves there too. */
+  settings: z.array(Scene).default([]),
+});
+export type UniverseScenes = z.infer<typeof UniverseScenes>;
+
 /** The `universe.yaml` file. Entity lists live in sibling files and are merged by the loader. */
 export const UniverseManifest = z.strictObject({
   id: Id,
@@ -122,6 +141,8 @@ export const UniverseManifest = z.strictObject({
   languages: z.array(LanguageCode).min(1),
   settings: UniverseSettings,
   narrator: Narrator.optional(),
+  /** Paintings for the title and settings screens; without them those screens show the plain surface. */
+  scenes: UniverseScenes.optional(),
 });
 export type UniverseManifest = z.infer<typeof UniverseManifest>;
 
