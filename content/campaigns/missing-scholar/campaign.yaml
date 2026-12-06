@@ -12,6 +12,12 @@ nodes:
       - { condition: { flag: professor-alive }, scenario: the-old-harbor }
   - scenario: the-old-harbor
     restBefore: true
+    next:
+      # The professor came home and can give the name: the archive is next. A lost professor ends the campaign.
+      - { condition: { flag: professor-rescued }, scenario: the-orders-archive }
+  - scenario: the-orders-archive
+    # The archive opens the evening after the rescue: the party has had the day to rest.
+    restBefore: true
 epilogue:
   cs: Arkham se vrátil ke svým zvykům. Vy ne.
   en: Arkham went back to its habits. You did not.

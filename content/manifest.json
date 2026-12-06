@@ -65,6 +65,21 @@
             "locations/salt-warehouse.yaml",
             "scenario.yaml"
           ]
+        },
+        {
+          "id": "the-orders-archive",
+          "dir": "campaigns/missing-scholar/scenarios/the-orders-archive",
+          "files": [
+            "combats/kerosene-crew.yaml",
+            "combats/ledger-keeper.yaml",
+            "combats/stacks-hound.yaml",
+            "dialogues/night-porter.yaml",
+            "locations/archive-building.yaml",
+            "locations/faculty-office.yaml",
+            "locations/porters-lodge.yaml",
+            "locations/university-quad.yaml",
+            "scenario.yaml"
+          ]
         }
       ]
     },

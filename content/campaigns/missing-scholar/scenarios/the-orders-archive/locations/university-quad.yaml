@@ -1,0 +1,64 @@
+- id: university-quad
+  kind: place
+  name: { cs: "Univerzitní nádvoří", en: "University quad" }
+  description:
+    cs: "Mokrý štěrk, čtyři lampy, z toho dvě svítí. Archiv stojí na severní straně a tváří se, že spí."
+    en: "Wet gravel, four lamps, two of them lit. The archive stands on the north side and pretends to sleep."
+  image: images/university-quad.png
+  mapPosition: { x: 0.5, y: 0.7 }
+  narration:
+    text: { cs: "Univerzita v noci. Vědění odpočívá. Něco jiného ne.", en: "A university at night. Knowledge rests. Something else does not." }
+    audio: { cs: audio/cs/location-university-quad.mp3, en: audio/en/location-university-quad.mp3 }
+  exits:
+    - { to: porters-lodge, costMinutes: 3 }
+    - { to: faculty-office, costMinutes: 6 }
+    - { to: archive-building, costMinutes: 4 }
+  clues:
+    - id: reread-letters
+      label: { cs: "Profesorovy dopisy", en: "The professor's letters" }
+      position: { x: 0.3, y: 0.75 }
+      visibleIf: { item: professors-letters }
+      costMinutes: 10
+      interaction:
+        type: describe
+        text:
+          cs: "Pod lampou čtete dopisy znovu. Teď, když znáte jméno, je v nich všude. Craneova pozůstalost, suterén, za mříží. Profesor to napsal třikrát. Poprvé jako poznámku, potřetí jako varování."
+          en: "You read the letters again under the lamp. Now that you know the name, it is everywhere in them. The Crane bequest, sub-basement, behind a grille. The professor wrote it three times. First as a note, the third time as a warning."
+        effects:
+          - { type: progressGoal, goal: find-the-bequest }
+          - { type: setFlag, flag: letters-reread }
+    - id: wagon-ruts
+      label: { cs: "Koleje ve štěrku", en: "Ruts in the gravel" }
+      position: { x: 0.62, y: 0.6 }
+      notice:
+        skill: spot
+        glimpsedText: { cs: "Ve štěrku je něco vyjeto. Ve tmě těžko říct co.", en: "Something has cut into the gravel. Hard to say what in the dark." }
+      costMinutes: 5
+      interaction:
+        type: check
+        text:
+          cs: "Dvě hluboké koleje vedou k bočním dveřím archivu. Těžký náklad, dnes odpoledne."
+          en: "Two deep ruts lead to the archive's side door. A heavy load, this afternoon."
+        check:
+          skill: spot
+          outcomes:
+            success:
+              text:
+                cs: "Mezi kolejemi duhová skvrna. Přičichnete. Petrolej. Archiv přitom svítí elektřinou."
+                en: "A rainbow stain between the ruts. You bend and smell it. Kerosene. And the archive runs on electric light."
+              effects: [{ type: setFlag, flag: knows-the-fire }]
+              narration: { cs: audio/cs/clue-wagon-ruts-success.mp3, en: audio/en/clue-wagon-ruts-success.mp3 }
+            failure:
+              text:
+                cs: "Koleje jako koleje. Univerzita topí uhlím."
+                en: "Ruts are ruts. The university burns coal."
+              narration: { cs: audio/cs/clue-wagon-ruts-failure.mp3, en: audio/en/clue-wagon-ruts-failure.mp3 }
+    - id: archive-facade
+      label: { cs: "Průčelí archivu", en: "The archive front" }
+      position: { x: 0.5, y: 0.25 }
+      repeatable: true
+      interaction:
+        type: describe
+        text:
+          cs: "Tři řady oken, všechna tmavá. V suterénním okénku se na okamžik pohne světlo. Svíčka. Pak nic."
+          en: "Three rows of windows, all dark. In a sub-basement light well something flickers for a moment. A candle. Then nothing."

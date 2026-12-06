@@ -20,13 +20,15 @@ import { force, low } from './helpers.js';
 
 // A campaign is a graph of scenarios: the ending of one picks the next, and
 // the party walks on with everything it has become. The example campaign has
-// two scenarios; the second only exists when the professor survived the first.
+// three scenarios; the second only exists when the professor survived the
+// first, the third only when the second brought him home.
 const root = resolve(import.meta.dirname, '../../../content');
 const content = loadContentRoot(root);
 const campaign = content.campaigns.get('missing-scholar')!;
 const universe = loadUniverse(resolve(root, 'universes/lovecraft')).data!;
 const first = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-missing-scholar'), universe).data!);
 const harbor = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-old-harbor'), universe).data!);
+const archive = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-orders-archive'), universe).data!);
 const noEvent = (r: number) => r > 30;
 
 /** A party that went through the cellar: hurt, shaken, scarred, better at spotting and carrying the Order's medallion. */
@@ -111,7 +113,17 @@ describe('campaign flow', () => {
     expect(state.flags).toMatchObject({ 'order-leader-named': true, 'professor-found': true, 'professor-rescued': true });
     expect(state.ending).toBe('professor-home');
     expect(state.counters['rescues']).toBe(1);
-    expect(nextScenario(campaign, harbor, state)).toBeUndefined();
+    expect(nextScenario(campaign, harbor, state)).toEqual({ scenario: 'the-orders-archive', restBefore: true });
+
+    // The third scenario (a generated one): the medallion still opens doors, and the campaign ends after it.
+    state = continueCampaign(archive, state, { rest: true, seed: 'archive' }).state;
+    expect(state.scenarioId).toBe('the-orders-archive');
+    expect(state.history.map((h) => h.scenario)).toEqual(['the-missing-scholar', 'the-old-harbor']);
+    expect(state.locationId).toBe('university-quad');
+    expect(summarizeState(archive, state).scenariosCompleted).toBe(2);
+    endScenario(archive, state, 'ledger-secured');
+    expect(state.flags['order-names-known']).toBe(true);
+    expect(nextScenario(campaign, archive, state)).toBeUndefined();
   });
 
   it('a save from before campaigns loads as a one-scenario history', () => {
@@ -130,5 +142,7 @@ describe('campaign flow', () => {
     state = { ...state, minutes: 299 };
     state = travel(harbor, force(state, noEvent), 'fish-market').state;
     expect(state.ending).toBe('lost-to-the-sea');
+    // A lost professor cannot name the archive: the campaign ends here.
+    expect(nextScenario(campaign, harbor, state)).toBeUndefined();
   });
 });

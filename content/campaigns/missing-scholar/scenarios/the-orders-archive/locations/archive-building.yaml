@@ -1,0 +1,473 @@
+- id: archive-building
+  kind: place
+  name: { cs: "Univerzitní archiv", en: "University archive" }
+  description:
+    cs: "Tři patra pískovce a pod nimi dvě, o kterých se nemluví. Hlavní dveře jsou zamčené. Okna jsou tmavá. Zatím."
+    en: "Three floors of sandstone, and beneath them two that nobody mentions. The main door is locked. The windows are dark. For now."
+  image: images/archive-building.png
+  mapPosition: { x: 0.5, y: 0.25 }
+  exits:
+    - to: reading-room
+      costMinutes: 1
+      label: { cs: "Vejít dovnitř", en: "Go inside" }
+      condition: { flag: archive-open }
+      lockedText: { cs: "Hlavní dveře archivu jsou zamčené.", en: "The archive's main door is locked." }
+    - { to: university-quad, costMinutes: 4 }
+    - { to: porters-lodge, costMinutes: 6 }
+    - { to: faculty-office, costMinutes: 7 }
+  clues:
+    - id: archive-door
+      label: { cs: "Hlavní dveře", en: "Main door" }
+      position: { x: 0.5, y: 0.62 }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: "Dubové dveře s mosazným zámkem. Nad nimi větrací okno, pootevřené. U paty zdi poklop skluzu na uhlí."
+          en: "Oak doors with a brass lock. Above them a transom window, ajar. At the foot of the wall, the hatch of a coal chute."
+        options:
+          - id: door-pick
+            label: { cs: "Vypáčit zámek", en: "Pick the lock" }
+            costMinutes: 10
+            check:
+              skill: lockpicking
+              modifiers: [{ label: { cs: "Poctivý mosazný zámek", en: "Honest brass lock" }, value: -5 }]
+              outcomes:
+                success:
+                  text:
+                    cs: "Zámek cvakne. Dveře se otevřou bez zavrzání. Někdo panty nedávno mazal."
+                    en: "The lock clicks. The door opens without a creak. Somebody oiled the hinges not long ago."
+                  effects: [{ type: setFlag, flag: archive-open }]
+                  narration: { cs: audio/cs/clue-archive-door-door-pick-success.mp3, en: audio/en/clue-archive-door-door-pick-success.mp3 }
+                partial:
+                  text:
+                    cs: "Zámek povolí. Paklíč se zlomí a zůstane uvnitř."
+                    en: "The lock gives. The pick snaps and stays inside."
+                  effects:
+                    - { type: setFlag, flag: archive-open }
+                    - { type: removeItem, item: lockpick-set }
+                  narration: { cs: audio/cs/clue-archive-door-door-pick-partial.mp3, en: audio/en/clue-archive-door-door-pick-partial.mp3 }
+                failure:
+                  text: { cs: "Zámek odolal.", en: "The lock holds." }
+                  narration: { cs: audio/cs/clue-archive-door-door-pick-failure.mp3, en: audio/en/clue-archive-door-door-pick-failure.mp3 }
+          - id: door-climb
+            label: { cs: "Vyšplhat po okapu k větracímu oknu", en: "Climb the drainpipe to the transom" }
+            costMinutes: 8
+            check:
+              skill: athletics
+              outcomes:
+                success:
+                  text:
+                    cs: "Okap drží. Okno ne. Jste uvnitř a odsouváte závoru zevnitř."
+                    en: "The drainpipe holds. The window does not. You are inside, drawing the bolt from within."
+                  effects: [{ type: setFlag, flag: archive-open }]
+                  narration: { cs: audio/cs/clue-archive-door-door-climb-success.mp3, en: audio/en/clue-archive-door-door-climb-success.mp3 }
+                failure:
+                  text:
+                    cs: "Okap je mokrý. Štěrk je tvrdý."
+                    en: "The drainpipe is wet. The gravel is hard."
+                  effects: [{ type: changeResource, resource: health, delta: -1 }]
+                  narration: { cs: audio/cs/clue-archive-door-door-climb-failure.mp3, en: audio/en/clue-archive-door-door-climb-failure.mp3 }
+          - id: door-keys
+            label: { cs: "Odemknout vrátného klíči", en: "Unlock it with the porter's keys" }
+            condition: { flag: has-archive-keys }
+            unavailableText: { cs: "Nemáte klíče.", en: "You do not have the keys." }
+            text:
+              cs: "Třetí klíč na svazku. Dveře se otevřou tiše, jak se na archiv sluší."
+              en: "The third key on the ring. The door opens quietly, as befits an archive."
+            effects: [{ type: setFlag, flag: archive-open }]
+          - id: door-chute
+            label: { cs: "Prolézt skluzem na uhlí", en: "Crawl down the coal chute" }
+            hint: { cs: "Pomalé a bolí to. Ale jisté.", en: "Slow, and it hurts. But certain." }
+            costMinutes: 25
+            text:
+              cs: "Skluz je užší, než vypadal. Vylezete v kotelně, černí po lokty a odření, a odsunete závoru zevnitř."
+              en: "The chute is narrower than it looked. You come out in the boiler room, black to the elbows and scraped raw, and draw the bolt from inside."
+            effects:
+              - { type: setFlag, flag: archive-open }
+              - { type: changeResource, resource: health, delta: -1 }
+
+- id: reading-room
+  parent: archive-building
+  name: { cs: "Čítárna", en: "Reading room" }
+  description:
+    cs: "Dlouhé stoly, zelená stínítka, katalog přes celou stěnu. Z portrétů se dívají archiváři. Jeden z nich pozorněji než ostatní."
+    en: "Long tables, green lampshades, a catalogue across one whole wall. Archivists look down from their portraits. One of them more closely than the rest."
+  image: images/reading-room.png
+  narration:
+    text: { cs: "Ticho, jaké umí jen papír.", en: "The kind of silence only paper makes." }
+    audio: { cs: audio/cs/location-reading-room.mp3, en: audio/en/location-reading-room.mp3 }
+  exits:
+    - { to: archive-stacks, costMinutes: 3, label: { cs: "Sejít do suterénu", en: "Go down to the sub-basement" } }
+    - { to: archive-building, costMinutes: 1, label: { cs: "Vyjít ven", en: "Go outside" } }
+  clues:
+    - id: card-catalogue
+      label: { cs: "Lístkový katalog", en: "Card catalogue" }
+      position: { x: 0.2, y: 0.45 }
+      visibleIf: { not: { flag: archive-burning } }
+      costMinutes: 60
+      interaction:
+        type: check
+        text:
+          cs: "Tisíce lístků, tři generace rukopisu. Crane tu někde je. Otázka je, pod čím."
+          en: "Thousands of cards, three generations of handwriting. Crane is in here somewhere. The question is under what."
+        check:
+          skill: library-use
+          outcomes:
+            success:
+              text:
+                cs: "Není pod C. Je pod Dary, zrušené. Lístek někdo vytrhl, ale písmo se protlačilo na ten pod ním. Suterén, mříž čtrnáct."
+                en: "Not under C. Under Gifts, withdrawn. Someone tore the card out, but the writing pressed through onto the one beneath. Sub-basement, grille fourteen."
+              effects:
+                - { type: progressGoal, goal: find-the-bequest }
+                - { type: setFlag, flag: knows-shelf-mark }
+              narration: { cs: audio/cs/clue-card-catalogue-success.mp3, en: audio/en/clue-card-catalogue-success.mp3 }
+            failure:
+              text:
+                cs: "Hodina mezi lístky. Crane není pod C a vy nevíte, pod čím jiným hledat."
+                en: "An hour among the cards. Crane is not under C, and you do not know what else to try."
+              narration: { cs: audio/cs/clue-card-catalogue-failure.mp3, en: audio/en/clue-card-catalogue-failure.mp3 }
+    - id: accession-register
+      label: { cs: "Přírůstková kniha", en: "Accession register" }
+      position: { x: 0.55, y: 0.6 }
+      visibleIf: { not: { flag: archive-burning } }
+      notice:
+        skill: occultism
+        glimpsedText: { cs: "Na okraji otevřené knihy je čmáranice. Asi čmáranice.", en: "There is a doodle in the margin of the open register. Probably a doodle." }
+      costMinutes: 15
+      interaction:
+        type: check
+        text:
+          cs: "Přírůstková kniha, ročník 1889. U jednoho zápisu je na okraji drobný znak, kreslený jiným inkoustem."
+          en: "The accession register for 1889. Beside one entry a small sign sits in the margin, drawn in a different ink."
+        check:
+          skill: occultism
+          outcomes:
+            critical:
+              text:
+                cs: "Znamení Řádu a pod ním řada číslic. Není to signatura. Je to klíč k šifře. Vedle stojí: pozůstalost O. Cranea, suterén, mříž čtrnáct."
+                en: "The sign of the Order, and under it a row of digits. Not a shelf mark. A cipher key. Beside it: bequest of O. Crane, sub-basement, grille fourteen."
+              effects:
+                - { type: progressGoal, goal: find-the-bequest }
+                - { type: setFlag, flag: knows-the-order }
+                - { type: setFlag, flag: ledger-cipher-known }
+              narration: { cs: audio/cs/clue-accession-register-critical.mp3, en: audio/en/clue-accession-register-critical.mp3 }
+            success:
+              text:
+                cs: "Znamení Řádu. Vedle něj zápis: pozůstalost O. Cranea, suterén, mříž čtrnáct. Řád si značí, co mu patří."
+                en: "The sign of the Order. Beside it the entry: bequest of O. Crane, sub-basement, grille fourteen. The Order marks what belongs to it."
+              effects:
+                - { type: progressGoal, goal: find-the-bequest }
+                - { type: setFlag, flag: knows-the-order }
+              narration: { cs: audio/cs/clue-accession-register-success.mp3, en: audio/en/clue-accession-register-success.mp3 }
+            failure:
+              text:
+                cs: "Znak se vám rozpíjí před očima. Když knihu zavřete, vidíte ho dál."
+                en: "The sign blurs as you look at it. When you close the book you still see it."
+              effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+              narration: { cs: audio/cs/clue-accession-register-failure.mp3, en: audio/en/clue-accession-register-failure.mp3 }
+    - id: crane-portrait
+      label: { cs: "Portrét Obadiaha Cranea", en: "Portrait of Obadiah Crane" }
+      position: { x: 0.8, y: 0.2 }
+      repeatable: true
+      interaction:
+        type: describe
+        text:
+          cs: "Obadiah Crane, archivář, 1851 až 1889. Malíř mu dal oči, které jdou za vámi. Možná mu je nedal malíř."
+          en: "Obadiah Crane, archivist, 1851 to 1889. The painter gave him eyes that follow you. Perhaps it was not the painter."
+    - id: kerosene-cans
+      label: { cs: "Kanystry za věšákem", en: "Cans behind the coat rack" }
+      position: { x: 0.1, y: 0.75 }
+      visibleIf: { all: [{ flag: knows-the-fire }, { not: { flag: kerosene-spilled } }, { not: { flag: archive-burning } }] }
+      costMinutes: 20
+      interaction:
+        type: describe
+        text:
+          cs: "Dvanáct kanystrů petroleje, srovnaných jako svazky. Vylijete je do výlevky v umývárně, jeden po druhém. Trvá to. Smrdět to bude déle."
+          en: "Twelve cans of kerosene, lined up like volumes. You empty them down the washroom drain, one after another. It takes a while. The smell will take longer."
+        effects: [{ type: setFlag, flag: kerosene-spilled }]
+    - id: kerosene-crew
+      label: { cs: "Muži s kanystry", en: "Men with cans" }
+      position: { x: 0.4, y: 0.8 }
+      visibleIf: { all: [{ flag: arsonists-inside }, { not: { flag: arsonists-stopped } }] }
+      interaction:
+        type: combat
+        text:
+          cs: "Dva muži v tmavých kabátech mezi stoly. Jeden drží kanystr, druhý sirky. Ještě o vás nevědí."
+          en: "Two men in dark coats among the tables. One holds a can, the other matches. They do not know about you yet."
+        combat: kerosene-crew
+
+- id: archive-stacks
+  parent: archive-building
+  name: { cs: "Suterén s depozitáři", en: "Sub-basement stacks" }
+  description:
+    cs: "Chodba mezi železnými mřížemi, za každou bedny a tma. Žárovky tu nikdo nevyměnil od války. Podlaha je vlhká. Archiv by vlhký být neměl."
+    en: "A corridor between iron grilles, crates and darkness behind each. Nobody has changed a bulb down here since the war. The floor is damp. An archive should not be damp."
+  image: images/archive-stacks.png
+  narration:
+    text: { cs: "Papír se bojí dvou věcí. Jedna z nich tu už je.", en: "Paper fears two things. One of them is already here." }
+    audio: { cs: audio/cs/location-archive-stacks.mp3, en: audio/en/location-archive-stacks.mp3 }
+  exits:
+    - { to: reading-room, costMinutes: 3, label: { cs: "Vystoupat do čítárny", en: "Climb to the reading room" } }
+    - to: order-vault
+      costMinutes: 1
+      condition: { flag: vault-open }
+      lockedText: { cs: "Desítky stejných mříží. Ta správná je zamčená.", en: "Dozens of identical grilles. The right one is locked." }
+  clues:
+    - id: search-the-grilles
+      label: { cs: "Mříže depozitářů", en: "The deposit grilles" }
+      position: { x: 0.3, y: 0.5 }
+      visibleIf: { act: act-1 }
+      interaction:
+        type: choice
+        text:
+          cs: "Čtyřicet mříží, čtyřicet zámků, žádné cedulky. Za jednou z nich je Crane."
+          en: "Forty grilles, forty locks, no labels. Behind one of them is Crane."
+        options:
+          - id: search-lantern
+            label: { cs: "Projít je s lucernou", en: "Walk them with the lantern" }
+            condition: { item: lantern }
+            unavailableText: { cs: "Nemáte lucernu.", en: "You have no lantern." }
+            costMinutes: 40
+            check:
+              skill: spot
+              outcomes:
+                success:
+                  text:
+                    cs: "U čtrnácté mříže je na prahu sůl. Čerstvá. A zámek je novější než ostatní."
+                    en: "At the fourteenth grille there is salt on the sill. Fresh. And the lock is newer than the rest."
+                  effects: [{ type: progressGoal, goal: find-the-bequest }]
+                  narration: { cs: audio/cs/clue-search-the-grilles-search-lantern-success.mp3, en: audio/en/clue-search-the-grilles-search-lantern-success.mp3 }
+                failure:
+                  text:
+                    cs: "Mříž jako mříž. Lucerna ukáže prach, nic víc."
+                    en: "One grille like another. The lantern shows dust and nothing else."
+                  narration: { cs: audio/cs/clue-search-the-grilles-search-lantern-failure.mp3, en: audio/en/clue-search-the-grilles-search-lantern-failure.mp3 }
+          - id: search-dark
+            label: { cs: "Projít je potmě", en: "Walk them in the dark" }
+            costMinutes: 70
+            check:
+              skill: spot
+              modifiers: [{ label: { cs: "Tma", en: "Darkness" }, value: -20 }]
+              outcomes:
+                success:
+                  text:
+                    cs: "Po hmatu a po čichu. U čtrnácté mříže je cítit sůl a zámek je pod prsty hladký, nový."
+                    en: "By touch and by smell. At the fourteenth grille there is salt in the air, and the lock is smooth under your fingers, new."
+                  effects: [{ type: progressGoal, goal: find-the-bequest }]
+                  narration: { cs: audio/cs/clue-search-the-grilles-search-dark-success.mp3, en: audio/en/clue-search-the-grilles-search-dark-success.mp3 }
+                failure:
+                  text:
+                    cs: "Tma tu není prázdná. U schodů jste dřív, než jste chtěli."
+                    en: "The dark down here is not empty. You are back at the stairs sooner than you meant to be."
+                  effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+                  narration: { cs: audio/cs/clue-search-the-grilles-search-dark-failure.mp3, en: audio/en/clue-search-the-grilles-search-dark-failure.mp3 }
+    - id: vault-grille
+      label: { cs: "Mříž čtrnáct", en: "Grille fourteen" }
+      position: { x: 0.7, y: 0.5 }
+      visibleIf: { act: act-2 }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: "Železná mříž, za ní plachta. Zámek je nový. Vedle klíčové dírky je mělká kulatá prohlubeň se znakem. Za plachtou hoří svíčka."
+          en: "An iron grille with a tarpaulin behind it. The lock is new. Beside the keyhole there is a shallow round recess with a sign in it. Behind the tarpaulin a candle burns."
+        options:
+          - id: grille-pick
+            label: { cs: "Vypáčit zámek", en: "Pick the lock" }
+            costMinutes: 12
+            check:
+              skill: lockpicking
+              modifiers: [{ label: { cs: "Nový zámek na staré mříži", en: "A new lock on an old grille" }, value: -10 }]
+              outcomes:
+                success:
+                  text:
+                    cs: "Zámek cvakne. Svíčka za plachtou se zachvěje."
+                    en: "The lock clicks. The candle behind the tarpaulin shivers."
+                  effects: [{ type: setFlag, flag: vault-open }]
+                  narration: { cs: audio/cs/clue-vault-grille-grille-pick-success.mp3, en: audio/en/clue-vault-grille-grille-pick-success.mp3 }
+                partial:
+                  text:
+                    cs: "Zámek povolí. Paklíč to nepřežil."
+                    en: "The lock gives. The pick did not survive it."
+                  effects:
+                    - { type: setFlag, flag: vault-open }
+                    - { type: removeItem, item: lockpick-set }
+                  narration: { cs: audio/cs/clue-vault-grille-grille-pick-partial.mp3, en: audio/en/clue-vault-grille-grille-pick-partial.mp3 }
+                failure:
+                  text: { cs: "Zámek odolal.", en: "The lock holds." }
+                  narration: { cs: audio/cs/clue-vault-grille-grille-pick-failure.mp3, en: audio/en/clue-vault-grille-grille-pick-failure.mp3 }
+          - id: grille-sign
+            label: { cs: "Přečíst znak v prohlubni", en: "Read the sign in the recess" }
+            costMinutes: 10
+            check:
+              skill: occultism
+              outcomes:
+                success:
+                  text:
+                    cs: "Znak není ozdoba, je to návod. Tři doteky ve správném pořadí a západka povolí."
+                    en: "The sign is not decoration, it is an instruction. Three touches in the right order and the latch gives."
+                  effects: [{ type: setFlag, flag: vault-open }]
+                  narration: { cs: audio/cs/clue-vault-grille-grille-sign-success.mp3, en: audio/en/clue-vault-grille-grille-sign-success.mp3 }
+                failure:
+                  text:
+                    cs: "Dotknete se špatné čáry. Kov je teplý. Neměl by být."
+                    en: "You touch the wrong line. The metal is warm. It should not be."
+                  effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+                  narration: { cs: audio/cs/clue-vault-grille-grille-sign-failure.mp3, en: audio/en/clue-vault-grille-grille-sign-failure.mp3 }
+          - id: grille-force
+            label: { cs: "Vypáčit mříž násilím", en: "Force the grille" }
+            hint: { cs: "Hluk. Za plachtou uslyší, že jdete.", en: "Loud. Whoever is behind the tarpaulin will hear you." }
+            costMinutes: 5
+            check:
+              skill: athletics
+              outcomes:
+                success:
+                  text:
+                    cs: "Železo zaúpí a povolí. Svíčka za plachtou zhasne."
+                    en: "The iron groans and gives. The candle behind the tarpaulin goes out."
+                  effects:
+                    - { type: setFlag, flag: vault-open }
+                    - { type: setFlag, flag: keeper-warned }
+                  narration: { cs: audio/cs/clue-vault-grille-grille-force-success.mp3, en: audio/en/clue-vault-grille-grille-force-success.mp3 }
+                failure:
+                  text:
+                    cs: "Mříž drží. Vaše dlaně ne."
+                    en: "The grille holds. Your palms do not."
+                  effects: [{ type: changeResource, resource: health, delta: -1 }]
+                  narration: { cs: audio/cs/clue-vault-grille-grille-force-failure.mp3, en: audio/en/clue-vault-grille-grille-force-failure.mp3 }
+          - id: grille-medallion
+            label: { cs: "Přiložit medailon Řádu", en: "Press the Order medallion to the lock" }
+            condition: { item: order-medallion }
+            unavailableText: { cs: "Nemáte nic, co by do prohlubně pasovalo.", en: "You have nothing that fits the recess." }
+            text:
+              cs: "Medailon zapadne do prohlubně, jako by se vracel domů. Mříž se otevře sama."
+              en: "The medallion settles into the recess like something coming home. The grille opens by itself."
+            effects: [{ type: setFlag, flag: vault-open }]
+          - id: grille-hinges
+            label: { cs: "Vyrazit čepy z pantů", en: "Drive the pins out of the hinges" }
+            hint: { cs: "Jisté. Pomalé.", en: "Certain. Slow." }
+            costMinutes: 45
+            text:
+              cs: "Tři čepy, každý zarezlý jinak. Když mříž konečně opřete o zeď, svíčka za plachtou je o palec kratší."
+              en: "Three pins, each rusted its own way. By the time you lean the grille against the wall, the candle behind the tarpaulin is an inch shorter."
+            effects: [{ type: setFlag, flag: vault-open }]
+    - id: stacks-hound
+      label: { cs: "Něco mezi regály", en: "Something among the shelves" }
+      position: { x: 0.5, y: 0.8 }
+      visibleIf: { all: [{ flag: hound-escaped }, { not: { flag: hound-dead } }] }
+      interaction:
+        type: combat
+        text:
+          cs: "Mokrá srst a tiché cvakání drápů o beton. Pes ze sklepa vás našel dřív než vy jeho. Zatím jen čeká."
+          en: "Wet fur and the quiet click of claws on concrete. The hound from the cellar found you before you found it. For now it only waits."
+        combat: stacks-hound
+    - id: damp-floor
+      label: { cs: "Mokrá podlaha", en: "Wet floor" }
+      position: { x: 0.15, y: 0.9 }
+      interaction:
+        type: describe
+        text:
+          cs: "Voda neteče z trubek. Stojí v loužích a chutná slaně. Litujete, že jste to zkoušeli."
+          en: "The water does not come from the pipes. It stands in pools and tastes of salt. You regret having checked."
+
+- id: order-vault
+  parent: archive-building
+  name: { cs: "Craneova pozůstalost", en: "The Crane bequest" }
+  description:
+    cs: "Bedny s Craneovým jménem jsou prázdné. Vždycky byly. Uprostřed stojí pult, na něm kniha v šedé kůži a vedle ní svíčka."
+    en: "The crates with Crane's name on them are empty. They always were. In the middle stands a desk, on it a book bound in grey leather, and beside it a candle."
+  image: images/order-vault.png
+  narration:
+    text: { cs: "Každý řád potřebuje účetního. I tenhle.", en: "Every order needs a bookkeeper. Even this one." }
+    audio: { cs: audio/cs/location-order-vault.mp3, en: audio/en/location-order-vault.mp3 }
+  onFirstEnter: [{ type: changeResource, resource: sanity, delta: -1, who: party }]
+  exits:
+    - { to: archive-stacks, costMinutes: 1 }
+  clues:
+    - id: ledger-keeper
+      label: { cs: "Účetní Řádu", en: "The Order's bookkeeper" }
+      position: { x: 0.5, y: 0.45 }
+      visibleIf: { not: { flag: keeper-down } }
+      interaction:
+        type: combat
+        text:
+          cs: "U pultu sedí muž v klotových rukávnících a píše. Za ním stojí druhý, s rukou v kapse kabátu. Účetní zvedne oči. „Zavřeno,“ řekne."
+          en: "A man in black oversleeves sits at the desk, writing. Behind him stands another, one hand in his coat pocket. The bookkeeper looks up. “Closed,” he says."
+        combat: ledger-keeper
+    - id: order-ledger
+      label: { cs: "Účetní kniha Řádu", en: "The Order's ledger" }
+      position: { x: 0.5, y: 0.6 }
+      visibleIf: { flag: keeper-down }
+      blocksProgress: true
+      interaction:
+        type: choice
+        text:
+          cs: "Šedá kůže, na dotek chladnější než vzduch. Sloupce jmen, částek a dat přílivu, všechno v šifře. Sto čtyřicet listů."
+          en: "Grey leather, colder to the touch than the air. Columns of names, sums and tide dates, all in cipher. A hundred and forty leaves."
+        options:
+          - id: copy-line-by-line
+            label: { cs: "Opsat ji řádek po řádku", en: "Copy it line by line" }
+            costMinutes: 150
+            check:
+              skill: library-use
+              outcomes:
+                success:
+                  text:
+                    cs: "Opisujete, čemu nerozumíte, znak po znaku. Ruka bolí. Opis sedí."
+                    en: "You copy what you do not understand, sign by sign. Your hand aches. The copy is true."
+                  effects: [{ type: setFlag, flag: ledger-copied }]
+                  narration: { cs: audio/cs/clue-order-ledger-copy-line-by-line-success.mp3, en: audio/en/clue-order-ledger-copy-line-by-line-success.mp3 }
+                failure:
+                  text:
+                    cs: "Někde na třicátém listu jste přeskočili řádek. Všechno za ním je posunuté a k ničemu."
+                    en: "Somewhere on the thirtieth leaf you skipped a line. Everything after it is shifted and worthless."
+                  narration: { cs: audio/cs/clue-order-ledger-copy-line-by-line-failure.mp3, en: audio/en/clue-order-ledger-copy-line-by-line-failure.mp3 }
+          - id: copy-by-cipher
+            label: { cs: "Rozluštit šifru a opsat jen jména a částky", en: "Break the cipher and copy only names and sums" }
+            costMinutes: 80
+            check:
+              skill: occultism
+              outcomes:
+                success:
+                  text:
+                    cs: "Šifra stojí na datech přílivu. Jakmile to vidíte, jména se čtou sama. Některá znáte z novin."
+                    en: "The cipher rests on the tide dates. Once you see it, the names read themselves. Some you know from the newspapers."
+                  effects: [{ type: setFlag, flag: ledger-copied }]
+                  narration: { cs: audio/cs/clue-order-ledger-copy-by-cipher-success.mp3, en: audio/en/clue-order-ledger-copy-by-cipher-success.mp3 }
+                failure:
+                  text:
+                    cs: "Šifra se vám pod očima posouvá jako voda. Na okamžik máte pocit, že čte ona vás."
+                    en: "The cipher shifts under your eyes like water. For a moment you feel it is reading you."
+                  effects: [{ type: changeResource, resource: sanity, delta: -1 }]
+                  narration: { cs: audio/cs/clue-order-ledger-copy-by-cipher-failure.mp3, en: audio/en/clue-order-ledger-copy-by-cipher-failure.mp3 }
+          - id: copy-with-key
+            label: { cs: "Opsat ji s klíčem k šifře", en: "Copy it with the cipher key" }
+            condition: { any: [{ flag: ledger-cipher-known }, { flag: knows-the-ritual }] }
+            unavailableText: { cs: "Klíč k šifře nemáte.", en: "You have no key to the cipher." }
+            costMinutes: 50
+            text:
+              cs: "S klíčem je to jen práce. Jména, částky, data. Řád si vede účty pečlivě. To se mu teď vymstí."
+              en: "With the key it is only work. Names, sums, dates. The Order keeps careful books. It will regret that."
+            effects: [{ type: setFlag, flag: ledger-copied }]
+          - id: tear-pages
+            label: { cs: "Vytrhnout poslední listy a utéct", en: "Tear out the last leaves and run" }
+            hint: { cs: "Polovina je víc než popel.", en: "Half is more than ash." }
+            costMinutes: 3
+            text:
+              cs: "Papír se trhá nerad a nahlas."
+              en: "The paper tears unwillingly, and loudly."
+            effects:
+              - { type: setFlag, flag: ledger-pages-torn }
+              - { type: endScenario, ending: torn-pages }
+    - id: keepers-desk
+      label: { cs: "Zásuvka pultu", en: "Desk drawer" }
+      position: { x: 0.65, y: 0.7 }
+      visibleIf: { flag: keeper-down }
+      costMinutes: 2
+      interaction:
+        type: describe
+        text:
+          cs: "Pijavý papír, náhradní pera a láhev. I účetní Řádu potřeboval něco na nervy."
+          en: "Blotting paper, spare nibs and a bottle. Even the Order's bookkeeper needed something for his nerves."
+        effects: [{ type: addItem, item: whisky, who: party }]

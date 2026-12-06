@@ -1,0 +1,21 @@
+id: kerosene-crew
+intro:
+  cs: "Kanystr dopadne na parkety. Sirky zůstanou v ruce. Nože se objeví samy."
+  en: "The can hits the parquet. The matches stay in the hand. The knives appear on their own."
+enemies:
+  - { enemy: cultist, count: 2 }
+mandatory: false
+environment:
+  - { label: { cs: "Šero čítárny", en: "Reading room gloom" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: arsonists-stopped }
+  - type: narrate
+    text:
+      cs: "První vůz Řádu dnes nic nezapálí. O druhém nevíte nic."
+      en: "The Order's first wagon will light nothing tonight. Of a second you know nothing."
+    audio: { cs: audio/cs/combat-kerosene-crew-on-victory-1.mp3, en: audio/en/combat-kerosene-crew-on-victory-1.mp3 }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
+onFlee:
+  - { type: setFlag, flag: order-knows-party }

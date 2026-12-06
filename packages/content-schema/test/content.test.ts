@@ -12,7 +12,7 @@ describe('example content', () => {
     expect(result.issues.map(formatIssue)).toEqual([]);
     expect([...result.universes.keys()].sort()).toEqual(['drift', 'lovecraft']);
     expect([...result.campaigns.keys()].sort()).toEqual(['cold-start', 'missing-scholar']);
-    expect([...result.scenarios.keys()].sort()).toEqual(['dead-signal', 'the-missing-scholar', 'the-old-harbor']);
+    expect([...result.scenarios.keys()].sort()).toEqual(['dead-signal', 'the-missing-scholar', 'the-old-harbor', 'the-orders-archive']);
     expect(result.manifest.campaigns.map((c) => c.id).sort()).toEqual(['cold-start', 'missing-scholar']);
   });
 

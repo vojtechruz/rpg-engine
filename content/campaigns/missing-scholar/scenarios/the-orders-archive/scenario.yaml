@@ -1,0 +1,105 @@
+id: the-orders-archive
+universe: lovecraft
+name: { cs: "Archiv Řádu", en: "The Order's Archive" }
+summary:
+  cs: "Profesor zašeptal jedno jméno. Vede do univerzitního archivu, kde si Řád vede účetní knihu. Máte jednu noc na opis, než archiv shoří."
+  en: "The professor whispered one name. It leads to the university archive, where the Order keeps its ledger. You have one night to copy it before the archive burns."
+startsAt: { day: 2, hour: 20 }
+startLocation: university-quad
+partySize: { min: 1, max: 4 }
+
+acts:
+  - id: act-1
+    name: { cs: "Jméno", en: "The name" }
+    intro:
+      text:
+        cs: "Profesor Wright zašeptal jedno jméno a víc ne. Obadiah Crane. Archivář, osmatřicet let mrtvý. Jeho pozůstalost leží někde v univerzitním archivu a Řád si v ní vede účetní knihu. Řád po sobě uklízí. Do svítání z archivu nezbude nic."
+        en: "Professor Wright whispered one name and nothing more. Obadiah Crane. An archivist, thirty-eight years dead. His bequest lies somewhere in the university archive, and in it the Order keeps its ledger. The Order cleans up after itself. By dawn nothing will be left of the archive."
+      audio: { cs: audio/cs/act-act-1-intro.mp3, en: audio/en/act-act-1-intro.mp3 }
+    locations: [university-quad, porters-lodge, faculty-office, archive-building]
+    goals:
+      - { type: counter, id: find-the-bequest, label: { cs: "Zjistěte, kde leží Craneova pozůstalost", en: "Find where the Crane bequest is kept" }, required: 2 }
+    deadlineMinute: 600    # 06:00
+    onDeadline: [{ type: endScenario, ending: archive-burned }]
+    onComplete: [{ type: setFlag, flag: bequest-located }]
+    next: [{ act: act-2 }]
+
+  - id: act-2
+    name: { cs: "Účetní kniha", en: "The ledger" }
+    intro:
+      text:
+        cs: "Suterén, mříž čtrnáct. Teď víte kam. Zbývá se tam dostat, opsat, co se opsat dá, a zmizet dřív, než přijde kouř."
+        en: "Sub-basement, grille fourteen. Now you know where. What remains is to get in, copy what can be copied, and be gone before the smoke comes."
+      audio: { cs: audio/cs/act-act-2-intro.mp3, en: audio/en/act-act-2-intro.mp3 }
+    locations: [university-quad, porters-lodge, faculty-office, archive-building]
+    goals:
+      - { type: flag, id: copy-the-ledger, label: { cs: "Opište účetní knihu Řádu", en: "Copy the Order's ledger" }, flag: ledger-copied }
+    deadlineMinute: 600
+    onDeadline: [{ type: endScenario, ending: archive-burned }]
+    onComplete: [{ type: endScenario, ending: ledger-secured }]
+
+timedEvents:
+  - id: porter-goes-home
+    atMinute: 240    # midnight
+    text:
+      cs: "Půlnoc. Lampa ve vrátnici zhasne. Pan Tully jde domů a klíče nechává za sklem."
+      en: "Midnight. The lamp in the porter's lodge goes out. Mr. Tully goes home and leaves the keys behind glass."
+    effects: [{ type: setFlag, flag: porter-gone }]
+    narration: { cs: audio/cs/event-porter-goes-home.mp3, en: audio/en/event-porter-goes-home.mp3 }
+  - id: kerosene-crew-arrives
+    atMinute: 360    # 02:00
+    text:
+      cs: "Dvě hodiny ráno. Na štěrku zaskřípou kola. Někdo odemyká boční dveře archivu vlastním klíčem a nespěchá."
+      en: "Two in the morning. Wheels grind on the gravel. Someone unlocks the archive's side door with a key of his own, and takes his time."
+    effects: [{ type: setFlag, flag: arsonists-inside }]
+    narration: { cs: audio/cs/event-kerosene-crew-arrives.mp3, en: audio/en/event-kerosene-crew-arrives.mp3 }
+  - id: fire-is-lit
+    atMinute: 480    # 04:00
+    condition: { not: { any: [{ flag: arsonists-stopped }, { flag: kerosene-spilled }] } }
+    text:
+      cs: "Čtyři hodiny. V oknech čítárny se rozsvítí oranžové světlo. Elektřina to není."
+      en: "Four o'clock. An orange light comes up in the reading room windows. It is not electric."
+    effects:
+      - { type: setFlag, flag: archive-burning }
+      - { type: changeResource, resource: sanity, delta: -1, who: party }
+    narration: { cs: audio/cs/event-fire-is-lit.mp3, en: audio/en/event-fire-is-lit.mp3 }
+
+endings:
+  - id: ledger-secured
+    outcome: success
+    title: { cs: "Opis", en: "The copy" }
+    text:
+      cs: "Jména, částky, data přílivů. Všechno vaší rukou, všechno čitelné. Řád o tom zatím neví. To se změní."
+      en: "Names, sums, tide dates. All in your hand, all legible. The Order does not know yet. That will change."
+    effects:
+      - { type: setFlag, flag: ledger-complete }
+      - { type: setFlag, flag: order-names-known }
+    narration: { cs: audio/cs/ending-ledger-secured.mp3, en: audio/en/ending-ledger-secured.mp3 }
+  - id: torn-pages
+    outcome: partial
+    title: { cs: "Vytržené listy", en: "Torn pages" }
+    text:
+      cs: "Hrst listů pod kabátem. Polovina jmen, žádné částky. Ráno Řád najde knihu a spočítá, co chybí."
+      en: "A handful of leaves under your coat. Half the names, none of the sums. In the morning the Order will find the book and count what is missing."
+    effects:
+      - { type: setFlag, flag: ledger-partial }
+      - { type: setFlag, flag: order-knows-party }
+    narration: { cs: audio/cs/ending-torn-pages.mp3, en: audio/en/ending-torn-pages.mp3 }
+  - id: archive-burned
+    outcome: failure
+    title: { cs: "Popel", en: "Ash" }
+    text:
+      cs: "V šest hořel archiv od suterénu po střechu. Řád nikdy neposílá jen jeden vůz. Hasiči zachránili portrét Obadiaha Cranea. Jen ten."
+      en: "At six the archive burned from sub-basement to roof. The Order never sends just one wagon. The firemen saved the portrait of Obadiah Crane. Only that."
+    effects: [{ type: setFlag, flag: ledger-lost }]
+    narration: { cs: audio/cs/ending-archive-burned.mp3, en: audio/en/ending-archive-burned.mp3 }
+  - id: overwhelmed
+    outcome: failure
+    title: { cs: "Přemoženi", en: "Overwhelmed" }
+    text:
+      cs: "Probrali jste se na trávníku nádvoří. Okna archivu svítila oranžově. Nikdo z vás si nepamatuje schody nahoru."
+      en: "You came to on the lawn of the quad. The archive windows glowed orange. None of you remembers the stairs up."
+    effects:
+      - { type: setFlag, flag: ledger-lost }
+      - { type: addCondition, condition: nightmares, who: party }
+    narration: { cs: audio/cs/ending-overwhelmed.mp3, en: audio/en/ending-overwhelmed.mp3 }

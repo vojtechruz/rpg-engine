@@ -1,0 +1,16 @@
+id: stacks-hound
+intro:
+  cs: "Cvakání drápů přestane. To je horší."
+  en: "The clicking of claws stops. That is worse."
+enemies:
+  - { enemy: hound, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Tma", en: "Darkness" }, value: -25 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: hound-dead }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }
+onFlee:
+  - { type: changeResource, resource: sanity, delta: -1, who: party }

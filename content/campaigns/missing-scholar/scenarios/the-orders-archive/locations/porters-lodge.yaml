@@ -1,0 +1,68 @@
+- id: porters-lodge
+  kind: place
+  name: { cs: "Vrátnice", en: "Porter's lodge" }
+  description:
+    cs: "Okénko, kamna, konvice. Za sklem visí klíče od všeho, co univerzita zamyká."
+    en: "A hatch, a stove, a kettle. Behind glass hang the keys to everything the university locks."
+  image: images/porters-lodge.png
+  mapPosition: { x: 0.2, y: 0.8 }
+  exits:
+    - { to: university-quad, costMinutes: 3 }
+    - { to: faculty-office, costMinutes: 5 }
+    - { to: archive-building, costMinutes: 6 }
+  clues:
+    - id: night-porter
+      label: { cs: "Noční vrátný", en: "The night porter" }
+      position: { x: 0.45, y: 0.5 }
+      visibleIf: { not: { flag: porter-gone } }
+      interaction: { type: dialogue, dialogue: night-porter }
+    - id: first-aid-box
+      label: { cs: "Lékárnička", en: "First-aid box" }
+      position: { x: 0.8, y: 0.4 }
+      costMinutes: 2
+      interaction:
+        type: describe
+        text:
+          cs: "Plechová krabice s červeným křížem, přibitá vedle okénka. Obvazy z války, ještě zabalené."
+          en: "A tin box with a red cross, nailed up beside the hatch. Bandages from the war, still wrapped."
+        effects: [{ type: addItem, item: bandage, quantity: 2, who: party }]
+    - id: key-cabinet
+      label: { cs: "Skříňka s klíči", en: "Key cabinet" }
+      position: { x: 0.6, y: 0.35 }
+      visibleIf: { all: [{ flag: porter-gone }, { not: { flag: has-archive-keys } }] }
+      interaction:
+        type: choice
+        text:
+          cs: "Vrátnice je tmavá. Skříňka s klíči je zamčená a prosklená. Pan Tully věří sklu."
+          en: "The lodge is dark. The key cabinet is locked and glazed. Mr. Tully trusts glass."
+        options:
+          - id: keys-pick
+            label: { cs: "Vypáčit zámek skříňky", en: "Pick the cabinet lock" }
+            costMinutes: 8
+            check:
+              skill: lockpicking
+              outcomes:
+                success:
+                  text:
+                    cs: "Zámek na hraní. Svazek od archivu a malý klíč se jmenovkou Wright."
+                    en: "A toy of a lock. The archive ring, and a small key tagged Wright."
+                  effects:
+                    - { type: setFlag, flag: has-archive-keys }
+                    - { type: addItem, item: study-key }
+                  narration: { cs: audio/cs/clue-key-cabinet-keys-pick-success.mp3, en: audio/en/clue-key-cabinet-keys-pick-success.mp3 }
+                failure:
+                  text:
+                    cs: "Zámek je malý a vaše prsty zmrzlé."
+                    en: "The lock is small and your fingers are cold."
+                  narration: { cs: audio/cs/clue-key-cabinet-keys-pick-failure.mp3, en: audio/en/clue-key-cabinet-keys-pick-failure.mp3 }
+          - id: keys-smash
+            label: { cs: "Rozbít sklo", en: "Break the glass" }
+            hint: { cs: "Sklo řeže.", en: "Glass cuts." }
+            costMinutes: 2
+            text:
+              cs: "Sklo se vysype do tmy. Klíče jsou vaše. Krev na rukávu taky."
+              en: "The glass spills into the dark. The keys are yours. So is the blood on your sleeve."
+            effects:
+              - { type: setFlag, flag: has-archive-keys }
+              - { type: addItem, item: study-key }
+              - { type: changeResource, resource: health, delta: -1 }

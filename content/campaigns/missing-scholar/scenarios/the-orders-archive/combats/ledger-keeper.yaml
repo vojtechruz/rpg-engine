@@ -1,0 +1,21 @@
+id: ledger-keeper
+intro:
+  cs: "Účetní zaklapne knihu. Jeho pomocník vytáhne ruku z kapsy. Není prázdná."
+  en: "The bookkeeper shuts the ledger. His assistant takes his hand out of his pocket. It is not empty."
+enemies:
+  - { enemy: armed-cultist, count: 1 }
+  - { enemy: cultist, count: 1 }
+mandatory: true
+environment:
+  - { label: { cs: "Jediná svíčka", en: "A single candle" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: keeper-down }
+  - { type: addItem, item: order-medallion, who: party }
+  - type: narrate
+    text:
+      cs: "Účetní leží přes pult. Kniha je otevřená a inkoust na posledním řádku ještě schne."
+      en: "The bookkeeper lies across the desk. The book is open and the ink on the last line is still drying."
+    audio: { cs: audio/cs/combat-ledger-keeper-on-victory-2.mp3, en: audio/en/combat-ledger-keeper-on-victory-2.mp3 }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }

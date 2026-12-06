@@ -54,6 +54,37 @@ narrator audio with `npm run narrator:generate -- --provider piper --scenario
 | `--model`, `--effort` | default `claude-opus-5-5`, effort `high`, adaptive thinking, 64k output tokens, streaming |
 | `--rounds`, `--strict`, `--force`, `--dry-run`, `--content` | see above |
 
+## First live run
+
+`the-orders-archive`, the third scenario of the example campaign, was
+generated on 2026-12-06 from the brief in the example above, once with each
+candidate model, both as dry runs with the same 74k-character context:
+
+| Model | Rounds | Issues | Output tokens | Files | Wall time |
+|---|---|---|---|---|---|
+| `claude-opus-5-5` | 1 | 0 | 36k | 9 | ~3 min |
+| `claude-fable-5-2` | 1 | 0 | 59k | 9 | ~6 min |
+
+Both loaded cleanly on the first answer, so repair rounds did not separate
+them. The difference was design density: Fable turned the first act's goal
+into a counter with six sources, let the porter leave at midnight and the fire
+destroy evidence, used flags and items from both earlier scenarios (the
+letters, the study key, the escaped hound) and tied its archivist to the
+"man with a street in Arkham" the professor whispers about in the harbor.
+Opus wrote a leaner, equally playable scenario at roughly a third of the
+cost. The Fable version was kept; the default model stays Opus, and
+`--model claude-fable-5-2` is the switch for a denser scenario.
+
+Fable's notes also pointed out that the prompt ships only the scenario
+schema and leaves locations, dialogues and combats to be inferred from the
+example. Both models inferred them correctly, but passing those schemas too
+is the obvious next improvement.
+
+After the run, the scenario went through the usual steps by hand: a node and
+a branch in `campaign.yaml` (`professor-rescued` leads to the archive), the
+content validation, the manifest, Piper recordings in both languages, a
+playthrough in the browser and tests for the campaign flow.
+
 ## Design notes
 
 - The model never sees a human reader first; the loader is the reviewer.

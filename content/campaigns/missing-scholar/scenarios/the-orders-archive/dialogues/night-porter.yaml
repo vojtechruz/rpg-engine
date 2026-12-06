@@ -1,0 +1,67 @@
+id: night-porter
+npc:
+  name: { cs: "Pan Tully, noční vrátný", en: "Mr. Tully, night porter" }
+  portrait: images/night-porter.png
+start: hatch
+nodes:
+  - id: hatch
+    text:
+      cs: "Okénko se odsune na šířku dlaně. „Archiv je zavřený do pondělí. A vy nejste z fakulty.“"
+      en: "The hatch slides open a hand's width. “The archive is shut till Monday. And you are not faculty.”"
+    options:
+      - label: { cs: "Posílá nás profesor Wright", en: "Professor Wright sent us" }
+        check:
+          skill: persuasion
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: trusting
+        nextOnFailure: wary
+      - label: { cs: "Přitlačit na něj", en: "Lean on him" }
+        check:
+          skill: intimidation
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [{ type: setFlag, flag: porter-hostile }] }
+        next: cowed
+        nextOnFailure: wary
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: trusting
+    text:
+      cs: "„Wright. Slušný člověk, vždycky pozdravil.“ Sundá z háčku svazek klíčů. „Craneovy bedny jsou v suterénu, za mříží. Chodí k nim páni v tmavých kabátech, vždycky ve čtvrtek. Ten malý klíč je od profesorovy pracovny. Já vás neviděl.“"
+      en: "“Wright. A decent man, always said good evening.” He takes a ring of keys off its hook. “Crane's crates are in the sub-basement, behind a grille. Gentlemen in dark coats visit them, always on a Thursday. The small key is for the professor's study. I never saw you.”"
+    effects:
+      - { type: setFlag, flag: has-archive-keys }
+      - { type: addItem, item: study-key }
+      - { type: progressGoal, goal: find-the-bequest }
+    options:
+      - label: { cs: "Zeptat se na pány v kabátech", en: "Ask about the gentlemen in coats" }
+        next: visitors
+      - label: { cs: "Poděkovat a jít", en: "Thank him and go" }
+        next: end
+  - id: visitors
+    text:
+      cs: "„Dnes odpoledne jim přivezli petrolej. Dvanáct kanystrů. Prý do lamp.“ Podívá se na žárovku nad hlavou. „Archiv svítí elektřinou od roku devět.“"
+      en: "“This afternoon they had kerosene delivered. Twelve cans. For the lamps, they said.” He looks up at the bulb overhead. “The archive has had electric light since nineteen-nine.”"
+    effects: [{ type: setFlag, flag: knows-the-fire }]
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: cowed
+    text:
+      cs: "Polkne. Prostrčí okénkem svazek klíčů a ucukne rukou. „Suterén. Craneovy bedny, za mříží. Víc nevím a vědět nechci.“"
+      en: "He swallows. He pushes a ring of keys through the hatch and snatches his hand back. “Sub-basement. Crane's crates, behind a grille. I know nothing more and do not want to.”"
+    effects:
+      - { type: setFlag, flag: has-archive-keys }
+      - { type: progressGoal, goal: find-the-bequest }
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: wary
+    text:
+      cs: "„Přijďte s dopisem od děkana. V pondělí.“ Okénko se zavře."
+      en: "“Come back with a letter from the dean. On Monday.” The hatch slides shut."
+    options:
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end

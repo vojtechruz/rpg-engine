@@ -1,0 +1,105 @@
+- id: faculty-office
+  kind: place
+  name: { cs: "Wrightův kabinet", en: "Wright's faculty office" }
+  description:
+    cs: "Druhé patro fakultního křídla. Dveře někdo vypáčil před vámi a nedal si práci je zavřít. Uvnitř je cítit sůl."
+    en: "Second floor of the faculty wing. Someone forced the door before you and did not bother to close it. Inside, the smell of salt."
+  image: images/faculty-office.png
+  mapPosition: { x: 0.8, y: 0.75 }
+  narration:
+    text: { cs: "Dvě pracovny měl ten člověk. V obou někdo hledal.", en: "Two studies the man had. Somebody searched them both." }
+    audio: { cs: audio/cs/location-faculty-office.mp3, en: audio/en/location-faculty-office.mp3 }
+  exits:
+    - { to: university-quad, costMinutes: 6 }
+    - { to: porters-lodge, costMinutes: 5 }
+    - { to: archive-building, costMinutes: 7 }
+  clues:
+    - id: filing-cabinet
+      label: { cs: "Kartotéka", en: "Filing cabinet" }
+      position: { x: 0.3, y: 0.55 }
+      interaction:
+        type: choice
+        text:
+          cs: "Ocelová kartotéka. Zámek je poškrábaný, ale drží. Kdo tu byl před vámi, na ni nestačil. Nebo ho něco vyrušilo."
+          en: "A steel filing cabinet. The lock is scratched but whole. Whoever came before you was not up to it. Or was interrupted."
+        options:
+          - id: cabinet-pick
+            label: { cs: "Vypáčit zámek", en: "Pick the lock" }
+            costMinutes: 10
+            check:
+              skill: lockpicking
+              modifiers: [{ label: { cs: "Ocelový zámek", en: "Steel lock" }, value: -10 }]
+              outcomes:
+                success:
+                  text:
+                    cs: "Zámek povolí. Uvnitř profesorův sešit. Craneova pozůstalost, suterén, mříž čtrnáct. A půl stránky klíče k šifře, psané rukou, která se třásla."
+                    en: "The lock gives. Inside, the professor's notebook. The Crane bequest, sub-basement, grille fourteen. And half a page of a cipher key, in a hand that shook."
+                  effects:
+                    - { type: progressGoal, goal: find-the-bequest }
+                    - { type: setFlag, flag: ledger-cipher-known }
+                  narration: { cs: audio/cs/clue-filing-cabinet-cabinet-pick-success.mp3, en: audio/en/clue-filing-cabinet-cabinet-pick-success.mp3 }
+                partial:
+                  text:
+                    cs: "Zámek povolí, paklíč zůstane v něm. Uvnitř profesorův sešit. Suterén, mříž čtrnáct, a půl stránky klíče k šifře."
+                    en: "The lock gives, the pick stays in it. Inside, the professor's notebook. Sub-basement, grille fourteen, and half a page of a cipher key."
+                  effects:
+                    - { type: progressGoal, goal: find-the-bequest }
+                    - { type: setFlag, flag: ledger-cipher-known }
+                    - { type: removeItem, item: lockpick-set }
+                  narration: { cs: audio/cs/clue-filing-cabinet-cabinet-pick-partial.mp3, en: audio/en/clue-filing-cabinet-cabinet-pick-partial.mp3 }
+                failure:
+                  text: { cs: "Zámek odolal.", en: "The lock holds." }
+                  narration: { cs: audio/cs/clue-filing-cabinet-cabinet-pick-failure.mp3, en: audio/en/clue-filing-cabinet-cabinet-pick-failure.mp3 }
+          - id: cabinet-force
+            label: { cs: "Vypáčit zásuvku násilím", en: "Force the drawer" }
+            hint: { cs: "Rána se ponese celým křídlem.", en: "The noise will carry through the whole wing." }
+            costMinutes: 3
+            check:
+              skill: athletics
+              outcomes:
+                success:
+                  text:
+                    cs: "Zásuvka vyletí i s kolejnicí. Sešit je pomačkaný, ale čitelný. Suterén, mříž čtrnáct, a půl stránky klíče k šifře."
+                    en: "The drawer comes out, runner and all. The notebook is crumpled but legible. Sub-basement, grille fourteen, and half a page of a cipher key."
+                  effects:
+                    - { type: progressGoal, goal: find-the-bequest }
+                    - { type: setFlag, flag: ledger-cipher-known }
+                    - { type: setFlag, flag: office-vandalized }
+                  narration: { cs: audio/cs/clue-filing-cabinet-cabinet-force-success.mp3, en: audio/en/clue-filing-cabinet-cabinet-force-success.mp3 }
+                failure:
+                  text:
+                    cs: "Kartotéka drží. Vaše rameno si to bude pamatovat."
+                    en: "The cabinet holds. Your shoulder will remember it."
+                  effects: [{ type: changeResource, resource: health, delta: -1 }]
+                  narration: { cs: audio/cs/clue-filing-cabinet-cabinet-force-failure.mp3, en: audio/en/clue-filing-cabinet-cabinet-force-failure.mp3 }
+          - id: cabinet-key
+            label: { cs: "Zkusit klíč od pracovny", en: "Try the study key" }
+            condition: { item: study-key }
+            unavailableText: { cs: "Žádný klíč nemáte.", en: "You have no key." }
+            text:
+              cs: "Klíč od pracovny sedí i do kartotéky. Profesor měl rád pořádek a málo klíčů. Uvnitř sešit. Suterén, mříž čtrnáct, a půl stránky klíče k šifře."
+              en: "The study key fits the cabinet too. The professor liked order and few keys. Inside, a notebook. Sub-basement, grille fourteen, and half a page of a cipher key."
+            effects:
+              - { type: progressGoal, goal: find-the-bequest }
+              - { type: setFlag, flag: ledger-cipher-known }
+          - id: cabinet-cicero
+            label: { cs: "Sáhnout do busty Cicerona", en: "Reach inside the bust of Cicero" }
+            condition: { flag: professor-rescued }
+            unavailableText: { cs: "Nevíte, proč byste to dělali.", en: "You have no reason to." }
+            text:
+              cs: "„Klíč je v Ciceronovi,“ řekl profesor a pak už nic. Busta na polici je dutá. Klíč tam je. V kartotéce sešit. Suterén, mříž čtrnáct, a půl stránky klíče k šifře."
+              en: "“The key is in Cicero,” the professor said, and then nothing more. The bust on the shelf is hollow. The key is there. In the cabinet, a notebook. Sub-basement, grille fourteen, and half a page of a cipher key."
+            effects:
+              - { type: progressGoal, goal: find-the-bequest }
+              - { type: setFlag, flag: ledger-cipher-known }
+    - id: wet-prints
+      label: { cs: "Mokré stopy", en: "Wet footprints" }
+      position: { x: 0.6, y: 0.85 }
+      notice:
+        skill: spot
+        glimpsedText: { cs: "Na podlaze se něco leskne.", en: "Something glistens on the floor." }
+      interaction:
+        type: describe
+        text:
+          cs: "Mokré stopy vedou od dveří ke kartotéce a zpátky. Bosé. Mezi prsty je víc místa, než by mělo být."
+          en: "Wet footprints run from the door to the cabinet and back. Barefoot. There is more room between the toes than there should be."

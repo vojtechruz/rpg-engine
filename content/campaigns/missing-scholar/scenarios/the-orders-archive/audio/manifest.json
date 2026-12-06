@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "lines": {
+    "audio/cs/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "cb001876581ed88f",
+      "text": "Profesor Wright zašeptal jedno jméno a víc ne. Obadiah Crane. Archivář, osmatřicet let mrtvý. Jeho pozůstalost leží někde v univerzitním archivu a Řád si v ní vede účetní knihu. Řád po sobě uklízí. Do svítání z archivu nezbude nic.",
+      "generatedAt": "2026-12-06T11:17:37.678Z"
+    },
+    "audio/cs/act-act-2-intro.mp3": {
+      "key": "act/act-2/intro",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "1bc1b4730cc95b81",
+      "text": "Suterén, mříž čtrnáct. Teď víte kam. Zbývá se tam dostat, opsat, co se opsat dá, a zmizet dřív, než přijde kouř.",
+      "generatedAt": "2026-12-06T11:17:38.812Z"
+    },
+    "audio/cs/clue-accession-register-critical.mp3": {
+      "key": "clue/accession-register/critical",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "dfa09ea0dccc5a95",
+      "text": "Znamení Řádu a pod ním řada číslic. Není to signatura. Je to klíč k šifře. Vedle stojí: pozůstalost O. Cranea, suterén, mříž čtrnáct.",
+      "generatedAt": "2026-12-06T11:17:06.049Z"
+    },
+    "audio/cs/clue-accession-register-failure.mp3": {
+      "key": "clue/accession-register/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ce2ca201ef29dbdb",
+      "text": "Znak se vám rozpíjí před očima. Když knihu zavřete, vidíte ho dál.",
+      "generatedAt": "2026-12-06T11:17:08.373Z"
+    },
+    "audio/cs/clue-accession-register-success.mp3": {
+      "key": "clue/accession-register/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "405d307620a09a12",
+      "text": "Znamení Řádu. Vedle něj zápis: pozůstalost O. Cranea, suterén, mříž čtrnáct. Řád si značí, co mu patří.",
+      "generatedAt": "2026-12-06T11:17:07.229Z"
+    },
+    "audio/cs/clue-archive-door-door-climb-failure.mp3": {
+      "key": "clue/archive-door/door-climb/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "cff0c8fb4ecc643c",
+      "text": "Okap je mokrý. Štěrk je tvrdý.",
+      "generatedAt": "2026-12-06T11:17:01.537Z"
+    },
+    "audio/cs/clue-archive-door-door-climb-success.mp3": {
+      "key": "clue/archive-door/door-climb/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "7dd30ecf12724079",
+      "text": "Okap drží. Okno ne. Jste uvnitř a odsouváte závoru zevnitř.",
+      "generatedAt": "2026-12-06T11:17:00.570Z"
+    },
+    "audio/cs/clue-archive-door-door-pick-failure.mp3": {
+      "key": "clue/archive-door/door-pick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2b2513082cd3a4e5",
+      "text": "Zámek odolal.",
+      "generatedAt": "2026-12-06T11:16:59.547Z"
+    },
+    "audio/cs/clue-archive-door-door-pick-partial.mp3": {
+      "key": "clue/archive-door/door-pick/partial",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8c68842b53acdd4b",
+      "text": "Zámek povolí. Paklíč se zlomí a zůstane uvnitř.",
+      "generatedAt": "2026-12-06T11:16:58.687Z"
+    },
+    "audio/cs/clue-archive-door-door-pick-success.mp3": {
+      "key": "clue/archive-door/door-pick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "fae78bf9f32cdbce",
+      "text": "Zámek cvakne. Dveře se otevřou bez zavrzání. Někdo panty nedávno mazal.",
+      "generatedAt": "2026-12-06T11:16:57.688Z"
+    },
+    "audio/cs/clue-card-catalogue-failure.mp3": {
+      "key": "clue/card-catalogue/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f1bb081cadefaef7",
+      "text": "Hodina mezi lístky. Crane není pod C a vy nevíte, pod čím jiným hledat.",
+      "generatedAt": "2026-12-06T11:17:04.771Z"
+    },
+    "audio/cs/clue-card-catalogue-success.mp3": {
+      "key": "clue/card-catalogue/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8a13423d29687a41",
+      "text": "Není pod C. Je pod Dary, zrušené. Lístek někdo vytrhl, ale písmo se protlačilo na ten pod ním. Suterén, mříž čtrnáct.",
+      "generatedAt": "2026-12-06T11:17:03.746Z"
+    },
+    "audio/cs/clue-filing-cabinet-cabinet-force-failure.mp3": {
+      "key": "clue/filing-cabinet/cabinet-force/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "295d4ad3cf1aaa1c",
+      "text": "Kartotéka drží. Vaše rameno si to bude pamatovat.",
+      "generatedAt": "2026-12-06T11:17:31.293Z"
+    },
+    "audio/cs/clue-filing-cabinet-cabinet-force-success.mp3": {
+      "key": "clue/filing-cabinet/cabinet-force/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f5a53da059c0e9b2",
+      "text": "Zásuvka vyletí i s kolejnicí. Sešit je pomačkaný, ale čitelný. Suterén, mříž čtrnáct, a půl stránky klíče k šifře.",
+      "generatedAt": "2026-12-06T11:17:30.323Z"
+    },
+    "audio/cs/clue-filing-cabinet-cabinet-pick-failure.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2b2513082cd3a4e5",
+      "text": "Zámek odolal.",
+      "generatedAt": "2026-12-06T11:17:28.993Z"
+    },
+    "audio/cs/clue-filing-cabinet-cabinet-pick-partial.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/partial",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ee98526808274ecf",
+      "text": "Zámek povolí, paklíč zůstane v něm. Uvnitř profesorův sešit. Suterén, mříž čtrnáct, a půl stránky klíče k šifře.",
+      "generatedAt": "2026-12-06T11:17:28.121Z"
+    },
+    "audio/cs/clue-filing-cabinet-cabinet-pick-success.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "c1972289ceb19cea",
+      "text": "Zámek povolí. Uvnitř profesorův sešit. Craneova pozůstalost, suterén, mříž čtrnáct. A půl stránky klíče k šifře, psané rukou, která se třásla.",
+      "generatedAt": "2026-12-06T11:17:26.886Z"
+    },
+    "audio/cs/clue-key-cabinet-keys-pick-failure.mp3": {
+      "key": "clue/key-cabinet/keys-pick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "5c9236f7340fceaf",
+      "text": "Zámek je malý a vaše prsty zmrzlé.",
+      "generatedAt": "2026-12-06T11:17:33.239Z"
+    },
+    "audio/cs/clue-key-cabinet-keys-pick-success.mp3": {
+      "key": "clue/key-cabinet/keys-pick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8599bf455b553b0a",
+      "text": "Zámek na hraní. Svazek od archivu a malý klíč se jmenovkou Wright.",
+      "generatedAt": "2026-12-06T11:17:32.329Z"
+    },
+    "audio/cs/clue-order-ledger-copy-by-cipher-failure.mp3": {
+      "key": "clue/order-ledger/copy-by-cipher/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "c303899c284c67fa",
+      "text": "Šifra se vám pod očima posouvá jako voda. Na okamžik máte pocit, že čte ona vás.",
+      "generatedAt": "2026-12-06T11:17:24.602Z"
+    },
+    "audio/cs/clue-order-ledger-copy-by-cipher-success.mp3": {
+      "key": "clue/order-ledger/copy-by-cipher/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "8e428b427ffcc6f9",
+      "text": "Šifra stojí na datech přílivu. Jakmile to vidíte, jména se čtou sama. Některá znáte z novin.",
+      "generatedAt": "2026-12-06T11:17:23.581Z"
+    },
+    "audio/cs/clue-order-ledger-copy-line-by-line-failure.mp3": {
+      "key": "clue/order-ledger/copy-line-by-line/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ab4dc3364b9ff2da",
+      "text": "Někde na třicátém listu jste přeskočili řádek. Všechno za ním je posunuté a k ničemu.",
+      "generatedAt": "2026-12-06T11:17:22.573Z"
+    },
+    "audio/cs/clue-order-ledger-copy-line-by-line-success.mp3": {
+      "key": "clue/order-ledger/copy-line-by-line/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "4e4ce8cad5d068d8",
+      "text": "Opisujete, čemu nerozumíte, znak po znaku. Ruka bolí. Opis sedí.",
+      "generatedAt": "2026-12-06T11:17:21.597Z"
+    },
+    "audio/cs/clue-search-the-grilles-search-dark-failure.mp3": {
+      "key": "clue/search-the-grilles/search-dark/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "4ebfe93ba095d7b8",
+      "text": "Tma tu není prázdná. U schodů jste dřív, než jste chtěli.",
+      "generatedAt": "2026-12-06T11:17:13.369Z"
+    },
+    "audio/cs/clue-search-the-grilles-search-dark-success.mp3": {
+      "key": "clue/search-the-grilles/search-dark/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "1f8ea220530cd240",
+      "text": "Po hmatu a po čichu. U čtrnácté mříže je cítit sůl a zámek je pod prsty hladký, nový.",
+      "generatedAt": "2026-12-06T11:17:12.391Z"
+    },
+    "audio/cs/clue-search-the-grilles-search-lantern-failure.mp3": {
+      "key": "clue/search-the-grilles/search-lantern/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "276b88a7730824a2",
+      "text": "Mříž jako mříž. Lucerna ukáže prach, nic víc.",
+      "generatedAt": "2026-12-06T11:17:11.332Z"
+    },
+    "audio/cs/clue-search-the-grilles-search-lantern-success.mp3": {
+      "key": "clue/search-the-grilles/search-lantern/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "191e5adc531da1b7",
+      "text": "U čtrnácté mříže je na prahu sůl. Čerstvá. A zámek je novější než ostatní.",
+      "generatedAt": "2026-12-06T11:17:10.392Z"
+    },
+    "audio/cs/clue-vault-grille-grille-force-failure.mp3": {
+      "key": "clue/vault-grille/grille-force/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "14a4d1c296e9d13c",
+      "text": "Mříž drží. Vaše dlaně ne.",
+      "generatedAt": "2026-12-06T11:17:19.773Z"
+    },
+    "audio/cs/clue-vault-grille-grille-force-success.mp3": {
+      "key": "clue/vault-grille/grille-force/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "edd46c4c29f11cc9",
+      "text": "Železo zaúpí a povolí. Svíčka za plachtou zhasne.",
+      "generatedAt": "2026-12-06T11:17:18.833Z"
+    },
+    "audio/cs/clue-vault-grille-grille-pick-failure.mp3": {
+      "key": "clue/vault-grille/grille-pick/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2b2513082cd3a4e5",
+      "text": "Zámek odolal.",
+      "generatedAt": "2026-12-06T11:17:15.998Z"
+    },
+    "audio/cs/clue-vault-grille-grille-pick-partial.mp3": {
+      "key": "clue/vault-grille/grille-pick/partial",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "739e5e3dacd49591",
+      "text": "Zámek povolí. Paklíč to nepřežil.",
+      "generatedAt": "2026-12-06T11:17:15.127Z"
+    },
+    "audio/cs/clue-vault-grille-grille-pick-success.mp3": {
+      "key": "clue/vault-grille/grille-pick/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "0ad9e7e15155058c",
+      "text": "Zámek cvakne. Svíčka za plachtou se zachvěje.",
+      "generatedAt": "2026-12-06T11:17:14.309Z"
+    },
+    "audio/cs/clue-vault-grille-grille-sign-failure.mp3": {
+      "key": "clue/vault-grille/grille-sign/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "36e3efffb97d3186",
+      "text": "Dotknete se špatné čáry. Kov je teplý. Neměl by být.",
+      "generatedAt": "2026-12-06T11:17:17.931Z"
+    },
+    "audio/cs/clue-vault-grille-grille-sign-success.mp3": {
+      "key": "clue/vault-grille/grille-sign/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "f7ded56c0c2ae5fc",
+      "text": "Znak není ozdoba, je to návod. Tři doteky ve správném pořadí a západka povolí.",
+      "generatedAt": "2026-12-06T11:17:16.990Z"
+    },
+    "audio/cs/clue-wagon-ruts-failure.mp3": {
+      "key": "clue/wagon-ruts/failure",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "7591c87ffba33afc",
+      "text": "Koleje jako koleje. Univerzita topí uhlím.",
+      "generatedAt": "2026-12-06T11:17:36.185Z"
+    },
+    "audio/cs/clue-wagon-ruts-success.mp3": {
+      "key": "clue/wagon-ruts/success",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "6f4fd52566e6372e",
+      "text": "Mezi kolejemi duhová skvrna. Přičichnete. Petrolej. Archiv přitom svítí elektřinou.",
+      "generatedAt": "2026-12-06T11:17:35.266Z"
+    },
+    "audio/cs/combat-kerosene-crew-on-victory-1.mp3": {
+      "key": "combat/kerosene-crew/on-victory/1",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "95f72c52783ce752",
+      "text": "První vůz Řádu dnes nic nezapálí. O druhém nevíte nic.",
+      "generatedAt": "2026-12-06T11:17:48.890Z"
+    },
+    "audio/cs/combat-ledger-keeper-on-victory-2.mp3": {
+      "key": "combat/ledger-keeper/on-victory/2",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "a6a2cb0d81f4d7c6",
+      "text": "Účetní leží přes pult. Kniha je otevřená a inkoust na posledním řádku ještě schne.",
+      "generatedAt": "2026-12-06T11:17:51.625Z"
+    },
+    "audio/cs/ending-archive-burned.mp3": {
+      "key": "ending/archive-burned",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "2385e53f4d69e830",
+      "text": "V šest hořel archiv od suterénu po střechu. Řád nikdy neposílá jen jeden vůz. Hasiči zachránili portrét Obadiaha Cranea. Jen ten.",
+      "generatedAt": "2026-12-06T11:17:45.385Z"
+    },
+    "audio/cs/ending-ledger-secured.mp3": {
+      "key": "ending/ledger-secured",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "166d87e88c4f8f15",
+      "text": "Jména, částky, data přílivů. Všechno vaší rukou, všechno čitelné. Řád o tom zatím neví. To se změní.",
+      "generatedAt": "2026-12-06T11:17:43.082Z"
+    },
+    "audio/cs/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "58dcb2680c78a25e",
+      "text": "Probrali jste se na trávníku nádvoří. Okna archivu svítila oranžově. Nikdo z vás si nepamatuje schody nahoru.",
+      "generatedAt": "2026-12-06T11:17:46.490Z"
+    },
+    "audio/cs/ending-torn-pages.mp3": {
+      "key": "ending/torn-pages",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "0e80793915b9e9af",
+      "text": "Hrst listů pod kabátem. Polovina jmen, žádné částky. Ráno Řád najde knihu a spočítá, co chybí.",
+      "generatedAt": "2026-12-06T11:17:44.175Z"
+    },
+    "audio/cs/event-fire-is-lit.mp3": {
+      "key": "event/fire-is-lit",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "79494489b9c051f7",
+      "text": "Čtyři hodiny. V oknech čítárny se rozsvítí oranžové světlo. Elektřina to není.",
+      "generatedAt": "2026-12-06T11:17:41.927Z"
+    },
+    "audio/cs/event-kerosene-crew-arrives.mp3": {
+      "key": "event/kerosene-crew-arrives",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "3de0b1e833686223",
+      "text": "Dvě hodiny ráno. Na štěrku zaskřípou kola. Někdo odemyká boční dveře archivu vlastním klíčem a nespěchá.",
+      "generatedAt": "2026-12-06T11:17:40.932Z"
+    },
+    "audio/cs/event-porter-goes-home.mp3": {
+      "key": "event/porter-goes-home",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "e5866b8e2dcb8de5",
+      "text": "Půlnoc. Lampa ve vrátnici zhasne. Pan Tully jde domů a klíče nechává za sklem.",
+      "generatedAt": "2026-12-06T11:17:39.847Z"
+    },
+    "audio/cs/location-archive-stacks.mp3": {
+      "key": "location/archive-stacks",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "bb01bec4ea6b7e22",
+      "text": "Papír se bojí dvou věcí. Jedna z nich tu už je.",
+      "generatedAt": "2026-12-06T11:17:09.325Z"
+    },
+    "audio/cs/location-faculty-office.mp3": {
+      "key": "location/faculty-office",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "c7044afc3ea82cb7",
+      "text": "Dvě pracovny měl ten člověk. V obou někdo hledal.",
+      "generatedAt": "2026-12-06T11:17:25.598Z"
+    },
+    "audio/cs/location-order-vault.mp3": {
+      "key": "location/order-vault",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ca4e39d850ac8347",
+      "text": "Každý řád potřebuje účetního. I tenhle.",
+      "generatedAt": "2026-12-06T11:17:20.625Z"
+    },
+    "audio/cs/location-reading-room.mp3": {
+      "key": "location/reading-room",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "ba7861b8e98795f5",
+      "text": "Ticho, jaké umí jen papír.",
+      "generatedAt": "2026-12-06T11:17:02.510Z"
+    },
+    "audio/cs/location-university-quad.mp3": {
+      "key": "location/university-quad",
+      "lang": "cs",
+      "provider": "piper",
+      "hash": "0d1a5e5d2b44d87a",
+      "text": "Univerzita v noci. Vědění odpočívá. Něco jiného ne.",
+      "generatedAt": "2026-12-06T11:17:34.210Z"
+    },
+    "audio/en/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "89c9990632a80530",
+      "text": "Professor Wright whispered one name and nothing more. Obadiah Crane. An archivist, thirty-eight years dead. His bequest lies somewhere in the university archive, and in it the Order keeps its ledger. The Order cleans up after itself. By dawn nothing will be left of the archive.",
+      "generatedAt": "2026-12-06T11:19:35.460Z"
+    },
+    "audio/en/act-act-2-intro.mp3": {
+      "key": "act/act-2/intro",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "2a7a35b1b386fb0e",
+      "text": "Sub-basement, grille fourteen. Now you know where. What remains is to get in, copy what can be copied, and be gone before the smoke comes.",
+      "generatedAt": "2026-12-06T11:19:38.639Z"
+    },
+    "audio/en/clue-accession-register-critical.mp3": {
+      "key": "clue/accession-register/critical",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6e2413b4a4af2bc0",
+      "text": "The sign of the Order, and under it a row of digits. Not a shelf mark. A cipher key. Beside it: bequest of O. Crane, sub-basement, grille fourteen.",
+      "generatedAt": "2026-12-06T11:18:18.030Z"
+    },
+    "audio/en/clue-accession-register-failure.mp3": {
+      "key": "clue/accession-register/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "d31d6bc7e573d7cc",
+      "text": "The sign blurs as you look at it. When you close the book you still see it.",
+      "generatedAt": "2026-12-06T11:18:23.824Z"
+    },
+    "audio/en/clue-accession-register-success.mp3": {
+      "key": "clue/accession-register/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "9329f205c9ae452a",
+      "text": "The sign of the Order. Beside it the entry: bequest of O. Crane, sub-basement, grille fourteen. The Order marks what belongs to it.",
+      "generatedAt": "2026-12-06T11:18:21.339Z"
+    },
+    "audio/en/clue-archive-door-door-climb-failure.mp3": {
+      "key": "clue/archive-door/door-climb/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "d8810619280f03cd",
+      "text": "The drainpipe is wet. The gravel is hard.",
+      "generatedAt": "2026-12-06T11:18:06.729Z"
+    },
+    "audio/en/clue-archive-door-door-climb-success.mp3": {
+      "key": "clue/archive-door/door-climb/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "e79eccfeb5e3c213",
+      "text": "The drainpipe holds. The window does not. You are inside, drawing the bolt from within.",
+      "generatedAt": "2026-12-06T11:18:04.551Z"
+    },
+    "audio/en/clue-archive-door-door-pick-failure.mp3": {
+      "key": "clue/archive-door/door-pick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b599e125185d2648",
+      "text": "The lock holds.",
+      "generatedAt": "2026-12-06T11:18:01.723Z"
+    },
+    "audio/en/clue-archive-door-door-pick-partial.mp3": {
+      "key": "clue/archive-door/door-pick/partial",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "966bdb3addbe3b19",
+      "text": "The lock gives. The pick snaps and stays inside.",
+      "generatedAt": "2026-12-06T11:17:59.533Z"
+    },
+    "audio/en/clue-archive-door-door-pick-success.mp3": {
+      "key": "clue/archive-door/door-pick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "8f905d1adc0b352c",
+      "text": "The lock clicks. The door opens without a creak. Somebody oiled the hinges not long ago.",
+      "generatedAt": "2026-12-06T11:17:57.239Z"
+    },
+    "audio/en/clue-card-catalogue-failure.mp3": {
+      "key": "clue/card-catalogue/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "22126b4a9dcb4746",
+      "text": "An hour among the cards. Crane is not under C, and you do not know what else to try.",
+      "generatedAt": "2026-12-06T11:18:14.494Z"
+    },
+    "audio/en/clue-card-catalogue-success.mp3": {
+      "key": "clue/card-catalogue/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "f5c8ecdd158b7276",
+      "text": "Not under C. Under Gifts, withdrawn. Someone tore the card out, but the writing pressed through onto the one beneath. Sub-basement, grille fourteen.",
+      "generatedAt": "2026-12-06T11:18:12.195Z"
+    },
+    "audio/en/clue-filing-cabinet-cabinet-force-failure.mp3": {
+      "key": "clue/filing-cabinet/cabinet-force/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6e658c07b35020dc",
+      "text": "The cabinet holds. Your shoulder will remember it.",
+      "generatedAt": "2026-12-06T11:19:18.209Z"
+    },
+    "audio/en/clue-filing-cabinet-cabinet-force-success.mp3": {
+      "key": "clue/filing-cabinet/cabinet-force/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "0965bb585a43e007",
+      "text": "The drawer comes out, runner and all. The notebook is crumpled but legible. Sub-basement, grille fourteen, and half a page of a cipher key.",
+      "generatedAt": "2026-12-06T11:19:15.986Z"
+    },
+    "audio/en/clue-filing-cabinet-cabinet-pick-failure.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b599e125185d2648",
+      "text": "The lock holds.",
+      "generatedAt": "2026-12-06T11:19:12.613Z"
+    },
+    "audio/en/clue-filing-cabinet-cabinet-pick-partial.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/partial",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "9530ad175d259673",
+      "text": "The lock gives, the pick stays in it. Inside, the professor's notebook. Sub-basement, grille fourteen, and half a page of a cipher key.",
+      "generatedAt": "2026-12-06T11:19:10.591Z"
+    },
+    "audio/en/clue-filing-cabinet-cabinet-pick-success.mp3": {
+      "key": "clue/filing-cabinet/cabinet-pick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "3ecacf6a02d15a93",
+      "text": "The lock gives. Inside, the professor's notebook. The Crane bequest, sub-basement, grille fourteen. And half a page of a cipher key, in a hand that shook.",
+      "generatedAt": "2026-12-06T11:19:07.198Z"
+    },
+    "audio/en/clue-key-cabinet-keys-pick-failure.mp3": {
+      "key": "clue/key-cabinet/keys-pick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "c17223628a9b3710",
+      "text": "The lock is small and your fingers are cold.",
+      "generatedAt": "2026-12-06T11:19:22.811Z"
+    },
+    "audio/en/clue-key-cabinet-keys-pick-success.mp3": {
+      "key": "clue/key-cabinet/keys-pick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "139b2068d3266ec5",
+      "text": "A toy of a lock. The archive ring, and a small key tagged Wright.",
+      "generatedAt": "2026-12-06T11:19:20.817Z"
+    },
+    "audio/en/clue-order-ledger-copy-by-cipher-failure.mp3": {
+      "key": "clue/order-ledger/copy-by-cipher/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "73b902cc7864838b",
+      "text": "The cipher shifts under your eyes like water. For a moment you feel it is reading you.",
+      "generatedAt": "2026-12-06T11:19:01.208Z"
+    },
+    "audio/en/clue-order-ledger-copy-by-cipher-success.mp3": {
+      "key": "clue/order-ledger/copy-by-cipher/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "83e9c5590f308d4d",
+      "text": "The cipher rests on the tide dates. Once you see it, the names read themselves. Some you know from the newspapers.",
+      "generatedAt": "2026-12-06T11:18:58.780Z"
+    },
+    "audio/en/clue-order-ledger-copy-line-by-line-failure.mp3": {
+      "key": "clue/order-ledger/copy-line-by-line/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b68ada48323805a4",
+      "text": "Somewhere on the thirtieth leaf you skipped a line. Everything after it is shifted and worthless.",
+      "generatedAt": "2026-12-06T11:18:55.506Z"
+    },
+    "audio/en/clue-order-ledger-copy-line-by-line-success.mp3": {
+      "key": "clue/order-ledger/copy-line-by-line/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "0ad6e366f073e284",
+      "text": "You copy what you do not understand, sign by sign. Your hand aches. The copy is true.",
+      "generatedAt": "2026-12-06T11:18:53.085Z"
+    },
+    "audio/en/clue-search-the-grilles-search-dark-failure.mp3": {
+      "key": "clue/search-the-grilles/search-dark/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "ea2047bf7d5c5386",
+      "text": "The dark down here is not empty. You are back at the stairs sooner than you meant to be.",
+      "generatedAt": "2026-12-06T11:18:31.439Z"
+    },
+    "audio/en/clue-search-the-grilles-search-dark-success.mp3": {
+      "key": "clue/search-the-grilles/search-dark/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "371c54874fe4ce2d",
+      "text": "By touch and by smell. At the fourteenth grille there is salt in the air, and the lock is smooth under your fingers, new.",
+      "generatedAt": "2026-12-06T11:18:30.513Z"
+    },
+    "audio/en/clue-search-the-grilles-search-lantern-failure.mp3": {
+      "key": "clue/search-the-grilles/search-lantern/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "687bbf54c1fa9060",
+      "text": "One grille like another. The lantern shows dust and nothing else.",
+      "generatedAt": "2026-12-06T11:18:29.536Z"
+    },
+    "audio/en/clue-search-the-grilles-search-lantern-success.mp3": {
+      "key": "clue/search-the-grilles/search-lantern/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "eb514e83285a5597",
+      "text": "At the fourteenth grille there is salt on the sill. Fresh. And the lock is newer than the rest.",
+      "generatedAt": "2026-12-06T11:18:28.596Z"
+    },
+    "audio/en/clue-vault-grille-grille-force-failure.mp3": {
+      "key": "clue/vault-grille/grille-force/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "ae461bb926f8e4c0",
+      "text": "The grille holds. Your palms do not.",
+      "generatedAt": "2026-12-06T11:18:48.189Z"
+    },
+    "audio/en/clue-vault-grille-grille-force-success.mp3": {
+      "key": "clue/vault-grille/grille-force/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "98cca8426588a1f6",
+      "text": "The iron groans and gives. The candle behind the tarpaulin goes out.",
+      "generatedAt": "2026-12-06T11:18:45.752Z"
+    },
+    "audio/en/clue-vault-grille-grille-pick-failure.mp3": {
+      "key": "clue/vault-grille/grille-pick/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "b599e125185d2648",
+      "text": "The lock holds.",
+      "generatedAt": "2026-12-06T11:18:38.244Z"
+    },
+    "audio/en/clue-vault-grille-grille-pick-partial.mp3": {
+      "key": "clue/vault-grille/grille-pick/partial",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "7bacccf9115a1efe",
+      "text": "The lock gives. The pick did not survive it.",
+      "generatedAt": "2026-12-06T11:18:36.074Z"
+    },
+    "audio/en/clue-vault-grille-grille-pick-success.mp3": {
+      "key": "clue/vault-grille/grille-pick/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "d1e883363a9b1fbf",
+      "text": "The lock clicks. The candle behind the tarpaulin shivers.",
+      "generatedAt": "2026-12-06T11:18:33.903Z"
+    },
+    "audio/en/clue-vault-grille-grille-sign-failure.mp3": {
+      "key": "clue/vault-grille/grille-sign/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "e3120092b5601ba7",
+      "text": "You touch the wrong line. The metal is warm. It should not be.",
+      "generatedAt": "2026-12-06T11:18:43.254Z"
+    },
+    "audio/en/clue-vault-grille-grille-sign-success.mp3": {
+      "key": "clue/vault-grille/grille-sign/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "7b445cfa8be6ad82",
+      "text": "The sign is not decoration, it is an instruction. Three touches in the right order and the latch gives.",
+      "generatedAt": "2026-12-06T11:18:40.791Z"
+    },
+    "audio/en/clue-wagon-ruts-failure.mp3": {
+      "key": "clue/wagon-ruts/failure",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "2968786daee799b0",
+      "text": "Ruts are ruts. The university burns coal.",
+      "generatedAt": "2026-12-06T11:19:30.641Z"
+    },
+    "audio/en/clue-wagon-ruts-success.mp3": {
+      "key": "clue/wagon-ruts/success",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "8b1d53da214bb7e5",
+      "text": "A rainbow stain between the ruts. You bend and smell it. Kerosene. And the archive runs on electric light.",
+      "generatedAt": "2026-12-06T11:19:28.419Z"
+    },
+    "audio/en/combat-kerosene-crew-on-victory-1.mp3": {
+      "key": "combat/kerosene-crew/on-victory/1",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "cee277967b4940a4",
+      "text": "The Order's first wagon will light nothing tonight. Of a second you know nothing.",
+      "generatedAt": "2026-12-06T11:20:03.155Z"
+    },
+    "audio/en/combat-ledger-keeper-on-victory-2.mp3": {
+      "key": "combat/ledger-keeper/on-victory/2",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "abaf425b66bde8a6",
+      "text": "The bookkeeper lies across the desk. The book is open and the ink on the last line is still drying.",
+      "generatedAt": "2026-12-06T11:20:05.701Z"
+    },
+    "audio/en/ending-archive-burned.mp3": {
+      "key": "ending/archive-burned",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "0b990ec532720cf1",
+      "text": "At six the archive burned from sub-basement to roof. The Order never sends just one wagon. The firemen saved the portrait of Obadiah Crane. Only that.",
+      "generatedAt": "2026-12-06T11:19:57.728Z"
+    },
+    "audio/en/ending-ledger-secured.mp3": {
+      "key": "ending/ledger-secured",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "47181b347353766a",
+      "text": "Names, sums, tide dates. All in your hand, all legible. The Order does not know yet. That will change.",
+      "generatedAt": "2026-12-06T11:19:50.881Z"
+    },
+    "audio/en/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "33c182fdbb0d11e4",
+      "text": "You came to on the lawn of the quad. The archive windows glowed orange. None of you remembers the stairs up.",
+      "generatedAt": "2026-12-06T11:20:00.535Z"
+    },
+    "audio/en/ending-torn-pages.mp3": {
+      "key": "ending/torn-pages",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "d683d47eb53fcd5b",
+      "text": "A handful of leaves under your coat. Half the names, none of the sums. In the morning the Order will find the book and count what is missing.",
+      "generatedAt": "2026-12-06T11:19:53.957Z"
+    },
+    "audio/en/event-fire-is-lit.mp3": {
+      "key": "event/fire-is-lit",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "6ec20c0bdace2517",
+      "text": "Four o'clock. An orange light comes up in the reading room windows. It is not electric.",
+      "generatedAt": "2026-12-06T11:19:47.910Z"
+    },
+    "audio/en/event-kerosene-crew-arrives.mp3": {
+      "key": "event/kerosene-crew-arrives",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "fdd8b1d7641f081c",
+      "text": "Two in the morning. Wheels grind on the gravel. Someone unlocks the archive's side door with a key of his own, and takes his time.",
+      "generatedAt": "2026-12-06T11:19:45.321Z"
+    },
+    "audio/en/event-porter-goes-home.mp3": {
+      "key": "event/porter-goes-home",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "28b6a737af1c1bda",
+      "text": "Midnight. The lamp in the porter's lodge goes out. Mr. Tully goes home and leaves the keys behind glass.",
+      "generatedAt": "2026-12-06T11:19:42.264Z"
+    },
+    "audio/en/location-archive-stacks.mp3": {
+      "key": "location/archive-stacks",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "8855158bcfb9e987",
+      "text": "Paper fears two things. One of them is already here.",
+      "generatedAt": "2026-12-06T11:18:25.952Z"
+    },
+    "audio/en/location-faculty-office.mp3": {
+      "key": "location/faculty-office",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "484e0204008cdd26",
+      "text": "Two studies the man had. Somebody searched them both.",
+      "generatedAt": "2026-12-06T11:19:03.549Z"
+    },
+    "audio/en/location-order-vault.mp3": {
+      "key": "location/order-vault",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "a30835107c7a8bc0",
+      "text": "Every order needs a bookkeeper. Even this one.",
+      "generatedAt": "2026-12-06T11:18:50.338Z"
+    },
+    "audio/en/location-reading-room.mp3": {
+      "key": "location/reading-room",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "9bdc8376628a2e5f",
+      "text": "The kind of silence only paper makes.",
+      "generatedAt": "2026-12-06T11:18:08.711Z"
+    },
+    "audio/en/location-university-quad.mp3": {
+      "key": "location/university-quad",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "cb92e5a57c2981ff",
+      "text": "A university at night. Knowledge rests. Something else does not.",
+      "generatedAt": "2026-12-06T11:19:25.358Z"
+    }
+  }
+}

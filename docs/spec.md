@@ -395,11 +395,13 @@ and app; the menu picks the campaign.
 1. Skill growth by use, perks, counters.
 2. Campaign: party carried between scenarios, branching. Done: the ending
    picks the next scenario, the party walks on with skills, items, traumas and
-   flags; the example campaign has a second scenario (the old harbor).
+   flags; the example campaign has three scenarios (the old harbor, then the
+   Order's archive).
 3. Character creation and archetypes as universe data.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The scenario
-   generator exists (`tools/scenario-gen`); images are still placeholders. The
+   generator exists (`tools/scenario-gen`) and wrote the campaign's third
+   scenario; images are still placeholders. The
    narrator audio pipeline exists and every shipped scenario has Piper
    recordings; what remains is the final voice (ElevenLabs) once a voice id is
    chosen.
