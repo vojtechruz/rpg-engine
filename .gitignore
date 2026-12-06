@@ -7,3 +7,6 @@ apps/game/public/content/
 tools/narrator-tts/.venv/
 tools/narrator-tts/.piper/
 tools/scenario-gen/runs/
+
+# Worktrees the desktop app creates for side sessions
+.claude/worktrees/
