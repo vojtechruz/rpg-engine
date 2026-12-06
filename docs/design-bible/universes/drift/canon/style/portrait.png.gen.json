@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-06T18:21:09+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs/design-bible/universes/drift/style-block.md (draft hypothesis of 2026-12-06, text unchanged by the round)",
+  "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat monoline pictogram in the manner of a safety placard: uniform stroke of even weight with square ends, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 strokes with at most one accent fill in ice cyan #7FC7DC or signal orange #E07A2F, bold simplified silhouette. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Portrait of Ines Kowal, station engineer of a three-person survey crew: a woman in her mid forties, Central European features, cropped dark hair streaked with grey, a thin old burn scar on the left jaw, calm attentive gaze, slight frown of concentration, breath faintly visible in the cold. She wears a worn white-and-grey vac-suit with the helmet off: the rigid grey neck ring, a scuffed chest plate with a small blank status strip glowing ice cyan, webbing straps, a blank label plate on the shoulder. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat hull panel #121820 background.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat monoline pictogram in the manner of a safety placard: uniform stroke of even weight with square ends, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 strokes with at most one accent fill in ice cyan #7FC7DC or signal orange #E07A2F, bold simplified silhouette. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nPortrait of Ines Kowal, station engineer of a three-person survey crew: a woman in her mid forties, Central European features, cropped dark hair streaked with grey, a thin old burn scar on the left jaw, calm attentive gaze, slight frown of concentration, breath faintly visible in the cold. She wears a worn white-and-grey vac-suit with the helmet off: the rigid grey neck ring, a scuffed chest plate with a small blank status strip glowing ice cyan, webbing straps, a blank label plate on the shoulder. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat hull panel #121820 background.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 1290,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 1290
+    },
+    "output_tokens": 878,
+    "output_tokens_details": {
+      "image_tokens": 878,
+      "text_tokens": 0
+    },
+    "total_tokens": 2168
+  },
+  "notes": "Ines Kowal, station engineer, vac-suit with helmet off; picked over _2 for the clearer light signature: cool key from upper left, amber emergency rim on the right shoulder and neck ring. Hypothesis text unchanged after the round.",
+  "output": "portrait.png",
+  "sha256": "9a11c230f6ef98fb210d547f06f753654d660ef0d475d6dae39ff30f8ed42808",
+  "asset_type": "portrait",
+  "canon_id": "style-portrait",
+  "bible_version": "calibrated 2026-12-06, round 1"
+}
