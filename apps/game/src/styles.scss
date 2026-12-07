@@ -360,16 +360,19 @@ app-universe-select { position: relative; display: block; min-height: 100vh; }
 app-universe-select:has(.worlds-backdrop)::before {
   content: ''; position: fixed; inset: 0; z-index: 0;
   background:
-    radial-gradient(ellipse 70% 38% at 50% 0%, rgb(14 9 5 / 0.75), transparent 75%),
+    radial-gradient(ellipse 60% 34% at 50% 0%, rgb(14 9 5 / 0.8), transparent 75%),
     linear-gradient(to bottom, rgb(18 12 7 / 0.6), rgb(18 12 7 / 0.8));
 }
 /* The heading sits on the painting itself: full text colour, a soft dark halo under the letters. */
-app-universe-select .worlds-screen > header {
-  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 16px rgb(0 0 0 / 0.75);
-  h1 { color: var(--color-primary); }
-  h1 small { color: var(--color-text); }
-  .muted { color: var(--color-text); }
+/* Built like the title panel: the wordmark, a rule naming the step, the hint as a tagline. */
+.worlds-head {
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); width: min(100%, 640px); margin: 0 auto; text-align: center;
+  .wordmark { font-family: var(--font-display); font-weight: var(--weight-display); color: var(--color-primary); }
+  .rule { color: var(--color-text); }
+  .rule::before, .rule::after { border-color: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+  .tagline { color: var(--color-text); }
 }
+app-universe-select .worlds-head { text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 16px rgb(0 0 0 / 0.75); }
 app-universe-select .worlds-screen { position: relative; z-index: 1; }
 app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
 .icon-btn {
