@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<style>.l{fill:none;stroke:#1E1E1E;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}@media (prefers-color-scheme: dark){.l{stroke:#EDE6D6}}</style>
+<path class="l" d="M32 56 C25 50 15 49 6 51 V27 C15 25 25 26 32 32 Z"/>
+<path class="l" d="M32 56 C39 50 49 49 58 51 V27 C49 25 39 26 32 32 Z"/>
+<path class="l" d="M32 32 V18 M32 18 L22 9 M32 18 L42 9"/>
+<path class="l" d="M28.5 9.5 L22 9 L22.5 15.5 M35.5 9.5 L42 9 L41.5 15.5"/>
+</svg>

@@ -32,6 +32,18 @@ Two kinds of icons exist and they differ on purpose:
   plus transparency, silhouette-first, 6 px padding in the 64 px box, readable at 16 px against
   `surface`.
 
+### Favicon (engine)
+
+The app mark belongs to the engine, not to a universe: the player sees one tab icon whether
+Kingsport or Silent Orbit is loaded. It is an open book with a road forking out of the gutter
+(decided 2026-12-07 from three candidates: the fork, a closed book with a bookmark, a book with
+map nodes), drawn as a monochrome ink line in the manner of the UI icons, generated once without
+a universe style block. The engine has no palette, so the raster set (`favicon.ico`,
+`favicon-32.png`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) puts the `#1E1E1E`
+line on a flat rounded parchment tile `#EDE6D6` so it survives a dark tab; `favicon.svg` has no
+tile and switches the line to the parchment under `prefers-color-scheme: dark`. Files at the
+web root `apps/game/public/`, record on `icon-512.png` (03).
+
 ### States (both kinds)
 
 | State | Change |

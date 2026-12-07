@@ -65,6 +65,7 @@ asset_types:
   icon_skill: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
   icon_status: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
   scene: { inherit: location, display_sizes: [1536], owner: [universe], format: webp, quiet_region: right_third, pools: [title, settings] }
+  favicon: { inherit: icon, display_sizes: [16, 32, 48, 180, 192, 512], owner: [engine], folder: apps/game/public, tile: "#EDE6D6", line: "#1E1E1E" }
 
 # UI icon family (04): engine-owned, never generated.
 icons_ui:

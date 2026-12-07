@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-06T23:56:30+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "Pen-and-ink icon in one colour: a single dark ink line (#1E1E1E) of even weight, round caps and joins, no fill, no hatching, no shading, no gradient, no colour, flat and frontal, bold simplified silhouette that reads at 16 pixels, centred in the square with generous margin; fully transparent background, no glow, no disc, no frame. Absolutely NO text, letters, numbers, logos, watermarks or signatures. Subject: an open book seen from the front, its two pages spread, and from the gutter a single road rises and forks into two branches like a signpost of paths, drawn with the same line as the book.",
+  "prompt": "Pen-and-ink icon in one colour: a single dark ink line (#1E1E1E) of even weight, round caps and joins, no fill, no hatching, no shading, no gradient, no colour, flat and frontal, bold simplified silhouette that reads at 16 pixels, centred in the square with generous margin; fully transparent background, no glow, no disc, no frame. Absolutely NO text, letters, numbers, logos, watermarks or signatures. Subject: an open book seen from the front, its two pages spread, and from the gutter a single road rises and forks into two branches like a signpost of paths, drawn with the same line as the book.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 147,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 147
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 586
+  },
+  "notes": "Favicon motif picked by the author on 2026-12-07 from three candidates (open book with a forking road, closed book with a bookmark, open book with map nodes): the forking road, the one that says 'a better gamebook'. Engine-owned, so no universe style block was used: a monochrome ink line like the engine UI icon family (04). Because a dark line vanishes in a dark browser tab, the raster set sits on a flat rounded parchment tile #EDE6D6 (a neutral chosen for the mark, the engine has no palette of its own); favicon.svg has no tile and switches the line to #EDE6D6 under prefers-color-scheme: dark. Master 1024 px PNG (sha256 71cabdb7605d45d414381e7337fcd1da550b1fc1fe0e2c8c6977221f8d5bc52b) kept out of the repo; this record covers the whole derived set: favicon.ico (16, 32, 48), favicon-32.png, apple-touch-icon.png (180, opaque), icon-192.png, icon-512.png; favicon.svg is drawn by hand after the same motif.",
+  "output": "icon-512.png",
+  "sha256": "26dab4da7f83ef590970be9fb35350ea44d421f0c1f6925462d6397db2affca9",
+  "asset_type": "favicon",
+  "canon_id": null,
+  "bible_version": "calibrated 2026-12-06, rounds 1-2",
+  "post_processing": [
+    "trim to alpha bounding box with 6 % margin (Pillow)",
+    "resize with Lanczos to 512, 192, 48, 32, 16",
+    "apple-touch-icon: opaque background, 10 % inset"
+  ]
+}
