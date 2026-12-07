@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.5.0
+framework_version: 0.6.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-07
 ---
@@ -105,6 +105,7 @@ get their state in the universe README.
 | V25 Empty, loading, error visuals | engine structure / universe theme | decided, [05](05-ui-visual.md) |
 | V26 Scene paintings behind panel screens | engine / universe pools | decided, [03](03-asset-types.md) (origin of the framework topic) |
 | V27 Living stills | engine kinds / universe video locations | decided, [03](03-asset-types.md), [09](09-accessibility-motion.md): shader ambience on every scene and location still, video loops on the title pool and locations a universe names (none named yet), portraits still; settle, layers and depth map deferred |
+| V28 UI scale | engine | decided (origin), [05](05-ui-visual.md): rem sizes, 1920 px wide = 1:1, root font size clamped 1x to 1.75x, Settings override auto / 100-175 % |
 | U01 Screen skeleton | engine | decided, [06](06-ux-layout.md) |
 | U02 Screen list | engine | decided, [06](06-ux-layout.md) |
 | U03 Navigation, back, escape | engine | decided, [06](06-ux-layout.md) |
@@ -146,7 +147,7 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.5.0 (2026-12-07), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.6.0 (2026-12-07), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |
