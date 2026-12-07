@@ -41,15 +41,22 @@ a proposal.
 | `enemy` | enemy | combat cards (`enemies.yaml -> image`), 120 px on `surface_raised`, contained | 1024 x 1024, 1:1; shipped at 512 px | transparent | full body or bust per universe; facing left towards the party column; alpha threshold after generation |
 | `icon_attribute`, `icon_skill`, `icon_status` | icon | attribute and skill rows, condition tags (`icon` on the attribute, skill or condition) | sheet 1024 x 1024 cut to 64 px tiles by `tools/cut-icon-sheet` | transparent | per universe (04); UI icons are not generated |
 | `favicon` | icon | browser tab, bookmark bar, home screen | 1024 x 1024 master cut to 16, 32, 48, 180, 192, 512 | transparent; raster set on a flat rounded parchment tile | **engine-owned** (added 2026-12-07): one mark for the app whatever universe is loaded, an open book with a forking road in a monochrome ink line like the UI icon family (04); files at the web root `apps/game/public/`, one record on `icon-512.png`; `favicon.svg` drawn by hand. Propagation candidate: northward and drd-game added the same type |
-| `scene` | location | full-bleed behind the title panel and the settings panel (06) | 1536 x 1024, 3:2; shipped as WebP q85; displayed full-bleed, cropped to the viewport | scene | same camera family as `location`, people allowed; the **right third kept quiet** (sky, fog, water, a dark wall) so the one panel can cover it; a pool per screen in `universe.yaml -> scenes`, one drawn per opening |
+| `scene` | location | full-bleed behind the title panel and the settings panel (06) | 3840 x 1648 (about 21:9, the model's widest edge) since 2026-12-07, earlier 1536 x 1024, 3:2; quality high; shipped as WebP q85 at 3840 px; displayed full-bleed, cropped to the viewport | scene | same camera family as `location`, people allowed; the subject left of centre inside the middle 16:9 of the frame, the outer left and right edges only background so narrower screens crop nothing that matters; the **right third kept quiet** (sky, fog, water, a dark wall) so the one panel can cover it; a pool per screen in `universe.yaml -> scenes`, one drawn per opening |
 
 Dropped: none of the framework defaults. Added: `scene` (2026-12-07; icon families are the
 default `icon` type with three names). northward added the same type for its title, settings
 and prologue screens, so it is a propagation candidate for the framework defaults. The two
-sizes used are the generator's 1024 x 1024 and 1536 x 1024. **Shipped sizes** (decided
-2026-12-07, when every type got its first images): the paintings (`scene`, `location`, `map`)
-ship as WebP quality 85 (about 150 to 300 KB each; twenty of them travel with one campaign),
-portraits and enemies as 512 px PNG, items as 256 px PNG, icons as 64 px tiles; the
+sizes used are the generator's 1024 x 1024 and 1536 x 1024, plus 3840 x 1648 for `scene`.
+**Shipped sizes** (decided 2026-12-07, when every type got its first images): the paintings
+(`scene`, `location`, `map`) ship as WebP quality 85 at their generation width. The full-screen
+`scene` (title and settings pools, and the world picker's table) is generated at 3840 x 1648 at
+quality high and ships at 3840 px (about 0.4 to 1 MB each); `location` and `map` stay at
+1536 px (about 150 to 300 KB each; twenty of them travel with one campaign). 3840 is the
+model's ceiling (edges up to 3840, multiples of 16, aspect up to 3:1); on a 5120 px screen
+that is a 1.33x upscale instead of 3.3x from 1536. AI upscalers (Topaz and SeedVR2 on fal,
+Real-ESRGAN locally) were tested in northward on 2026-12-07 and not adopted: the gain over the
+plain browser upscale was too small to add the step. Wider screens can get a larger file later
+through `image-set()`/`srcset` without changing the paintings. Portraits and enemies as 512 px PNG, items as 256 px PNG, icons as 64 px tiles; the
 generator's master is not committed, the `.gen.json` next to the shipped file is enough to
 regenerate it. The app resolves every path against the folder that declares it
 (`apps/game/src/app/content/assets.ts`) and shows the dashed placeholder frame when a file is
@@ -72,7 +79,11 @@ rendering (they may be an EXCEPTION in the style block, 10).
 - `map`: nodes are 180 px cards; the image is a texture, not an illustration with a subject.
 - `scene`: the panel sits over the right third at every viewport (`object-position: 30%`
   keeps the subject on the left when the picture is cropped), so the subject prompt names
-  what the right third holds and it is never the subject.
+  what the right third holds and it is never the subject. Since the 21:9 size the prompt opens
+  the composition with "Very wide 21:9 panoramic shot", puts the subject and every lit element
+  left of centre inside the middle 16:9 area (never in the right third) and says the outer left
+  and right edges hold only background, so a 16:9 or narrower screen and the 3:2 world-picker
+  card crop nothing that matters.
 
 ### Decisions from the universe skins (2026-12-06)
 
