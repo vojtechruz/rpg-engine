@@ -22,6 +22,8 @@ export interface TipView {
   kindKey?: UiKey;
   /** The description split into text and links; empty without one. */
   parts: TipPart[];
+  /** A skill's base attribute by name, shown beside the kind. */
+  base?: string;
   icon?: string;
 }
 
@@ -54,6 +56,7 @@ export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
     kindKey: KIND_KEYS[topic.kind],
     parts: body(entity?.description),
     icon: assetUrl(ctx.universeDir, path as string | undefined),
+    base: entity && 'baseAttribute' in entity ? (text(ctx.universe?.attributes.find((a) => a.id === entity.baseAttribute)?.name) ?? entity.baseAttribute) : undefined,
   };
 }
 

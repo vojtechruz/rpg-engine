@@ -39,7 +39,7 @@ const EDGE = 8;
           @if (v.icon) { <img class="tip-icon" [src]="v.icon" alt="" /> }
           <div class="tip-titles">
             <strong class="tip-title" [id]="id(level) + '-title'">{{ v.title }}</strong>
-            @if (v.kindKey) { <span class="tip-kind">{{ v.kindKey | ui }}</span> }
+            @if (v.kindKey) { <span class="tip-kind">{{ v.kindKey | ui }}@if (v.base) { · {{ 'glossary.base' | ui }} {{ v.base }}}</span> }
           </div>
           @if (entry?.pinned) {
             <button type="button" class="tip-close" [attr.aria-label]="'tip.close' | ui" (click)="closeAt(level, $event)">×</button>
