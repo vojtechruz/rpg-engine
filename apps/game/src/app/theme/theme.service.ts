@@ -12,7 +12,9 @@ export const DEFAULT_CLOCK_THRESHOLDS = { low: 60, critical: 30 } as const;
  * the build step wrote (`themes/<universe>.json`) is fetched and its tokens become CSS custom
  * properties and `data-*` attributes on the document root; the universe's font stylesheets are
  * linked. A universe without a theme clears everything, which leaves the wireframe fallback of
- * `styles.scss`. Themes are cached per universe, so switching back is instant.
+ * `styles.scss`. Themes are cached per universe, so switching back is instant. A screen that
+ * belongs to no universe (the world picker, design bible 06) sets `neutral` while it lives: the
+ * fallback shows there even when a universe is loaded, and the skin returns when it leaves.
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
@@ -24,6 +26,8 @@ export class ThemeService {
   private applied: string[] = [];
   private appliedAttributes: string[] = [];
 
+  /** True while a universe-neutral screen is on the page; the loaded universe's skin waits. */
+  readonly neutral = signal(false);
   /** The theme on the page, undefined while the wireframe fallback shows. */
   readonly theme = signal<Theme | undefined>(undefined);
   /** Game minutes under which the clock turns low or critical (05 `controls.clock`). */
@@ -31,7 +35,7 @@ export class ThemeService {
 
   constructor() {
     effect(() => {
-      const id = this.content.universe()?.id;
+      const id = this.neutral() ? undefined : this.content.universe()?.id;
       void this.applyUniverse(id);
     });
   }
@@ -39,8 +43,8 @@ export class ThemeService {
   /** Loads and applies the theme of a universe; `undefined` (or a universe without a theme) restores the fallback. */
   async applyUniverse(id: string | undefined): Promise<void> {
     const theme = id === undefined ? undefined : await this.load(id);
-    // The universe may have changed again while the theme was on its way.
-    if (this.content.universe()?.id !== id) return;
+    // The universe (or the neutral flag) may have changed again while the theme was on its way.
+    if (this.wanted() !== id) return;
     this.apply(theme);
   }
 
@@ -61,6 +65,10 @@ export class ThemeService {
       this.linkFonts(theme.fonts);
     }
     this.theme.set(theme);
+  }
+
+  private wanted(): string | undefined {
+    return this.neutral() ? undefined : this.content.universe()?.id;
   }
 
   private load(id: string): Promise<Theme | undefined> {

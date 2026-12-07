@@ -102,6 +102,28 @@ describe('ThemeService', () => {
     expect(service.clockThresholds()).toEqual({ low: 60, critical: 30 });
   });
 
+  it('shows the fallback while a neutral screen is on the page and restores the skin after it', async () => {
+    const service = TestBed.inject(ThemeService);
+    const content = TestBed.inject(ContentService);
+    content.universe.set({ id: 'sample' } as Universe);
+    TestBed.tick();
+    http.expectOne('themes/sample.json').flush(SAMPLE);
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(root.getAttribute('data-theme')).toBe('sample');
+    service.neutral.set(true);
+    TestBed.tick();
+    await Promise.resolve();
+    expect(service.theme()).toBeUndefined();
+    expect(root.getAttribute('data-theme')).toBeNull();
+    expect(root.style.getPropertyValue('--color-surface')).toBe('');
+    service.neutral.set(false);
+    TestBed.tick();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(root.getAttribute('data-theme')).toBe('sample');
+  });
+
   it('does not apply a theme that arrives after the universe changed again', async () => {
     const service = TestBed.inject(ThemeService);
     const content = TestBed.inject(ContentService);

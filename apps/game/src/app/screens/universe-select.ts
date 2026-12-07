@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { ContentService, storedUniverse } from '../content/content.service';
@@ -7,11 +7,13 @@ import { pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { ThemeService } from '../theme/theme.service';
 
 /**
  * The first screen (design bible 06, "World picker"): one card per universe with its title
- * painting, name and description; picking one opens that universe's title screen. The page
- * wears the skin of the universe loaded last, so a returning player sees a familiar look.
+ * painting, name and description; picking one opens that universe's title screen. The page is
+ * universe-neutral: it shows the wireframe fallback whatever universe is loaded, because it
+ * offers all of them and each card already carries its own world's painting.
  */
 @Component({
   selector: 'app-universe-select',
@@ -85,7 +87,8 @@ export class UniverseSelect {
 
   constructor() {
     void this.content.listUniverses().then(() => this.listed.set(true));
-    // The last universe's skin dresses this page too; nothing shows until a card is picked anyway.
-    void this.content.loadDefault();
+    const theme = inject(ThemeService);
+    theme.neutral.set(true);
+    inject(DestroyRef).onDestroy(() => theme.neutral.set(false));
   }
 }
