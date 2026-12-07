@@ -1,5 +1,6 @@
 import { parse } from 'yaml';
 import { z } from 'zod';
+import { validateUniverseLinks } from '../common/links.js';
 import { Location } from '../scenario/location.js';
 import { Combat, Dialogue, Scenario, ScenarioManifest } from '../scenario/scenario.js';
 import { Universe, UniverseManifest, universeEntityFiles, universeFileToKey } from '../universe/universe.js';
@@ -68,6 +69,7 @@ export function assembleUniverse(sources: Sources): LoadResult<Universe> {
     return { data: undefined, issues };
   }
   issues.push(...validateUniverseRefs(whole.data, 'universe.yaml'));
+  issues.push(...validateUniverseLinks(whole.data, 'universe.yaml'));
   return { data: hasErrors(issues) ? undefined : whole.data, issues };
 }
 

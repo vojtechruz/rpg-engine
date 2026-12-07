@@ -174,6 +174,14 @@ triggers and conditions) and settings. Image paths are relative to the universe 
   archetype), `attributeRange` / `skillRange`, `step`,
 - `narrator`: voice and style description, and `tts.<provider>` settings (voice id, model, provider keys) for `tools/narrator-tts`.
 
+**Links in descriptions.** An entity's `description` may link to another entity of the
+universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens
+that skill's tooltip; `{condition:sedated|under chloral}` shows its own label instead (for an
+inflected form). Kinds: `condition`, `perk`, `skill`, `attribute`, `item`, `enemy`. The loader
+reports an unknown kind or an id the universe lacks as an error (`validateUniverseLinks`).
+Wherever a text is shown as plain text the markup becomes the name or the label, so a link
+never shows raw.
+
 ## Validation layers
 
 1. **Shape**: Zod schemas, strict objects, defaults applied. Errors name the

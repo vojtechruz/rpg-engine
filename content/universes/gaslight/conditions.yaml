@@ -23,7 +23,7 @@
   icon: images/icons/icon-status-nightmares.png
 - id: aiming
   name: { cs: "Zamířeno", en: "Aiming" }
-  description: { cs: "Střelné zbraně +20 do konce scény.", en: "Firearms +20 until the end of the scene." }
+  description: { cs: "{skill:firearms} +20 do konce scény.", en: "{skill:firearms} +20 until the end of the scene." }
   duration: scene
   modifiers: [{ skill: firearms, value: 20 }]
   icon: images/icons/icon-status-aiming.png

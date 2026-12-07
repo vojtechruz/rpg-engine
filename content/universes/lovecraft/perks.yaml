@@ -1,11 +1,11 @@
 - id: bookworm
   name: { cs: "Knihomol", en: "Bookworm" }
-  description: { cs: "Práce s knihovnou +10.", en: "Library use +10." }
+  description: { cs: "{skill:library-use} +10.", en: "{skill:library-use} +10." }
   requirement: { skill: library-use, gte: 101 }   # archetype-only perk, never earned
   modifiers: [{ skill: library-use, value: 10 }]
 - id: seen-the-sign
   name: { cs: "Viděl znamení", en: "Seen the Sign" }
-  description: { cs: "Okultismus +15 u symbolů Řádu.", en: "Occultism +15 on the Order's symbols." }
+  description: { cs: "{skill:occultism} +15 u symbolů Řádu.", en: "{skill:occultism} +15 on the Order's symbols." }
   requirement: { flag: knows-the-order }
   modifiers: [{ skill: occultism, value: 15, when: { flag: knows-the-order } }]
 - id: steady-hands

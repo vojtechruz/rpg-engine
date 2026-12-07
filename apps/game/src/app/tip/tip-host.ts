@@ -1,68 +1,171 @@
-import { DOCUMENT, Component, ElementRef, afterRenderEffect, inject, viewChild } from '@angular/core';
+import { DOCUMENT, Component, ElementRef, afterRenderEffect, inject, signal, viewChildren } from '@angular/core';
 import { UiPipe } from '../i18n/ui.pipe';
-import { TIP_ID, TipService } from './tip.service';
+import type { TipTopic } from './tip';
+import { TIP_MAX_DEPTH, TipService, tipId } from './tip.service';
 
 /** Gap between the trigger and the tooltip, and the margin kept from the viewport edges. */
 const GAP = 8;
 const EDGE = 8;
 
 /**
- * The page's one tooltip (design bible 07): a manual popover, so it sits in the top layer above
- * every panel and image, positioned next to its trigger: above when there is room, else below,
- * kept inside the viewport. The pointer may move onto it without closing it; Escape, scrolling
- * and resizing close it.
+ * The page's tooltips (design bible 07): one manual popover per level of the stack, in the top
+ * layer, placed next to its anchor (above when there is room, else below, inside the viewport).
+ * Links in a description open the linked topic's tooltip on hover or focus and pin it on click;
+ * the deepest level shows names without links. A pinned tooltip is a small non-modal dialog
+ * with a close button: Escape closes the topmost and returns focus to what opened it, a click
+ * outside every tooltip closes them all. Unpinned tooltips close on scroll; pinned ones follow.
  */
 @Component({
   selector: 'app-tip-host',
   imports: [UiPipe],
   template: `
-    <div #tip [id]="tipId" popover="manual" role="tooltip" class="tip" (mouseenter)="tips.hold()" (mouseleave)="tips.leave()">
-      @if (tips.view(); as v) {
+    @for (v of tips.views(); track $index; let level = $index) {
+      @let entry = tips.stack()[level];
+      <div
+        #tip
+        [id]="id(level)"
+        popover="manual"
+        class="tip"
+        [class.pinned]="entry?.pinned"
+        [attr.role]="entry?.pinned ? 'dialog' : 'tooltip'"
+        [attr.aria-labelledby]="entry?.pinned ? id(level) + '-title' : null"
+        [attr.tabindex]="entry?.pinned ? -1 : null"
+        (mouseenter)="tips.hold(level)"
+        (mouseleave)="tips.leave(level)"
+        (click)="tips.pinLevel(level)"
+      >
         <div class="tip-head">
           @if (v.icon) { <img class="tip-icon" [src]="v.icon" alt="" /> }
           <div class="tip-titles">
-            <strong class="tip-title">{{ v.title }}</strong>
+            <strong class="tip-title" [id]="id(level) + '-title'">{{ v.title }}</strong>
             @if (v.kindKey) { <span class="tip-kind">{{ v.kindKey | ui }}</span> }
           </div>
+          @if (entry?.pinned) {
+            <button type="button" class="tip-close" [attr.aria-label]="'tip.close' | ui" (click)="closeAt(level, $event)">×</button>
+          }
         </div>
-        @if (v.body) { <p class="tip-body">{{ v.body }}</p> }
-      }
-    </div>
+        @if (v.parts.length) {
+          <p class="tip-body">
+            @for (p of v.parts; track $index) {
+              @if ('topic' in p) {
+                @if (level + 1 < maxDepth) {
+                  <button
+                    type="button"
+                    class="tip-link"
+                    (mouseenter)="tips.request($any($event.currentTarget), p.topic, level + 1)"
+                    (mouseleave)="tips.release($any($event.currentTarget))"
+                    (focus)="tips.request($any($event.currentTarget), p.topic, level + 1)"
+                    (click)="follow($any($event.currentTarget), p.topic, level + 1, $event)"
+                  >{{ p.label }}</button>
+                } @else {
+                  <strong>{{ p.label }}</strong>
+                }
+              } @else {
+                {{ p.text }}
+              }
+            }
+          </p>
+        }
+      </div>
+    }
   `,
   host: {
-    '(document:keydown.escape)': 'tips.close()',
-    '(window:resize)': 'tips.close()',
-    '(document:scroll)': 'tips.close()',
+    '(document:keydown.escape)': 'escape()',
+    '(document:pointerdown)': 'outside($event)',
+    '(window:resize)': 'moved()',
+    '(document:scroll)': 'moved()',
   },
 })
 export class TipHost {
   protected readonly tips = inject(TipService);
-  protected readonly tipId = TIP_ID;
-  private readonly tip = viewChild.required<ElementRef<HTMLElement>>('tip');
+  protected readonly maxDepth = TIP_MAX_DEPTH;
+  protected readonly id = tipId;
+  private readonly elements = viewChildren<ElementRef<HTMLElement>>('tip');
   private readonly window = inject(DOCUMENT).defaultView;
+  /** Bumped on scroll and resize so pinned tooltips follow their anchors. */
+  private readonly layout = signal(0);
 
   constructor() {
     afterRenderEffect(() => {
-      const el = this.tip().nativeElement;
-      const current = this.tips.current();
-      this.tips.view(); // re-position when the content changes
-      if (!current || !current.anchor.isConnected) {
-        if (el.matches(':popover-open')) el.hidePopover();
+      this.layout();
+      const stack = this.tips.stack();
+      this.tips.views();
+      if (stack.some((e) => !e.anchor.isConnected)) {
+        this.tips.close();
         return;
       }
-      if (!el.matches(':popover-open')) el.showPopover();
-      this.place(el, current.anchor);
+      const els = this.elements().map((r) => r.nativeElement);
+      els.forEach((el, level) => {
+        const entry = stack[level];
+        if (!entry) return;
+        if (!el.matches(':popover-open')) el.showPopover();
+        this.place(el, entry.anchor, level > 0 ? els[level - 1] : undefined);
+        if (entry.focus) {
+          (el.querySelector<HTMLElement>('.tip-link') ?? el.querySelector<HTMLElement>('.tip-close') ?? el).focus();
+          queueMicrotask(() => this.tips.focused(level));
+        }
+      });
     });
   }
 
-  private place(el: HTMLElement, anchor: HTMLElement): void {
+  /** Follows a link: pins its tooltip; from the keyboard (no pointer position) focus goes into it. */
+  protected follow(anchor: HTMLElement, topic: TipTopic, level: number, event: MouseEvent): void {
+    event.stopPropagation();
+    this.tips.pin(anchor, topic, level, event.detail === 0);
+  }
+
+  protected closeAt(level: number, event: Event): void {
+    event.stopPropagation();
+    this.tips.closeFrom(level)?.focus();
+  }
+
+  protected escape(): void {
+    const top = this.tips.stack().at(-1);
+    const anchor = this.tips.closeTop();
+    if (top?.pinned) anchor?.focus();
+  }
+
+  /** A press outside every tooltip and every anchor closes them all (light dismiss). */
+  protected outside(event: PointerEvent): void {
+    const target = event.target as Node | null;
+    const stack = this.tips.stack();
+    if (!target || stack.length === 0) return;
+    const inside = this.elements().some((r) => r.nativeElement.contains(target)) || stack.some((e) => e.anchor.contains(target));
+    if (!inside) this.tips.close();
+  }
+
+  protected moved(): void {
+    const firstLoose = this.tips.stack().findIndex((e) => !e.pinned);
+    if (firstLoose >= 0) this.tips.closeFrom(firstLoose);
+    this.layout.update((n) => n + 1);
+  }
+
+  /**
+   * A trigger's tooltip goes above its trigger (below when there is no room); a linked topic's
+   * goes beside the tooltip it came from, level with the link, so it never covers its parent.
+   */
+  private place(el: HTMLElement, anchor: HTMLElement, parent?: HTMLElement): void {
     const a = anchor.getBoundingClientRect();
     const t = el.getBoundingClientRect();
     const vw = this.window?.innerWidth ?? 1024;
     const vh = this.window?.innerHeight ?? 768;
-    const above = a.top - GAP - t.height;
-    const top = above >= EDGE ? above : Math.min(a.bottom + GAP, vh - EDGE - t.height);
-    const left = Math.max(EDGE, Math.min(a.left + a.width / 2 - t.width / 2, vw - EDGE - t.width));
+    const clampTop = (y: number) => Math.max(EDGE, Math.min(y, vh - EDGE - t.height));
+    const clampLeft = (x: number) => Math.max(EDGE, Math.min(x, vw - EDGE - t.width));
+    let top: number;
+    let left: number;
+    const p = parent?.getBoundingClientRect();
+    if (p && p.right + GAP + t.width <= vw - EDGE) {
+      left = p.right + GAP;
+      top = clampTop(a.top - GAP);
+    } else if (p && p.left - GAP - t.width >= EDGE) {
+      left = p.left - GAP - t.width;
+      top = clampTop(a.top - GAP);
+    } else {
+      const ref = p ?? a;
+      const above = (p ? p.top : a.top) - GAP - t.height;
+      top = above >= EDGE ? above : clampTop(ref.bottom + GAP);
+      left = clampLeft(a.left + a.width / 2 - t.width / 2);
+    }
     el.style.top = `${Math.round(top)}px`;
     el.style.left = `${Math.round(left)}px`;
   }

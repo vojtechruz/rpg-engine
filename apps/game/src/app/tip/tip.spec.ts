@@ -23,7 +23,7 @@ describe('resolveTip', () => {
     expect(resolveTip({ kind: 'condition', id: 'wounded' }, ctx)).toEqual({
       title: 'Zraněný',
       kindKey: 'tip.kind.condition',
-      body: 'Krvácí.',
+      parts: [{ text: 'Krvácí.' }],
       icon: 'content/universes/u/images/icons/icon-status-wounded.png',
     });
   });
@@ -31,7 +31,21 @@ describe('resolveTip', () => {
   it('uses an item image as its icon and leaves the body out without a description', () => {
     const v = resolveTip({ kind: 'item', id: 'lamp' }, ctx);
     expect(v.icon).toBe('content/universes/u/images/items/item-lamp.png');
-    expect(v.body).toBeUndefined();
+    expect(v.parts).toEqual([]);
+  });
+
+  it('turns links in a description into topics labelled with the linked name or the written label', () => {
+    const u = {
+      ...UNIVERSE,
+      skills: [{ id: 'spot', name: { cs: 'Postřeh', en: 'Spot' } }],
+      perks: [{ id: 'keen', name: 'Keen', description: { cs: '{skill:spot} +5, jinak {condition:wounded|zraněn}.' } }],
+    } as unknown as Universe;
+    expect(resolveTip({ kind: 'perk', id: 'keen' }, { ...ctx, universe: u }).parts).toEqual([
+      { topic: { kind: 'skill', id: 'spot' }, label: 'Postřeh' },
+      { text: ' +5, jinak ' },
+      { topic: { kind: 'condition', id: 'wounded' }, label: 'zraněn' },
+      { text: '.' },
+    ]);
   });
 
   it('shows the id of an unknown entity rather than nothing', () => {
@@ -39,7 +53,7 @@ describe('resolveTip', () => {
   });
 
   it('passes a text topic through', () => {
-    expect(resolveTip({ kind: 'text', title: 'Settings' }, ctx)).toEqual({ title: 'Settings', body: undefined, icon: undefined });
+    expect(resolveTip({ kind: 'text', title: 'Settings' }, ctx)).toEqual({ title: 'Settings', parts: [], icon: undefined });
   });
 });
 
@@ -73,10 +87,10 @@ describe('TipService and TipDirective', () => {
     TestBed.tick();
     expect(term.getAttribute('aria-describedby')).toBe(TIP_ID);
     term.dispatchEvent(new MouseEvent('mouseleave'));
-    tips.hold();
+    tips.hold(0);
     vi.advanceTimersByTime(500);
     expect(tips.current()).toBeDefined();
-    tips.leave();
+    tips.leave(0);
     vi.advanceTimersByTime(500);
     expect(tips.current()).toBeUndefined();
     TestBed.tick();
@@ -95,5 +109,42 @@ describe('TipService and TipDirective', () => {
     expect(named.hasAttribute('aria-describedby')).toBe(false);
     named.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     expect(tips.current()).toBeUndefined();
+  });
+
+  it('pins a term on click, keeps it on leaving, stacks a linked topic and closes from a level', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const tips = TestBed.inject(TipService);
+    const term: HTMLElement = fixture.nativeElement.querySelector('#term');
+    term.click();
+    expect(tips.current()?.pinned).toBe(true);
+    term.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(500);
+    expect(tips.stack().length).toBe(1);
+    const link = document.createElement('button');
+    tips.request(link, { kind: 'item', id: 'lamp' }, 1);
+    vi.advanceTimersByTime(TIP_OPEN_MS);
+    expect(tips.views()[1]?.title).toBe('Lamp');
+    tips.release(link);
+    vi.advanceTimersByTime(500);
+    expect(tips.stack().length).toBe(1);
+    tips.pin(link, { kind: 'item', id: 'lamp' }, 1);
+    tips.request(document.createElement('span'), { kind: 'condition', id: 'wounded' }, 3);
+    expect(tips.stack().length).toBe(2);
+    expect(tips.closeTop()).toBe(link);
+    term.click();
+    expect(tips.stack()).toEqual([]);
+  });
+
+  it('does not replace a pinned tooltip when the pointer passes over another trigger', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const tips = TestBed.inject(TipService);
+    const term: HTMLElement = fixture.nativeElement.querySelector('#term');
+    const named: HTMLElement = fixture.nativeElement.querySelector('#named');
+    term.click();
+    named.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(TIP_OPEN_MS);
+    expect(tips.current()?.anchor).toBe(term);
   });
 });

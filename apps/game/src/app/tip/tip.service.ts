@@ -6,13 +6,27 @@ import { resolveTip, type TipTopic } from './tip';
 /** Delays of design bible 07: open after 300 ms of hover or focus; a short grace before closing lets the pointer reach the tooltip (WCAG 1.4.13, hoverable). */
 export const TIP_OPEN_MS = 300;
 export const TIP_CLOSE_MS = 120;
+/** How many tooltips may stand on each other: the trigger's and two levels of links (07). */
+export const TIP_MAX_DEPTH = 3;
 
-/** The id of the one tooltip element; triggers point `aria-describedby` at it while it shows their topic. */
-export const TIP_ID = 'app-tip';
+/** The id of the tooltip at a level; triggers point `aria-describedby` at level 0. */
+export const tipId = (level: number) => `app-tip-${level}`;
+export const TIP_ID = tipId(0);
+
+export interface TipEntry {
+  anchor: HTMLElement;
+  topic: TipTopic;
+  /** Stays until closed on purpose (close button, Escape, a click elsewhere), not on leaving. */
+  pinned: boolean;
+  /** Opened from the keyboard: the host moves focus into it. */
+  focus: boolean;
+}
 
 /**
- * The one tooltip of the page: which trigger it belongs to and what it shows. Triggers
- * (`TipDirective`) ask for it with a delay; the host (`TipHost`) renders it in the top layer.
+ * The tooltips of the page as a stack: level 0 belongs to a trigger (`TipDirective`), every
+ * further level to a link inside the tooltip below it. Hover and focus open unpinned entries
+ * that close on leaving; a click (or Enter) pins them, and pinned entries are always the bottom
+ * of the stack. `TipHost` renders the stack in the top layer.
  */
 @Injectable({ providedIn: 'root' })
 export class TipService {
@@ -21,54 +35,103 @@ export class TipService {
   private openTimer: ReturnType<typeof setTimeout> | undefined;
   private closeTimer: ReturnType<typeof setTimeout> | undefined;
 
-  /** The trigger and topic currently shown, undefined while closed. */
-  readonly current = signal<{ anchor: HTMLElement; topic: TipTopic } | undefined>(undefined);
-  readonly view = computed(() => {
-    const c = this.current();
-    if (!c) return undefined;
-    return resolveTip(c.topic, {
+  readonly stack = signal<TipEntry[]>([]);
+  /** The trigger's tooltip (level 0), undefined while none shows. */
+  readonly current = computed(() => this.stack()[0]);
+  readonly views = computed(() => {
+    const ctx = {
       universe: this.content.universe(),
       universeDir: this.content.universeDir(),
       language: this.language.current(),
       fallback: this.language.fallback(),
-    });
+    };
+    return this.stack().map((e) => resolveTip(e.topic, ctx));
   });
+  /** The level-0 view, for tests and single-tooltip callers. */
+  readonly view = computed(() => this.views()[0]);
 
-  /** Opens the tooltip for a trigger after the open delay; switching between triggers while one is open is immediate. */
-  request(anchor: HTMLElement, topic: TipTopic): void {
-    this.cancelClose();
-    clearTimeout(this.openTimer);
-    if (this.current()) {
-      this.current.set({ anchor, topic });
+  /** Hover or focus on a trigger (level 0) or on a link inside the tooltip at `level - 1`. */
+  request(anchor: HTMLElement, topic: TipTopic, level = 0): void {
+    if (level >= TIP_MAX_DEPTH) return;
+    const stack = this.stack();
+    if (stack[level]?.anchor === anchor) {
+      this.cancelClose();
       return;
     }
-    this.openTimer = setTimeout(() => this.current.set({ anchor, topic }), TIP_OPEN_MS);
+    // A pinned tooltip is not replaced by passing over another trigger.
+    if (stack[level]?.pinned) return;
+    this.cancelClose();
+    clearTimeout(this.openTimer);
+    const put = () => this.stack.set([...this.stack().slice(0, level), { anchor, topic, pinned: false, focus: false }]);
+    // Moving from one trigger to the next while a tooltip shows is immediate.
+    if (stack.length > level) put();
+    else this.openTimer = setTimeout(put, TIP_OPEN_MS);
   }
 
-  /** Closes after the grace delay, unless the pointer reaches the tooltip or another trigger first. */
+  /** Leaving a trigger or link: its tooltip (and any above it) closes after the grace, unless pinned. */
   release(anchor: HTMLElement): void {
     clearTimeout(this.openTimer);
-    if (this.current()?.anchor !== anchor) return;
-    this.cancelClose();
-    this.closeTimer = setTimeout(() => this.current.set(undefined), TIP_CLOSE_MS);
+    const level = this.stack().findIndex((e) => e.anchor === anchor);
+    if (level >= 0) this.scheduleClose(level);
   }
 
-  /** The pointer is over the tooltip itself: keep it. */
-  hold(): void {
-    this.cancelClose();
+  /** The pointer entered the tooltip at `level`: keep it and everything below. */
+  hold(level: number): void {
+    if (level < this.stack().length) this.cancelClose();
   }
 
-  /** Leaving the tooltip closes it like leaving its trigger. */
-  leave(): void {
-    const c = this.current();
-    if (c) this.release(c.anchor);
+  /** The pointer left the tooltip at `level`: it closes like leaving its trigger. */
+  leave(level: number): void {
+    this.scheduleClose(level);
   }
 
-  /** Closes at once (Escape, scroll, the trigger going away). */
-  close(): void {
+  /** Opens a topic pinned at `level` (a click or Enter on a trigger or a link), pinning everything below. */
+  pin(anchor: HTMLElement, topic: TipTopic, level = 0, focus = false): void {
+    if (level >= TIP_MAX_DEPTH) return;
     clearTimeout(this.openTimer);
     this.cancelClose();
-    this.current.set(undefined);
+    const below = this.stack().slice(0, level).map((e) => ({ ...e, pinned: true }));
+    this.stack.set([...below, { anchor, topic, pinned: true, focus }]);
+  }
+
+  /** Pins the tooltip at `level` as it is (a click inside it). */
+  pinLevel(level: number): void {
+    this.cancelClose();
+    this.stack.update((s) => s.map((e, i) => (i <= level ? { ...e, pinned: true } : e)));
+  }
+
+  /** The host moved focus into the tooltip at `level`; do not do it again. */
+  focused(level: number): void {
+    this.stack.update((s) => s.map((e, i) => (i === level ? { ...e, focus: false } : e)));
+  }
+
+  /** Closes the tooltip at `level` and everything above it; returns the anchor of the closed one. */
+  closeFrom(level: number): HTMLElement | undefined {
+    clearTimeout(this.openTimer);
+    this.cancelClose();
+    const anchor = this.stack()[level]?.anchor;
+    this.stack.set(this.stack().slice(0, level));
+    return anchor;
+  }
+
+  /** Closes the topmost tooltip (Escape); returns its anchor so focus can go back there. */
+  closeTop(): HTMLElement | undefined {
+    const n = this.stack().length;
+    return n === 0 ? undefined : this.closeFrom(n - 1);
+  }
+
+  /** Closes every tooltip (the trigger went away, a click elsewhere). */
+  close(): void {
+    this.closeFrom(0);
+  }
+
+  private scheduleClose(level: number): void {
+    this.cancelClose();
+    this.closeTimer = setTimeout(() => {
+      // Pinned entries form the bottom of the stack and stay.
+      const firstLoose = this.stack().findIndex((e) => !e.pinned);
+      if (firstLoose >= 0) this.stack.set(this.stack().slice(0, Math.max(level, firstLoose)));
+    }, TIP_CLOSE_MS);
   }
 
   private cancelClose(): void {

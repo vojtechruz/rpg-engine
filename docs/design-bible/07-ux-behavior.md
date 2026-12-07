@@ -99,10 +99,23 @@ positioning is missing in Firefox, so it would take two polyfills with caveats (
 anchors). The directive and the JavaScript placement are one code path in every browser; swap
 them for the platform once both are Baseline.
 
-Still to come: **phase 2** links between topics inside descriptions (`{condition:wounded}`,
-validated, at most two levels) and pinning (click, close button, keyboard reachable links);
-**phase 3** a glossary screen of every topic of the universe, and the missing descriptions
-(skills have none yet).
+**Phase 2 (2026-12-07): links and pinning.** A description may link to another topic
+(`{skill:archive} +10`, content model "Links in descriptions"); in the tooltip the link is an
+underlined button in `primary`. Hovering or focusing it opens the linked topic's tooltip after
+the same 300 ms, beside the tooltip it came from (right, else left, else above or below) so it
+never covers its parent; at most three tooltips stand on each other, the deepest shows names
+without links. **Pinning**: a click (or Enter, Space) on a term, a click inside a tooltip, or
+following a link pins; a pinned tooltip gets a close button and the `primary` border, becomes a
+small non-modal dialog (`role="dialog"`, labelled by its title) and stays when the pointer or
+focus leaves. Passing over other triggers does not replace a pinned tooltip. Escape closes
+the topmost tooltip and gives focus back to what opened it; a press outside every tooltip
+closes them all; scrolling closes the unpinned ones and moves the pinned ones with their
+anchors. From the keyboard, Enter on a term pins it and puts focus on its first link (or the
+close button), so links can be followed with Tab and Enter. On buttons (hotspots, enemy cards)
+the click stays the button's; there a click inside the tooltip pins it.
+
+Still to come: **phase 3** a glossary screen of every topic of the universe, and the missing
+descriptions (skills have none yet).
 
 ### Undo and confirmation
 

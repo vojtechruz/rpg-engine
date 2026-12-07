@@ -400,3 +400,20 @@ app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-
 .tip-term:hover, .tag[tabindex]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
 .tip-term:focus-visible, .tag[tabindex]:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 .hotspot[aria-disabled='true'] { cursor: default; }
+/* Tooltip, phase 2: links inside a description, the pinned state with its close button. */
+.tip[popover] {
+  .tip-link {
+    padding: 0; border: 0; background: none; font: inherit; color: var(--color-primary); cursor: pointer;
+    text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px;
+    &:hover { text-decoration-style: solid; }
+    &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 1px; border-radius: var(--radius-sm); }
+  }
+  .tip-close {
+    margin-left: auto; align-self: flex-start; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: var(--radius-sm);
+    background: none; color: var(--color-text-muted); font: inherit; font-size: 18px; line-height: 1; cursor: pointer;
+    &:hover { border-color: var(--color-border); color: var(--color-text); }
+    &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  }
+  &.pinned { border-color: var(--color-primary); }
+  &:focus-visible { outline: none; }
+}

@@ -1,10 +1,10 @@
 - id: tinkerer
   name: { cs: "Kutilka", en: "Tinkerer" }
-  description: { cs: "Opravy +10.", en: "Repair +10." }
+  description: { cs: "{skill:repair} +10.", en: "{skill:repair} +10." }
   requirement: { skill: repair, gte: 101 }   # archetype-only perk, never earned
   modifiers: [{ skill: repair, value: 10 }]
 - id: drone-whisperer
   name: { cs: "Zná drony", en: "Knows the drones" }
-  description: { cs: "Hackování +5 po třech vyřazených dronech.", en: "Hacking +5 after three drones disabled." }
+  description: { cs: "{skill:hacking} +5 po třech vyřazených dronech.", en: "{skill:hacking} +5 after three drones disabled." }
   requirement: { counter: drones-disabled, gte: 3 }
   modifiers: [{ skill: hacking, value: 5 }]

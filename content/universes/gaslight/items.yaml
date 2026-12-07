@@ -67,7 +67,7 @@
   image: images/items/item-lock-picks.png
 - id: chloral
   name: { cs: "Chloralhydrát", en: "Chloral" }
-  description: { cs: "Lahvička na spaní. Vrátí rozvahu a vezme ostrost.", en: "A bottle for sleep. Gives composure back and takes the edge." }
+  description: { cs: "Lahvička na spaní. Vrátí rozvahu a vezme ostrost: kdo ji vypije, je {condition:sedated|pod chloralem}.", en: "A bottle for sleep. Gives composure back and takes the edge: whoever drinks it is {condition:sedated|under chloral}." }
   kind: consumable
   weight: 0.2
   stackable: true

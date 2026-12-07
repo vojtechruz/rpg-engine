@@ -1,5 +1,6 @@
 export * from './common/ids.js';
 export * from './common/text.js';
+export * from './common/links.js';
 export * from './common/condition.js';
 export * from './common/effect.js';
 export * from './common/check.js';

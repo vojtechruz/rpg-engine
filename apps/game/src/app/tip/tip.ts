@@ -1,4 +1,4 @@
-import { resolveText, type LocalizedText, type Universe } from '@rpg-engine/content-schema';
+import { parseLinks, resolveText, type LinkKind, type LocalizedText, type TextLink, type Universe } from '@rpg-engine/content-schema';
 import { assetUrl } from '../content/assets';
 import type { UiKey } from '../i18n/ui-strings';
 
@@ -9,15 +9,19 @@ import type { UiKey } from '../i18n/ui-strings';
  * an icon button) that have no entity behind them.
  */
 export type TipTopic =
-  | { kind: 'condition' | 'perk' | 'skill' | 'attribute' | 'item' | 'enemy'; id: string }
+  | { kind: LinkKind; id: string }
   | { kind: 'text'; title: LocalizedText | string; body?: LocalizedText | string; icon?: string };
 
-/** A tooltip ready to render: every text resolved to the current language. */
+/** A run of the description: plain text, or a link to another topic shown by its label. */
+export type TipPart = { text: string } | { topic: TipTopic; label: string };
+
+/** A tooltip ready to render: every text resolved to the current language, links resolved to names. */
 export interface TipView {
   title: string;
   /** The topic's kind in words ("Condition"), absent for plain text hints. */
   kindKey?: UiKey;
-  body?: string;
+  /** The description split into text and links; empty without one. */
+  parts: TipPart[];
   icon?: string;
 }
 
@@ -42,29 +46,36 @@ const KIND_KEYS = {
 export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
   const text = (value: LocalizedText | string | undefined) =>
     value === undefined ? undefined : typeof value === 'string' ? value : resolveText(value, ctx.language, ctx.fallback);
-  if (topic.kind === 'text') return { title: text(topic.title) ?? '', body: text(topic.body), icon: topic.icon };
-  const u = ctx.universe;
-  const entity = (() => {
-    switch (topic.kind) {
-      case 'condition':
-        return u?.conditions.find((c) => c.id === topic.id);
-      case 'perk':
-        return u?.perks.find((p) => p.id === topic.id);
-      case 'skill':
-        return u?.skills.find((s) => s.id === topic.id);
-      case 'attribute':
-        return u?.attributes.find((a) => a.id === topic.id);
-      case 'item':
-        return u?.items.find((i) => i.id === topic.id);
-      case 'enemy':
-        return u?.enemies.find((e) => e.id === topic.id);
-    }
-  })();
+  const body = (value: LocalizedText | string | undefined): TipPart[] => {
+    const s = text(value);
+    if (!s) return [];
+    return parseLinks(s).map((p) => ('text' in p ? p : { topic: { kind: p.link.kind, id: p.link.id }, label: p.link.label ?? text(entityOf(p.link, ctx.universe)?.name) ?? p.link.id }));
+  };
+  if (topic.kind === 'text') return { title: text(topic.title) ?? '', parts: body(topic.body), icon: topic.icon };
+  const entity = entityOf(topic, ctx.universe);
   const path = entity && ('icon' in entity ? entity.icon : 'image' in entity ? entity.image : undefined);
   return {
     title: text(entity?.name) ?? topic.id,
     kindKey: KIND_KEYS[topic.kind],
-    body: text(entity?.description),
+    parts: body(entity?.description),
     icon: assetUrl(ctx.universeDir, path as string | undefined),
   };
+}
+
+/** The universe entity a link or topic names, undefined when the universe has none. */
+export function entityOf(link: Pick<TextLink, 'kind' | 'id'>, u: Universe | undefined) {
+  switch (link.kind) {
+    case 'condition':
+      return u?.conditions.find((c) => c.id === link.id);
+    case 'perk':
+      return u?.perks.find((p) => p.id === link.id);
+    case 'skill':
+      return u?.skills.find((s) => s.id === link.id);
+    case 'attribute':
+      return u?.attributes.find((a) => a.id === link.id);
+    case 'item':
+      return u?.items.find((i) => i.id === link.id);
+    case 'enemy':
+      return u?.enemies.find((e) => e.id === link.id);
+  }
 }
