@@ -1,5 +1,5 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { resolveText } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
@@ -12,6 +12,7 @@ import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
 import { SettingsService, UI_SCALES } from '../settings/settings.service';
 import { ThemeService } from '../theme/theme.service';
+import { ScreenNav } from '../shell/screen-nav';
 import { SceneScreen } from './scene-screen';
 
 const SAMPLE: Record<string, string> = {
@@ -27,8 +28,13 @@ const SAMPLE: Record<string, string> = {
  */
 @Component({
   selector: 'app-settings-view',
-  imports: [RouterLink, TextPipe, UiPipe, SceneScreen],
+  imports: [TextPipe, UiPipe, SceneScreen, ScreenNav],
   template: `
+    @if (fromWorlds) {
+      <app-screen-nav backLabel="title.changeWorld" backTo="/" />
+    } @else {
+      <app-screen-nav backLabel="nav.back" backTo="/menu" [history]="true" />
+    }
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="true">
       <header class="title-head">
         @if (!fromWorlds) { <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span> }
@@ -36,14 +42,6 @@ const SAMPLE: Record<string, string> = {
         <div class="rule" aria-hidden="true"><span>{{ 'set.subtitle' | ui }}</span></div>
       </header>
       <div class="row gap wrap">
-        @if (session.running()) {
-          <a routerLink="/play" class="btn primary">{{ 'menu.backToGame' | ui }} <span class="muted">{{ session.clockText() }}</span></a>
-        }
-        @if (fromWorlds) {
-          <a routerLink="/" class="btn" [class.primary]="!session.running()">{{ 'title.changeWorld' | ui }}</a>
-        } @else {
-          <a routerLink="/menu" class="btn" [class.primary]="!session.running()">{{ 'menu.backToMenu' | ui }}</a>
-        }
         <button type="button" class="btn subtle" (click)="settings.reset()">{{ 'set.reset' | ui }}</button>
       </div>
         <div class="panel">

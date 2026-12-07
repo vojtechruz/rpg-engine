@@ -11,6 +11,7 @@ import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { RichText } from '../tip/rich-text';
 import { textIn } from '../tip/tip';
+import { ScreenNav } from '../shell/screen-nav';
 import { TipDirective } from '../tip/tip.directive';
 import { TipService } from '../tip/tip.service';
 
@@ -46,18 +47,13 @@ export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toL
  */
 @Component({
   selector: 'app-glossary-view',
-  imports: [TextPipe, UiPipe, RouterLink, RichText, TipDirective],
+  imports: [TextPipe, UiPipe, RouterLink, RichText, TipDirective, ScreenNav],
   template: `
+    <app-screen-nav backLabel="nav.back" backTo="/menu" [history]="true" />
     <main class="glossary-screen">
       <header class="stack">
         <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
         <h1 class="wordmark">{{ 'glossary.title' | ui }}</h1>
-        <div class="row gap wrap">
-          @if (session.running()) {
-            <a routerLink="/play" class="btn primary">{{ 'menu.backToGame' | ui }}</a>
-          }
-          <a routerLink="/menu" class="btn" [class.primary]="!session.running()">{{ 'menu.backToMenu' | ui }}</a>
-        </div>
         <label class="field">
           <span>{{ 'glossary.search' | ui }}</span>
           <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" />

@@ -74,7 +74,7 @@ const EDGE = 8;
     }
   `,
   host: {
-    '(document:keydown.escape)': 'escape()',
+    '(document:keydown.escape)': 'escape($event)',
     '(document:pointerdown)': 'outside($event)',
     '(window:resize)': 'moved()',
     '(document:scroll)': 'moved()',
@@ -123,7 +123,9 @@ export class TipHost {
     this.tips.closeFrom(level)?.focus();
   }
 
-  protected escape(): void {
+  protected escape(event: Event): void {
+    if (this.tips.stack().length === 0) return;
+    event.preventDefault();
     const top = this.tips.stack().at(-1);
     const anchor = this.tips.closeTop();
     if (top?.pinned) anchor?.focus();

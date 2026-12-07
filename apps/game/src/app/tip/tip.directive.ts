@@ -22,7 +22,7 @@ const INTERACTIVE = 'a, button, input, select, textarea, summary';
     '(click)': 'toggle(false)',
     '(keydown.enter)': 'key($event)',
     '(keydown.space)': 'key($event)',
-    '(keydown.escape)': 'tips.close()',
+    '(keydown.escape)': 'escape($event)',
   },
 })
 export class TipDirective implements OnDestroy {
@@ -63,5 +63,12 @@ export class TipDirective implements OnDestroy {
 
   ngOnDestroy(): void {
     if (this.tips.stack().some((e) => e.anchor === this.el)) this.tips.close();
+  }
+
+  /** Escape closes the open tooltips and tells later listeners (the screen's back) it was used. */
+  protected escape(event: Event): void {
+    if (this.tips.stack().length === 0) return;
+    event.preventDefault();
+    this.tips.close();
   }
 }

@@ -126,6 +126,22 @@ tooltips). Every attribute, skill, skill group, condition, perk, item, enemy and
 the three universes now has a description: the mechanics first, as the data gives them, then
 one line of flavour; clue items describe only the object.
 
+### Back and Escape (decided 2026-12-07)
+
+Every screen outside play has the same two corners: a round **back arrow** top left (44 px,
+the gear's twin) whose label and tooltip name where it leads ("Change world", "Back to the
+menu", "Back to the party pick", "Back"), and the **settings gear** top right on the world
+picker and the title screen (the title's gear opens the universe's settings, the picker's the
+neutral ones). The parent of each screen: world picker none; title menu -> world picker; the
+title's party pick and saved games -> the title menu; character creation -> the party pick
+with the same choice; settings and glossary -> wherever they were opened from (app history,
+the menu when there is none). **Escape is the arrow**, after everything that uses the key
+first: an open tooltip closes (and the key stops there), a focused text field or list keeps
+it. In play (location, map, party, combat) there is no arrow and Escape only closes things,
+so one stray key never leaves the game. The menu lost its Settings and Change world items:
+the corners carry them, the panel keeps only game actions (Continue, New campaign, Back to the
+game, Saved games). Implementation: `app-screen-nav` (`shell/screen-nav.ts`).
+
 ### Undo and confirmation
 
 No undo: a check is final. Confirmation instead for destructive actions (above). The

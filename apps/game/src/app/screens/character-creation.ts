@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
 import { carryBudget, carryLoad, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
@@ -12,6 +12,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
+import { ScreenNav } from '../shell/screen-nav';
 import { TipDirective } from '../tip/tip.directive';
 
 interface MemberView {
@@ -33,8 +34,9 @@ interface MemberView {
  */
 @Component({
   selector: 'app-character-creation',
-  imports: [TextPipe, UiPipe, RouterLink, AssetImage, TipDirective],
+  imports: [TextPipe, UiPipe, AssetImage, TipDirective, ScreenNav],
   template: `
+    <app-screen-nav backLabel="create.backToParty" [backTo]="'/u/' + (content.universe()?.id ?? '') + '?panel=party'" />
     <main class="menu">
       <section class="menu-left">
         <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
@@ -46,7 +48,6 @@ interface MemberView {
         @if (rules()?.enabled) {
           <button class="btn big" type="button" (click)="beginAsWritten()"><strong>{{ 'create.beginAsWritten' | ui }}</strong><span class="muted">{{ 'create.asWrittenHint' | ui }}</span></button>
         }
-        <a routerLink="/menu" class="btn big" (click)="draft.clear()"><strong>{{ 'menu.backToMenu' | ui }}</strong><span class="muted">{{ 'create.pickOthers' | ui }}</span></a>
         @if (rules(); as r) {
           <p class="muted small">
             @if (r.enabled) {

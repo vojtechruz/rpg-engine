@@ -457,3 +457,6 @@ app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-
 .tip[popover] .tip-more { display: inline-block; margin-top: var(--space-2); color: var(--color-primary); font-size: var(--text-xs); }
 .glossary-screen .field { display: flex; flex-direction: column; gap: var(--space-1); max-width: 22.5rem; input { width: 100%; } }
 .settings-gear svg { width: 1.5rem; height: 1.5rem; }
+/* The back arrow (06/07 "Back and Escape"): the gear's twin in the top left corner of every screen outside play. */
+.screen-back { position: fixed; top: var(--space-5); left: var(--space-5); z-index: 2; cursor: pointer; font: inherit; padding: 0; }
+.screen-back svg { width: 1.5rem; height: 1.5rem; }

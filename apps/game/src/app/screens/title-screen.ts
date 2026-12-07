@@ -1,5 +1,5 @@
 import { Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -12,6 +12,7 @@ import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
+import { ScreenNav } from '../shell/screen-nav';
 import { SceneScreen } from './scene-screen';
 
 /** What the title panel shows: the menu, the party pick for a new campaign, or the saved games. */
@@ -25,8 +26,13 @@ type Panel = 'menu' | 'party' | 'saves';
  */
 @Component({
   selector: 'app-title-screen',
-  imports: [TextPipe, UiPipe, RouterLink, SceneScreen, AssetImage],
+  imports: [TextPipe, UiPipe, SceneScreen, AssetImage, ScreenNav],
   template: `
+    @if (panel() === 'menu') {
+      <app-screen-nav backLabel="title.changeWorld" backTo="/" [settings]="true" />
+    } @else {
+      <app-screen-nav backLabel="menu.backToMenu" [settings]="true" (back)="panel.set('menu')" />
+    }
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'">
       @switch (panel()) {
         @case ('party') {
@@ -48,7 +54,6 @@ type Panel = 'menu' | 'party' | 'saves';
             <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">
               {{ 'title.next' | ui }} <span class="muted">{{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
             </button>
-            <button type="button" class="btn subtle" (click)="panel.set('menu')">{{ 'title.back' | ui }}</button>
           </div>
         }
         @case ('saves') {
@@ -87,8 +92,6 @@ type Panel = 'menu' | 'party' | 'saves';
             <input #file type="file" accept="application/json,.json" hidden (change)="importSave($event)" />
             @if (saves.error(); as e) { <span class="error small">{{ e }}</span> }
             @if (session.error(); as e) { <span class="error small">{{ e }}</span> }
-            <span class="grow"></span>
-            <button type="button" class="btn subtle" (click)="panel.set('menu')">{{ 'title.back' | ui }}</button>
           </div>
         }
         @default {
@@ -126,8 +129,6 @@ type Panel = 'menu' | 'party' | 'saves';
               <strong>{{ 'menu.savedGames' | ui }}</strong>
               <span class="muted">{{ 'title.savesLine' | ui: { n: saves.saves().length } }}</span>
             </button>
-            <a routerLink="/settings" class="btn big"><strong>{{ 'menu.settings' | ui }}</strong><span class="muted">{{ 'menu.settingsHint' | ui }}</span></a>
-            <a routerLink="/" class="btn big subtle"><strong>{{ 'title.changeWorld' | ui }}</strong><span class="muted">{{ 'title.changeWorldHint' | ui }}</span></a>
           </nav>
           @if (content.loading()) {
             <p class="muted small">{{ 'menu.loadingContent' | ui }}</p>
@@ -154,6 +155,7 @@ export class TitleScreen {
   protected readonly saves = inject(SaveService);
   private readonly draft = inject(PartyDraftService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly ui = inject(UiTextService);
   private readonly language = inject(LanguageService);
   protected readonly format = formatIssue;
@@ -192,7 +194,10 @@ export class TitleScreen {
     effect(() => {
       const id = this.universe();
       untracked(() => {
-        this.panel.set('menu');
+        // Back from character creation (`?panel=party`) returns to the party pick with the same choice.
+        const toParty = this.route.snapshot.queryParamMap.get('panel') === 'party';
+        if (toParty && this.draft.archetypes().length > 0) this.selected.set(this.draft.archetypes());
+        this.panel.set(toParty ? 'party' : 'menu');
         void this.enter(id);
       });
     });
