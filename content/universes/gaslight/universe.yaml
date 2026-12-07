@@ -50,3 +50,22 @@ narrator:
     google: { voice: Charon, model: chirp3-hd, speakingRate: 0.95 }
     azure: { voice: cs-CZ-AntoninNeural, rate: "-5%", pitch: "0st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }
+# Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
+scenes:
+  title:
+    - id: department-gate
+      image: images/scenes/scene-title-department-gate.webp
+      alt: { cs: "Brána katedry za mlhavého soumraku: novogotický kamenný portál, plynová lampa na litinovém držáku, drožka u obrubníku, mokré dlažební kostky.", en: "The department's gate at fog dusk: a Gothic Revival stone doorway, a gas lamp on a cast-iron bracket, a hansom cab at the kerb, wet cobbles." }
+    - id: river-stair
+      image: images/scenes/scene-title-river-stair.webp
+      alt: { cs: "Říční schody k Temži v noci: ošlapané kamenné stupně od nábřežní zdi k černé vodě, jedna lampa, přivázaná loďka, mlha nad řekou.", en: "A river stair down to the Thames at night: worn stone steps from the embankment wall to black water, one lamp, a tied boat, fog on the river." }
+    - id: reading-room-night
+      image: images/scenes/scene-title-reading-room-night.webp
+      alt: { cs: "Čítárna katedry v noci: plynový držák nad dlouhým dubovým stolem s otevřenými folianty, fotografický aparát na stativu, vysoké regály.", en: "The department's reading room at night: a gas bracket over a long oak table with open folios, a plate camera on a tripod, high shelves." }
+  settings:
+    - id: instrument-table
+      image: images/scenes/scene-settings-instrument-table.webp
+      alt: { cs: "Stůl s vybavením katedry pod olejovou lampou: mosazná zaclonitelná lucerna, fotografický aparát, hořčíkový blesk, zápisník, revolver, paklíče, planžeta.", en: "The department's instrument table under an oil lamp: a brass bullseye lantern, a plate camera, a magnesium flash, a notebook, a revolver, lock picks, a planchette." }
+    - id: cloakroom
+      image: images/scenes/scene-settings-cloakroom.webp
+      alt: { cs: "Šatna katedry u plynového držáku: ulstery a buřinky na mosazných háčcích, hůl s kordem a deštníky ve stojanu, lucerna na lavici, zablácené boty.", en: "The department's cloakroom by a gas bracket: Ulster coats and bowler hats on brass hooks, a sword-cane and umbrellas in a stand, a lantern on the bench, muddy boots." }

@@ -43,6 +43,7 @@ pluggable settings" as a layout option for the template.
 | --- | --- | --- |
 | lovecraft (Shadows over Kingsport) | [universes/lovecraft/](universes/lovecraft/README.md) | calibrated (visual round 3, 2026-12-06; audio decided on paper, calibration deferred) |
 | drift (Silent Orbit) | [universes/drift/](universes/drift/README.md) | calibrated (visual round 1b, 2026-12-06; audio decided on paper, calibration deferred) |
+| gaslight (Under the Gaslight) | [universes/gaslight/](universes/gaslight/README.md) | calibrated (2026-12-07, merged from `universe-explore`; content stub with the River Stair campaign; audio decided on paper, calibration deferred) |
 
 ### Theme contract
 
