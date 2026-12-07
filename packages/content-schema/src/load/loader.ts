@@ -127,6 +127,7 @@ export function loadContentRoot(root: string): ContentRoot {
       }
       const ids = new Set(campaign.nodes.map((n) => n.scenario));
       if (!ids.has(campaign.start)) out.issues.push({ level: 'error', file: prefixFile, path: 'start', message: `start scenario "${campaign.start}" is not a node` });
+      if (campaign.cover !== undefined && !existsSync(join(dir, campaign.cover))) out.issues.push({ level: 'warning', file: prefixFile, path: 'cover', message: `image file not found: ${campaign.cover}` });
       campaign.nodes.forEach((n, i) => {
         if (!out.scenarios.has(n.scenario)) out.issues.push({ level: 'error', file: prefixFile, path: `nodes[${i}].scenario`, message: `scenario "${n.scenario}" is not loaded` });
         n.next.forEach((b, bi) => {

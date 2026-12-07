@@ -4,6 +4,7 @@ name: { cs: "Studený start", en: "Cold Start" }
 summary:
   cs: Stanice Kessler-4 mlčí tři týdny. Někdo se tam musí podívat.
   en: Station Kessler-4 has been silent for three weeks. Somebody has to go and look.
+cover: cover.webp
 # After the main example in the menu.
 order: 10
 start: dead-signal

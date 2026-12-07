@@ -4,6 +4,7 @@ name: { cs: "Pohřešovaný učenec", en: "The Missing Scholar" }
 summary:
   cs: Profesor Wright zmizel. Jeho pracovna voní mořem, které je sto mil daleko.
   en: Professor Wright has vanished. His study smells of a sea a hundred miles away.
+cover: cover.webp
 start: the-missing-scholar
 nodes:
   - scenario: the-missing-scholar
