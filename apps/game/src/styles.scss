@@ -137,7 +137,10 @@ strong { font-weight: var(--weight-strong); }
   transition: background-color var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing), color var(--motion-fast) var(--motion-easing);
   &.left { justify-content: flex-start; text-align: left; flex-direction: column; align-items: flex-start; gap: 2px; }
   &.between { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
-  &.big { min-height: var(--button-height-big); font-size: var(--text-lg); justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 2px; }
+  /* A big button is a label over a hint: always left-aligned (a <button> centres by default), the hint a step smaller. */
+  &.big { min-height: var(--button-height-big); font-size: var(--text-lg); justify-content: flex-start; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
+    > .muted { font-size: var(--text-sm); }
+  }
   &.small { min-height: var(--button-height-small); padding: 2px 0.5rem; font-size: var(--text-sm); }
   &:hover:not(:disabled) { background: var(--color-surface-raised); border-color: var(--color-text-muted); }
   &.subtle { border-color: transparent; background: transparent; &:hover:not(:disabled) { border-color: var(--color-border); } }
