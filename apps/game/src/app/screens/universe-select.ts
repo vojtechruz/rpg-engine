@@ -30,7 +30,7 @@ import { TipDirective } from '../tip/tip.directive';
     <main class="worlds-screen">
       <header class="worlds-head">
         <h1 class="wordmark">{{ 'app.title' | ui }}</h1>
-        <div class="rule"><span>{{ 'select.title' | ui }}</span></div>
+        <div class="rule" aria-hidden="true"></div>
         <p class="tagline">{{ 'select.hint' | ui }}</p>
       </header>
       @if (worlds().length === 0) {

@@ -368,7 +368,7 @@ app-universe-select:has(.worlds-backdrop)::before {
 .worlds-head {
   display: flex; flex-direction: column; align-items: stretch; gap: var(--space-3); width: min(100%, 640px); margin: 0 auto; text-align: center;
   .wordmark { font-family: var(--font-display); font-weight: var(--weight-display); color: var(--color-primary); }
-  .rule { color: var(--color-text); }
+  .rule { gap: 0; }
   .rule::before, .rule::after { border-color: color-mix(in srgb, var(--color-primary) 55%, transparent); }
   .tagline { color: var(--color-text); }
 }
