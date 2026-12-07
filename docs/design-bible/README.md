@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.3.0
+framework_version: 0.4.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper
 last_updated: 2026-12-07
 ---
@@ -103,6 +103,7 @@ get their state in the universe README.
 | V21–V23 Surfaces, controls, illustration meets UI | engine structure / universe theme | decided, [05](05-ui-visual.md) |
 | V24 Spacing and decoration budget | engine | decided, [05](05-ui-visual.md) |
 | V25 Empty, loading, error visuals | engine structure / universe theme | decided, [05](05-ui-visual.md) |
+| V26 Scene paintings behind panel screens | engine / universe pools | decided, [03](03-asset-types.md) (origin of the framework topic) |
 | U01 Screen skeleton | engine | decided, [06](06-ux-layout.md) |
 | U02 Screen list | engine | decided, [06](06-ux-layout.md) |
 | U03 Navigation, back, escape | engine | decided, [06](06-ux-layout.md) |
@@ -143,8 +144,11 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.3.0, row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.4.0, row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
+| P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
+| P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |
+| P14 Objects at decided positions | engine | decided, [10](10-production.md) (origin) |
 
 ## Known gaps between the bible and the app
 
