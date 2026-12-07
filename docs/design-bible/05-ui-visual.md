@@ -110,6 +110,17 @@ sheets do not fill with underlines. Links inside it are underlined (dotted, soli
 in `primary`; a pinned tooltip has a `primary` border and a 28 px close button top right. It
 follows the universe's tokens; no per-universe control key yet.
 
+### UI scale (decided 2026-12-07)
+
+The UI scales with the window like a game's resolution scaling, so a big monitor needs no
+browser zoom. Every size is in `rem`: the theme tokens are written as rem (token px / 16, the
+token files stay in px), and so are the layout sizes in the stylesheets; only hairlines (1-2 px
+borders, strokes, focus ring) stay px. The root font size is
+`clamp(100%, 0.8333vw, 175%)`: designed at 1920 px wide = 16 px, 1.33x at 2560, capped at
+1.75x on 4K, never below the browser's default. JS positioning (tooltips) works in measured
+pixels and needs nothing. Still to come: a manual UI size in Settings (auto, 100-175 %), and
+propagation to the framework as a general rule.
+
 ### Fonts per universe (decided 2026-12-06)
 
 A universe names its faces in `typography.display/body/mono` and lists the packages that ship

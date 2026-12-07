@@ -150,9 +150,9 @@ interface MemberView {
   styles: `
     .value { min-width: 2.5em; text-align: center; }
     .value.changed { font-weight: 600; text-decoration: underline; }
-    .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 16px; }
-    input[type='text'] { flex-grow: 1; max-width: 420px; min-height: 32px; padding: 4px 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
+    .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+    .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 0.5rem 1rem; }
+    input[type='text'] { flex-grow: 1; max-width: 26.25rem; min-height: 2rem; padding: 0.25rem 0.5rem; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; }
   `,
 })
 export class CharacterCreation {

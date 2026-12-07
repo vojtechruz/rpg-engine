@@ -281,6 +281,8 @@ export function roleVar(role: string): string {
 export function themeVariables(theme: Theme): Record<string, string> {
   const v: Record<string, string> = {};
   const px = (n: number) => `${n}px`;
+  /** Sizes in rem so the whole UI follows the root font size (the UI scale, 05); hairlines stay px. */
+  const rem = (n: number) => `${n / 16}rem`;
   for (const role of BASE_ROLES) v[`--color-${role.replace('_', '-')}`] = theme.color.base[role];
   const s = theme.color.semantic;
   for (const role of ['positive', 'negative', 'neutral', 'info', 'success', 'warning', 'error'] as const) v[`--color-${role}`] = s[role];
@@ -295,7 +297,7 @@ export function themeVariables(theme: Theme): Record<string, string> {
   v['--font-display'] = t.display;
   v['--font-body'] = t.body;
   v['--font-mono'] = t.mono;
-  for (const [key, size] of Object.entries(t.scale)) v[`--text-${key}`] = px(size);
+  for (const [key, size] of Object.entries(t.scale)) v[`--text-${key}`] = rem(size);
   v['--line-height'] = String(t.line_height);
   v['--weight-body'] = String(t.weights.body);
   v['--weight-strong'] = String(t.weights.strong);
@@ -308,23 +310,23 @@ export function themeVariables(theme: Theme): Record<string, string> {
   v['--surface-raised-edge'] = theme.elevation.raised_top_edge ?? 'transparent';
   v['--shadow-raised'] = theme.elevation.shadow ?? 'none';
 
-  theme.spacing.scale.forEach((n, i) => (v[`--space-${i + 1}`] = px(n)));
-  v['--panel-padding'] = px(theme.spacing.panel_padding);
-  v['--screen-padding'] = px(theme.spacing.screen_padding);
-  v['--column-gap'] = px(theme.spacing.column_gap);
+  theme.spacing.scale.forEach((n, i) => (v[`--space-${i + 1}`] = rem(n)));
+  v['--panel-padding'] = rem(theme.spacing.panel_padding);
+  v['--screen-padding'] = rem(theme.spacing.screen_padding);
+  v['--column-gap'] = rem(theme.spacing.column_gap);
   for (const [key, ms] of Object.entries(theme.motion.durations_ms)) v[`--motion-${key}`] = `${ms}ms`;
   v['--motion-easing'] = theme.motion.easing;
 
   const c = theme.controls;
-  v['--bar-height'] = px(c.resource_bar.height);
-  v['--bar-segment'] = px(c.resource_bar.segment_px);
+  v['--bar-height'] = rem(c.resource_bar.height);
+  v['--bar-segment'] = rem(c.resource_bar.segment_px);
   v['--bar-gap'] = px(c.resource_bar.gap_px);
-  v['--button-height'] = px(c.button.height);
-  v['--button-height-big'] = px(c.button.big);
-  v['--button-height-small'] = px(c.button.small);
-  v['--hotspot-diameter'] = px(c.hotspot.diameter);
+  v['--button-height'] = rem(c.button.height);
+  v['--button-height-big'] = rem(c.button.big);
+  v['--button-height-small'] = rem(c.button.small);
+  v['--hotspot-diameter'] = rem(c.hotspot.diameter);
   v['--hotspot-stroke'] = px(c.hotspot.stroke);
-  v['--map-node-width'] = px(c.map_node.width);
+  v['--map-node-width'] = rem(c.map_node.width);
   v['--map-node-border'] = px(c.map_node.border);
   v['--focus-ring-width'] = px(c.focus_ring.width);
   v['--focus-ring-offset'] = px(c.focus_ring.offset);

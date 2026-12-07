@@ -70,11 +70,11 @@ describe('ThemeService', () => {
     expect(root.style.getPropertyValue('--color-health-critical')).toBe('#F0604A');
     expect(root.style.getPropertyValue('--color-mental-low')).toBe('');
     expect(root.style.getPropertyValue('--font-body')).toBe("'IBM Plex Sans', sans-serif");
-    expect(root.style.getPropertyValue('--text-md')).toBe('16px');
+    expect(root.style.getPropertyValue('--text-md')).toBe('1rem');
     expect(root.style.getPropertyValue('--display-transform')).toBe('uppercase');
     expect(root.style.getPropertyValue('--display-tracking')).toBe('0.06em');
     expect(root.style.getPropertyValue('--surface-raised-edge')).toBe('#4F6273');
-    expect(root.style.getPropertyValue('--bar-height')).toBe('8px');
+    expect(root.style.getPropertyValue('--bar-height')).toBe('0.5rem');
     expect(root.style.getPropertyValue('--clock-low-color')).toBe('var(--color-health-low)');
     expect(root.getAttribute('data-theme')).toBe('sample');
     expect(root.getAttribute('data-danger')).toBe('filled');
