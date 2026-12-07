@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import type { GameManifest } from '../game/game.js';
 import type { Scenario } from '../scenario/scenario.js';
 import type { Universe } from '../universe/universe.js';
 import type { Issue } from './issues.js';
@@ -23,6 +24,14 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   for (const pool of ['title', 'settings'] as const) {
     universe.scenes?.[pool].forEach((s, i) => check('universe.yaml', `scenes.${pool}[${i}].image`, s.image));
   }
+  return issues;
+}
+
+export function gameAssetIssues(game: GameManifest, dir: string): Issue[] {
+  const issues: Issue[] = [];
+  game.scenes.picker.forEach((s, i) => {
+    if (!existsSync(join(dir, s.image))) issues.push({ level: 'warning', file: 'game.yaml', path: `scenes.picker[${i}].image`, message: `image file not found: ${s.image}` });
+  });
   return issues;
 }
 

@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { z } from 'zod';
+import { GameManifest } from './game/game.js';
 import { Campaign } from './scenario/campaign.js';
 import { Location } from './scenario/location.js';
 import { Combat, Dialogue, ScenarioManifest } from './scenario/scenario.js';
@@ -16,6 +17,7 @@ const schemas: Record<string, z.ZodType> = {
   'dialogue.schema.json': Dialogue,
   'combat.schema.json': Combat,
   'campaign.schema.json': Campaign,
+  'game.schema.json': GameManifest,
   ...Object.fromEntries(Object.entries(universeEntityFiles).map(([f, s]) => [f.replace('.yaml', '.schema.json'), s])),
 };
 for (const [name, schema] of Object.entries(schemas)) {

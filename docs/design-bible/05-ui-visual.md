@@ -24,6 +24,11 @@ decides how they look (type faces, surfaces, frames, radius, shadows, ornament) 
 theme tokens. The grey wireframe in `apps/game/src/styles.scss` is the structural reference:
 every class there is a slot a universe themes, not a look to keep.
 
+The one look the engine keeps is the **dark neutral palette** (`html[data-neutral]` in the same
+file, 2026-12-07) for screens that belong to no universe, today the world picker: near-black
+surfaces, warm off-white text, one muted brass accent, the engine's fonts; it must not resemble
+any universe skin.
+
 ### Typography structure
 
 Three slots: `display` (screen titles, the ending title), `body` (everything else), `mono`

@@ -5,6 +5,7 @@ import { LanguageService } from './language.service';
 import {
   Campaign,
   ContentManifest,
+  GameManifest,
   assembleScenario,
   assembleUniverse,
   parseYamlText,
@@ -12,6 +13,7 @@ import {
   type LocalizedText,
   type Scenario,
   type Sources,
+  type GameScenes,
   type Universe,
   UniverseManifest,
   type UniverseScenes,
@@ -57,6 +59,8 @@ export class ContentService {
   readonly manifest = signal<ContentManifest | undefined>(undefined);
   /** Every universe in the content, in manifest order. */
   readonly universes = signal<UniverseChoice[]>([]);
+  /** The game-level scene pools of `content/game.yaml` (the world picker's paintings); undefined without one. */
+  readonly gameScenes = signal<GameScenes | undefined>(undefined);
   /** Every campaign in the content, in manifest order. */
   readonly campaigns = signal<CampaignChoice[]>([]);
   /** The loaded (or loading) campaign. */
@@ -175,6 +179,7 @@ export class ContentService {
         ]);
         this.universes.set(universes);
         this.campaigns.set(campaigns);
+        if (manifest.game) void this.describeGame(manifest.game);
         return manifest;
       } catch (err) {
         this.issues.set([{ level: 'error', file: 'manifest.json', path: '', message: err instanceof Error ? err.message : String(err) }]);
@@ -194,6 +199,17 @@ export class ContentService {
       return { ...fallback, name: parsed.data.name, description: parsed.data.description, scenes: parsed.data.scenes };
     } catch {
       return fallback;
+    }
+  }
+
+  /** Reads `game.yaml` for the screens outside any universe; a broken file just leaves them without paintings. */
+  private async describeGame(file: string): Promise<void> {
+    try {
+      const text = await firstValueFrom(this.http.get(`${this.base}${file}`, { responseType: 'text' }));
+      const parsed = GameManifest.safeParse(parseYamlText(text, file, []));
+      if (parsed.success) this.gameScenes.set(parsed.data.scenes);
+    } catch {
+      // No paintings; the picker shows its background colour.
     }
   }
 

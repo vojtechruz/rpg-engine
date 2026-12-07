@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-07T18:54:03+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "high",
+    "output_format": "png"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A tabletop role-playing game session table at night, seen from above at a gentle oblique angle, wide 3:2 composition. Dark walnut wooden table lit by one warm low lamp from the upper left; deep soft shadows, the corners falling into near darkness.\n\nSpread around the edges of the frame: two closed thick hardcover rulebooks with plain unmarked leather and cloth covers, a folding cardboard screen seen from behind with plain covered panels, several blank character sheets with empty printed grids and boxes and no writing, a squared graph-paper map sketch of rooms drawn only as lines and no letters, a few sharpened wooden pencils and an eraser, a small pile of polyhedral dice in several colours (four, six, eight, ten, twelve and twenty sided) turned so no numbers are readable, a small leather dice bag, a few unpainted grey miniature figures, a mug of tea, a scatter of glass counters.\n\nThe middle of the table is a calm, mostly empty stretch of dark wood so interface cards can sit over it. Painterly realism, soft brushwork, muted warm palette of umber, walnut, ochre and dim brass with small jewel-coloured accents from the dice; overall dark and low-contrast so light text and cards read on top. No people, no hands. No text anywhere: no letters, no numbers, no logos, no titles, no handwriting.",
+  "prompt": "A tabletop role-playing game session table at night, seen from above at a gentle oblique angle, wide 3:2 composition. Dark walnut wooden table lit by one warm low lamp from the upper left; deep soft shadows, the corners falling into near darkness.\n\nSpread around the edges of the frame: two closed thick hardcover rulebooks with plain unmarked leather and cloth covers, a folding cardboard screen seen from behind with plain covered panels, several blank character sheets with empty printed grids and boxes and no writing, a squared graph-paper map sketch of rooms drawn only as lines and no letters, a few sharpened wooden pencils and an eraser, a small pile of polyhedral dice in several colours (four, six, eight, ten, twelve and twenty sided) turned so no numbers are readable, a small leather dice bag, a few unpainted grey miniature figures, a mug of tea, a scatter of glass counters.\n\nThe middle of the table is a calm, mostly empty stretch of dark wood so interface cards can sit over it. Painterly realism, soft brushwork, muted warm palette of umber, walnut, ochre and dim brass with small jewel-coloured accents from the dice; overall dark and low-contrast so light text and cards read on top. No people, no hands. No text anywhere: no letters, no numbers, no logos, no titles, no handwriting.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 287,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 287
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 1659
+  },
+  "notes": "First take accepted (2026-12-07): placeholder for the world picker's pool; calm empty middle for the cards, no text on books, screen or sheets.",
+  "output": "content/images/scenes/scene-picker-rpg-table.webp",
+  "sha256": "8464ee05522e63a5c095b08cd1cd7256bcc8465a84aa5a80ef106218324a581a",
+  "asset_type": "scene",
+  "canon_id": null,
+  "bible_version": "engine 06/10 (no universe style block; engine-level picker painting)",
+  "post_processing": [
+    "PNG master converted to WebP quality 85 at 1536 x 1024 (Pillow); master not committed"
+  ]
+}

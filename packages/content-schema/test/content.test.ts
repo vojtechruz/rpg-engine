@@ -40,6 +40,7 @@ describe('example content', () => {
     const check = (dir: string, path: string | undefined, what: string) => {
       if (path !== undefined && !existsSync(resolve(root, dir, path))) missing.push(`${what}: ${dir}/${path}`);
     };
+    for (const s of result.game?.scenes.picker ?? []) check('.', s.image, `picker scene ${s.id}`);
     for (const entry of result.manifest.universes) {
       const u = result.universes.get(entry.id)!;
       for (const a of u.archetypes) check(entry.dir, a.portrait, `archetype ${a.id}`);
@@ -60,6 +61,12 @@ describe('example content', () => {
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it('reads game.yaml with the world picker scenes and lists it in the manifest', () => {
+    const result = loadContentRoot(root);
+    expect(result.manifest.game).toBe('game.yaml');
+    expect(result.game?.scenes.picker.length).toBeGreaterThan(0);
   });
 
   it('collects locations from one file per place', () => {

@@ -1,0 +1,10 @@
+# What belongs to the game as a whole rather than to one universe (design bible 06).
+# Paths are relative to this folder (content/).
+scenes:
+  # Behind the world picker; one drawn at random each time the game opens.
+  picker:
+    - id: rpg-table
+      image: images/scenes/scene-picker-rpg-table.webp
+      alt:
+        en: A role-playing game table at night with rulebooks, character sheets, dice and pencils around an empty stretch of dark wood.
+        cs: Stůl na hraní RPG v noci s pravidly, deníky postav, kostkami a tužkami kolem prázdného kusu tmavého dřeva.

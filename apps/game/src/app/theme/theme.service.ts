@@ -38,6 +38,8 @@ export class ThemeService {
       const id = this.neutral() ? undefined : this.content.universe()?.id;
       void this.applyUniverse(id);
     });
+    // The neutral screens wear the engine's dark neutral palette (`html[data-neutral]` in styles.scss).
+    effect(() => this.document.documentElement.toggleAttribute('data-neutral', this.neutral()));
   }
 
   /** Loads and applies the theme of a universe; `undefined` (or a universe without a theme) restores the fallback. */

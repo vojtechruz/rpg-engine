@@ -1,10 +1,11 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
+import { GameManifest } from '../game/game.js';
 import { Campaign } from '../scenario/campaign.js';
 import type { Scenario } from '../scenario/scenario.js';
 import type { Universe } from '../universe/universe.js';
 import { assembleScenario, assembleUniverse, parseSource, parseYamlText, type LoadResult, type Sources } from './assemble.js';
-import { scenarioAssetIssues, universeAssetIssues } from './assets.js';
+import { gameAssetIssues, scenarioAssetIssues, universeAssetIssues } from './assets.js';
 import type { Issue } from './issues.js';
 import type { ContentManifest } from './manifest.js';
 
@@ -40,6 +41,7 @@ export function loadScenario(dir: string, universe?: Universe): LoadResult<Scena
 }
 
 export interface ContentRoot {
+  game?: GameManifest;
   universes: Map<string, Universe>;
   campaigns: Map<string, Campaign>;
   scenarios: Map<string, Scenario>;
@@ -65,6 +67,17 @@ export function loadContentRoot(root: string): ContentRoot {
     manifest: { universes: [], campaigns: [] },
   };
   const tag = (issues: Issue[], prefix: string) => issues.map((i) => ({ ...i, file: `${prefix}/${i.file}` }));
+
+  const gameFile = join(root, 'game.yaml');
+  if (existsSync(gameFile)) {
+    const issues: Issue[] = [];
+    out.game = parseSource(readFileSync(gameFile, 'utf8'), GameManifest, 'game.yaml', issues);
+    out.issues.push(...issues);
+    if (out.game) {
+      out.manifest.game = 'game.yaml';
+      out.issues.push(...gameAssetIssues(out.game, root));
+    }
+  }
 
   for (const dir of subdirs(join(root, 'universes'))) {
     const rel = toPosix(relative(root, dir));

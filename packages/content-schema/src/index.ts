@@ -5,6 +5,7 @@ export * from './common/effect.js';
 export * from './common/check.js';
 export * from './universe/entities.js';
 export * from './universe/universe.js';
+export * from './game/game.js';
 export * from './scenario/interaction.js';
 export * from './scenario/location.js';
 export * from './scenario/scenario.js';

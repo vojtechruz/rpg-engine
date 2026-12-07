@@ -22,6 +22,9 @@ generated JSON Schema files under `schemas/`.
 
 ```
 content/
+  game.yaml              optional: what belongs to no universe; `scenes.picker` = paintings behind the
+                         world picker (id, image relative to content/, alt), one drawn per opening
+  images/scenes/         the picker paintings (WebP q85, with their .gen.json)
   universes/<universe-id>/
     universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
