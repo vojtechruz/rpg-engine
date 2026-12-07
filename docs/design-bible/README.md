@@ -1,7 +1,7 @@
 ---
 game: rpg-engine
-framework_version: 0.4.0
-status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper
+framework_version: 0.5.0
+status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-07
 ---
 
@@ -74,14 +74,14 @@ Token names in the engine chapters refer to these keys; the values live in the u
 | 00 | [Overview](00-overview.md): audience, platform, scope, legal | engine (vision and mood per universe) | decided |
 | 01 | [Visual style](01-visual-style.md) | universe | see universe bibles |
 | 02 | [Colour](02-color.md): semantic roles | engine roles, universe values | decided (modes switch deferred) |
-| 03 | [Asset types](03-asset-types.md): the types the UI renders, sizes | engine (composition overrides per universe) | decided |
+| 03 | [Asset types](03-asset-types.md): the types the UI renders, sizes, motion kinds | engine (composition overrides per universe) | decided (settle, layers, depth map deferred) |
 | 04 | [Iconography](04-iconography.md): UI icon family | engine (stat/skill/status families per universe) | decided |
 | 05 | [UI visual](05-ui-visual.md): control structure, states | engine structure, universe theme | decided |
 | 06 | [UX layout](06-ux-layout.md): screen skeleton, zones, navigation, responsiveness | engine | decided (tablet and phone layouts deferred) |
 | 07 | [UX behaviour](07-ux-behavior.md): dialogs, feedback, validation, tooltips, defaults | engine | decided (dialog component, pinned tooltips, help deferred) |
 | 08 | [Input](08-input.md): keyboard, mouse, touch, drag and drop, focus | engine | decided (shortcuts and touch gestures deferred) |
-| 09 | [Accessibility and motion](09-accessibility-motion.md) | engine | decided (live regions, text-size setting deferred) |
-| 10 | [Production](10-production.md): prompts, records, naming, acceptance | engine (canon per universe) | decided |
+| 09 | [Accessibility and motion](09-accessibility-motion.md): living stills, motion budget | engine | decided (live regions, text-size setting deferred) |
+| 10 | [Production](10-production.md): prompts, records, naming, acceptance, motion production | engine (canon per universe) | decided |
 | 11 | [Audio](11-audio.md): mix, platform, accessibility | engine; identity per universe | decided |
 
 ## Topic states
@@ -104,6 +104,7 @@ get their state in the universe README.
 | V24 Spacing and decoration budget | engine | decided, [05](05-ui-visual.md) |
 | V25 Empty, loading, error visuals | engine structure / universe theme | decided, [05](05-ui-visual.md) |
 | V26 Scene paintings behind panel screens | engine / universe pools | decided, [03](03-asset-types.md) (origin of the framework topic) |
+| V27 Living stills | engine kinds / universe video locations | decided, [03](03-asset-types.md), [09](09-accessibility-motion.md): shader ambience on every scene and location still, video loops on the title pool and locations a universe names (none named yet), portraits still; settle, layers and depth map deferred |
 | U01 Screen skeleton | engine | decided, [06](06-ux-layout.md) |
 | U02 Screen list | engine | decided, [06](06-ux-layout.md) |
 | U03 Navigation, back, escape | engine | decided, [06](06-ux-layout.md) |
@@ -131,6 +132,7 @@ get their state in the universe README.
 | U25 Reduced motion and timing | engine | decided, [09](09-accessibility-motion.md) |
 | U26 Screen readers | engine | decided scope; live regions deferred (trigger: first screen-reader test) |
 | U27 Motion language | engine | decided, [09](09-accessibility-motion.md) |
+| U28 Motion budget | engine | decided, [09](09-accessibility-motion.md): one decoding loop per screen, 1 MB per clip, VP9 + H.264, quality setting off/low/high (default high), tuned for desktop and one high-end Android device, reduced motion shows the poster or the still, still painted first and the clip crossfaded in; `tokens.yaml` -> `motion.living_stills` |
 | A01–A09, A13, A14 | universe | see universe bibles |
 | A10 Mix | engine | decided, [11](11-audio.md) |
 | A11 Platform | engine | decided, [11](11-audio.md) |
@@ -144,11 +146,12 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.4.0, row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.5.0 (2026-12-07), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |
 | P14 Objects at decided positions | engine | decided, [10](10-production.md) (origin) |
+| P15 Motion production | engine | decided, [10](10-production.md): fal.ai queue, Kling 2.6 Pro with the shipped still as first and last frame for loops, Kling 3.0 standard without end frame plus xfade for visible fire and water indoors, ffmpeg post-processing, record per the framework's *Motion* section; fal licence line marked unverified; `tokens.yaml` -> `production.motion` |
 
 ## Known gaps between the bible and the app
 
@@ -164,7 +167,10 @@ decisions still open:
   and the double line;
 - no icon sheet cutter in `tools/`;
 - the audio player does not exist (no base cue, layers or ambience); the optional `ambience:`
-  field on locations and per-scenario clock thresholds are not in the content schema.
+  field on locations and per-scenario clock thresholds are not in the content schema;
+- no motion runtime (2026-12-07): no PixiJS ambience layer, no loop player, no quality
+  setting on the settings screen, no motion assets generated yet; the universe
+  `video_locations` lists are empty.
 
 ## Proposals from the universe skins
 

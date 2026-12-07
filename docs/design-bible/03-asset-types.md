@@ -1,6 +1,6 @@
 # 03 Asset types
 
-Every image in the game belongs to exactly one asset type. Types are predefined in
+Every image and motion asset in the game belongs to exactly one asset type. Types are predefined in
 `framework/defaults/asset-types.yaml`; this chapter lists which ones the game uses and what it
 overrides. Audio asset types (`music_track`, `stinger`, `ambience`, `sfx`, `ui_sound`,
 `voice_line`) come from the same file; which of them the game uses is decided in 11 and
@@ -15,6 +15,13 @@ listed under `asset_types` as well.
   how many variants per subject, where the files live and how they are named.
 - Which types share a camera or lighting so they can sit side by side (items next to portraits
   in an inventory, enemies next to the party in combat).
+- **Motion types** (0.5.0): which of `location_ambience` (shader recipe over the untouched
+  still), `location_loop` (image-to-video living painting), `location_settle` (one-shot clip
+  ending on the still), `location_layers` (parallax planes) and `depth_map` the game uses, on
+  which stills (title, selected locations, every location), and what each kind falls back to
+  under reduced motion. A motion asset is a derivative of one committed still and carries its
+  hash in the file name; the default policy is shader ambience everywhere and video only where
+  the bible names the screen (09 decides the budget, 10 the production).
 
 ## Prose
 
@@ -73,7 +80,43 @@ rendering (they may be an EXCEPTION in the style block, 10).
   new type: it keeps the map rules (low contrast, no labels, nodes on their own cards). No
   propagation needed.
 
+### Motion types (0.5.0, decided 2026-12-07)
+
+A motion asset is a derivative of one committed `scene` or `location` still: the **shipped
+WebP** is the source (the generator's master is not committed, so the hash in the file name is
+the WebP's sha256), the record carries the `motion` block (10), and a regenerated still orphans
+its motion assets, which are regenerated or deleted in the same change. The engine owns the
+set of kinds and the runtime; what moves on which screen is decided in 09; a universe may name
+its own video locations but may not add a kind.
+
+- **location_ambience** (used, the default): every `scene` and `location` still may carry a
+  PixiJS 8 recipe over the untouched WebP (fog drift, water shimmer, candle and lamp glow,
+  dust, drifting stars, heat haze), all oscillations on one master period so the loop is exact.
+  No pixels are generated; the recipe JSON and any masks sit in a `motion/` folder next to the
+  still (`images/scenes/motion/` in a universe, `images/motion/` in a scenario). Reduced
+  motion shows the still.
+- **location_loop** (used, hero screens only): a 5 s image-to-video loop of a `scene` or
+  `location` still, the same still as first and last frame, Kling 2.6 Pro via fal (bake-off
+  2026-12-07); VP9 + H.264, muted, under 1 MB, poster from the encoded clip. Where: the title
+  scene pool of a universe (`universe.yaml -> scenes.title`; the settings pool stays shader
+  ambience) and a short list of locations each universe names in its README when they are
+  painted (`tokens.yaml -> motion.living_stills.video_locations` of the skin; empty until
+  then). Reduced motion shows the poster.
+- **location_settle** (deferred): a one-shot clip ending on the still; no screen entry or
+  event in the engine needs one. Decided when a scenario wants an entrance (a door opening, a
+  lamp lit) and names the event.
+- **location_layers** and **depth_map** (deferred): parallax planes and fake-3D depth; no
+  screen needs them while the layout is panel-over-painting (06). If one does, the layers are
+  generated separately (plate plus elements), never cut from a finished painting.
+- **Portraits, items, enemies, icons and the map** stay still: a blinking portrait next to
+  the odds and the log would pull the eye from the numbers, the map is a texture under node
+  cards. If a universe ever earns a living portrait, 10 names the model for it.
+
+Universe skins: all three (lovecraft, drift, gaslight) have scene pools and painted locations,
+so none is `n/a`; lovecraft drops `map`, which is not a motion source anyway.
+
 ## Machine block
 
-`tokens.yaml -> asset_types` in this folder (sizes, display sizes, folder per owner); universe
+`tokens.yaml -> asset_types` in this folder (sizes, display sizes, folder per owner; the
+motion kinds used are listed there too, the deferred ones as comments); universe
 `tokens.yaml -> asset_types` holds composition and background overrides only.

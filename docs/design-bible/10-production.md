@@ -28,6 +28,17 @@ How images get made, recorded, named, stored and accepted.
   decides (the author); how rejections are noted (`notes` in the record).
 - **Post-processing**: allowed steps (crop, resize, background removal, colour correction) and
   the tool used; everything else is a regeneration.
+- **Motion production** (0.5.0): for each motion kind the game uses (03, 09), the tool and
+  model (image-to-video service and exact model string, shader runtime and recipe library,
+  depth model and checkpoint licence), the prompt recipe for clips (the style block plus a
+  static-camera sentence and the one element that moves; whether the still is passed as the
+  last frame too, which pins the motion down, or only as the first frame, which frees fire and
+  water but needs review), the loop and encode post-processing (ffmpeg xfade overlap, colour
+  match, VP9 + H.264 commands, poster from the encoded stream), what the motion record holds
+  (`process/generation-record.md`, *Motion*), where the raw download is kept, and the licence
+  line per vendor (terms URL and date, plan, commercial use, provenance marks recorded).
+  `framework/tools/video_bakeoff.py` runs a comparison of models on the game's own stills and
+  writes the records and metrics; run it before choosing a model for a new style.
 
 ## Prose
 
@@ -147,7 +158,53 @@ right edge unless the object gets its own structure ("on a free-standing pillar,
 between it and the right edge"). Accept that tolerance (the hotspot disc is 44 px) or move the
 hotspot after generation; regenerating for exact placement costs two or three takes.
 
+### Motion production (0.5.0, decided 2026-12-07)
+
+Decided after the framework bake-off (`framework/docs/image-animation-tools-analysis.md`,
+round 2 on the sister games' painted stills); the same rules for every universe, since the
+runtime is the engine's.
+
+- **Ambience**: PixiJS 8 (MIT) recipes in the web app; no generation. Masks, when a recipe
+  needs them (water, flame, fog), are painted by hand or with a segmentation model at the
+  still's size and committed next to the recipe; the record is `tool: pixi-recipe` with
+  `params.recipe`, `params.period_s` and the playtested amplitudes.
+- **Loops**: fal.ai queue API (`framework/tools/video_bakeoff.py` for comparisons, the same
+  client for production). Model for `scene` and `location` loops: **Kling 2.6 Pro**
+  (`kling-video/v2.6/pro/image-to-video`), the shipped WebP as first and last frame, 5 s,
+  720p, no audio, default cfg; it keeps the brushwork and darkens least. When a still needs
+  visibly stronger fire or water indoors (a hearth, a gas lamp, a flooded stair): **Kling 3.0
+  standard** (`kling-video/v3/standard/image-to-video`) without the end frame, reviewed clip
+  by clip, looped in post; outdoors it invents objects, so the end frame stays. If a portrait
+  ever moves (03 says it does not): Kling 3.0 standard with the end frame (blink, breath).
+  Not used: Wan 3.0 (over-animates, shifts contrast), MiniMax H3 (softens the strokes), Luma
+  (reframes). Prompt recipe: the universe's style block, then "static camera, locked shot,
+  only <element> moves, visible brush texture preserved, no photorealism" and one motion
+  sentence; negative prompt "photorealistic, 3D render, camera movement, zoom, pan, morphing,
+  new objects, people appearing, text, watermark". An identical end frame pins the motion down
+  regardless of prompt strength, `cfg_scale` or a 10 s duration, so the motion must be
+  inherent to the scene (fog, water, flame, stars) or the end frame must go.
+- **Post-processing** (ffmpeg, the one exception to "no colour correction" because the clip,
+  not the painting, is corrected): drop the duplicated last frame, xfade the tail into the
+  head over 0.5 to 1 s (loops only), colour-match to the still, two-pass VP9 (`-crf 32`) and
+  H.264 High (`-crf 20`), BT.709 limited range tags, `-an`; poster and last frame extracted
+  from the encoded stream. Target under 1 MB per clip; a clip over budget is re-encoded or
+  shortened, never left in.
+- **Record**: `<clip>.gen.json` per `framework/process/generation-record.md`, *Motion*: the
+  still in `refs` with its sha256 and role (`first_and_last_frame` or `first_frame`), the
+  `motion` block (loop method and overlap, encode commands, outputs with hashes and bytes,
+  metrics from `video_bakeoff.py score`, licence line). File name
+  `<still stem>__<stillhash8>__<kind>[-<variant>].<ext>` in the `motion/` folder next to the
+  still (03); the content test will check the hash against the still once the player exists.
+  The raw download is kept outside the repo (the Dropbox backup, with its hash in
+  `motion.raw_sha256`); vendor marks are recorded, never stripped.
+- **Licence**: fal grants no rights of its own in outputs; the model owner's terms govern.
+  Line for every record: terms `https://fal.ai/terms`, dated 2026-12-07, plan fal
+  pay-as-you-go, hosted output understood as commercially usable, Kling's owner terms govern
+  the IP: **not yet verified** against Kuaishou's terms. fal's API terms exclude training on
+  client content except endpoints marked otherwise.
+
 ## Machine block
 
-`tokens.yaml -> production` here (tool, model, folders, name pattern); universe tokens add
-nothing to production.
+`tokens.yaml -> production` here (tool, model, folders, name pattern) and
+`production.motion` (service, model per kind, end-frame policy, loop method, encode preset);
+universe tokens add nothing to production.

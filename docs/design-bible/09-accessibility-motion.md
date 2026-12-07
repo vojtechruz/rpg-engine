@@ -14,9 +14,17 @@
 - **Timing**: anything timed (dialog auto-close, turn timers) can be extended or disabled.
 - **Audio independence**: no information is carried by sound alone; every informative cue
   has a visual twin, voice has captions, and the game is fully playable muted (details in 11).
-- **Motion**: for now static imagery; still decide the motion language for UI (durations,
-  easing, what animates: panels, hover, feedback, damage numbers) so later additions stay
-  consistent.
+- **Motion language**: durations, easing, what animates in the UI (panels, hover, feedback,
+  damage numbers) so additions stay consistent.
+- **Living stills** (0.5.0): whether location and scene paintings move at all, and how, per
+  kind from 03: shader ambience as the default on every still, image-to-video loops only on
+  screens the bible names (title, selected locations), settle clips for which events, parallax
+  for which scenes. Decide the budget: one decoding video loop on screen at a time, the size
+  cap per clip (default 1 MB per 5 to 6 s), the quality setting the player gets (video and
+  shaders on, off, quality level) and the target devices it is tuned for, and the fallbacks:
+  under reduced motion a loop shows its poster, a settle shows its end still, ambience and
+  parallax rest; the still is always the poster and the first thing painted, the video joins
+  it with a short crossfade so nothing pops.
 
 ## Prose
 
@@ -46,7 +54,8 @@ horizontally; a text-size setting is deferred.
 ### Reduced motion
 
 Under `prefers-reduced-motion` all transitions are cut to 0 ms; nothing is conveyed by motion
-alone, so nothing is lost.
+alone, so nothing is lost. Living stills (below) rest too: a loop shows its poster, ambience
+shows the still.
 
 ### Screen readers
 
@@ -69,9 +78,41 @@ and the narrator is off by default. Universe audio (11) adds cues, never informa
 
 Durations fast 120 ms (hover, focus), normal 200 ms (panel focus, selection), slow 320 ms
 (bar fills, ending screen fade-in); easing ease-out. What animates: hover and active states,
-the focus panel appearing, bar fills, the ending screen. What never animates: images, text,
-layout shifts. Damage numbers and effects are deferred to a universe that wants them.
+the focus panel appearing, bar fills, the ending screen. What never animates: text, layout
+shifts, portraits, items, icons, the map. Paintings move only as living stills below, never
+as UI. Damage numbers and effects are deferred to a universe that wants them.
+
+### Living stills (0.5.0, decided 2026-12-07)
+
+Decided from the framework's image-to-video research and bake-off
+(`framework/docs/image-animation-tools-analysis.md`): the paintings may breathe, the interface
+may not, and the controls stay the same in every universe.
+
+- **Default**: every `scene` and `location` still gets **shader ambience**
+  (`location_ambience`, PixiJS 8 over the untouched WebP): fog, water, lamp and candle glow,
+  dust, stars, on one master period. It needs no video decoder and runs on every screen that
+  shows a painting (title, settings, location).
+- **Video loops** (`location_loop`) only on the **title scene pool** of each universe and on a
+  short list of locations a universe names in its README when they are painted (empty for all
+  three skins on 2026-12-07; candidates are stills whose motion is inherent: harbour water and
+  fog in lovecraft, the station's drifting star field in drift, river mist and gas flame in
+  gaslight). The settings pool stays ambience. Settle clips, parallax layers and depth maps
+  are deferred (03). Portraits stay still.
+- **Budget**: one decoding video loop on screen at a time (the title and the location screen
+  each show one painting, so one loop); 1 MB per 5 s clip, VP9 with H.264 fallback, muted,
+  `playsInline`, preloaded only for the screen being shown. Shader ambience is cheap enough
+  for every screen; its particle counts scale with the quality level.
+- **Quality setting** on the settings screen (07): `off` (stills only), `low` (ambience at
+  half amplitude and half the particles, no video), `high` (default). Tuned for the desktop
+  (1280 x 800 reference viewport, 06) and for one high-end Android device, checked when the
+  first touch layout lands (U05); iOS is not a target.
+- **Fallbacks**: under `prefers-reduced-motion` or `off`, a loop shows its poster, ambience
+  and layers show the still; nothing informative sits in the motion. The still (the WebP
+  already shipped) is painted first and the loop joins it with a `motion.normal` crossfade, so
+  nothing pops; the poster is extracted from the encoded clip, not from the still, because
+  every clip darkens the painting by two to three luma levels.
 
 ## Machine block
 
-`tokens.yaml -> accessibility`, `tokens.yaml -> motion`.
+`tokens.yaml -> accessibility`, `tokens.yaml -> motion` (durations, easing, `living_stills`:
+default kind, video screens, one-loop rule, size cap, quality setting, fallbacks, join).

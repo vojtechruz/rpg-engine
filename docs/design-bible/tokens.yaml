@@ -66,6 +66,13 @@ asset_types:
   icon_status: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
   scene: { inherit: location, display_sizes: [1536], owner: [universe], format: webp, quiet_region: right_third, pools: [title, settings] }
   favicon: { inherit: icon, display_sizes: [16, 32, 48, 180, 192, 512], owner: [engine], folder: apps/game/public, tile: "#EDE6D6", line: "#1E1E1E" }
+  # motion types (0.5.0, decided 2026-12-07 in 03 and 09): derivatives of a committed scene or
+  # location WebP, file name carries the still's hash; stored in a motion/ folder next to the still
+  location_ambience: { inherit: location_ambience, source: [scene, location], runtime: pixi-8, folder: motion, reduced_motion: still }
+  location_loop: { inherit: location_loop, source: [scene, location], duration_s: 5, formats: [webm, mp4], poster: webp, budget_kb: 1024, folder: motion, reduced_motion: poster }
+  # location_settle: { inherit: location_settle }    # deferred: no entrance or event needs one
+  # location_layers: { inherit: location_layers }    # deferred: panel-over-painting layout needs no parallax
+  # depth_map: { inherit: depth_map }                # deferred with location_layers
 
 # UI icon family (04): engine-owned, never generated.
 icons_ui:
@@ -121,7 +128,19 @@ motion:
   durations_ms: { fast: 120, normal: 200, slow: 320 }
   easing: ease-out
   animates: [hover, focus_panel, bar_fill, ending_fade]
-  never_animates: [images, text, layout]
+  never_animates: [text, layout, portraits, items, icons, map]   # paintings move only as living stills
+  living_stills:              # 0.5.0, decided 2026-12-07 (09); kinds from 03
+    default_kind: ambience    # every scene and location still may carry a PixiJS recipe
+    video_screens: [title]    # the title scene pool of every universe; the settings pool stays ambience
+    video_locations: per_universe   # each skin lists its own in tokens.yaml -> motion.living_stills.video_locations when painted (all empty on 2026-12-07)
+    settle_events: []         # deferred
+    parallax_scenes: []       # deferred
+    one_loop_per_screen: true
+    clip_budget_kb: 1024
+    quality_setting: { levels: [off, low, high], default: high }   # settings screen; off = stills only, low = ambience at half amplitude, no video
+    tuned_for: ["desktop", "one high-end Android device"]          # iOS is not a target
+    fallback: { loop: poster, settle: end_still, ambience: still, layers: still }
+    join: { crossfade: normal, poster_from: encoded_clip }
 
 audio_platform:
   channels: [master, music, ambience, effects, voice]
@@ -149,3 +168,16 @@ production:
   alpha_threshold: { zero_below: 40, full_from: 200 }
   voice_line_record: manifest.json          # written by tools/narrator-tts, see 10
   icon_cutter: tools/cut-icon-sheet (to be written)
+  motion:                                   # 0.5.0, see 10
+    service: fal-queue
+    loop_model: kling-video/v2.6/pro/image-to-video      # scene and location loops, the shipped WebP as first and last frame
+    open_model: kling-video/v3/standard/image-to-video   # visible fire or water indoors: first frame only, reviewed, looped in post
+    portrait_model: kling-video/v3/standard/image-to-video   # only if a portrait ever moves (03 says no); with the end frame
+    end_frame: same_still         # same_still | none (per clip, recorded)
+    loop: { method: xfade, overlap_s: 0.75 }
+    encode: { vp9_crf: 32, h264_crf: 20, color: bt709/tv, audio: false, budget_kb: 1024, poster_from: encoded_clip }
+    ambience_runtime: pixi-8
+    folder: motion                # subfolder next to the still: images/scenes/motion (universe), images/motion (scenario)
+    motion_name_pattern: "<still stem>__<stillhash8>__<kind>[-<variant>].<ext>"
+    raw_storage: outside_repo     # hash in motion.raw_sha256
+    license: { terms_url: "https://fal.ai/terms", terms_date: "2026-12-07", plan: fal pay-as-you-go, commercial_ok: unverified }
