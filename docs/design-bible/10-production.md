@@ -158,6 +158,34 @@ right edge unless the object gets its own structure ("on a free-standing pillar,
 between it and the right edge"). Accept that tolerance (the hotspot disc is 44 px) or move the
 hotspot after generation; regenerating for exact placement costs two or three takes.
 
+### Fixing a take and open parts of objects (learnt 2026-12-08)
+
+A defect in an accepted take (a wrong detail, a misplaced or misdrawn part) is fixed as an
+**edit** of that take (`--ref` the current image as PNG, "keep everything else exactly as it
+is", then name only what changes), not by regenerating from scratch: the style, the light and
+the composition the author already accepted stay. Ask for two variants (`--n 2`) and pick;
+one of them often drops something the prompt did not repeat (handwritten labels went blank
+in one variant), so the prompt restates what must stay. The record keeps the chain in
+`previous_take` with the reason each take was rejected.
+
+Open or moving parts of an object (a pulled-out drawer, an open door or lid, a hatch) are the
+model's weak point: it draws them bolted on beside the grid, at the wrong height, or in a
+perspective of their own. The prompt says, for such a part:
+
+- that it belongs to the object's own structure: which opening it comes out of ("second row,
+  second column"), at the same size as its neighbours, between the same rails;
+- **where the eye level is** ("around the third row of drawers") and what follows from it:
+  a part above the eye level is seen slightly from below, so its receding top edge rises
+  towards the viewer and a pulled-out front sits slightly higher than its opening, never
+  lower; below the eye level the opposite;
+- that its receding edges run to the same vanishing point as the object's own depth edges,
+  pointing at a part of the picture that already does it right ("like the drawer ajar at the
+  top right").
+
+"Parallel to the cabinet's edges" alone did not fix a drawer that sloped down as seen from
+above; naming the eye level and the direction of the slope did (gaslight `menu-saves`, four
+edits). Check the result by eye against one known-good edge before accepting.
+
 ### Motion production (0.5.0, decided 2026-12-07)
 
 Decided after the framework bake-off (`framework/docs/image-animation-tools-analysis.md`,
