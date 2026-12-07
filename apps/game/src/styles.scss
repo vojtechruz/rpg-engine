@@ -343,6 +343,10 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
   .rule::before, .rule::after { border-color: color-mix(in srgb, var(--color-primary) 55%, transparent); }
   .tagline, .eyebrow { color: var(--color-text); }
   .title-foot, .issues, > p { text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / 0.9); }
+  /* A step of the title (campaigns, party, saves): the universe as the eyebrow, the step as a smaller wordmark. */
+  .wordmark.step { font-size: var(--text-xl); }
+  .stage-actions { justify-content: center; }
+  .stage-actions .error { text-shadow: 0 1px 2px rgb(0 0 0 / 0.9); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .scene-stage { animation: scene-in var(--motion-normal) var(--motion-easing) var(--motion-normal) both; }
@@ -351,6 +355,9 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); width: 100%;
   > .cover-card { flex: 0 1 16rem; background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
   .cover-name { font-size: var(--text-lg); }
+  &.party > .cover-card { flex-basis: 14rem; }
+  /* An empty save slot stays dashed but keeps a dark ground, so its text reads on the painting. */
+  > .cover-card.empty { background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
 }
 
 /* The world picker (06): one card per universe with its title painting; the last played one is marked in words, not colour. */

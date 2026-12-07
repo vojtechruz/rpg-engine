@@ -22,8 +22,8 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
  * The title screen of one universe (design bible 06, screen "Title"): one of the universe's
  * title paintings with its name as the wordmark and a row of cover cards along the bottom
  * (continue, new campaign, back to the game, saved games), each with a picture the content
- * already has. The campaigns, the party pick and the saves open in a panel over the painting,
- * as cover cards too; character creation starts from the party pick.
+ * already has. The campaigns, the party pick and the saves replace it on the same stage, a
+ * heading and a row of cover cards each; character creation starts from the party pick.
  */
 @Component({
   selector: 'app-title-screen',
@@ -36,14 +36,15 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
     } @else {
       <app-screen-nav backLabel="menu.backToMenu" [settings]="true" (back)="panel.set('menu')" />
     }
-    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'" [stage]="panel() === 'menu'">
+    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [stage]="true">
       @switch (panel()) {
         @case ('party') {
-          <div class="row between">
-            <strong>{{ 'menu.partyTitle' | ui }}</strong>
-            <span class="muted small">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</span>
-          </div>
-          <div class="cover-cards">
+          <header class="title-head">
+            <span class="muted eyebrow">{{ world()?.name | t }}</span>
+            <h1 class="wordmark step">{{ 'menu.partyTitle' | ui }}</h1>
+            <p class="tagline">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</p>
+          </header>
+          <div class="menu-cards party">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
               <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
                 <app-asset-image class="cover" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
@@ -55,18 +56,19 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               </button>
             }
           </div>
-          <div class="row gap">
+          <div class="row gap stage-actions">
             <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">
               {{ 'title.next' | ui }} <span class="muted">{{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
             </button>
           </div>
         }
         @case ('campaigns') {
-          <div class="row between">
-            <strong>{{ 'title.campaignsTitle' | ui }}</strong>
-            <span class="muted small">{{ 'title.campaignsHint' | ui }}</span>
-          </div>
-          <div class="cover-cards">
+          <header class="title-head">
+            <span class="muted eyebrow">{{ world()?.name | t }}</span>
+            <h1 class="wordmark step">{{ 'title.campaignsTitle' | ui }}</h1>
+            <p class="tagline">{{ 'title.campaignsHint' | ui }}</p>
+          </header>
+          <div class="menu-cards">
             @for (c of campaigns(); track c.id; let i = $index) {
               <button type="button" class="cover-card selectable" [class.selected]="c.id === content.campaignId()" [disabled]="content.loading()" (click)="chooseCampaign(c.id)">
                 <app-asset-image class="cover" [src]="coverOf(c, i)" [alt]="c.name | t" />
@@ -80,11 +82,12 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
           </div>
         }
         @case ('saves') {
-          <div class="row between">
-            <strong>{{ 'menu.savedGames' | ui }}</strong>
-            <span class="muted small">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</span>
-          </div>
-          <div class="cover-cards">
+          <header class="title-head">
+            <span class="muted eyebrow">{{ world()?.name | t }}</span>
+            <h1 class="wordmark step">{{ 'menu.savedGames' | ui }}</h1>
+            <p class="tagline">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</p>
+          </header>
+          <div class="menu-cards">
             @for (id of slots; track id) {
               @if (saves.get(id); as record) {
                 <div class="cover-card" [class.focus]="id === 'autosave'">
@@ -115,7 +118,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               }
             }
           </div>
-          <div class="row gap wrap">
+          <div class="row gap wrap stage-actions">
             <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">{{ 'menu.export' | ui }}</button>
             <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">{{ 'menu.import' | ui }}</button>
             <input #file type="file" accept="application/json,.json" hidden (change)="importSave($event)" />
