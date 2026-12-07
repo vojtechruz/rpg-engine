@@ -97,6 +97,15 @@ component reads the value; the universe never reimplements the control.
 | `controls.portrait_frame` | `none` | `none`, `line`, `double`, `ornament` |
 | `controls.location_frame` | `none` | `none`, `line`, `inset` |
 
+### Tooltip (slot, 2026-12-07)
+
+One floating panel on `surface_raised` with a 1 px `border`, `radius.md`, a soft shadow,
+`text.sm`, at most 320 px wide: a 32 px icon (the entity's icon or image) beside the title in
+`weight.strong` and the kind in `text_muted` `text.xs`, the description below. A term that
+has one shows a dotted underline on hover and the focus ring on focus, nothing at rest, so
+sheets do not fill with underlines. It follows the universe's tokens; no per-universe control
+key yet.
+
 ### Fonts per universe (decided 2026-12-06)
 
 A universe names its faces in `typography.display/body/mono` and lists the packages that ship

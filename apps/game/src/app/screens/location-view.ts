@@ -12,6 +12,8 @@ import { UiTextService } from '../i18n/ui-text.service';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
+import type { TipTopic } from '../tip/tip';
+import { TipDirective } from '../tip/tip.directive';
 
 /**
  * The investigation screen: image with clue hotspots, description, exits, the
@@ -19,7 +21,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
  */
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective],
   template: `
     @if (session.view(); as view) {
       <div class="columns">
@@ -35,9 +37,9 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
                 [style.top.%]="(c.clue.position?.y ?? 0.5) * 100"
                 [attr.aria-label]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
-                [title]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
-                [disabled]="c.display === 'glimpsed' || c.display === 'resolved'"
-                (click)="selectedId.set(c.clue.id)"
+                [appTip]="clueTip(c.display, c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t))"
+                [attr.aria-disabled]="c.display === 'glimpsed' || c.display === 'resolved' ? 'true' : null"
+                (click)="c.display === 'glimpsed' || c.display === 'resolved' ? null : selectedId.set(c.clue.id)"
               >
                 {{ c.display === 'resolved' ? '✓' : '?' }}
               </button>
@@ -194,6 +196,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
 export class LocationView {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
+  private readonly uiText = inject(UiTextService);
   /** The location image: paths in a scenario are relative to its folder. */
   protected readonly imageUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.view()?.location.image));
   protected readonly selectedId = signal<string | undefined>(undefined);
@@ -210,6 +213,11 @@ export class LocationView {
       this.session.state()?.locationId;
       this.selectedId.set(undefined);
     });
+  }
+
+  /** The hotspot's tooltip: its label (or the glimpsed text) and what its state means. */
+  protected clueTip(display: ClueView['display'], title: string): TipTopic {
+    return { kind: 'text', title, body: this.uiText.t(`tip.clue.${display}` as UiKey) };
   }
 
   protected scenarioAsset(path: string): string | undefined {

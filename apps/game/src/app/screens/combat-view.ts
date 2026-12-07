@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import type { Degree } from '@rpg-engine/content-schema';
+import type { Degree, LocalizedText } from '@rpg-engine/content-schema';
 import type { CheckPreview, EnemyView } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -12,6 +12,7 @@ import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { LogLinePipe } from '../session/log-line.pipe';
+import { TipDirective } from '../tip/tip.directive';
 
 /**
  * Turn-based combat: turn order, enemies to target, the acting character's
@@ -19,7 +20,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
  */
 @Component({
   selector: 'app-combat-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective],
   template: `
     @if (session.combatView(); as cv) {
       <div class="columns">
@@ -48,6 +49,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 type="button"
                 class="card selectable"
                 [class.selected]="targetId() === e.state.id"
+                [appTip]="{ kind: 'enemy', id: e.enemy.id }"
                 [disabled]="e.state.down"
                 (click)="targetId.set(e.state.id)"
               >
@@ -66,7 +68,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 <strong class="title">{{ actor.name | t }} · {{ 'combat.acting' | ui }}</strong>
                 <span class="muted small">
                   @for (r of session.universe()?.resources ?? []; track r.id) { {{ r.name | t }} {{ actor.resources[r.id]?.current }}/{{ actor.resources[r.id]?.max }} · }
-                  @for (c of actor.conditions; track c) { {{ c }} }
+                  @for (c of actor.conditions; track c) { <span class="tag" [appTip]="{ kind: 'condition', id: c }">{{ conditionName(c) | t }}</span> }
                 </span>
               </div>
               <div class="actions">
@@ -153,6 +155,11 @@ export class CombatView {
   });
 
   /** The enemy's card image: universe assets are relative to the universe folder. */
+  /** A condition's name in the universe, its id when the universe does not know it. */
+  protected conditionName(id: string): LocalizedText {
+    return this.session.universe()?.conditions.find((c) => c.id === id)?.name ?? id;
+  }
+
   protected enemyImage(e: EnemyView): string | undefined {
     return assetUrl(this.content.universeDir(), e.enemy.image);
   }

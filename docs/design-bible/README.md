@@ -114,7 +114,7 @@ get their state in the universe README.
 | U08 Default and destructive actions | engine | decided, [07](07-ux-behavior.md) |
 | U09 Feedback hierarchy | engine | decided, [07](07-ux-behavior.md): log, no toasts |
 | U10 Validation | engine | decided, [07](07-ux-behavior.md) |
-| U11 Tooltips | engine | decided (hover and focus, 300 ms); pinning and links deferred (trigger: glossary) |
+| U11 Tooltips | engine | decided: own rich tooltip on topics (phase 1, 2026-12-07); links and pinning phase 2, glossary phase 3 |
 | U12 Undo vs confirmation | engine | decided, [07](07-ux-behavior.md): no undo |
 | U13 Selection | engine | decided, [07](07-ux-behavior.md) |
 | U14 Empty, loading, error behaviour | engine | decided, [07](07-ux-behavior.md) |

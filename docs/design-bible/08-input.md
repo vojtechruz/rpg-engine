@@ -40,7 +40,7 @@ of character creation move the value one step (deferred).
 ### Mouse
 
 Left click only. No right click, no double click, no context menus; hover shows the control's
-hover state and the native tooltip. Scroll scrolls the page; no zoom on images.
+hover state and, after 300 ms, the engine's tooltip (07); keyboard focus shows the same tooltip. Scroll scrolls the page; no zoom on images.
 
 ### Drag and drop
 

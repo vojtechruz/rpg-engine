@@ -12,6 +12,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
+import { TipDirective } from '../tip/tip.directive';
 
 interface MemberView {
   index: number;
@@ -32,7 +33,7 @@ interface MemberView {
  */
 @Component({
   selector: 'app-character-creation',
-  imports: [TextPipe, UiPipe, RouterLink, AssetImage],
+  imports: [TextPipe, UiPipe, RouterLink, AssetImage, TipDirective],
   template: `
     <main class="menu">
       <section class="menu-left">
@@ -77,7 +78,7 @@ interface MemberView {
                 <span class="muted small">{{ 'create.attributes' | ui }}</span>
                 @for (a of attributes(); track a.id) {
                   <div class="row between small">
-                    <span>@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
+                    <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                     <span class="row">
                       @if (rules()?.enabled) {
                         <button type="button" class="btn small" (click)="moveAttribute(m, a.id, -1)" [disabled]="!canMoveAttribute(m, a.id, -1)">−</button>
@@ -96,7 +97,7 @@ interface MemberView {
                     <span class="muted small">{{ g.group.name | t }}</span>
                     @for (s of g.skills; track s.id) {
                       <div class="row between small">
-                        <span>@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
+                        <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                         <span class="row">
                           @if (rules()?.enabled) {
                             <button type="button" class="btn small" (click)="moveSkill(m, s.id, -1)" [disabled]="!canMoveSkill(m, s.id, -1)">−</button>

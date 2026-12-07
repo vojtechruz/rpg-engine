@@ -78,10 +78,31 @@ is wrong, what to do. Settings fields cannot be invalid.
 
 ### Tooltips
 
-Hover and focus, 300 ms, maximum 320 px; v1 uses the native `title` on hotspots (the clue
-label or the glimpsed text). Pinned tooltips and links between topics (skills, conditions,
-items) are **deferred** until a glossary is generated from the universe YAML (trigger: the
-first universe with more than ten conditions, or a rules reference request).
+Hover and focus, 300 ms, maximum 320 px. **Rich tooltips, phase 1 (2026-12-07)**: the native
+`title` is gone; the engine has one tooltip of its own (`apps/game/src/app/tip/`), a manual
+popover in the top layer next to its trigger (above when there is room, else below, kept in
+the viewport). A trigger names a **topic**, not a text: `condition`, `perk`, `skill`,
+`attribute`, `item`, `enemy` resolve icon, name, kind ("Condition") and description from the
+loaded universe, so every screen explains a thing the same way; `text` serves one-off hints.
+Behaviour (WCAG 1.4.13): opens after 300 ms of hover or keyboard focus, switching between
+triggers while one is open is immediate, the pointer may move onto the tooltip without
+closing it (120 ms grace), Escape, scroll and resize close it. A trigger that is not focusable
+by itself (a tag, a term) becomes focusable; while its tooltip shows, the trigger is described
+by it (`aria-describedby`), except where the tooltip only repeats the trigger's name (the
+settings gear). Where it shows: hotspots (label or glimpsed text plus what the state means),
+condition and perk tags, skills, attributes and inventory items on the party cards and in
+creation, enemy cards and the actor's conditions in combat, the settings gear.
+
+The platform route of Modern Web Guidance (`popover="hint"`, `interestfor`, CSS anchor
+positioning) is not used yet: in December 2026 `interestfor` is Chromium only and anchor
+positioning is missing in Firefox, so it would take two polyfills with caveats (no implicit
+anchors). The directive and the JavaScript placement are one code path in every browser; swap
+them for the platform once both are Baseline.
+
+Still to come: **phase 2** links between topics inside descriptions (`{condition:wounded}`,
+validated, at most two levels) and pinning (click, close button, keyboard reachable links);
+**phase 3** a glossary screen of every topic of the universe, and the missing descriptions
+(skills have none yet).
 
 ### Undo and confirmation
 

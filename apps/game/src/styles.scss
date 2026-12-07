@@ -370,3 +370,33 @@ app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-
   &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
 }
 .settings-gear { position: fixed; top: var(--space-5); right: var(--space-5); z-index: 2; }
+
+/*
+ * Tooltip (design bible 05 slot, 07 behaviour): the page's one tooltip in the top layer, raised
+ * surface, max 320 px; icon, title and kind on one row, the description below. `.tip-term` marks
+ * a word that has one: a dotted underline on hover and a focus ring, nothing at rest.
+ */
+.tip[popover] {
+  position: fixed; inset: auto; margin: 0; max-width: min(320px, calc(100vw - 16px)); padding: var(--space-3);
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-raised); color: var(--color-text);
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.35); font: var(--weight-body) var(--text-sm) / var(--line-height) var(--font-body);
+  .tip-head { display: flex; gap: var(--space-2); align-items: center; }
+  .tip-icon { width: 32px; height: 32px; object-fit: contain; flex: none; }
+  .tip-titles { display: flex; flex-direction: column; }
+  .tip-title { font-weight: var(--weight-strong); color: var(--color-text); }
+  .tip-kind { color: var(--color-text-muted); font-size: var(--text-xs); }
+  .tip-body { margin: var(--space-2) 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tip[popover] {
+    transition: opacity, display, overlay;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-easing);
+    transition-behavior: allow-discrete;
+  }
+  @starting-style { .tip[popover]:popover-open { opacity: 0; } }
+}
+.tip-term { cursor: help; border-radius: var(--radius-sm); }
+.tip-term:hover, .tag[tabindex]:hover { text-decoration: underline dotted; text-underline-offset: 3px; }
+.tip-term:focus-visible, .tag[tabindex]:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+.hotspot[aria-disabled='true'] { cursor: default; }

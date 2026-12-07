@@ -8,11 +8,12 @@ import { barState } from '../theme/bar-state';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { TipDirective } from '../tip/tip.directive';
 
 /** Character sheets: resources, conditions, perks, skills by group and inventory. */
 @Component({
   selector: 'app-party-view',
-  imports: [TextPipe, UiPipe, AssetImage],
+  imports: [TextPipe, UiPipe, AssetImage, TipDirective],
   template: `
     <div class="cards party">
       @for (c of session.party(); track c.id) {
@@ -36,9 +37,9 @@ import { GameSessionService } from '../session/game-session.service';
           @if (c.conditions.length || c.perks.length) {
             <div class="row gap wrap">
               @for (id of c.conditions; track id) {
-                <span class="tag">@if (conditionIcon(id); as i) { <img class="icon" [src]="i" alt="" /> }{{ conditionName(id) | t }}</span>
+                <span class="tag" [appTip]="{ kind: 'condition', id }">@if (conditionIcon(id); as i) { <img class="icon" [src]="i" alt="" /> }{{ conditionName(id) | t }}</span>
               }
-              @for (id of c.perks; track id) { <span class="tag perk">{{ perkName(id) | t }}</span> }
+              @for (id of c.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
             </div>
           }
           <div class="skills">
@@ -47,7 +48,7 @@ import { GameSessionService } from '../session/game-session.service';
                 <span class="muted small">{{ g.group.name | t }}</span>
                 @for (s of g.skills; track s.id) {
                   <div class="row between small">
-                    <span>@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
+                    <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                     <span>{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
                 }
@@ -68,7 +69,7 @@ import { GameSessionService } from '../session/game-session.service';
             @for (e of c.inventory; track $index) {
               <div class="row between small">
                 <span>
-                  @if (itemIcon(e.item); as i) { <img class="icon" [src]="i" alt="" /> }{{ session.itemName(e.item) | t }} @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
+                  <span class="tip-term" [appTip]="{ kind: 'item', id: e.item }">@if (itemIcon(e.item); as i) { <img class="icon" [src]="i" alt="" /> }{{ session.itemName(e.item) | t }}</span> @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
                   @if (weightOf(e.item); as w) { <span class="muted"> · {{ w }} {{ unit() }}</span> }
                 </span>
                 <span class="row wrap">
