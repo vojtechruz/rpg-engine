@@ -63,6 +63,12 @@ export class GameSessionService {
   readonly error = signal<string | undefined>(undefined);
 
   readonly running = computed(() => this.ctx() !== undefined && this.state() !== undefined);
+  /** The painting of the location the party stands in: the thumbnail of a save and of "Back to the game". */
+  readonly locationThumb = computed(() => {
+    const ctx = this.ctx();
+    const state = this.state();
+    return ctx && state ? assetUrl(this.content.scenarioDir(), ctx.locations.get(state.locationId)?.image) : undefined;
+  });
   readonly universe = computed(() => this.ctx()?.universe);
   readonly scenario = computed(() => this.ctx()?.scenario);
   readonly act = computed(() => {
@@ -202,7 +208,7 @@ export class GameSessionService {
     const ctx = this.ctx();
     const state = this.state();
     if (!ctx || !state) return false;
-    const thumb = assetUrl(this.content.scenarioDir(), ctx.locations.get(state.locationId)?.image);
+    const thumb = this.locationThumb();
     return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state), ...(thumb ? { thumb } : {}) });
   }
 

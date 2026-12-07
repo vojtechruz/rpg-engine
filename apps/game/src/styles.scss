@@ -325,20 +325,49 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
   &::before, &::after { content: ''; flex: 1; border-top: 1px solid var(--color-border); }
 }
 .tagline { margin: 0; font-style: italic; color: var(--color-text-muted); text-wrap: balance; }
-.title-actions { display: flex; flex-direction: column; gap: var(--space-2); margin-top: var(--space-2); }
+
+/*
+ * The title menu (06, 2026-12-07): no panel. The wordmark and a row of cover cards stand centred
+ * along the bottom of the painting over a scrim that darkens only the lower part, so the
+ * painting keeps the upper two thirds of the screen.
+ */
+.scene-screen:has(> .scene-stage) { justify-content: center; align-items: flex-end; padding-bottom: var(--space-6); }
+.scene-scrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, color-mix(in srgb, var(--color-background) 92%, transparent) 0%, color-mix(in srgb, var(--color-background) 70%, transparent) 35%, transparent 70%);
+}
+.scene-stage {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: var(--space-4); width: min(100%, 72rem);
+  .title-head { width: min(100%, 40rem); text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 1rem rgb(0 0 0 / 0.75); }
+  .wordmark { font-family: var(--font-display); font-weight: var(--weight-display); color: var(--color-primary); }
+  .rule::before, .rule::after { border-color: color-mix(in srgb, var(--color-primary) 55%, transparent); }
+  .tagline, .eyebrow { color: var(--color-text); }
+  .title-foot, .issues, > p { text-align: center; text-shadow: 0 1px 2px rgb(0 0 0 / 0.9); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scene-stage { animation: scene-in var(--motion-normal) var(--motion-easing) var(--motion-normal) both; }
+}
+.menu-cards {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); width: 100%;
+  > .cover-card { flex: 0 1 16rem; background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
+  .cover-name { font-size: var(--text-lg); }
+}
+/* "Saved games": the last saves fanned like photographs on a table, the newest in front. */
+.cover.fan {
+  position: relative; overflow: hidden;
+  .fan-item {
+    position: absolute; left: 21%; top: 14%; width: 58%; aspect-ratio: 3 / 2; border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+    box-shadow: 0 0.5rem 1rem rgb(0 0 0 / 0.5);
+    &:nth-child(1) { transform: translate(-22%, 6%) rotate(-8deg); }
+    &:nth-child(2) { transform: translate(22%, 6%) rotate(8deg); }
+    &:nth-child(3) { z-index: 1; transform: translateY(-4%); }
+    &:only-child { transform: none; }
+  }
+}
 
 /* The world picker (06): one card per universe with its title painting; the last played one is marked in words, not colour. */
 .worlds-screen { display: flex; flex-direction: column; gap: var(--space-5); max-width: 68.75rem; margin: 0 auto; padding: var(--space-7) var(--space-5); }
 .worlds { display: grid; grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr)); gap: var(--space-5); }
-.world {
-  display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: inherit; text-decoration: none;
-  transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
-  &:hover { border-color: var(--color-primary); background: var(--color-surface-raised); }
-  img, .world-image { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 30% center; }
-  .world-image.placeholder { border-bottom: 2px dashed var(--color-border); background: var(--color-surface-raised); }
-  .world-text { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--panel-padding) var(--space-4) var(--space-4); }
-  .world-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); text-transform: var(--display-transform); letter-spacing: var(--display-tracking); }
-}
 
 /*
  * The engine's dark neutral palette for the screens that belong to no universe (the world
@@ -381,7 +410,7 @@ app-universe-select:has(.worlds-backdrop)::before {
 }
 app-universe-select .worlds-head { text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 1rem rgb(0 0 0 / 0.75); }
 app-universe-select .worlds-screen { position: relative; z-index: 1; }
-app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
+app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
 .icon-btn {
   display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
   border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-text);
@@ -461,18 +490,29 @@ app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-
 .screen-back { position: fixed; top: var(--space-5); left: var(--space-5); z-index: 2; cursor: pointer; font: inherit; padding: 0; }
 .screen-back svg { width: 1.5rem; height: 1.5rem; }
 /* Cover cards (title screen: campaigns, saved games): a painting on top, the text under it, like the world picker's cards. */
+/*
+ * The one card of the screens outside play (06): a picture on top (3:2, or square for a
+ * portrait), the name in the display face, a line of text, optional actions. The world picker,
+ * the title menu, the campaigns, the party pick and the saves all use it; in play the smaller
+ * `.card` stays.
+ */
 .cover-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-4); }
 .cover-card {
-  display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left;
+  display: flex; flex-direction: column; overflow: hidden; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; text-decoration: none;
   .cover { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-bottom: 1px solid var(--color-border); background: var(--color-surface-raised); }
+  /* Scene paintings keep their subject on the left; the right third is the quiet one. */
+  .cover.scene { object-position: 30% center; }
+  &.square .cover { aspect-ratio: 1; > img { object-position: center top; } }
   .cover-text { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4) var(--space-4); }
+  .cover-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+  .cover-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); line-height: 1.2; text-transform: var(--display-transform); letter-spacing: var(--display-tracking); }
   .cover-actions { margin-top: var(--space-2); }
   &.selectable { cursor: pointer; transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
     &:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-surface-raised); }
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
     &:disabled { cursor: default; opacity: 0.7; }
   }
-  &.selected { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  &.selected, &.lead { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
   &.focus { border-color: var(--color-primary); }
   &.empty { border-style: dashed; background: transparent; .cover { border-bottom-style: dashed; background: transparent; } }
 }

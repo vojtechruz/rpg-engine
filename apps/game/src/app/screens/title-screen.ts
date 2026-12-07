@@ -20,9 +20,10 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
 
 /**
  * The title screen of one universe (design bible 06, screen "Title"): one of the universe's
- * title paintings behind a panel with its name as the wordmark, the campaign, and the actions
- * (continue, new campaign, back to the game, saved games, settings, change world). The party
- * pick and the saves swap into the same panel; character creation starts from the party pick.
+ * title paintings with its name as the wordmark and a row of cover cards along the bottom
+ * (continue, new campaign, back to the game, saved games), each with a picture the content
+ * already has. The campaigns, the party pick and the saves open in a panel over the painting,
+ * as cover cards too; character creation starts from the party pick.
  */
 @Component({
   selector: 'app-title-screen',
@@ -35,20 +36,22 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
     } @else {
       <app-screen-nav backLabel="menu.backToMenu" [settings]="true" (back)="panel.set('menu')" />
     }
-    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'">
+    <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'" [stage]="panel() === 'menu'">
       @switch (panel()) {
         @case ('party') {
           <div class="row between">
             <strong>{{ 'menu.partyTitle' | ui }}</strong>
             <span class="muted small">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</span>
           </div>
-          <div class="cards">
+          <div class="cover-cards">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
-              <button type="button" class="card selectable" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
-                <app-asset-image class="portrait" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
-                <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
-                <span class="small">{{ a.description | t }}</span>
-                <span class="muted small">{{ skillSummary(a.skills) }}</span>
+              <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
+                <app-asset-image class="cover" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
+                <span class="cover-text">
+                  <span class="cover-title"><strong class="cover-name">{{ a.name | t }}</strong> @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</span>
+                  <span class="small">{{ a.description | t }}</span>
+                  <span class="muted small">{{ skillSummary(a.skills) }}</span>
+                </span>
               </button>
             }
           </div>
@@ -68,7 +71,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               <button type="button" class="cover-card selectable" [class.selected]="c.id === content.campaignId()" [disabled]="content.loading()" (click)="chooseCampaign(c.id)">
                 <app-asset-image class="cover" [src]="coverOf(c, i)" [alt]="c.name | t" />
                 <span class="cover-text">
-                  <strong>{{ c.name | t }}</strong>
+                  <strong class="cover-name">{{ c.name | t }}</strong>
                   <span class="small">{{ c.summary | t }}</span>
                   <span class="muted small">{{ 'title.scenarioCount' | ui: { n: c.scenarioIds.length } }}</span>
                 </span>
@@ -87,7 +90,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
                 <div class="cover-card" [class.focus]="id === 'autosave'">
                   <app-asset-image class="cover" [src]="thumbOf(record)" alt="" />
                   <div class="cover-text">
-                    <strong>{{ record.label }} @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</strong>
+                    <span class="cover-title"><strong class="cover-name">{{ record.label }}</strong> @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</span>
                     <span class="small">{{ describe(record) }}</span>
                     <span class="muted small">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
                     <div class="row gap wrap cover-actions">
@@ -127,23 +130,42 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             <div class="rule" aria-hidden="true"><span>{{ content.campaign()?.name | t }}</span></div>
             <p class="tagline">{{ world()?.description | t }}</p>
           </header>
-          <nav class="title-actions">
+          <nav class="menu-cards">
             @if (autosave(); as auto) {
-              <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
-                <strong>{{ 'menu.continue' | ui }}</strong>
-                <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
+              <button class="cover-card selectable lead" type="button" (click)="load(auto)" [disabled]="!content.ready()">
+                <app-asset-image class="cover" [src]="thumbOf(auto)" alt="" />
+                <span class="cover-text">
+                  <strong class="cover-name">{{ 'menu.continue' | ui }}</strong>
+                  <span class="muted small">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
+                </span>
               </button>
             }
-            <button class="btn big" type="button" [class.primary]="!autosave()" (click)="panel.set('campaigns')" [disabled]="!content.ready()">
-              <strong>{{ 'menu.newCampaign' | ui }}</strong>
-              <span class="muted">{{ 'title.newCampaignHint' | ui: { n: campaigns().length } }}</span>
+            <button class="cover-card selectable" type="button" [class.lead]="!autosave()" (click)="panel.set('campaigns')" [disabled]="!content.ready()">
+              <app-asset-image class="cover" [src]="campaignCover()" alt="" />
+              <span class="cover-text">
+                <strong class="cover-name">{{ 'menu.newCampaign' | ui }}</strong>
+                <span class="muted small">{{ 'title.newCampaignHint' | ui: { n: campaigns().length } }}</span>
+              </span>
             </button>
             @if (session.running()) {
-              <button class="btn big" type="button" (click)="resume()"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></button>
+              <button class="cover-card selectable" type="button" (click)="resume()">
+                <app-asset-image class="cover" [src]="session.locationThumb()" alt="" />
+                <span class="cover-text">
+                  <strong class="cover-name">{{ 'menu.backToGame' | ui }}</strong>
+                  <span class="muted small">{{ session.clockText() }}</span>
+                </span>
+              </button>
             }
-            <button class="btn big" type="button" (click)="panel.set('saves')">
-              <strong>{{ 'menu.savedGames' | ui }}</strong>
-              <span class="muted">{{ 'title.savesLine' | ui: { n: saves.saves().length } }}</span>
+            <button class="cover-card selectable" type="button" (click)="panel.set('saves')">
+              <span class="cover fan" aria-hidden="true">
+                @for (src of fanThumbs(); track $index) {
+                  <app-asset-image class="fan-item" [src]="src" alt="" />
+                }
+              </span>
+              <span class="cover-text">
+                <strong class="cover-name">{{ 'menu.savedGames' | ui }}</strong>
+                <span class="muted small">{{ 'title.savesLine' | ui: { n: saves.saves().length } }}</span>
+              </span>
             </button>
           </nav>
           @if (content.loading()) {
@@ -156,7 +178,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               }
             </ul>
           }
-          <span class="muted small">{{ 'menu.footer' | ui }}</span>
+          <span class="muted small title-foot">{{ 'menu.footer' | ui }}</span>
         }
       }
     </app-scene-screen>
@@ -199,6 +221,17 @@ export class TitleScreen {
   protected readonly autosave = computed(() => {
     const auto = this.saves.saves().find((s) => s.id === AUTOSAVE_ID);
     return auto && auto.summary.universeId === this.universe() ? auto : undefined;
+  });
+  /** The loaded campaign's cover on the "New campaign" card. */
+  protected readonly campaignCover = computed(() => {
+    const list = this.campaigns();
+    const i = Math.max(0, list.findIndex((c) => c.id === this.content.campaignId()));
+    return list[i] ? this.coverOf(list[i], i) : this.fallbackScene(this.world(), 0);
+  });
+  /** Up to three saves fanned out on the "Saved games" card, the newest in front (last). */
+  protected readonly fanThumbs = computed(() => {
+    const recent = [...this.saves.saves()].sort((a, b) => b.savedAt - a.savedAt).slice(0, 3).reverse();
+    return recent.length > 0 ? recent.map((r) => this.thumbOf(r)) : [this.fallbackScene(this.world(), 1)];
   });
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;

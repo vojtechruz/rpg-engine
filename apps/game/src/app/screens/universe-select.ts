@@ -36,14 +36,14 @@ import { ScreenNav } from '../shell/screen-nav';
       }
       <div class="worlds">
         @for (w of worlds(); track w.id) {
-          <a class="world" [routerLink]="['/u', w.id]">
+          <a class="cover-card selectable" [routerLink]="['/u', w.id]">
             @if (w.src) {
-              <img [src]="w.src" [alt]="w.alt" />
+              <img class="cover scene" [src]="w.src" [alt]="w.alt" />
             } @else {
-              <div class="world-image placeholder"></div>
+              <div class="cover"></div>
             }
-            <div class="world-text">
-              <strong class="world-name">{{ w.name | t }}</strong>
+            <div class="cover-text">
+              <strong class="cover-name">{{ w.name | t }}</strong>
               <span class="small">{{ w.description | t }}</span>
               <span class="muted small">
                 {{ 'select.campaignCount' | ui: { n: w.campaigns } }}
