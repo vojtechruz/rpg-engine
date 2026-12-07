@@ -1,6 +1,6 @@
-- { id: body, name: { cs: "Tělo", en: "Body" }, abbreviation: BOD, icon: images/icons/icon-attribute-body.png }
-- { id: reflexes, name: { cs: "Reflexy", en: "Reflexes" }, abbreviation: REF, icon: images/icons/icon-attribute-reflexes.png }
-- { id: mind, name: { cs: "Mysl", en: "Mind" }, abbreviation: MND, icon: images/icons/icon-attribute-mind.png }
-- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV, icon: images/icons/icon-attribute-nerve.png }
-- { id: senses, name: { cs: "Smysly", en: "Senses" }, abbreviation: SEN, icon: images/icons/icon-attribute-senses.png }
-- { id: presence, name: { cs: "Vystupování", en: "Presence" }, abbreviation: PRS, icon: images/icons/icon-attribute-presence.png }
+- { id: body, name: { cs: "Tělo", en: "Body" }, description: { cs: "Síla a výdrž. Základ pro {skill:repair|opravy} a {skill:brawling|rvačku}.", en: "Strength and stamina. Base for {skill:repair} and {skill:brawling}." }, abbreviation: BOD, icon: images/icons/icon-attribute-body.png }
+- { id: reflexes, name: { cs: "Reflexy", en: "Reflexes" }, description: { cs: "Rychlost reakce a jistota pohybu. Základ pro {skill:firearms|střelné zbraně} a {skill:zero-g|pohyb v beztíži}.", en: "Reaction speed and sure movement. Base for {skill:firearms} and {skill:zero-g}." }, abbreviation: REF, icon: images/icons/icon-attribute-reflexes.png }
+- { id: mind, name: { cs: "Mysl", en: "Mind" }, description: { cs: "Logika, paměť a technické myšlení. Základ pro {skill:systems|systémy} a {skill:hacking|hackování}.", en: "Logic, memory and technical thinking. Base for {skill:systems} and {skill:hacking}." }, abbreviation: MND, icon: images/icons/icon-attribute-mind.png }
+- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, description: { cs: "Klid pod tlakem, i když dochází vzduch. Základ pro {skill:composure|chladnou hlavu}.", en: "Staying steady under pressure, even as the air runs low. Base for {skill:composure}." }, abbreviation: NRV, icon: images/icons/icon-attribute-nerve.png }
+- { id: senses, name: { cs: "Smysly", en: "Senses" }, description: { cs: "Zrak, sluch a cit pro to, co na stanici nesedí.", en: "Sight, hearing and a feel for what is off aboard the station." }, abbreviation: SEN, icon: images/icons/icon-attribute-senses.png }
+- { id: presence, name: { cs: "Vystupování", en: "Presence" }, description: { cs: "Jistota v jednání s lidmi. Základ pro {skill:negotiation|vyjednávání}.", en: "Confidence in dealing with people. Base for {skill:negotiation}." }, abbreviation: PRS, icon: images/icons/icon-attribute-presence.png }

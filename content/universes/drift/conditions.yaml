@@ -13,6 +13,7 @@
 - id: scar
   icon: images/icons/icon-status-scar.png
   name: { cs: "Jizva", en: "Scar" }
+  description: { cs: "Maximum zdraví −1, natrvalo. Přijde, když zdraví klesne na nulu.", en: "Maximum health −1, permanently. Comes when health drops to zero." }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: health, delta: -1 }]

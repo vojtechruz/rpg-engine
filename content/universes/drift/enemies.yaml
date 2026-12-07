@@ -12,6 +12,7 @@
 - id: scavenger
   image: images/enemies/enemy-scavenger.png
   name: { cs: "Sběrač", en: "Scavenger" }
+  description: { cs: "Ozbrojený člověk, který obírá stanici o to, co zbylo. Střílí z pistole, často nese {item:power-cell|energetický článek}.", en: "An armed stranger stripping the station of what is left. Shoots a pistol, often carries a {item:power-cell}." }
   health: 8
   attacks:
     - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3 }

@@ -7,17 +7,20 @@
 - id: wounded
   icon: images/icons/icon-status-wounded.png
   name: { cs: "Zraněný", en: "Wounded" }
+  description: { cs: "{skill:athletics} −10 a {skill:dodge} −10 do odpočinku.", en: "{skill:athletics} −10 and {skill:dodge} −10 until rest." }
   duration: rest
   modifiers: [{ skill: athletics, value: -10 }, { skill: dodge, value: -10 }]
 - id: old-wound
   icon: images/icons/icon-status-old-wound.png
   name: { cs: "Staré zranění", en: "Old wound" }
+  description: { cs: "Trvale −1 k maximu zdraví. Jizva, která bolí, když se mění počasí.", en: "Permanently −1 to maximum health. A scar that aches when the weather turns." }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: health, delta: -1 }]
 - id: nightmares
   icon: images/icons/icon-status-nightmares.png
   name: { cs: "Noční děsy", en: "Nightmares" }
+  description: { cs: "Trvale −1 k maximu rozumu. Některé noci končí dřív, než začnou.", en: "Permanently −1 to maximum sanity. Some nights end before they begin." }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: sanity, delta: -1 }]

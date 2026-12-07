@@ -10,9 +10,11 @@
   modifiers: [{ skill: occultism, value: 15, when: { flag: knows-the-order } }]
 - id: steady-hands
   name: { cs: "Jisté ruce", en: "Steady hands" }
+  description: { cs: "{skill:lockpicking} +5. Pro ty, kdo mají páčení zámků aspoň na 60.", en: "{skill:lockpicking} +5. For those with Lockpicking of at least 60." }
   requirement: { skill: lockpicking, gte: 60, who: actor }
   modifiers: [{ skill: lockpicking, value: 5 }]
 - id: hunter-of-men
   name: { cs: "Lovec lidí", en: "Hunter of men" }
+  description: { cs: "{skill:melee} +5, {skill:firearms} +5. Získá ten, kdo přemohl deset kultistů.", en: "{skill:melee} +5, {skill:firearms} +5. Earned by defeating ten cultists." }
   requirement: { counter: cultists-defeated, gte: 10 }
   modifiers: [{ skill: melee, value: 5 }, { skill: firearms, value: 5 }]

@@ -1,17 +1,20 @@
 - id: pulse-pistol
   image: images/items/item-pulse-pistol.png
   name: { cs: "Pulzní pistole", en: "Pulse pistol" }
+  description: { cs: "Zbraň na dálku, zranění 3, zásobník na 8 ran. Používá {skill:firearms|střelné zbraně}.", en: "Ranged weapon, damage 3, holds 8 shots. Uses {skill:firearms}." }
   kind: weapon
   weight: 1.2
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 8 }
 - id: wrench
   image: images/items/item-wrench.png
   name: { cs: "Montážní klíč", en: "Wrench" }
+  description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Vyrobený na šrouby trupu, ne na lidi.", en: "Damage 2 in melee, uses {skill:brawling}. Made for hull bolts, not people." }
   kind: weapon
   weight: 1.5
   weapon: { skill: brawling, damage: 2 }
 - id: stun-baton
   name: { cs: "Paralyzér", en: "Stun baton" }
+  description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Standardní výbava ostrahy stanice.", en: "Damage 2 in melee, uses {skill:brawling}. Standard station security issue." }
   kind: weapon
   image: images/items/item-stun-baton.png
   weight: 0.8
@@ -19,6 +22,7 @@
 - id: vac-suit
   image: images/items/item-vac-suit.png
   name: { cs: "Skafandr", en: "Vac suit" }
+  description: { cs: "Zbroj 1, {skill:stealth|plížení} −5. Drží vzduch i teplo, ale je těžký a neforemný.", en: "Armor 1, {skill:stealth} −5. Keeps the air and warmth in, but it is heavy and bulky." }
   kind: armor
   weight: 6
   armor: { value: 1 }
@@ -26,12 +30,14 @@
 - id: toolkit
   image: images/items/item-toolkit.png
   name: { cs: "Sada nářadí", en: "Toolkit" }
+  description: { cs: "{skill:repair|Opravy} +15, stačí ho mít u sebe.", en: "{skill:repair} +15 while carried." }
   kind: tool
   weight: 3
   modifiers: [{ skill: repair, value: 15, carried: true }]
 - id: medkit
   image: images/items/item-medkit.png
   name: { cs: "Lékárnička", en: "Medkit" }
+  description: { cs: "Obnoví 3 zdraví. Na jedno použití.", en: "Restores 3 health. Single use." }
   kind: consumable
   weight: 0.5
   stackable: true
@@ -39,6 +45,7 @@
 - id: power-cell
   image: images/items/item-power-cell.png
   name: { cs: "Energetický článek", en: "Power cell" }
+  description: { cs: "Doplní 3 energie obleku. Na jedno použití.", en: "Restores 3 suit power. Single use." }
   kind: consumable
   weight: 0.4
   stackable: true
@@ -46,10 +53,12 @@
 - id: keycard
   image: images/items/item-keycard.png
   name: { cs: "Přístupová karta", en: "Keycard" }
+  description: { cs: "Plastová karta s čipem, jakou nosila posádka u pasu.", en: "A chipped plastic card of the kind the crew wore on their belts." }
   kind: misc
   weight: 0.05
 - id: black-box
   image: images/items/item-black-box.png
   name: { cs: "Záznam palubního deníku", en: "Ship log record" }
+  description: { cs: "Odolné pouzdro palubního záznamníku, studené a nepoškozené.", en: "The armoured casing of a ship's log recorder, cold and intact." }
   kind: clue
   weight: 1

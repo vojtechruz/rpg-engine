@@ -17,5 +17,6 @@ export const routes: Routes = [
     ],
   },
   { path: 'settings', loadComponent: () => import('./screens/settings-view').then((m) => m.SettingsView) },
+  { path: 'glossary', loadComponent: () => import('./screens/glossary-view').then((m) => m.GlossaryView) },
   { path: '**', redirectTo: '' },
 ];

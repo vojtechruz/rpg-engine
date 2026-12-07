@@ -39,6 +39,7 @@ import { ThemeService } from '../theme/theme.service';
           <button type="button" class="btn subtle" [class.active]="narrator.enabled()" (click)="toggleNarrator()">
             {{ (narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui }}
           </button>
+          <a routerLink="/glossary" class="btn subtle">{{ 'glossary.title' | ui }}</a>
           <a routerLink="/settings" class="btn subtle">{{ 'menu.settings' | ui }}</a>
           <a routerLink="/menu" class="btn subtle">{{ 'shell.menu' | ui }}</a>
         </nav>

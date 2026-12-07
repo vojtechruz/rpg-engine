@@ -1,4 +1,5 @@
 import { DOCUMENT, Component, ElementRef, afterRenderEffect, inject, signal, viewChildren } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { UiPipe } from '../i18n/ui.pipe';
 import type { TipTopic } from './tip';
 import { TIP_MAX_DEPTH, TipService, tipId } from './tip.service';
@@ -17,7 +18,7 @@ const EDGE = 8;
  */
 @Component({
   selector: 'app-tip-host',
-  imports: [UiPipe],
+  imports: [UiPipe, RouterLink],
   template: `
     @for (v of tips.views(); track $index; let level = $index) {
       @let entry = tips.stack()[level];
@@ -65,6 +66,9 @@ const EDGE = 8;
               }
             }
           </p>
+        }
+        @if (entry?.pinned && entry?.topic?.kind !== 'text') {
+          <a class="tip-more" routerLink="/glossary" [queryParams]="{ topic: entry!.topic.kind + ':' + $any(entry!.topic).id }" (click)="tips.close()">{{ 'glossary.open' | ui }} →</a>
         }
       </div>
     }

@@ -180,7 +180,10 @@ that skill's tooltip; `{condition:sedated|under chloral}` shows its own label in
 inflected form). Kinds: `condition`, `perk`, `skill`, `attribute`, `item`, `enemy`. The loader
 reports an unknown kind or an id the universe lacks as an error (`validateUniverseLinks`).
 Wherever a text is shown as plain text the markup becomes the name or the label, so a link
-never shows raw.
+never shows raw. The glossary screen shows every description with its links; write the
+mechanics first, as the data gives them, then at most one line of flavour, and describe a clue
+item only as an object (the glossary leaves clues out, but tooltips show them, and a clue's
+meaning belongs to the story).
 
 ## Validation layers
 

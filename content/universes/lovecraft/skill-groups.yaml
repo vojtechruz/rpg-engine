@@ -1,4 +1,4 @@
-- { id: investigation, name: { cs: "Vyšetřování", en: "Investigation" }, order: 1 }
-- { id: social, name: { cs: "Společenské", en: "Social" }, order: 2 }
-- { id: combat, name: { cs: "Boj", en: "Combat" }, order: 3 }
-- { id: other, name: { cs: "Ostatní", en: "Other" }, order: 4 }
+- { id: investigation, name: { cs: "Vyšetřování", en: "Investigation" }, description: { cs: "Dovednosti, kterými se hledají stopy: oči, knihy, zámky a staré symboly.", en: "Skills for finding clues: eyes, books, locks and old symbols." }, order: 1 }
+- { id: social, name: { cs: "Společenské", en: "Social" }, description: { cs: "Jak s lidmi mluvit, aby řekli víc, než chtěli.", en: "How to talk to people so they say more than they meant to." }, order: 2 }
+- { id: combat, name: { cs: "Boj", en: "Combat" }, description: { cs: "Když už nezbývá nic jiného: střelba, boj zblízka a úhyb.", en: "When nothing else is left: shooting, close fighting and dodging." }, order: 3 }
+- { id: other, name: { cs: "Ostatní", en: "Other" }, description: { cs: "Všechno ostatní, co se na cestě hodí: pohyb, tichý krok a ošetření ran.", en: "Everything else useful on the road: moving, a quiet step and tending wounds." }, order: 4 }

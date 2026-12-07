@@ -1,6 +1,7 @@
 - id: cultist
   image: images/enemies/enemy-cultist.png
   name: { cs: "Kultista", en: "Cultist" }
+  description: { cs: "Člověk z města v obyčejném kabátě, s nožem v ruce. Útočí zblízka.", en: "A townsman in an ordinary coat, knife in hand. Attacks up close." }
   health: 9
   attacks:
     - { name: { cs: "Nůž", en: "Knife" }, chance: 40, damage: 2 }
@@ -9,6 +10,7 @@
 - id: armed-cultist
   image: images/enemies/enemy-armed-cultist.png
   name: { cs: "Ozbrojený kultista", en: "Armed cultist" }
+  description: { cs: "Kultista s revolverem. Střílí z dálky a míří lépe, než by měl.", en: "A cultist with a revolver. Shoots from a distance and aims better than he should." }
   health: 9
   attacks:
     - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4 }

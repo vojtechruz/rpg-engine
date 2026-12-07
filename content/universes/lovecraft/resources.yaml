@@ -1,11 +1,13 @@
 - id: health
   name: { cs: "Zdraví", en: "Health" }
+  description: { cs: "Tělesné zdraví. Když dojde, postava padá.", en: "Physical health. When it runs out, the character falls." }
   defaultMax: 10
   onDepleted: defeat
   traumaCondition: old-wound
   order: 1
 - id: sanity
   name: { cs: "Rozum", en: "Sanity" }
+  description: { cs: "Duševní rovnováha. Když dojde, postava se zhroutí.", en: "Mental balance. When it runs out, the character breaks down." }
   defaultMax: 10
   onDepleted: defeat
   traumaCondition: nightmares

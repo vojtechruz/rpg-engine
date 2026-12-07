@@ -1,4 +1,4 @@
-- { id: investigation, name: { cs: "Vyšetřování", en: "Investigation" }, order: 1 }
-- { id: social, name: { cs: "Společenské", en: "Social" }, order: 2 }
-- { id: combat, name: { cs: "Boj", en: "Combat" }, order: 3 }
-- { id: physical, name: { cs: "Fyzické", en: "Physical" }, order: 4 }
+- { id: investigation, name: { cs: "Vyšetřování", en: "Investigation" }, description: { cs: "Pátrání, archiv, medicína a okultní nauky: jak se z drobností skládá případ.", en: "Search, archive, medicine and occult lore: how a case is built from small things." }, order: 1 }
+- { id: social, name: { cs: "Společenské", en: "Social" }, description: { cs: "Přesvědčování a zastrašování. Londýn se slovu otevře dřív než paklíči.", en: "Persuasion and intimidation. London opens to a word sooner than to a pick." }, order: 2 }
+- { id: combat, name: { cs: "Boj", en: "Combat" }, description: { cs: "Střelné zbraně, boj zblízka a úhyb. Katedra doufá, že je nebude potřebovat.", en: "Firearms, melee and evasion. The department hopes not to need them." }, order: 3 }
+- { id: physical, name: { cs: "Fyzické", en: "Physical" }, description: { cs: "Zámky, plížení a atletika: zdi, střechy a cizí dveře.", en: "Locks, stealth and athletics: walls, rooftops and other people's doors." }, order: 4 }

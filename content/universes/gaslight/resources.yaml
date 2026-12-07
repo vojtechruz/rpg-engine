@@ -1,5 +1,6 @@
 - id: health
   name: { cs: "Zdraví", en: "Health" }
+  description: { cs: "Tělo a krev. Na nule jdete k zemi a zůstane vám {condition:old-wound|staré zranění}.", en: "Body and blood. At zero you go down and keep an {condition:old-wound|old wound}." }
   defaultMax: 10
   onDepleted: defeat
   traumaCondition: old-wound

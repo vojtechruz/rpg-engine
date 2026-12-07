@@ -1,6 +1,7 @@
 # No mental resource: the universe leaves `settings.mentalResource` unset.
 - id: health
   name: { cs: "Zdraví", en: "Health" }
+  description: { cs: "Kolik ještě vydržíš. Na nule padáš a odneseš si {condition:scar|jizvu}.", en: "How much more you can take. At zero you go down and keep a {condition:scar}." }
   defaultMax: 8
   onDepleted: defeat
   traumaCondition: scar

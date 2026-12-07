@@ -114,8 +114,17 @@ anchors. From the keyboard, Enter on a term pins it and puts focus on its first 
 close button), so links can be followed with Tab and Enter. On buttons (hotspots, enemy cards)
 the click stays the button's; there a click inside the tooltip pins it.
 
-Still to come: **phase 3** a glossary screen of every topic of the universe, and the missing
-descriptions (skills have none yet).
+**Phase 3 (2026-12-07): the glossary.** `/glossary` lists every topic of the loaded universe
+in one reading column: attributes, skills (by skill group, with the base attribute), conditions
+(condition or trauma, and how long it lasts), perks, items (kind and weight), each with its
+icon and description; descriptions render their links as glossary links that also open the
+tooltip. A search folds case and diacritics ("otreseny" finds "Otřesený") and matches names
+and descriptions. Left out on purpose: enemies and clue items (they would spoil the story).
+`?topic=kind:id` scrolls to that entry, highlights it and focuses it. Reached from the topbar
+(Glossary) and from a pinned tooltip of an entity topic ("In the glossary", which closes the
+tooltips). Every attribute, skill, skill group, condition, perk, item, enemy and resource of
+the three universes now has a description: the mechanics first, as the data gives them, then
+one line of flavour; clue items describe only the object.
 
 ### Undo and confirmation
 
@@ -144,7 +153,8 @@ error is an engine error (error bar). Saving is silent otherwise.
 ### Help
 
 **Deferred**: no rules reference in v1; the odds and the check breakdown in the log are the
-explanation. Trigger: the glossary above.
+explanation. The glossary (phase 3 above) now covers the topics; a rules reference stays
+deferred.
 
 ## Machine block
 

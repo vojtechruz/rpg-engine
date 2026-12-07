@@ -43,7 +43,7 @@ Source: the current app (`apps/game/src/app/shell`, `screens`) and the wireframe
 
 | Zone | Contents | Never | Size |
 | --- | --- | --- | --- |
-| `topbar` | scenario and act names, act goals with progress, game clock with minutes to the deadline and a bar, navigation (Location, Map, Party, Narrator toggle, Settings, Menu) | actions that change game state | 56 px, fixed, never scrolls |
+| `topbar` | scenario and act names, act goals with progress, game clock with minutes to the deadline and a bar, navigation (Location, Map, Party, Narrator toggle, Glossary, Settings, Menu) | actions that change game state | 56 px, fixed, never scrolls |
 | `narrator_bar` | the spoken line as text, Stop | anything else | one line, appears and disappears |
 | `error_bar` | the engine error and Dismiss | | one line |
 | `main_col` | the thing the screen is about: location image with hotspots, map image with nodes, party cards, enemy cards and the actor's actions | the log | 66 % of width, scrolls with the page |
@@ -62,6 +62,7 @@ Source: the current app (`apps/game/src/app/shell`, `screens`) and the wireframe
 | Combat | replaces the hub while in combat | full skeleton; `main_col`: turn order, enemy cards, actor actions; `side_col`: party status and the fight log |
 | Ending | replaces the hub when the scenario ends | centred column: outcome, title, text, next step |
 | Settings | `/settings` | `scene-screen` with the wide panel on one of the loaded universe's settings paintings (its title pool when it has none): a heading, Back to the game, Back to the menu, Reset, then the field groups Language, Narrator, Saves; reachable from the title, the world picker and the topbar |
+| Glossary | `/glossary` | one centred reading column (820 px): eyebrow with the universe, the title, Back to the game, Back to the menu, a search field, a sticky section nav, then the sections Attributes, Skills (grouped), Conditions, Perks, Items; an entry is a surface card with icon, name, a muted meta line and the description with glossary links; `?topic=kind:id` highlights the entry with the primary border; no enemies, no clue items (07) |
 
 ### Navigation model
 

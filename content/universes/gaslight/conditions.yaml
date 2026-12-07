@@ -6,17 +6,20 @@
   icon: images/icons/icon-status-shaken.png
 - id: wounded
   name: { cs: "Zraněný", en: "Wounded" }
+  description: { cs: "{skill:athletics} a {skill:evasion} −10 do odpočinku. Krev prosakuje košilí.", en: "{skill:athletics} and {skill:evasion} −10 until rest. Blood is coming through the shirt." }
   duration: rest
   modifiers: [{ skill: athletics, value: -10 }, { skill: evasion, value: -10 }]
   icon: images/icons/icon-status-wounded.png
 - id: old-wound
   name: { cs: "Staré zranění", en: "Old wound" }
+  description: { cs: "Trvale −1 k maximu zdraví. Ozve se pokaždé, když přijde déšť.", en: "Maximum health −1, permanently. It aches whenever the rain comes." }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: health, delta: -1 }]
   icon: images/icons/icon-status-old-wound.png
 - id: nightmares
   name: { cs: "Noční děsy", en: "Nightmares" }
+  description: { cs: "Trvale −1 k maximu rozvahy. Ve tři ráno se vrací totéž.", en: "Maximum composure −1, permanently. The same thing returns at three in the morning." }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: composure, delta: -1 }]

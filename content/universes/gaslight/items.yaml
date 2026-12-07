@@ -1,5 +1,6 @@
 - id: revolver
   name: { cs: "Revolver", en: "Revolver" }
+  description: { cs: "{skill:firearms}, zranění 3, šest ran. Těžký, hlučný a přesvědčivý.", en: "{skill:firearms}, damage 3, six rounds. Heavy, loud and persuasive." }
   kind: weapon
   weight: 1
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 6 }
@@ -13,6 +14,7 @@
   image: images/items/item-derringer.png
 - id: sword-cane
   name: { cs: "Hůl s kordem", en: "Sword-cane" }
+  description: { cs: "{skill:melee}, zranění 2. Vycházková hůl, dokud ji neotočíte.", en: "{skill:melee}, damage 2. A walking stick until you twist it." }
   kind: weapon
   weight: 0.8
   weapon: { skill: melee, damage: 2 }
@@ -41,6 +43,7 @@
   image: images/items/item-plate-camera.png
 - id: magnesium-flash
   name: { cs: "Hořčíkový blesk", en: "Magnesium flash" }
+  description: { cs: "Bílý záblesk a štiplavý dým. Kdo ho zapálí, je {condition:shaken|otřesený}.", en: "A white flash and acrid smoke. Whoever fires it is {condition:shaken|shaken}." }
   kind: consumable
   weight: 0.1
   stackable: true
@@ -55,12 +58,14 @@
   image: images/items/item-planchette.png
 - id: notebook
   name: { cs: "Zápisník", en: "Notebook" }
+  description: { cs: "{skill:archive} +5, když ho nosíte. Co jste zapsali, už nezapomenete.", en: "{skill:archive} +5 while carried. What you have written down, you no longer forget." }
   kind: tool
   weight: 0.2
   modifiers: [{ skill: archive, value: 5, carried: true }]
   image: images/items/item-notebook.png
 - id: lock-picks
   name: { cs: "Paklíče", en: "Lock picks" }
+  description: { cs: "{skill:locks} +15, když je nosíte. Strážníkovi se těžko vysvětlují.", en: "{skill:locks} +15 while carried. Awkward to explain to a constable." }
   kind: tool
   weight: 0.2
   modifiers: [{ skill: locks, value: 15, carried: true }]
@@ -75,6 +80,7 @@
   image: images/items/item-chloral.png
 - id: bandage
   name: { cs: "Obvaz", en: "Bandage" }
+  description: { cs: "Obnoví 2 zdraví. Čisté plátno a pevný uzel.", en: "Restores 2 health. Clean linen and a firm knot." }
   kind: consumable
   weight: 0.1
   stackable: true
@@ -82,11 +88,13 @@
   image: images/items/item-bandage.png
 - id: railway-timetable
   name: { cs: "Jízdní řád", en: "Railway timetable" }
+  description: { cs: "Tlustý sešit vlaků ze všech londýnských nádraží, na minutu přesně.", en: "A thick book of trains from every London terminus, to the minute." }
   kind: misc
   weight: 0.2
   image: images/items/item-railway-timetable.png
 - id: telegram
   name: { cs: "Telegram", en: "Telegram" }
+  description: { cs: "Poštovní formulář s nalepenými proužky pásky. Pár slov, každé zaplacené zvlášť.", en: "A post-office form with strips of tape pasted on. A few words, each one paid for." }
   kind: clue
   weight: 0.01
   image: images/items/item-telegram.png

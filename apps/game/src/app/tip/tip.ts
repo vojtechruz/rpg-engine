@@ -44,13 +44,8 @@ const KIND_KEYS = {
 
 /** Resolves a topic into what the tooltip shows; an unknown id still shows the id, never nothing. */
 export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
-  const text = (value: LocalizedText | string | undefined) =>
-    value === undefined ? undefined : typeof value === 'string' ? value : resolveText(value, ctx.language, ctx.fallback);
-  const body = (value: LocalizedText | string | undefined): TipPart[] => {
-    const s = text(value);
-    if (!s) return [];
-    return parseLinks(s).map((p) => ('text' in p ? p : { topic: { kind: p.link.kind, id: p.link.id }, label: p.link.label ?? text(entityOf(p.link, ctx.universe)?.name) ?? p.link.id }));
-  };
+  const text = (value: LocalizedText | string | undefined) => textIn(value, ctx);
+  const body = (value: LocalizedText | string | undefined) => textParts(value, ctx);
   if (topic.kind === 'text') return { title: text(topic.title) ?? '', parts: body(topic.body), icon: topic.icon };
   const entity = entityOf(topic, ctx.universe);
   const path = entity && ('icon' in entity ? entity.icon : 'image' in entity ? entity.image : undefined);
@@ -60,6 +55,20 @@ export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
     parts: body(entity?.description),
     icon: assetUrl(ctx.universeDir, path as string | undefined),
   };
+}
+
+/** A text in the current language, undefined when there is none. */
+export function textIn(value: LocalizedText | string | undefined, ctx: TipContext): string | undefined {
+  return value === undefined ? undefined : typeof value === 'string' ? value : resolveText(value, ctx.language, ctx.fallback);
+}
+
+/** A text split into plain runs and links to topics, each link labelled with its written label or the linked entity's name. */
+export function textParts(value: LocalizedText | string | undefined, ctx: TipContext): TipPart[] {
+  const s = textIn(value, ctx);
+  if (!s) return [];
+  return parseLinks(s).map((p) =>
+    'text' in p ? p : { topic: { kind: p.link.kind, id: p.link.id }, label: p.link.label ?? textIn(entityOf(p.link, ctx.universe)?.name, ctx) ?? p.link.id },
+  );
 }
 
 /** The universe entity a link or topic names, undefined when the universe has none. */

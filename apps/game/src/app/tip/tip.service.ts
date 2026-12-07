@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
-import { resolveTip, type TipTopic } from './tip';
+import { resolveTip, type TipContext, type TipTopic } from './tip';
 
 /** Delays of design bible 07: open after 300 ms of hover or focus; a short grace before closing lets the pointer reach the tooltip (WCAG 1.4.13, hoverable). */
 export const TIP_OPEN_MS = 300;
@@ -38,13 +38,15 @@ export class TipService {
   readonly stack = signal<TipEntry[]>([]);
   /** The trigger's tooltip (level 0), undefined while none shows. */
   readonly current = computed(() => this.stack()[0]);
+  /** What topics resolve against: the loaded universe in the current language. */
+  readonly context = computed<TipContext>(() => ({
+    universe: this.content.universe(),
+    universeDir: this.content.universeDir(),
+    language: this.language.current(),
+    fallback: this.language.fallback(),
+  }));
   readonly views = computed(() => {
-    const ctx = {
-      universe: this.content.universe(),
-      universeDir: this.content.universeDir(),
-      language: this.language.current(),
-      fallback: this.language.fallback(),
-    };
+    const ctx = this.context();
     return this.stack().map((e) => resolveTip(e.topic, ctx));
   });
   /** The level-0 view, for tests and single-tooltip callers. */

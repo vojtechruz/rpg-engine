@@ -1,18 +1,21 @@
 - id: revolver
   image: images/items/item-revolver.png
   name: { cs: "Revolver", en: "Revolver" }
+  description: { cs: "Používá {skill:firearms|střelné zbraně}, zranění 4, v bubínku šest nábojů.", en: "Uses {skill:firearms}, 4 damage, six rounds in the cylinder." }
   kind: weapon
   weight: 1
   weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
 - id: knife
   image: images/items/item-knife.png
   name: { cs: "Nůž", en: "Knife" }
+  description: { cs: "Používá {skill:melee|boj na blízko}, zranění 2. Krátká čepel, snadno se schová.", en: "Uses {skill:melee}, 2 damage. A short blade, easy to hide." }
   kind: weapon
   weight: 0.3
   weapon: { skill: melee, damage: 2 }
 - id: wool-coat
   image: images/items/item-wool-coat.png
   name: { cs: "Vlněný kabát", en: "Wool coat" }
+  description: { cs: "Zbroj 1, ale {skill:stealth} −5. Těžký kabát, který nikdy úplně neuschne.", en: "Armor 1, but {skill:stealth} −5. A heavy coat that never quite dries." }
   kind: armor
   weight: 2
   armor: { value: 1 }
@@ -26,12 +29,14 @@
 - id: lockpick-set
   image: images/items/item-lockpick-set.png
   name: { cs: "Sada paklíčů", en: "Lockpick set" }
+  description: { cs: "{skill:lockpicking} +15, dokud ji neseš.", en: "{skill:lockpicking} +15 while carried." }
   kind: tool
   weight: 0.3
   modifiers: [{ skill: lockpicking, value: 15, carried: true }]
 - id: bandage
   image: images/items/item-bandage.png
   name: { cs: "Obvaz", en: "Bandage" }
+  description: { cs: "Obnoví 3 zdraví. Čisté plátno a trocha jódu.", en: "Restores 3 health. Clean linen and a little iodine." }
   kind: consumable
   weight: 0.1
   stackable: true
@@ -39,6 +44,7 @@
 - id: whisky
   image: images/items/item-whisky.png
   name: { cs: "Whisky", en: "Whisky" }
+  description: { cs: "Obnoví 2 rozumu, ale způsobí stav {condition:shaken|otřesený}. Pašovaná, ze zásob pod pultem.", en: "Restores 2 sanity, but leaves you {condition:shaken}. Bootleg, from under the counter." }
   kind: consumable
   weight: 0.8
   consumable:
@@ -48,20 +54,24 @@
 - id: professors-letters
   image: images/items/item-professors-letters.png
   name: { cs: "Profesorovy dopisy", en: "Professor's letters" }
+  description: { cs: "Svazek dopisů převázaný provázkem. Papír je zvlněný vlhkem.", en: "A bundle of letters tied with string. The paper is warped with damp." }
   kind: clue
   weight: 0.2
 - id: study-key
   image: images/items/item-study-key.png
   name: { cs: "Klíč od pracovny", en: "Study key" }
+  description: { cs: "Malý mosazný klíč od pracovny.", en: "A small brass key to a study." }
   kind: misc
   weight: 0.1
 - id: order-medallion
   image: images/items/item-order-medallion.png
   name: { cs: "Medailon Řádu", en: "Order medallion" }
+  description: { cs: "Těžký kovový medailon s vyrytým symbolem. Na dotek je studený.", en: "A heavy metal medallion with an engraved symbol. It is cold to the touch." }
   kind: clue
   weight: 0.1
 - id: cellar-key
   image: images/items/item-cellar-key.png
   name: { cs: "Klíč od sklepa", en: "Cellar key" }
+  description: { cs: "Velký železný klíč od sklepa, zrezivělý od vlhka.", en: "A large iron cellar key, rusted by the damp." }
   kind: misc
   weight: 0.1
