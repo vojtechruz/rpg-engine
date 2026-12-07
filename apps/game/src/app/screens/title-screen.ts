@@ -228,10 +228,14 @@ export class TitleScreen {
     const i = Math.max(0, list.findIndex((c) => c.id === this.content.campaignId()));
     return list[i] ? this.coverOf(list[i], i) : this.fallbackScene(this.world(), 0);
   });
-  /** Up to three saves fanned out on the "Saved games" card, the newest in front (last). */
+  /**
+   * Up to three saves of this universe fanned out on the "Saved games" card, the newest in
+   * front (last). Another world's save never shows here: it would break this world's look.
+   */
   protected readonly fanThumbs = computed(() => {
-    const recent = [...this.saves.saves()].sort((a, b) => b.savedAt - a.savedAt).slice(0, 3).reverse();
-    return recent.length > 0 ? recent.map((r) => this.thumbOf(r)) : [this.fallbackScene(this.world(), 1)];
+    const own = this.saves.saves().filter((s) => s.summary.universeId === this.universe());
+    const recent = [...own].sort((a, b) => b.savedAt - a.savedAt).slice(0, 3).reverse();
+    return recent.length > 0 ? recent.map((r, i) => r.thumb ?? this.fallbackScene(this.world(), i)) : [this.fallbackScene(this.world(), 1)];
   });
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;
