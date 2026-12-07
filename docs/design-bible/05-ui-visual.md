@@ -25,9 +25,12 @@ theme tokens. The grey wireframe in `apps/game/src/styles.scss` is the structura
 every class there is a slot a universe themes, not a look to keep.
 
 The one look the engine keeps is the **dark neutral palette** (`html[data-neutral]` in the same
-file, 2026-12-07) for screens that belong to no universe, today the world picker: near-black
-surfaces, warm off-white text, one muted brass accent, the engine's fonts; it must not resemble
-any universe skin.
+file, 2026-12-07) for screens that belong to no universe (the world picker and the settings
+opened from it): walnut-brown surfaces tuned to the RPG-table painting behind the picker
+(changed 2026-12-07 from cool near-black, which clashed with the painting), parchment text,
+lamplight-brass primary, the engine's fonts; it must not resemble any universe skin. Text that
+sits on the painting itself (the picker's heading) takes the full text colour, never muted,
+over a warm scrim darkest at the top and a soft dark halo under the letters.
 
 ### Typography structure
 

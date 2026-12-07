@@ -340,15 +340,16 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
  */
 html[data-neutral] {
   --color-scheme: dark;
-  --color-background: #131417;
-  --color-surface: #1c1e22;
-  --color-surface-raised: #25282d;
-  --color-text: #e8e6e1;
-  --color-text-muted: #a3a29d;
-  --color-primary: #e0d9cb;
-  --color-secondary: #6e6c68;
-  --color-accent: #c9a66b;
-  --color-border: #3d4046;
+  /* Warm walnut and lamplight, matching the RPG-table painting behind the picker (2026-12-07). */
+  --color-background: #16110c;
+  --color-surface: #211a13;
+  --color-surface-raised: #2c231a;
+  --color-text: #f1e8d8;
+  --color-text-muted: #c9b89e;
+  --color-primary: #e6c88e;
+  --color-secondary: #7d6b54;
+  --color-accent: #d29a5a;
+  --color-border: #4d3e2e;
   --color-error: #e5806b;
   --color-warning: #e0b45a;
 }
@@ -358,7 +359,16 @@ html[data-neutral] {
 app-universe-select { position: relative; display: block; min-height: 100vh; }
 app-universe-select:has(.worlds-backdrop)::before {
   content: ''; position: fixed; inset: 0; z-index: 0;
-  background: linear-gradient(to bottom, rgb(10 10 12 / 0.55), rgb(10 10 12 / 0.78));
+  background:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgb(14 9 5 / 0.75), transparent 75%),
+    linear-gradient(to bottom, rgb(18 12 7 / 0.6), rgb(18 12 7 / 0.8));
+}
+/* The heading sits on the painting itself: full text colour, a soft dark halo under the letters. */
+app-universe-select .worlds-screen > header {
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.9), 0 0 16px rgb(0 0 0 / 0.75);
+  h1 { color: var(--color-primary); }
+  h1 small { color: var(--color-text); }
+  .muted { color: var(--color-text); }
 }
 app-universe-select .worlds-screen { position: relative; z-index: 1; }
 app-universe-select .worlds .world { background: color-mix(in srgb, var(--color-surface) 92%, transparent); }
