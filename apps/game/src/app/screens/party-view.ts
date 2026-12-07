@@ -1,5 +1,8 @@
 import { Component, computed, inject } from '@angular/core';
 import { carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
+import { ContentService } from '../content/content.service';
 import { skillGroups } from '../content/skill-groups';
 import { barState } from '../theme/bar-state';
 import { TextPipe } from '../content/text.pipe';
@@ -9,11 +12,12 @@ import { GameSessionService } from '../session/game-session.service';
 /** Character sheets: resources, conditions, perks, skills by group and inventory. */
 @Component({
   selector: 'app-party-view',
-  imports: [TextPipe, UiPipe],
+  imports: [TextPipe, UiPipe, AssetImage],
   template: `
     <div class="cards party">
       @for (c of session.party(); track c.id) {
         <div class="card" [class.down]="c.down">
+          <app-asset-image class="portrait" [src]="portraitOf(c)" [alt]="c.name | t" />
           <div class="row between">
             <strong class="title">{{ c.name | t }} @if (c.main) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (c.down) { <span class="tag">{{ 'common.down' | ui }}</span> }</strong>
             <span class="muted small">{{ archetypeName(c) | t }}</span>
@@ -31,7 +35,9 @@ import { GameSessionService } from '../session/game-session.service';
           </div>
           @if (c.conditions.length || c.perks.length) {
             <div class="row gap wrap">
-              @for (id of c.conditions; track id) { <span class="tag">{{ conditionName(id) | t }}</span> }
+              @for (id of c.conditions; track id) {
+                <span class="tag">@if (conditionIcon(id); as i) { <img class="icon" [src]="i" alt="" /> }{{ conditionName(id) | t }}</span>
+              }
               @for (id of c.perks; track id) { <span class="tag perk">{{ perkName(id) | t }}</span> }
             </div>
           }
@@ -41,7 +47,7 @@ import { GameSessionService } from '../session/game-session.service';
                 <span class="muted small">{{ g.group.name | t }}</span>
                 @for (s of g.skills; track s.id) {
                   <div class="row between small">
-                    <span>{{ s.name | t }}</span>
+                    <span>@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                     <span>{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
                 }
@@ -62,7 +68,7 @@ import { GameSessionService } from '../session/game-session.service';
             @for (e of c.inventory; track $index) {
               <div class="row between small">
                 <span>
-                  {{ session.itemName(e.item) | t }} @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
+                  @if (itemIcon(e.item); as i) { <img class="icon" [src]="i" alt="" /> }{{ session.itemName(e.item) | t }} @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
                   @if (weightOf(e.item); as w) { <span class="muted"> · {{ w }} {{ unit() }}</span> }
                 </span>
                 <span class="row wrap">
@@ -88,6 +94,7 @@ import { GameSessionService } from '../session/game-session.service';
 })
 export class PartyView {
   protected readonly session = inject(GameSessionService);
+  private readonly content = inject(ContentService);
   protected readonly resources = computed(() => [...(this.session.universe()?.resources ?? [])].sort((a, b) => a.order - b.order));
   protected readonly groups = computed(() => skillGroups(this.session.universe()));
 
@@ -110,6 +117,23 @@ export class PartyView {
   /** The other living party members an item can be handed to. */
   protected others(c: CharacterState): CharacterState[] {
     return this.session.party().filter((o) => o.id !== c.id && !o.down);
+  }
+
+  protected universeAsset(path: string | undefined): string | undefined {
+    return assetUrl(this.content.universeDir(), path);
+  }
+
+  /** Party members wear their archetype's portrait until named portraits exist (design bible 03). */
+  protected portraitOf(c: CharacterState): string | undefined {
+    return this.universeAsset(c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined);
+  }
+
+  protected conditionIcon(id: string): string | undefined {
+    return this.universeAsset(this.session.ctx()?.conditions.get(id)?.icon);
+  }
+
+  protected itemIcon(id: string): string | undefined {
+    return this.universeAsset(this.session.ctx()?.items.get(id)?.image);
   }
 
   protected archetypeName(c: CharacterState) {

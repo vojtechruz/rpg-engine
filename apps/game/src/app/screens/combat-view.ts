@@ -1,6 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
 import type { CheckPreview, EnemyView } from '@rpg-engine/core';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
+import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
@@ -16,7 +19,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
  */
 @Component({
   selector: 'app-combat-view',
-  imports: [TextPipe, UiPipe, LogLinePipe],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage],
   template: `
     @if (session.combatView(); as cv) {
       <div class="columns">
@@ -48,7 +51,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 [disabled]="e.state.down"
                 (click)="targetId.set(e.state.id)"
               >
-                <div class="portrait"></div>
+                <app-asset-image class="portrait enemy" [src]="enemyImage(e)" [alt]="e.name | t" />
                 <strong>{{ e.name | t }} @if (sameKind(e) > 1) { {{ e.state.index }} }</strong>
                 <span class="small">{{ 'combat.health' | ui }} {{ e.state.health }} / {{ e.state.maxHealth }}@if (e.enemy.armor) { · {{ 'combat.armor' | ui: { n: e.enemy.armor } }} }@if (e.enemy.fleeModifier) { · {{ 'combat.fleeMod' | ui: { n: e.enemy.fleeModifier } }} }</span>
                 <div [class]="'bar ' + barState(e.state.health, e.state.maxHealth)"><div class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></div></div>
@@ -135,6 +138,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
 export class CombatView {
   protected readonly barState = barState;
   protected readonly session = inject(GameSessionService);
+  private readonly content = inject(ContentService);
   protected readonly targetId = signal<string | undefined>(undefined);
   protected readonly target = computed<EnemyView | undefined>(() => {
     const cv = this.session.combatView();
@@ -147,6 +151,11 @@ export class CombatView {
     const startIndex = log.map((e) => e.kind === 'combat' && e.phase === 'start').lastIndexOf(true);
     return log.slice(Math.max(0, startIndex)).reverse();
   });
+
+  /** The enemy's card image: universe assets are relative to the universe folder. */
+  protected enemyImage(e: EnemyView): string | undefined {
+    return assetUrl(this.content.universeDir(), e.enemy.image);
+  }
 
   protected sameKind(e: EnemyView): number {
     return this.session.combatView()?.enemies.filter((x) => x.enemy.id === e.enemy.id).length ?? 1;

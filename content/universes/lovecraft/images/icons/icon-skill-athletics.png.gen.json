@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-07T09:33:41+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/lovecraft/images/icons/icons-skill-2.png",
+  "source_record": "content/universes/lovecraft/images/icons/icons-skill-2.png.gen.json",
+  "source_sha256": "de3ac4dc29d2c7ccb30cd3e31a16b7f3dff12720fc0178d103093f81ea31516f",
+  "cell": {
+    "index": 5,
+    "box": [
+      733,
+      544,
+      976,
+      830
+    ]
+  },
+  "params": {
+    "grid": "3x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_skill",
+  "canon_id": null,
+  "output": "icon-skill-athletics.png",
+  "sha256": "1f6a03c5353c82a965c69cb1147fea200d75ca0d1de00c83c655b7a795e57676"
+}

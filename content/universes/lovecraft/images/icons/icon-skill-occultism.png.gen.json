@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-07T09:33:41+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/lovecraft/images/icons/icons-skill.png",
+  "source_record": "content/universes/lovecraft/images/icons/icons-skill.png.gen.json",
+  "source_sha256": "1c1ed0dd35ab41dcf4aef676e6f61fd67b2af10660ea6b8c6e541740025eefa9",
+  "cell": {
+    "index": 1,
+    "box": [
+      372,
+      188,
+      652,
+      471
+    ]
+  },
+  "params": {
+    "grid": "3x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_skill",
+  "canon_id": null,
+  "output": "icon-skill-occultism.png",
+  "sha256": "6d079b083b5b89b79e3be6220f3187853f9b0f38de80a6f2069814405ec3a1a9"
+}

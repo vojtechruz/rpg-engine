@@ -4,7 +4,7 @@
   description:
     cs: Dvoupatrový dům na Miskatonic Hill. Okenice zavřené, i když je den.
     en: A two-storey house on Miskatonic Hill. Shutters closed, though it is day.
-  image: images/professors-house.png
+  image: images/professors-house.webp
   mapPosition: { x: 0.22, y: 0.3 }
   exits:
     - { to: hallway, costMinutes: 1, label: { cs: "Vejít dovnitř", en: "Go inside" } }
@@ -18,7 +18,7 @@
   description:
     cs: Kabáty na věšáku, všechny zimní. Deštník, který nikdo nepoužil. Dveře do pracovny jsou pootevřené, dveře do sklepa zamčené.
     en: Coats on the rack, all winter ones. An umbrella nobody has used. The study door is ajar, the cellar door locked.
-  image: images/hallway.png
+  image: images/hallway.webp
   narration:
     text: { cs: "Dům dýchá pomalu. Jako něco, co spí.", en: "The house breathes slowly. Like something asleep." }
     audio: { cs: audio/hallway-enter.mp3, en: audio/en/location-hallway.mp3 }
@@ -91,7 +91,7 @@
   description:
     cs: Papíry pokrývají každý povrch. Lampa je ještě teplá. Ve vzduchu je slabý pach slané vody, i když moře je sto mil daleko.
     en: Papers cover every surface. The lamp is still warm. A faint smell of brine hangs in the air, though the sea is a hundred miles away.
-  image: images/professors-study.png
+  image: images/professors-study.webp
   narration:
     text: { cs: "Kdo odsud odešel, odešel ve spěchu.", en: "Whoever left this room, left in a hurry." }
     audio: { cs: audio/study-enter.mp3, en: audio/en/location-professors-study.mp3 }
@@ -217,7 +217,7 @@
   description:
     cs: Schody vedou hlouběji, než by dům měl sahat. Stěny jsou vlhké. Dole svítí svíčky.
     en: The stairs go deeper than the house should reach. The walls are damp. Candles burn below.
-  image: images/cellar.png
+  image: images/cellar.webp
   narration:
     text: { cs: "Tady končí dům a začíná něco jiného.", en: "Here the house ends and something else begins." }
     audio: { cs: audio/cellar-enter.mp3, en: audio/en/location-cellar.mp3 }

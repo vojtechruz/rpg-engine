@@ -1,4 +1,5 @@
 - id: engineer
+  portrait: images/portraits/portrait-engineer.png
   name: { cs: "Inženýrka", en: "Engineer" }
   description: { cs: "Umí opravit cokoli, co má schéma. Někdy i bez něj.", en: "Fixes anything that has a schematic. Sometimes without one." }
   attributes: { body: 45, reflexes: 50, mind: 70, nerve: 55, senses: 60, presence: 40 }
@@ -11,6 +12,7 @@
     - { item: toolkit }
     - { item: power-cell }
 - id: marine
+  portrait: images/portraits/portrait-marine.png
   name: { cs: "Mariňák", en: "Marine" }
   description: { cs: "Zvyklý na to, že první výstřel rozhoduje.", en: "Used to the first shot deciding things." }
   attributes: { body: 70, reflexes: 65, mind: 40, nerve: 65, senses: 55, presence: 45 }
@@ -30,6 +32,7 @@
         - { item: medkit }
   resources: { health: 10 }
 - id: medic
+  portrait: images/portraits/portrait-medic.png
   name: { cs: "Lékař", en: "Medic" }
   description: { cs: "Pracoval na stanicích, kde nejbližší nemocnice byla devět měsíců daleko.", en: "Worked stations where the nearest hospital was nine months away." }
   attributes: { body: 50, reflexes: 55, mind: 65, nerve: 60, senses: 60, presence: 60 }

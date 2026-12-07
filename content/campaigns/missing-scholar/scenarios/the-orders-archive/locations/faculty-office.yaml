@@ -4,7 +4,7 @@
   description:
     cs: "Druhé patro fakultního křídla. Dveře někdo vypáčil před vámi a nedal si práci je zavřít. Uvnitř je cítit sůl."
     en: "Second floor of the faculty wing. Someone forced the door before you and did not bother to close it. Inside, the smell of salt."
-  image: images/faculty-office.png
+  image: images/faculty-office.webp
   mapPosition: { x: 0.8, y: 0.75 }
   narration:
     text: { cs: "Dvě pracovny měl ten člověk. V obou někdo hledal.", en: "Two studies the man had. Somebody searched them both." }

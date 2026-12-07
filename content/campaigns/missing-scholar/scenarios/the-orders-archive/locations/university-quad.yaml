@@ -4,7 +4,7 @@
   description:
     cs: "Mokrý štěrk, čtyři lampy, z toho dvě svítí. Archiv stojí na severní straně a tváří se, že spí."
     en: "Wet gravel, four lamps, two of them lit. The archive stands on the north side and pretends to sleep."
-  image: images/university-quad.png
+  image: images/university-quad.webp
   mapPosition: { x: 0.5, y: 0.7 }
   narration:
     text: { cs: "Univerzita v noci. Vědění odpočívá. Něco jiného ne.", en: "A university at night. Knowledge rests. Something else does not." }

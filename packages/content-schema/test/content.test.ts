@@ -34,6 +34,34 @@ describe('example content', () => {
     }
   });
 
+  it('every image the content declares is in its folder (the loader warns about each missing one)', () => {
+    const result = loadContentRoot(root);
+    const missing: string[] = [];
+    const check = (dir: string, path: string | undefined, what: string) => {
+      if (path !== undefined && !existsSync(resolve(root, dir, path))) missing.push(`${what}: ${dir}/${path}`);
+    };
+    for (const entry of result.manifest.universes) {
+      const u = result.universes.get(entry.id)!;
+      for (const a of u.archetypes) check(entry.dir, a.portrait, `archetype ${a.id}`);
+      for (const e of u.enemies) check(entry.dir, e.image, `enemy ${e.id}`);
+      for (const i of u.items) check(entry.dir, i.image, `item ${i.id}`);
+      for (const a of u.attributes) check(entry.dir, a.icon, `attribute ${a.id}`);
+      for (const s of u.skills) check(entry.dir, s.icon, `skill ${s.id}`);
+      for (const c of u.conditions) check(entry.dir, c.icon, `condition ${c.id}`);
+    }
+    for (const campaign of result.manifest.campaigns) {
+      for (const entry of campaign.scenarios) {
+        const s = result.scenarios.get(entry.id)!;
+        check(entry.dir, s.cover, `scenario ${s.id} cover`);
+        for (const l of s.locations) check(entry.dir, l.image, `location ${l.id}`);
+        for (const a of s.acts) check(entry.dir, a.map, `act ${a.id} map`);
+        for (const d of s.dialogues) check(entry.dir, d.npc.portrait, `dialogue ${d.id} portrait`);
+        for (const e of s.endings) check(entry.dir, e.image, `ending ${e.id}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('collects locations from one file per place', () => {
     const u = loadUniverse(universeDir).data!;
     const s = loadScenario(scenarioDir, u).data!;

@@ -4,7 +4,7 @@
   description:
     cs: Dlouhá dřevěná budova s jedinými dveřmi. Zevnitř je slyšet kapání.
     en: A long wooden building with a single door. From inside, dripping.
-  image: images/salt-warehouse.png
+  image: images/salt-warehouse.webp
   mapPosition: { x: 0.55, y: 0.3 }
   discoveredIf: { flag: warehouse-named }
   exits:
@@ -18,7 +18,7 @@
   description:
     cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke kanceláři vzadu. U jejích dveří stojí muž s revolverem.
     en: Sacks of salt to the ceiling. Between them a narrow path to the office at the back. A man with a revolver stands at its door.
-  image: images/warehouse-floor.png
+  image: images/warehouse-floor.webp
   narration:
     text: { cs: "Sůl vám skřípe pod botami. Je jí tu dost na to, aby pohřbila město.", en: "Salt grinds under your boots. There is enough here to bury the town." }
     audio: { cs: audio/cs/location-warehouse-floor.mp3, en: audio/en/location-warehouse-floor.mp3 }
@@ -86,7 +86,7 @@
   description:
     cs: Stůl, lampa, účetní kniha. A na židli u zdi profesor Wright, svázaný a vzhůru.
     en: A desk, a lamp, a ledger. And on a chair by the wall, Professor Wright, tied and awake.
-  image: images/warehouse-office.png
+  image: images/warehouse-office.webp
   exits:
     - { to: warehouse-floor, costMinutes: 1 }
   clues:

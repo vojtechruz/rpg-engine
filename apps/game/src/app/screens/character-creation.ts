@@ -2,6 +2,8 @@ import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
 import { carryBudget, carryLoad, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget } from '@rpg-engine/core';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { skillGroups } from '../content/skill-groups';
@@ -30,7 +32,7 @@ interface MemberView {
  */
 @Component({
   selector: 'app-character-creation',
-  imports: [TextPipe, UiPipe, RouterLink],
+  imports: [TextPipe, UiPipe, RouterLink, AssetImage],
   template: `
     <main class="menu">
       <section class="menu-left">
@@ -59,7 +61,8 @@ interface MemberView {
         @for (m of members(); track m.index) {
           <div class="panel stack gap">
             <div class="row between">
-              <strong>{{ m.archetype.name | t }} @if (m.index === 0) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
+              <app-asset-image class="portrait small" [src]="universeAsset(m.archetype.portrait)" [alt]="m.archetype.name | t" />
+              <strong class="grow">{{ m.archetype.name | t }} @if (m.index === 0) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
               <span class="row gap">
                 <span class="muted small">{{ pointsLine(m.budget) }}</span>
                 <button type="button" class="btn small subtle" (click)="draft.reset(m.index)">{{ 'create.reset' | ui }}</button>
@@ -74,7 +77,7 @@ interface MemberView {
                 <span class="muted small">{{ 'create.attributes' | ui }}</span>
                 @for (a of attributes(); track a.id) {
                   <div class="row between small">
-                    <span>{{ a.name | t }}</span>
+                    <span>@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                     <span class="row">
                       @if (rules()?.enabled) {
                         <button type="button" class="btn small" (click)="moveAttribute(m, a.id, -1)" [disabled]="!canMoveAttribute(m, a.id, -1)">−</button>
@@ -93,7 +96,7 @@ interface MemberView {
                     <span class="muted small">{{ g.group.name | t }}</span>
                     @for (s of g.skills; track s.id) {
                       <div class="row between small">
-                        <span>{{ s.name | t }}</span>
+                        <span>@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                         <span class="row">
                           @if (rules()?.enabled) {
                             <button type="button" class="btn small" (click)="moveSkill(m, s.id, -1)" [disabled]="!canMoveSkill(m, s.id, -1)">−</button>
@@ -161,6 +164,10 @@ export class CharacterCreation {
 
   protected readonly rules = computed(() => this.content.universe()?.settings.creation);
   protected readonly attributes = computed<Attribute[]>(() => this.content.universe()?.attributes ?? []);
+
+  protected universeAsset(path: string | undefined): string | undefined {
+    return assetUrl(this.content.universeDir(), path);
+  }
   protected readonly groups = computed(() => skillGroups(this.content.universe()));
   protected readonly members = computed<MemberView[]>(() => {
     const universe = this.content.universe();

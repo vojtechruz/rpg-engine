@@ -1,6 +1,6 @@
-- { id: strength, name: { cs: "Síla", en: "Strength" }, abbreviation: STR }
-- { id: agility, name: { cs: "Obratnost", en: "Agility" }, abbreviation: AGI }
-- { id: intellect, name: { cs: "Intelekt", en: "Intellect" }, abbreviation: INT }
-- { id: will, name: { cs: "Vůle", en: "Will" }, abbreviation: WIL }
-- { id: perception, name: { cs: "Vnímání", en: "Perception" }, abbreviation: PER }
-- { id: charisma, name: { cs: "Charisma", en: "Charisma" }, abbreviation: CHA }
+- { id: strength, name: { cs: "Síla", en: "Strength" }, abbreviation: STR, icon: images/icons/icon-attribute-strength.png }
+- { id: agility, name: { cs: "Obratnost", en: "Agility" }, abbreviation: AGI, icon: images/icons/icon-attribute-agility.png }
+- { id: intellect, name: { cs: "Intelekt", en: "Intellect" }, abbreviation: INT, icon: images/icons/icon-attribute-intellect.png }
+- { id: will, name: { cs: "Vůle", en: "Will" }, abbreviation: WIL, icon: images/icons/icon-attribute-will.png }
+- { id: perception, name: { cs: "Vnímání", en: "Perception" }, abbreviation: PER, icon: images/icons/icon-attribute-perception.png }
+- { id: charisma, name: { cs: "Charisma", en: "Charisma" }, abbreviation: CHA, icon: images/icons/icon-attribute-charisma.png }

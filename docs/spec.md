@@ -293,8 +293,8 @@ A rule for content authors and for the AI prompt:
 ### 7.4 Images
 
 - AI-generated: locations, portraits of characters and NPCs, enemies, items.
-- Content carries the prompt and a reference to the file; a placeholder until
-  then.
+- Content carries a reference to the file (the prompt lives in the `.gen.json`
+  next to it); the dashed placeholder frame stands in until the file exists.
 - Clue positions on an image are defined after the image is generated (tool or
   by hand).
 - Style, sizes, folders and generation records follow the design bible
@@ -434,7 +434,8 @@ and app; the menu picks the campaign.
 4. Random events and decks.
 5. AI scenario generation ahead of time (CLI), generated images. The scenario
    generator exists (`tools/scenario-gen`) and wrote the campaign's third
-   scenario; images are still placeholders. The
+   scenario; every shipped universe and scenario has generated images
+   (2026-12-07). The
    narrator audio pipeline exists and every shipped scenario has Piper
    recordings; what remains is the final voice (ElevenLabs) once a voice id is
    chosen.

@@ -4,6 +4,7 @@
   description:
     cs: Vnější prstenec stanice. Nouzové osvětlení, námraza na stěnách, vaše loď přisátá k jedinému funkčnímu portu.
     en: The station's outer ring. Emergency lights, frost on the walls, your ship clamped to the only working port.
+  image: images/docking-ring.webp
   mapPosition: { x: 0.25, y: 0.5 }
   exits:
     - { to: airlock, costMinutes: 1, label: { cs: "Do přechodové komory", en: "Into the airlock" } }
@@ -18,6 +19,7 @@
   description:
     cs: Dva skafandry ve skříňkách, třetí háček prázdný. Na podlaze zaschlá stopa chladicí kapaliny vedoucí dovnitř.
     en: Two suits in the lockers, the third hook empty. A dried trail of coolant on the floor, leading inwards.
+  image: images/airlock.webp
   narration:
     text: { cs: "Tlak vyrovnán. Vítejte na Kessleru-4. Posádka neodpovídá.", en: "Pressure equalised. Welcome to Kessler-4. The crew does not answer." }
     audio: { cs: audio/cs/location-airlock.mp3, en: audio/en/location-airlock.mp3 }

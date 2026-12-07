@@ -1,6 +1,6 @@
-- { id: body, name: { cs: "Tělo", en: "Body" }, abbreviation: BOD }
-- { id: reflexes, name: { cs: "Reflexy", en: "Reflexes" }, abbreviation: REF }
-- { id: mind, name: { cs: "Mysl", en: "Mind" }, abbreviation: MND }
-- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV }
-- { id: senses, name: { cs: "Smysly", en: "Senses" }, abbreviation: SEN }
-- { id: presence, name: { cs: "Vystupování", en: "Presence" }, abbreviation: PRS }
+- { id: body, name: { cs: "Tělo", en: "Body" }, abbreviation: BOD, icon: images/icons/icon-attribute-body.png }
+- { id: reflexes, name: { cs: "Reflexy", en: "Reflexes" }, abbreviation: REF, icon: images/icons/icon-attribute-reflexes.png }
+- { id: mind, name: { cs: "Mysl", en: "Mind" }, abbreviation: MND, icon: images/icons/icon-attribute-mind.png }
+- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV, icon: images/icons/icon-attribute-nerve.png }
+- { id: senses, name: { cs: "Smysly", en: "Senses" }, abbreviation: SEN, icon: images/icons/icon-attribute-senses.png }
+- { id: presence, name: { cs: "Vystupování", en: "Presence" }, abbreviation: PRS, icon: images/icons/icon-attribute-presence.png }

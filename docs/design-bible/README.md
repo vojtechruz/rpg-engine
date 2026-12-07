@@ -41,9 +41,9 @@ pluggable settings" as a layout option for the template.
 
 | Universe | Bible | Status |
 | --- | --- | --- |
-| lovecraft (Shadows over Kingsport) | [universes/lovecraft/](universes/lovecraft/README.md) | calibrated (visual round 3, 2026-12-06; audio decided on paper, calibration deferred) |
-| drift (Silent Orbit) | [universes/drift/](universes/drift/README.md) | calibrated (visual round 1b, 2026-12-06; audio decided on paper, calibration deferred) |
-| gaslight (Under the Gaslight) | [universes/gaslight/](universes/gaslight/README.md) | calibrated (2026-12-07, merged from `universe-explore`; content stub with the River Stair campaign; audio decided on paper, calibration deferred) |
+| lovecraft (Shadows over Kingsport) | [universes/lovecraft/](universes/lovecraft/README.md) | calibrated (visual round 3, 2026-12-06; audio decided on paper, calibration deferred); first full asset round 2026-12-07 (portraits, enemies, items, icons, 19 locations, 3 NPC portraits) |
+| drift (Silent Orbit) | [universes/drift/](universes/drift/README.md) | calibrated (visual round 1b, 2026-12-06; audio decided on paper, calibration deferred); first full asset round 2026-12-07 (portraits, enemies, items, icons, locations, map) |
+| gaslight (Under the Gaslight) | [universes/gaslight/](universes/gaslight/README.md) | calibrated (2026-12-07, merged from `universe-explore`; content stub with the River Stair campaign; audio decided on paper, calibration deferred); first full asset round 2026-12-07 (portraits, enemies, items, icons, locations, map) |
 
 ### Theme contract
 
@@ -153,8 +153,6 @@ decisions still open:
 
 - no dialog component: deleting a save and dropping an item have no confirmation;
 - no UI icon set: navigation and actions are text buttons;
-- universe-relative image paths other than scenes (archetype portraits, items, enemies) are not
-  verified in the loader; the scene paths are checked by the content test;
 - the theme loader reads only the contract: the extra `controls` keys both skins wrote before
   05 named the block (button looks, tag, tabs, toggle, clock ladder, decoration) are reported
   by the build and ignored until a universe moves them to the contract keys or the engine

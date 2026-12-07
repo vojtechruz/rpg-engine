@@ -1,4 +1,5 @@
 - id: cultist
+  image: images/enemies/enemy-cultist.png
   name: { cs: "Kultista", en: "Cultist" }
   health: 9
   attacks:
@@ -6,12 +7,14 @@
   countsAs: [cultists-defeated]
   loot: [{ item: knife, chance: 50 }]
 - id: armed-cultist
+  image: images/enemies/enemy-armed-cultist.png
   name: { cs: "Ozbrojený kultista", en: "Armed cultist" }
   health: 9
   attacks:
     - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4 }
   countsAs: [cultists-defeated]
 - id: hound
+  image: images/enemies/enemy-hound.png
   name: { cs: "Pes Řádu", en: "Hound of the Order" }
   description: { cs: "Něco mezi psem a tím, co nemá být.", en: "Something between a dog and what should not be." }
   health: 15

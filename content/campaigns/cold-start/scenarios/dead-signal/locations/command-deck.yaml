@@ -4,6 +4,7 @@
   description:
     cs: Kruhová místnost s obrazovkami, které ukazují jen datum. Tři týdny staré.
     en: A round room of screens showing only the date. Three weeks old.
+  image: images/command-deck.webp
   mapPosition: { x: 0.7, y: 0.4 }
   exits:
     - { to: docking-ring, costMinutes: 15 }
@@ -34,6 +35,7 @@
   description:
     cs: Dlouhá hala bez gravitace. Reaktor běží na minimum, jističe jsou vyhozené. Něco se tu pohybuje podél stropu.
     en: A long hall without gravity. The reactor idles, the breakers are thrown. Something moves along the ceiling.
+  image: images/reactor-room.webp
   narration:
     text: { cs: "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.", en: "Warning: autonomous units are operating in this section. Keep to the marked lanes." }
     audio: { cs: audio/cs/location-reactor-room.mp3, en: audio/en/location-reactor-room.mp3 }

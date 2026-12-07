@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-07T09:24:10+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\drift\\style-block.md",
+  "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Portrait of the medic of a three-person survey crew, a doctor who worked remote stations for decades: a slight man in his early sixties, East Asian features, close-cropped white hair and a short white beard, deep lines around tired kind eyes, a patient half-attentive expression, breath faintly visible in the cold. He wears the crew's worn white-and-grey vac-suit with the helmet off: the rigid grey neck ring, a scuffed chest plate with a small blank status strip glowing ice cyan, webbing straps with alloy buckles, a blank label plate on the shoulder. A small grey medical pouch is clipped to the chest webbing, plain, no symbols. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat hull panel #121820 background.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nPortrait of the medic of a three-person survey crew, a doctor who worked remote stations for decades: a slight man in his early sixties, East Asian features, close-cropped white hair and a short white beard, deep lines around tired kind eyes, a patient half-attentive expression, breath faintly visible in the cold. He wears the crew's worn white-and-grey vac-suit with the helmet off: the rigid grey neck ring, a scuffed chest plate with a small blank status strip glowing ice cyan, webbing straps with alloy buckles, a blank label plate on the shoulder. A small grey medical pouch is clipped to the chest webbing, plain, no symbols. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat hull panel #121820 background.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\drift\\canon\\style\\portrait.png",
+      "sha256": "9a11c230f6ef98fb210d547f06f753654d660ef0d475d6dae39ff30f8ed42808"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1784,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 760
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2223
+  },
+  "notes": "New person for the medic archetype (slight man, early sixties, white hair and beard, tired kind eyes); the 'East Asian features' of the prompt came out softer than written, accepted; same suit and light as the canon portrait.",
+  "output": "portrait-medic.png",
+  "sha256": "c2f9dc8f4e303ba6faa0f27398fce0e85690e99961c303c5e8633b7f535e3425",
+  "post_processing": [
+    "resized 1024 x 1024 -> 512 x 512 (Pillow LANCZOS), in place",
+    "saved opaque RGB (alpha was uniformly 255 after the resize)"
+  ],
+  "shipped": "png 512 px, resized from 1024 (LANCZOS)",
+  "asset_type": "portrait"
+}

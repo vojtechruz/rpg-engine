@@ -8,6 +8,7 @@
   fleeModifier: 0
   loot: [{ item: lodge-token, chance: 50 }]
   countsAs: [lodge-members-down]
+  image: images/enemies/enemy-lodge-member.png
 - id: hired-bruiser
   name: { cs: "Najatý rváč", en: "Hired bruiser" }
   description: { cs: "Dokař, kterému někdo zaplatil, aby se neptal. Neptá se.", en: "A docker somebody paid not to ask questions. He does not ask." }
@@ -16,3 +17,4 @@
     - { name: { cs: "Pěst", en: "Fist" }, chance: 45, damage: 2, inflicts: wounded }
     - { name: { cs: "Obušek", en: "Cosh" }, chance: 35, damage: 3 }
   fleeModifier: -10
+  image: images/enemies/enemy-hired-bruiser.png

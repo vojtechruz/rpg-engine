@@ -1,4 +1,5 @@
 - id: maintenance-drone
+  image: images/enemies/enemy-maintenance-drone.png
   name: { cs: "Údržbový dron", en: "Maintenance drone" }
   description: { cs: "Svařovací rameno, které už nerozlišuje trup od posádky.", en: "A welding arm that no longer tells hull from crew." }
   health: 6
@@ -9,6 +10,7 @@
   fleeModifier: 0
   countsAs: [drones-disabled]
 - id: scavenger
+  image: images/enemies/enemy-scavenger.png
   name: { cs: "Sběrač", en: "Scavenger" }
   health: 8
   attacks:

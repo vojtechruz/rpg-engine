@@ -1,6 +1,9 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
 import type { CheckPreview, ClueView } from '@rpg-engine/core';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
+import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { oddsHint, oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
@@ -16,13 +19,12 @@ import { LogLinePipe } from '../session/log-line.pipe';
  */
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage],
   template: `
     @if (session.view(); as view) {
       <div class="columns">
         <section class="main-col">
-          <div class="image-frame">
-            <span class="muted small corner">{{ view.location.image ?? ('loc.noImage' | ui) }}</span>
+          <app-asset-image class="image-frame" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
             @for (c of view.clues; track c.clue.id) {
               <button
                 type="button"
@@ -40,7 +42,7 @@ import { LogLinePipe } from '../session/log-line.pipe';
                 {{ c.display === 'resolved' ? '✓' : '?' }}
               </button>
             }
-          </div>
+          </app-asset-image>
           <div class="row gap">
             <div class="panel grow">
               <div class="row between">
@@ -71,7 +73,15 @@ import { LogLinePipe } from '../session/log-line.pipe';
               @case ('dialogue') {
                 @if (session.dialogue(); as dlg) {
                   <div class="panel focus">
-                    <div class="row between"><strong>{{ dlg.npc.name | t }}</strong><span class="muted small">{{ 'loc.dialogue' | ui }}</span></div>
+                    <div class="row between">
+                      <span class="row gap">
+                        @if (dlg.npc.portrait; as p) {
+                          <app-asset-image class="portrait npc" [src]="scenarioAsset(p)" [alt]="dlg.npc.name | t" />
+                        }
+                        <strong>{{ dlg.npc.name | t }}</strong>
+                      </span>
+                      <span class="muted small">{{ 'loc.dialogue' | ui }}</span>
+                    </div>
                     <p>{{ dlg.text | t }}</p>
                     @for (o of dlg.options; track o.index) {
                       <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
@@ -183,6 +193,9 @@ import { LogLinePipe } from '../session/log-line.pipe';
 })
 export class LocationView {
   protected readonly session = inject(GameSessionService);
+  private readonly content = inject(ContentService);
+  /** The location image: paths in a scenario are relative to its folder. */
+  protected readonly imageUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.view()?.location.image));
   protected readonly selectedId = signal<string | undefined>(undefined);
   protected readonly selected = computed<ClueView | undefined>(() => {
     const id = this.selectedId();
@@ -197,6 +210,10 @@ export class LocationView {
       this.session.state()?.locationId;
       this.selectedId.set(undefined);
     });
+  }
+
+  protected scenarioAsset(path: string): string | undefined {
+    return assetUrl(this.content.scenarioDir(), path);
   }
 
   protected investigate(c: ClueView): void {

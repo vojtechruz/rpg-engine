@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-07T09:27:25+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A fisherman's sheath knife of the 1920s drawn as a charcoal study on paper, lying still diagonally: a short straight carbon-steel blade dulled and pitted by salt water, a plain wooden handle darkened and smoothed by hands, a small brass ferrule gone brown, a crack in the wood near the ferrule. Steel reads as matte grey with one small dry highlight along the spine, nothing polished. Matte, grainy, smudged tone with a few ink accents, no gloss, no 3D rendering. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow painted outside the object, no vignette, nothing outside the subject.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA fisherman's sheath knife of the 1920s drawn as a charcoal study on paper, lying still diagonally: a short straight carbon-steel blade dulled and pitted by salt water, a plain wooden handle darkened and smoothed by hands, a small brass ferrule gone brown, a crack in the wood near the ferrule. Steel reads as matte grey with one small dry highlight along the spine, nothing polished. Matte, grainy, smudged tone with a few ink accents, no gloss, no 3D rendering. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow painted outside the object, no vignette, nothing outside the subject.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\item.png",
+      "sha256": "f096141349063ed779168fe2b7edafef6443595e0454fa00c89d95213e27ac96"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1776,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 752
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2215
+  },
+  "notes": "",
+  "output": "item-knife.png",
+  "sha256": "ada08d29d0acbe560c28138d66909ec457ab41f45b4d9ace076bcf2cb2ef6ac0",
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched (alpha changed on 18.8 % of pixels)",
+    "resized 1024 -> 256 px (Pillow LANCZOS)"
+  ],
+  "asset_type": "item",
+  "shipped": "png 256 px, resized from 1024 (LANCZOS)",
+  "sha256_shipped": "6be900ab19e0d1beb3c054bf17d13e10faab46f4c77e82972304dcc2828158f7"
+}

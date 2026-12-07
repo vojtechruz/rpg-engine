@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-07T09:35:15+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "The fish market on the old harbour quay at dawn in thick sea fog, the morning after a storm that never came: a row of empty wooden stalls with wet slate slabs and no fish, hanging scales, heaps of nets and lobster pots, wet cobbles reflecting the grey sky, the pilings and masts of moored boats dissolving into fog behind. Right of centre, at about 60 percent from the left and at mid height, a group of four fishermen in oilskins, wool jerseys and flat caps standing together by a stall, not working, all of them turned to watch the viewer in silence, small in the frame. A kerosene lantern hanging from a stall post in the lower left corner is the only warm light, with a soft halo on the wet stones. In the lower left foreground, at about 25 percent from the left and 80 percent from the top, a trail of bare wet footprints crusted with white salt crossing the cobbles towards the right, towards the breakwater, more than one pair. The one thing that does not belong: the footprints are white with salt while everything else is wet and dark. Calm areas: the fog over the water in the upper half, the upper right. Eye level, horizon at one third, no other people. No text anywhere, no lettering on the stalls.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe fish market on the old harbour quay at dawn in thick sea fog, the morning after a storm that never came: a row of empty wooden stalls with wet slate slabs and no fish, hanging scales, heaps of nets and lobster pots, wet cobbles reflecting the grey sky, the pilings and masts of moored boats dissolving into fog behind. Right of centre, at about 60 percent from the left and at mid height, a group of four fishermen in oilskins, wool jerseys and flat caps standing together by a stall, not working, all of them turned to watch the viewer in silence, small in the frame. A kerosene lantern hanging from a stall post in the lower left corner is the only warm light, with a soft halo on the wet stones. In the lower left foreground, at about 25 percent from the left and 80 percent from the top, a trail of bare wet footprints crusted with white salt crossing the cobbles towards the right, towards the breakwater, more than one pair. The one thing that does not belong: the footprints are white with salt while everything else is wet and dark. Calm areas: the fog over the water in the upper half, the upper right. Eye level, horizon at one third, no other people. No text anywhere, no lettering on the stalls.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\location.png",
+      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2403,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 867
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2746
+  },
+  "notes": "Four fishermen at (0.6, 0.5), salt footprints in the lower left; accepted first try.",
+  "output": "fish-market.png",
+  "sha256": "33f5b53ddec504b2656b81c5462c4a42b4bd9548b81c3aada5c62e7db7ffb773",
+  "shipped": "webp q85",
+  "asset_type": "location",
+  "post_processing": [
+    "converted to WebP quality 85 with Pillow, PNG deleted"
+  ],
+  "canon_id": "style-location"
+}

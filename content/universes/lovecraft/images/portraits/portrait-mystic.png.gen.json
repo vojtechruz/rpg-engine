@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-07T09:25:15+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Portrait of a different person from the reference, a woman, the mystic of the party in 1920s New England, a scholar who reads what should not be read: a thin woman in her mid-forties, dark hair streaked with grey pinned up under a wide-brimmed low-crowned black felt hat, round wire-rimmed spectacles, a narrow pale face with hollow cheeks and faint shadows under the eyes, a small mouth closed, the gaze level but slightly past the viewer as if listening to something behind it. She wears a long black wool coat with a tall curled astrakhan collar turned up around her jaw and a thin dark silk scarf; a small tarnished brass pendant on a cord shows at the throat. Absent, composed, slightly sleepless expression, not posed, no occult symbols, no jewellery beyond the pendant. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene, no vignette, no fog painted on the background.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nPortrait of a different person from the reference, a woman, the mystic of the party in 1920s New England, a scholar who reads what should not be read: a thin woman in her mid-forties, dark hair streaked with grey pinned up under a wide-brimmed low-crowned black felt hat, round wire-rimmed spectacles, a narrow pale face with hollow cheeks and faint shadows under the eyes, a small mouth closed, the gaze level but slightly past the viewer as if listening to something behind it. She wears a long black wool coat with a tall curled astrakhan collar turned up around her jaw and a thin dark silk scarf; a small tarnished brass pendant on a cord shows at the throat. Absent, composed, slightly sleepless expression, not posed, no occult symbols, no jewellery beyond the pendant. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene, no vignette, no fog painted on the background.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\portrait.png",
+      "sha256": "47af5852a90ee5f76244cccfe0050e83728567829a85e66e2de5e4caa58e9e39"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1836,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 812
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2275
+  },
+  "notes": "The mystic: a different person from the canon portrait (the ref), wide-brimmed low-crowned hat, wire spectacles, astrakhan collar, small brass pendant; accepted at first generation.",
+  "output": "portrait-mystic.png",
+  "sha256": "c0314ff1b5c360b7d9c36e019fd2b44ddea40ec0ef126b69caf6b484acb407a8",
+  "post_processing": [
+    "resized 1024 -> 512 px (Pillow LANCZOS)"
+  ],
+  "asset_type": "portrait",
+  "shipped": "png 512 px, resized from 1024 (LANCZOS)",
+  "sha256_shipped": "a840bce3225be35ccd72fd27fd3574a351a5d708a9394b565325f2fb67ed6db1"
+}

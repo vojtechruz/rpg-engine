@@ -9,6 +9,7 @@
     - { item: derringer, equipped: true }
     - { item: bullseye-lantern }
     - { item: notebook }
+  portrait: images/portraits/portrait-investigator.png
 - id: porter
   name: { cs: "Vrátný", en: "Porter" }
   description: { cs: "Bývalý seržant koloniálního pluku. Hlídá dveře katedry a to, co jimi chodí.", en: "A former sergeant of a colonial regiment. Keeps the department's door and whatever comes through it." }
@@ -30,6 +31,7 @@
         - { item: lock-picks }
         - { item: bandage }
   resources: { health: 12 }
+  portrait: images/portraits/portrait-porter.png
 - id: alienist
   name: { cs: "Alienista", en: "Alienist" }
   description: { cs: "Lékař duše z útulku na okraji města. Ví, kde končí nemoc a začíná to druhé.", en: "A doctor of the mind from an asylum at the edge of town. Knows where illness ends and the other thing begins." }
@@ -42,3 +44,4 @@
     - { item: planchette }
     - { item: bandage }
   resources: { composure: 12 }
+  portrait: images/portraits/portrait-alienist.png

@@ -4,6 +4,7 @@ import { Campaign } from '../scenario/campaign.js';
 import type { Scenario } from '../scenario/scenario.js';
 import type { Universe } from '../universe/universe.js';
 import { assembleScenario, assembleUniverse, parseSource, parseYamlText, type LoadResult, type Sources } from './assemble.js';
+import { scenarioAssetIssues, universeAssetIssues } from './assets.js';
 import type { Issue } from './issues.js';
 import type { ContentManifest } from './manifest.js';
 
@@ -73,6 +74,7 @@ export function loadContentRoot(root: string): ContentRoot {
     if (r.data) {
       out.universes.set(r.data.id, r.data);
       out.manifest.universes.push({ id: r.data.id, dir: rel, files: Object.keys(sources) });
+      out.issues.push(...tag(universeAssetIssues(r.data, dir), rel));
     }
   }
   for (const dir of subdirs(join(root, 'campaigns'))) {
@@ -101,6 +103,7 @@ export function loadContentRoot(root: string): ContentRoot {
       if (r.data) {
         out.scenarios.set(r.data.id, r.data);
         scenarios.push({ id: r.data.id, dir: srel, files: Object.keys(sources) });
+        out.issues.push(...tag(scenarioAssetIssues(r.data, sdir), srel));
       }
     }
     if (campaign) {

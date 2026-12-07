@@ -4,6 +4,7 @@
   description:
     cs: Dlouhá úzká místnost pod jedinou plynovou lampou. Police až ke stropu, zelené sukno, otevřená zásuvka rejstříku. Za regály vzadu prosvítá zazděný normanský oblouk.
     en: A long narrow room under one gas bracket. Shelves to the ceiling, green baize, an open drawer of the case index. Behind the far shelves a blocked Norman arch shows through.
+  image: images/reading-room.webp
   mapPosition: { x: 0.3, y: 0.45 }
   exits:
     - { to: river-stair, costMinutes: 25, label: { cs: "Drožkou k řece", en: "By cab to the river" } }

@@ -1,6 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import type { MapPlace } from '@rpg-engine/core';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
+import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
@@ -8,12 +11,11 @@ import { GameSessionService } from '../session/game-session.service';
 /** Act map: places as nodes positioned by `mapPosition`; travel leaves the current room first. */
 @Component({
   selector: 'app-map-view',
-  imports: [TextPipe, UiPipe],
+  imports: [TextPipe, UiPipe, AssetImage],
   template: `
     <div class="columns">
       <section class="main-col">
-        <div class="image-frame map">
-          <span class="muted small corner">{{ 'map.placeholder' | ui }}</span>
+        <app-asset-image class="image-frame map" [src]="mapUrl()" [alt]="session.act()?.name | t" [label]="session.act()?.map ?? ('map.placeholder' | ui)">
           @for (p of session.map(); track p.location.id) {
             <button
               type="button"
@@ -31,7 +33,7 @@ import { GameSessionService } from '../session/game-session.service';
               </span>
             </button>
           }
-        </div>
+        </app-asset-image>
       </section>
       <aside class="side-col">
         <div class="panel">
@@ -54,6 +56,9 @@ import { GameSessionService } from '../session/game-session.service';
 export class MapView {
   protected readonly session = inject(GameSessionService);
   private readonly router = inject(Router);
+  private readonly content = inject(ContentService);
+  /** The act's map painting; without one the nodes sit on the plain surface. */
+  protected readonly mapUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.act()?.map));
 
   protected costTo(p: MapPlace): number | string {
     return this.session.routeCost(p.location.id) ?? '?';

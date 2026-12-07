@@ -1,4 +1,5 @@
 - id: investigator
+  portrait: images/portraits/portrait-investigator.png
   name: { cs: "Vyšetřovatelka", en: "Investigator" }
   description: { cs: "Všimne si toho, co ostatní přehlédnou.", en: "Notices what others miss." }
   attributes: { strength: 40, agility: 55, intellect: 70, will: 60, perception: 65, charisma: 50 }
@@ -22,6 +23,7 @@
         - { item: bandage }
         - { item: bandage }
 - id: fighter
+  portrait: images/portraits/portrait-fighter.png
   name: { cs: "Bojovník", en: "Fighter" }
   description: { cs: "Vrátil se z války a zjistil, že neskončila.", en: "Came back from the war and found it had not ended." }
   attributes: { strength: 70, agility: 60, intellect: 40, will: 55, perception: 50, charisma: 40 }
@@ -40,6 +42,7 @@
         - { item: bandage }
   resources: { health: 12 }
 - id: mystic
+  portrait: images/portraits/portrait-mystic.png
   name: { cs: "Mystička", en: "Mystic" }
   description: { cs: "Čte, co by číst neměla.", en: "Reads what should not be read." }
   attributes: { strength: 35, agility: 45, intellect: 65, will: 75, perception: 55, charisma: 55 }

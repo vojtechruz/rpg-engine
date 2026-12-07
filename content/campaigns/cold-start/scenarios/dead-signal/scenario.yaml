@@ -17,6 +17,7 @@ acts:
         en: The airlock sealed behind you. The station is cold, dark and quiet. Suit air is 180 minutes.
       audio: { cs: audio/cs/act-act-1-intro.mp3, en: audio/en/act-act-1-intro.mp3 }
     locations: [docking-ring, command-deck]
+    map: images/map-act-1.webp
     goals:
       - { type: flag, id: restore-power, label: { cs: "Obnovte napájení reaktoru", en: "Restore reactor power" }, flag: power-restored }
     deadlineMinute: 180

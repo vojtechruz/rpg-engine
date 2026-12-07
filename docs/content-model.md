@@ -27,7 +27,8 @@ content/
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml
-    images/scenes/       the paintings `scenes` names, relative to the universe folder
+    images/              relative paths from the YAML: portraits/ (archetypes), items/, enemies/,
+                         icons/ (sheets and 64 px tiles), scenes/ (the paintings `scenes` names)
   campaigns/<campaign-id>/
     campaign.yaml        graph of scenarios with branch conditions; `order` places it in the menu
     scenarios/<scenario-id>/
@@ -35,7 +36,8 @@ content/
       locations/*.yaml   one place per file, with its rooms (a list or a single location)
       dialogues/*.yaml   NPC dialogue trees
       combats/*.yaml     encounter definitions
-      images/ audio/     generated assets, referenced by relative path
+      images/ audio/     generated assets, referenced by relative path: `<location id>.webp`,
+                         `map-<act id>.webp`, NPC portraits, narrator recordings
 ```
 
 Entity files of a universe are optional; the loader merges the ones it finds
@@ -124,15 +126,17 @@ revealed clues.
 - **Scenario**: acts, timed events, endings, start location and time.
 - **Act**: available places, goals (`counter` advanced by `progressGoal`,
   `flag`, `reach`), optional deadline with `onDeadline`, `onComplete`, and
-  `next` branches (first matching condition wins).
-- **Location**: `place` on the act map or `room` inside a place. Exits carry
-  time cost and conditions; a `lockedText` shows a locked exit instead of
+  `next` branches (first matching condition wins); an optional `map` painting
+  behind the node overlay (without one the nodes sit on the plain surface).
+- **Location**: `place` on the act map or `room` inside a place, with its
+  `image` (the dashed placeholder frame stands in while it is missing). Exits
+  carry time cost and conditions; a `lockedText` shows a locked exit instead of
   hiding it. `onFirstEnter`, `onEnter`, `entryCheck`, narrator line.
 - **Clue**: position on the image, `visibleIf`, `notice` (passive check that
   yields not noticed / glimpsed / noticed), `blocksProgress`, `repeatable`,
   `costMinutes`, and its interaction.
-- **Dialogue**: nodes with options; an option may carry a check with `next`
-  and `nextOnFailure`.
+- **Dialogue**: an NPC (`name`, optional `portrait`) and nodes with options;
+  an option may carry a check with `next` and `nextOnFailure`.
 - **Combat**: enemies with counts, `mandatory`, environment modifiers,
   minutes per round, `onVictory`, `onDefeat`, `onFlee`.
 - **Ending**: outcome (`success`, `partial`, `failure`), texts and
@@ -140,14 +144,15 @@ revealed clues.
 
 ## Universe structure
 
-Attributes, skill groups, skills, resources (with `onDepleted` and a trauma
-condition), status conditions (modifiers, duration, resource max deltas),
-abilities, perks (`requirement` condition, modifiers, granted abilities),
-items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers while
-equipped or carried; script hooks), enemies (attacks, armor, flee modifier, counters they
-feed, loot), archetypes (starting values, perks, items and alternative equipment
-`kits`), random events (weighted
-deck with triggers and conditions) and settings:
+Attributes (with an `icon` tile), skill groups, skills (`icon`), resources (with
+`onDepleted` and a trauma condition), status conditions (modifiers, duration, resource
+max deltas, `icon`), abilities, perks (`requirement` condition, modifiers, granted
+abilities), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
+while equipped or carried; script hooks; `image`), enemies (attacks, armor, flee
+modifier, counters they feed, loot; `image`), archetypes (starting values, perks,
+items and alternative equipment `kits`; `portrait`), random events (weighted deck with
+triggers and conditions) and settings. Image paths are relative to the universe folder
+(design bible 03 and 10 for sizes and names):
 
 - `oddsDisplay` per context (`bands`, `exact`, `hidden`) and the band labels,
 - `showGlimpsedClues`, `skillGrowth`,
@@ -178,6 +183,9 @@ deck with triggers and conditions) and settings:
    complete it; rooms have a place as parent and acts list places only; the
    start location is available in act one; every location is reachable from
    the start; some effect ends the scenario.
+4. **Files** (Node loader only): every image the content declares exists in
+   its folder; a missing one is a warning, the game shows the placeholder
+   frame for it.
 
 The loading code is split in two: `assembleUniverse` and `assembleScenario`
 work on already-read YAML texts and run in the browser; the Node loader reads

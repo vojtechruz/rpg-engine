@@ -69,9 +69,9 @@ buttons' interiors, bars or log lines, so semantic colour stays the loudest thin
 
 Empty list: one muted line that says what would appear ("No items", "No saved games").
 Loading: the primary button swaps its label for "Loading..." and disables; no spinners in v1.
-Broken or missing image: the dashed `image-frame` with the file name in a corner (the current
-placeholder), never a broken-image glyph. A universe themes these three; it does not remove
-them.
+Broken or missing image: the dashed frame with the file name in a corner, never a
+broken-image glyph (`app-asset-image` draws it when no file is declared or the file does not
+load). A universe themes these three; it does not remove them.
 
 ### Themed controls (contract, decided 2026-12-06)
 

@@ -3,27 +3,33 @@
   description: { cs: "Všechny testy −5 do odpočinku.", en: "All checks −5 until rest." }
   duration: rest
   modifiers: [{ skill: all, value: -5 }]
+  icon: images/icons/icon-status-shaken.png
 - id: wounded
   name: { cs: "Zraněný", en: "Wounded" }
   duration: rest
   modifiers: [{ skill: athletics, value: -10 }, { skill: evasion, value: -10 }]
+  icon: images/icons/icon-status-wounded.png
 - id: old-wound
   name: { cs: "Staré zranění", en: "Old wound" }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: health, delta: -1 }]
+  icon: images/icons/icon-status-old-wound.png
 - id: nightmares
   name: { cs: "Noční děsy", en: "Nightmares" }
   kind: trauma
   duration: permanent
   resourceMaxDelta: [{ resource: composure, delta: -1 }]
+  icon: images/icons/icon-status-nightmares.png
 - id: aiming
   name: { cs: "Zamířeno", en: "Aiming" }
   description: { cs: "Střelné zbraně +20 do konce scény.", en: "Firearms +20 until the end of the scene." }
   duration: scene
   modifiers: [{ skill: firearms, value: 20 }]
+  icon: images/icons/icon-status-aiming.png
 - id: sedated
   name: { cs: "Pod chloralem", en: "Under chloral" }
   description: { cs: "Všechny testy −10 do odpočinku. Spí se po něm dobře.", en: "All checks −10 until rest. One sleeps well on it." }
   duration: rest
   modifiers: [{ skill: all, value: -10 }]
+  icon: images/icons/icon-status-sedated.png

@@ -4,6 +4,7 @@
   description:
     cs: Lampa na nábřeží nahoře, schody dolů do mlhy, řeka někde pod nimi. Kámen spodních stupňů je starší než nábřeží o několik století.
     en: A lamp on the Embankment above, steps down into fog, the river somewhere beneath. The stone of the lower steps is several centuries older than the Embankment.
+  image: images/river-stair.webp
   mapPosition: { x: 0.72, y: 0.55 }
   exits:
     - { to: reading-room, costMinutes: 25, label: { cs: "Zpět na katedru", en: "Back to the department" } }

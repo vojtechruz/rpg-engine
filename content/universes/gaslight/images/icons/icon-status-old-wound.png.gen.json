@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-07T09:39:21+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/gaslight/images/icons/icons-status.png",
+  "source_record": "content/universes/gaslight/images/icons/icons-status.png.gen.json",
+  "source_sha256": "c3b00cc11465e96e07cd84953da397357f3452d53167cbfcd1e8ff047a10df3a",
+  "cell": {
+    "index": 2,
+    "box": [
+      752,
+      185,
+      972,
+      518
+    ]
+  },
+  "params": {
+    "grid": "3x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_status",
+  "canon_id": "style-icon",
+  "output": "icon-status-old-wound.png",
+  "sha256": "304719dd7a0b7c56cc4a8c67bf967b8ff2d307982136ae3622ba7c325bec7be7"
+}

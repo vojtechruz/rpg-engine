@@ -1,0 +1,40 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import type { Scenario } from '../scenario/scenario.js';
+import type { Universe } from '../universe/universe.js';
+import type { Issue } from './issues.js';
+
+/**
+ * Warnings for image files the content declares but its folder does not hold (design bible
+ * 10: paths are relative to the declaring folder). A missing file is a warning, not an error:
+ * the game shows the placeholder frame in its place.
+ */
+export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
+  const issues: Issue[] = [];
+  const check = (file: string, path: string, asset: string | undefined) => {
+    if (asset !== undefined && !existsSync(join(dir, asset))) issues.push({ level: 'warning', file, path, message: `image file not found: ${asset}` });
+  };
+  universe.archetypes.forEach((a, i) => check('archetypes.yaml', `archetypes[${i}].portrait`, a.portrait));
+  universe.enemies.forEach((e, i) => check('enemies.yaml', `enemies[${i}].image`, e.image));
+  universe.items.forEach((it, i) => check('items.yaml', `items[${i}].image`, it.image));
+  universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].icon`, a.icon));
+  universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].icon`, s.icon));
+  universe.conditions.forEach((c, i) => check('conditions.yaml', `conditions[${i}].icon`, c.icon));
+  for (const pool of ['title', 'settings'] as const) {
+    universe.scenes?.[pool].forEach((s, i) => check('universe.yaml', `scenes.${pool}[${i}].image`, s.image));
+  }
+  return issues;
+}
+
+export function scenarioAssetIssues(scenario: Scenario, dir: string): Issue[] {
+  const issues: Issue[] = [];
+  const check = (file: string, path: string, asset: string | undefined) => {
+    if (asset !== undefined && !existsSync(join(dir, asset))) issues.push({ level: 'warning', file, path, message: `image file not found: ${asset}` });
+  };
+  check('scenario.yaml', 'cover', scenario.cover);
+  scenario.acts.forEach((a, i) => check('scenario.yaml', `acts[${i}].map`, a.map));
+  scenario.endings.forEach((e, i) => check('scenario.yaml', `endings[${i}].image`, e.image));
+  scenario.locations.forEach((l) => check('locations/*.yaml', `${l.id}.image`, l.image));
+  scenario.dialogues.forEach((d) => check('dialogues/*.yaml', `${d.id}.npc.portrait`, d.npc.portrait));
+  return issues;
+}

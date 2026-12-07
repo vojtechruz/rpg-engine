@@ -51,7 +51,12 @@ author picked the **round-1 engraved sheet** instead, so the draft's "at most tw
     wounded (a forearm with two bandage cuts), old wound (the heart from the canon sheet with
     one crack), nightmares (a closed eye, one lid cut), aiming (the revolver), overloaded (a
     bent figure under a trunk as one shape), veiled (a face behind a net veil, the cuts as the
-    net). New conditions join the family with the same rules.
+    net), sedated (a square-shouldered bottle with its stopper lying on its side, one
+    silhouette; added 2026-12-07 with the `sedated` condition). New conditions join the family
+    with the same rules. Produced 2026-12-07: shaken, wounded, old wound, nightmares, aiming,
+    sedated (the conditions in `conditions.yaml`); overloaded and veiled wait for their
+    conditions. The sheet prompt must say "completely flat, no shading, no relief, no bevel"
+    or the ornaments come back as shaded relief.
   - `clue` (three): the hotspot glyphs for glimpsed (no glyph, the dashed ring alone),
     available (a question mark drawn as an ornament, the one exception to "no letters" because
     it is punctuation inside the UI, not in an image), resolved (a check mark). The ring itself

@@ -66,7 +66,8 @@ asset_types:
   icon_item_category: { inherit: icon }
   icon_map_marker: { inherit: icon, max_colors: 1 }   # all icon types follow tokens → icons (filled placards, one motif, hard edges)
   ui_mock: { inherit: ui_mock }
-  # dropped: map (the node map is drawn by the UI), ui_frame (all chrome is CSS)
+  map: { inherit: map, composition: "the station seen from outside in starlight, modules where their mapPosition puts them, no highlight brighter than steel, no labels" }   # re-added 2026-12-07 as the background of the map screen
+  # dropped: ui_frame (all chrome is CSS)
   music_track: { inherit: music_track, length_s: [90, 150] }
   stinger: { inherit: stinger, length_s: [4, 8] }
   ambience: { inherit: ambience, length_s: [90, 120] }

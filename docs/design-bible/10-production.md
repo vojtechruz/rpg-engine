@@ -68,16 +68,18 @@ Images belong to the content they illustrate and travel with it:
 
 | Owner | Folder | Types |
 | --- | --- | --- |
-| universe | `content/universes/<id>/images/<type>s/` | portrait (archetypes), item, enemy, icon sheets, scene (title and settings pools, `scene-<screen>-<subject>.webp`) |
-| scenario | `content/campaigns/<c>/scenarios/<s>/images/<type>s/` | location, map, portrait (NPCs) |
+| universe | `content/universes/<id>/images/<type>s/` | portrait (`portraits/portrait-<archetype>.png`), item (`items/item-<id>.png`), enemy (`enemies/enemy-<id>.png`), icon sheets and tiles (`icons/icons-<family>.png`, `icons/icon-<family>-<subject>.png`), scene (title and settings pools, `scenes/scene-<screen>-<subject>.webp`) |
+| scenario | `content/campaigns/<c>/scenarios/<s>/images/` | location (`<location id>.webp`), map (`map-<act id>.webp`), portrait (NPCs, `<npc>.png`); flat, because the scenario generator names them before any image exists |
 
-Names `<type>-<subject>[-<variant>].png` (scenes `.webp`, see 03), lowercase ASCII with
-hyphens; the `.gen.json` sits next to the image with the same stem (`scene-x.webp.gen.json`
-is the generator's PNG record plus `shipped: webp q85`). Content YAML references the path
-relative to its owning folder (`AssetPath`); the loader resolves scenario paths and the app
-resolves universe scene paths (`content/<universe dir>/<image>`); the content test checks
-that every declared scene file exists. Committed: final image and record; drafts, the full
-PNG of a scene and contact sheets stay in the scratchpad.
+Names `<type>-<subject>[-<variant>].png` (paintings `.webp`: scene, location, map; see 03),
+lowercase ASCII with hyphens; the `.gen.json` sits next to the image with the same stem
+(`scene-x.webp.gen.json` is the generator's PNG record plus `shipped: webp q85`; a resized
+PNG keeps its record with `shipped: png 512 px ...`). Content YAML references the path
+relative to its owning folder (`AssetPath`: `portrait`, `image`, `icon`, `map`); the app
+resolves universe paths as `content/<universe dir>/<path>` and scenario paths as
+`content/<scenario dir>/<path>` (`apps/game/src/app/content/assets.ts`); the content test
+checks that every declared image file exists. Committed: shipped image and record; drafts,
+the generator's master and contact sheets stay in the scratchpad.
 
 ### Regeneration policy
 
@@ -100,12 +102,16 @@ transparent renders (the model leaves a faint low-alpha fringe outside the shape
 untouched); all with Python (Pillow) in a script under `tools/`. Colour correction and
 painting over are not allowed: regenerate.
 
-### Icon sheet cutter (decided 2026-12-06, script not written yet)
+### Icon sheet cutter (decided 2026-12-06, written 2026-12-07)
 
-One script in `tools/` cuts a 3 x 2 icon sheet into 64 px tiles named
-`icon-<family>-<subject>.png` in the order the subject prompt lists them, applies the alpha
-threshold above, and copies `asset_type`, `canon_id` and the sheet's record path into each
-tile's `.gen.json`. Both universes use it; the sheet stays the committed source.
+`tools/cut-icon-sheet/cut_icon_sheet.py` cuts a 3 x 2 icon sheet (any `--grid`) into 64 px
+tiles named `icon-<family>-<subject>.png` in the order the subject prompt lists them: it
+applies the alpha threshold above, finds the icons by the empty gutters between them (equal
+cells as the fallback), fits each into the tile with the 6 px padding of 04, and writes a
+`.gen.json` per tile with `asset_type`, `canon_id`, the sheet's path, record and hash and the
+cell it came from. `tools/cut-icon-sheet/alpha_threshold.py` is the same threshold for any
+transparent render (items, enemies). Every universe uses them; the sheet stays the committed
+source.
 
 ### Voice line records (decided 2026-12-06)
 
@@ -120,6 +126,26 @@ A weapon or wound prompt may be refused by the safety filter. Retry policy: desc
 object as equipment with its tool-like details (grip, magazine latch, holster wear), never add
 realism or violence words, never add a hand or a target; one retry, then rephrase the subject.
 Keep the refused prompt in the final record's `notes` so the next generation does not repeat it.
+
+Learnt in the first full round (2026-12-07, 40 items across three universes): the equipment
+retry alone was not enough for firearms and blades. What passed was the **antique-object
+register**: "a small old six-shot pistol of the kind a town constable carried", "a museum
+display object from a collection of Victorian police equipment", "an antique collector's
+piece from a lady's travelling kit", "a locksmith's tool roll" (never "lockpick"), a cane that
+"opens in two parts" (never "blade"); the words service, holster, unloaded, hammer, stun and
+electrode trip the filter even on a lone object, while the same revolver passes inside a
+figure or on an icon sheet. A "stun baton" was refused five times and passed only as "a short
+insulated crew-control rod with a cap". Papers and documents need "blank, no handwriting, no
+lines of script" or the model writes on them.
+
+### Hotspots and generated locations (learnt 2026-12-07)
+
+When the scenario YAML comes before the image (the scenario generator), the location prompt
+places each clue object at its hotspot position. The model lands an object within about 0.05
+to 0.1 of the requested fraction, never exactly, and drags "about 70 % across" objects to the
+right edge unless the object gets its own structure ("on a free-standing pillar, dark wall
+between it and the right edge"). Accept that tolerance (the hotspot disc is 44 px) or move the
+hotspot after generation; regenerating for exact placement costs two or three takes.
 
 ## Machine block
 

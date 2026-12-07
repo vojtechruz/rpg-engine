@@ -56,14 +56,14 @@ resource_thresholds: { low: 0.5, critical: 0.25 }
 
 # The asset types the UI renders (03). Universes override composition and background only.
 asset_types:
-  portrait: { inherit: portrait, display_sizes: [96, 256], owner: [universe, scenario] }
-  item: { inherit: item, display_sizes: [32, 64], owner: [universe] }
-  location: { inherit: location, display_sizes: [960, 1536], owner: [scenario], calm_regions: 2 }
-  map: { inherit: map, display_sizes: [1536], owner: [scenario], overlay: node_cards }
-  enemy: { inherit: enemy, display_sizes: [128], owner: [universe] }
-  icon_attribute: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
-  icon_skill: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
-  icon_status: { inherit: icon, sheet: true, display_sizes: [16, 24, 32], owner: [universe] }
+  portrait: { inherit: portrait, display_sizes: [48, 96, 120], shipped_px: 512, owner: [universe, scenario] }
+  item: { inherit: item, display_sizes: [20, 32], shipped_px: 256, owner: [universe] }
+  location: { inherit: location, display_sizes: [960, 1536], format: webp, owner: [scenario], calm_regions: 2, clues_at_positions: true }
+  map: { inherit: map, display_sizes: [1536], format: webp, owner: [scenario], overlay: node_cards, optional: true }
+  enemy: { inherit: enemy, display_sizes: [120], shipped_px: 512, owner: [universe] }
+  icon_attribute: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
+  icon_skill: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
+  icon_status: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
   scene: { inherit: location, display_sizes: [1536], owner: [universe], format: webp, quiet_region: right_third, pools: [title, settings] }
   favicon: { inherit: icon, display_sizes: [16, 32, 48, 180, 192, 512], owner: [engine], folder: apps/game/public, tile: "#EDE6D6", line: "#1E1E1E" }
 

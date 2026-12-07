@@ -32,9 +32,11 @@ composes and backgrounds each type; the overrides are listed in `tokens.yaml` â†
 | scene | the title screen (pool: the station from the shuttle window, the docking spine, the observation deck) and the settings screen (the maintenance console, the suit rack); `universe.yaml -> scenes`, files in `content/universes/drift/images/scenes/` | the location light (one cool work lamp, one amber practical), 3:2; the subject in the left two thirds, the right third void, a dark bulkhead or dark lockers; no characters (2026-12-07, one variant each, not canon) |
 | ui_mock | calibration and `canon/ui` only, never shipped | default |
 
-Dropped for this universe: `map` as an image (the node map is drawn by the UI on a flat
-`background` panel; if the engine ever adds a map background type, drift would use a monoline
-deck plan under the icon exception), `ui_frame` (all chrome is CSS, see 05).
+Dropped for this universe: `ui_frame` (all chrome is CSS, see 05). `map` was dropped in
+calibration and **re-added 2026-12-07** when the engine's map screen took a painting behind
+the node cards: not the monoline plan once considered but the station seen from outside in
+the location medium, starlight only, no highlight brighter than steel, so the cards read on
+top (`cold-start/dead-signal/images/map-act-1.webp`); the node map still works without one.
 
 Shared camera and light: portraits and enemies use the same eye-level view and the same
 upper-left cool key with the amber rim, so a combat screen with two drones and three crew
@@ -44,6 +46,18 @@ portrait match.
 
 Audio types used (`music_track`, `stinger`, `ambience`, `sfx`, `ui_sound`, `voice_line`) are
 decided in [11](11-audio.md) and listed under `asset_types` as well.
+
+### Produced (2026-12-07)
+
+First full round: 3 portraits (Ines Kowal per canon, a marine, a medic), 2 enemies (the canon
+drone redrawn: second appearance, a candidate for `canon/objects`; the scavenger with the
+visor down), 9 items (the stun baton was refused five times with stun, contact, discharge and
+electrode wordings and passed as "a short insulated crew-control rod with a cap", see 10),
+icon sheets `attribute` (regenerated twice: "a hand catching a falling bolt" draws a lightning
+bolt until it says "screw bolt", and a framed line always gets a faint fill), `skill` (a 3 x 2
+and a 2 x 2 sheet) and `status` (the canon sheet copied and cut, the pack still with straps),
+22 tiles; the 4 locations and the act map of `dead-signal`. The medic's East Asian features
+came out softer than written; accepted.
 
 ## Machine block
 

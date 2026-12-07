@@ -4,7 +4,7 @@
   description:
     cs: "Tři patra pískovce a pod nimi dvě, o kterých se nemluví. Hlavní dveře jsou zamčené. Okna jsou tmavá. Zatím."
     en: "Three floors of sandstone, and beneath them two that nobody mentions. The main door is locked. The windows are dark. For now."
-  image: images/archive-building.png
+  image: images/archive-building.webp
   mapPosition: { x: 0.5, y: 0.25 }
   exits:
     - to: reading-room
@@ -93,7 +93,7 @@
   description:
     cs: "Dlouhé stoly, zelená stínítka, katalog přes celou stěnu. Z portrétů se dívají archiváři. Jeden z nich pozorněji než ostatní."
     en: "Long tables, green lampshades, a catalogue across one whole wall. Archivists look down from their portraits. One of them more closely than the rest."
-  image: images/reading-room.png
+  image: images/reading-room.webp
   narration:
     text: { cs: "Ticho, jaké umí jen papír.", en: "The kind of silence only paper makes." }
     audio: { cs: audio/cs/location-reading-room.mp3, en: audio/en/location-reading-room.mp3 }
@@ -203,7 +203,7 @@
   description:
     cs: "Chodba mezi železnými mřížemi, za každou bedny a tma. Žárovky tu nikdo nevyměnil od války. Podlaha je vlhká. Archiv by vlhký být neměl."
     en: "A corridor between iron grilles, crates and darkness behind each. Nobody has changed a bulb down here since the war. The floor is damp. An archive should not be damp."
-  image: images/archive-stacks.png
+  image: images/archive-stacks.webp
   narration:
     text: { cs: "Papír se bojí dvou věcí. Jedna z nich tu už je.", en: "Paper fears two things. One of them is already here." }
     audio: { cs: audio/cs/location-archive-stacks.mp3, en: audio/en/location-archive-stacks.mp3 }
@@ -377,7 +377,7 @@
   description:
     cs: "Bedny s Craneovým jménem jsou prázdné. Vždycky byly. Uprostřed stojí pult, na něm kniha v šedé kůži a vedle ní svíčka."
     en: "The crates with Crane's name on them are empty. They always were. In the middle stands a desk, on it a book bound in grey leather, and beside it a candle."
-  image: images/order-vault.png
+  image: images/order-vault.webp
   narration:
     text: { cs: "Každý řád potřebuje účetního. I tenhle.", en: "Every order needs a bookkeeper. Even this one." }
     audio: { cs: audio/cs/location-order-vault.mp3, en: audio/en/location-order-vault.mp3 }

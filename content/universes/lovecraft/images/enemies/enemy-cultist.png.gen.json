@@ -1,0 +1,45 @@
+{
+  "generated_at": "2026-12-07T09:25:37+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A cultist of the Order drawn as a charcoal study on paper, a Kingsport fisherman full length, drawn exactly like a character and not like a monster: a lean man in a long dark oilskin coat over a wool jersey, the wool coat collar pulled up over his mouth and chin, a dark knitted watch cap down to the brows so the eyes are in shadow, patched trousers, heavy rubber sea boots. He stands still and slightly forward, weight on the front foot, head a little lowered, a short fisherman's sheath knife as a tool held low along his thigh, blade down, in a hand that is part of the silhouette. A thin wet sheen of tide green along one wet shoulder of the oilskin is the only colour. Mostly a mid-grey silhouette built from smudged charcoal tone, a few ink accents on the cap, the collar edge and the boots, edges lost on the shadow side; threat comes from the stillness and the covered face, not from the pose. Matte, grainy, no gloss, no 3D rendering, no robe, no hood, no mask, no glowing eyes. Full body, three-quarter view, facing left, readable silhouette, feet on the ground, generous margin, fully transparent background: no fog, no glow, no shadow pool, nothing painted outside the figure.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA cultist of the Order drawn as a charcoal study on paper, a Kingsport fisherman full length, drawn exactly like a character and not like a monster: a lean man in a long dark oilskin coat over a wool jersey, the wool coat collar pulled up over his mouth and chin, a dark knitted watch cap down to the brows so the eyes are in shadow, patched trousers, heavy rubber sea boots. He stands still and slightly forward, weight on the front foot, head a little lowered, a short fisherman's sheath knife as a tool held low along his thigh, blade down, in a hand that is part of the silhouette. A thin wet sheen of tide green along one wet shoulder of the oilskin is the only colour. Mostly a mid-grey silhouette built from smudged charcoal tone, a few ink accents on the cap, the collar edge and the boots, edges lost on the shadow side; threat comes from the stillness and the covered face, not from the pose. Matte, grainy, no gloss, no 3D rendering, no robe, no hood, no mask, no glowing eyes. Full body, three-quarter view, facing left, readable silhouette, feet on the ground, generous margin, fully transparent background: no fog, no glow, no shadow pool, nothing painted outside the figure.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\enemy.png",
+      "sha256": "c73439d69d65546be555f018ad88c2862dcc40f78405119db3a88617a69ae9bc"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1889,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 865
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2328
+  },
+  "notes": "",
+  "output": "enemy-cultist.png",
+  "sha256": "55821f1381cf37d4f183ba75ee3ad9162d11c49bb9eb58451ee94a3956ff39e2",
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched (alpha changed on 24.2 % of pixels)",
+    "resized 1024 -> 512 px (Pillow LANCZOS)"
+  ],
+  "asset_type": "enemy",
+  "shipped": "png 512 px, resized from 1024 (LANCZOS)",
+  "sha256_shipped": "01dfd6eb02d6a487ed686b4b77aebffe81a5cac264620ebeaa4a9d918910a477"
+}

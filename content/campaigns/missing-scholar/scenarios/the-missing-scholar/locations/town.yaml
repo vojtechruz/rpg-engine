@@ -4,7 +4,7 @@
   description:
     cs: Zavřená sekce drží profesorův seznam četby. Zavírá v šest.
     en: The restricted section holds the professor's reading list. Closes at six.
-  image: images/library.png
+  image: images/library.webp
   mapPosition: { x: 0.5, y: 0.45 }
   exits:
     - { to: professors-house, costMinutes: 20 }
@@ -43,7 +43,7 @@
   description:
     cs: Seržant má tři zmizení za měsíc a jednoho muže. Není rád, že vás vidí.
     en: The sergeant has three disappearances this month and one man. He is not glad to see you.
-  image: images/police-station.png
+  image: images/police-station.webp
   mapPosition: { x: 0.75, y: 0.25 }
   exits:
     - { to: professors-house, costMinutes: 35 }
@@ -61,7 +61,7 @@
   description:
     cs: Prodává všechno a ptá se na nic.
     en: Sells everything and asks nothing.
-  image: images/general-store.png
+  image: images/general-store.webp
   mapPosition: { x: 0.45, y: 0.75 }
   exits:
     - { to: professors-house, costMinutes: 15 }

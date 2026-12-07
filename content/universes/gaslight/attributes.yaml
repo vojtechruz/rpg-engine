@@ -1,6 +1,6 @@
-- { id: vigour, name: { cs: "Síla", en: "Vigour" }, abbreviation: VIG }
-- { id: dexterity, name: { cs: "Obratnost", en: "Dexterity" }, abbreviation: DEX }
-- { id: learning, name: { cs: "Vzdělání", en: "Learning" }, abbreviation: LRN }
-- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV }
-- { id: observation, name: { cs: "Postřeh", en: "Observation" }, abbreviation: OBS }
-- { id: bearing, name: { cs: "Vystupování", en: "Bearing" }, abbreviation: BRG }
+- { id: vigour, name: { cs: "Síla", en: "Vigour" }, abbreviation: VIG, icon: images/icons/icon-attribute-vigour.png }
+- { id: dexterity, name: { cs: "Obratnost", en: "Dexterity" }, abbreviation: DEX, icon: images/icons/icon-attribute-dexterity.png }
+- { id: learning, name: { cs: "Vzdělání", en: "Learning" }, abbreviation: LRN, icon: images/icons/icon-attribute-learning.png }
+- { id: nerve, name: { cs: "Nervy", en: "Nerve" }, abbreviation: NRV, icon: images/icons/icon-attribute-nerve.png }
+- { id: observation, name: { cs: "Postřeh", en: "Observation" }, abbreviation: OBS, icon: images/icons/icon-attribute-observation.png }
+- { id: bearing, name: { cs: "Vystupování", en: "Bearing" }, abbreviation: BRG, icon: images/icons/icon-attribute-bearing.png }

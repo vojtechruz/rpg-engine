@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-12-07T09:32:00+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A sheet of six skill icons arranged in a 3 by 2 grid with equal spacing on a fully transparent background, each icon inside an invisible square of the same size, each a single closed solid silhouette in old paper with hard edges, one motif only, nothing beside it: (1) firearms: a revolver in profile alone, no crosshair; (2) melee: a short straight knife alone in profile, blade and handle as one shape; (3) dodge: a single standing human figure alone leaning sharply to one side as one silhouette; (4) stealth: a single shoe print alone, sole and heel joined into one shape; (5) medicine: a rolled bandage alone, a round roll with a short trailing end, one curved cut for the coil; (6) athletics: a single running human figure alone as one silhouette. Flat rubber-stamp marks, at most two cuts inside each silhouette, no texture detail, a subtle stamped edge only, at most one small lamp-brass accent per icon or none, readable at 16 px. Hard edges, no glow, no bloom, no halo, no vignette, no soft light, no paper rectangle behind the icons, nothing outside the icon shapes. Icon sheet of six icons in a 3 by 2 grid, equal cells, generous spacing, each icon centred in its cell; fully transparent background, no glow, no discs, no frames.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA sheet of six skill icons arranged in a 3 by 2 grid with equal spacing on a fully transparent background, each icon inside an invisible square of the same size, each a single closed solid silhouette in old paper with hard edges, one motif only, nothing beside it: (1) firearms: a revolver in profile alone, no crosshair; (2) melee: a short straight knife alone in profile, blade and handle as one shape; (3) dodge: a single standing human figure alone leaning sharply to one side as one silhouette; (4) stealth: a single shoe print alone, sole and heel joined into one shape; (5) medicine: a rolled bandage alone, a round roll with a short trailing end, one curved cut for the coil; (6) athletics: a single running human figure alone as one silhouette. Flat rubber-stamp marks, at most two cuts inside each silhouette, no texture detail, a subtle stamped edge only, at most one small lamp-brass accent per icon or none, readable at 16 px. Hard edges, no glow, no bloom, no halo, no vignette, no soft light, no paper rectangle behind the icons, nothing outside the icon shapes. Icon sheet of six icons in a 3 by 2 grid, equal cells, generous spacing, each icon centred in its cell; fully transparent background, no glow, no discs, no frames.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\icons-status.png",
+      "sha256": "1e7a0b08dfe3a90aecf29fb2498ad43037a38f5f174fde8196dad7a7f088076b"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1910,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 886
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2349
+  },
+  "notes": "",
+  "output": "icons-skill-2.png",
+  "sha256": "6495de231d4eea4d8a5c451500f2b59a8d31bb7f2d4288969b0654cf22c74398",
+  "post_processing": [],
+  "asset_type": "icon_skill",
+  "shipped": "sheet as generated",
+  "sha256_shipped": "de3ac4dc29d2c7ccb30cd3e31a16b7f3dff12720fc0178d103093f81ea31516f"
+}

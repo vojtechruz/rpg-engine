@@ -16,6 +16,7 @@ acts:
         cs: Vrátný zapálil jedinou plynovou lampu v čítárně a odešel. Na zeleném sukně leží otevřená složka a hodinky, které ukazují devět.
         en: The porter lit the one gas bracket in the reading room and left. On the green baize lies an open file and a watch that says nine.
     locations: [reading-room, river-stair]
+    map: images/map-act-1.webp
     goals:
       - { type: flag, id: name-the-lodge, label: { cs: "Zjistěte, komu známka patří", en: "Find out whose token it is" }, flag: lodge-named }
     deadlineMinute: 540

@@ -4,7 +4,7 @@
   description:
     cs: Prázdné stánky, mokré kameny a pár rybářů, kteří dnes nevyplují. Dívají se na vás, jako by vás čekali.
     en: Empty stalls, wet stones and a few fishermen who will not sail today. They watch you as if they had been expecting you.
-  image: images/fish-market.png
+  image: images/fish-market.webp
   mapPosition: { x: 0.3, y: 0.55 }
   exits:
     - { to: breakwater, costMinutes: 15 }
@@ -76,7 +76,7 @@
   description:
     cs: Kameny kluzké od řas. Moře je klidné způsobem, který se vám nelíbí.
     en: Stones slick with weed. The sea is calm in a way you do not like.
-  image: images/breakwater.png
+  image: images/breakwater.webp
   mapPosition: { x: 0.7, y: 0.7 }
   exits:
     - { to: fish-market, costMinutes: 15 }

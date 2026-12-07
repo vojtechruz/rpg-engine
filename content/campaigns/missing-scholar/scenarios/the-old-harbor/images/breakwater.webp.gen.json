@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-07T09:35:35+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "The old stone breakwater of the harbour at dawn in sea fog: huge wet granite blocks slick with dark weed running from the lower left foreground out into the fog towards the right, a rusted iron bollard, a kerosene lantern set down on the stones in the lower left corner as the only warm light with a soft halo on the wet granite. The sea on both sides is unnaturally flat and calm, a pale grey sheet without a ripple, the same grey as the sky, a few moored boats and pilings only hinted in the fog. At the centre of the picture, around half the width and 35 percent from the top, nothing but dense fog, kept empty and quiet. Right of centre, at about 75 percent from the left and 60 percent from the top, in the shallow clear water beside the breakwater, a ring of dark stones arranged in a circle on the sea bed, visible through the still water, with one small line of dull tide-green weed sheen along the nearest stone. The one thing that does not belong: the sea is as flat as glass while the fog moves. Calm areas: the fog in the upper half and the centre. Eye level, horizon at one third, no characters, nobody in the picture. No text anywhere.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe old stone breakwater of the harbour at dawn in sea fog: huge wet granite blocks slick with dark weed running from the lower left foreground out into the fog towards the right, a rusted iron bollard, a kerosene lantern set down on the stones in the lower left corner as the only warm light with a soft halo on the wet granite. The sea on both sides is unnaturally flat and calm, a pale grey sheet without a ripple, the same grey as the sky, a few moored boats and pilings only hinted in the fog. At the centre of the picture, around half the width and 35 percent from the top, nothing but dense fog, kept empty and quiet. Right of centre, at about 75 percent from the left and 60 percent from the top, in the shallow clear water beside the breakwater, a ring of dark stones arranged in a circle on the sea bed, visible through the still water, with one small line of dull tide-green weed sheen along the nearest stone. The one thing that does not belong: the sea is as flat as glass while the fog moves. Calm areas: the fog in the upper half and the centre. Eye level, horizon at one third, no characters, nobody in the picture. No text anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\location.png",
+      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2394,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 858
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2737
+  },
+  "notes": "Hotspot 'something in the fog' (0.5, 0.35) deliberately on empty fog; the stone ring under the water at the right; tide-green weed as the accent; accepted first try.",
+  "output": "breakwater.png",
+  "sha256": "25b9e17b7f373f32282e06be5790ae04c7f5e0ed6eda65c30ff0a003388cd040",
+  "shipped": "webp q85",
+  "asset_type": "location",
+  "post_processing": [
+    "converted to WebP quality 85 with Pillow, PNG deleted"
+  ],
+  "canon_id": "style-location"
+}

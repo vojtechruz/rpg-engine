@@ -64,7 +64,9 @@ variants) settled the rules below and the filled winner in canon.
 Exact, literal objects, no metaphors (the narrator's rule applies to icons too):
 
 - `attribute`: body = a bent arm with the sleeve seam; reflexes = a hand catching a falling
-  bolt; mind = a head profile with a circuit trace; nerve = a flat steady pulse line in a frame;
+  hexagonal-head screw bolt (say "screw bolt": "bolt" alone is drawn as lightning); mind = a
+  head profile with a circuit trace; nerve = a flat steady pulse line in a frame (the model
+  fills the frame faintly; invisible at 16 px, accepted);
   senses = an eye with two sweep arcs; presence = a figure with a speech bubble.
 - `skill`: systems = a console with three switches; hacking = a keycard with a bypass wire;
   repair = the wrench; first aid = a case with a cross cut-out; zero-g = a figure holding a

@@ -1,36 +1,43 @@
 - id: revolver
+  image: images/items/item-revolver.png
   name: { cs: "Revolver", en: "Revolver" }
   kind: weapon
   weight: 1
   weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
 - id: knife
+  image: images/items/item-knife.png
   name: { cs: "Nůž", en: "Knife" }
   kind: weapon
   weight: 0.3
   weapon: { skill: melee, damage: 2 }
 - id: wool-coat
+  image: images/items/item-wool-coat.png
   name: { cs: "Vlněný kabát", en: "Wool coat" }
   kind: armor
   weight: 2
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
 - id: lantern
+  image: images/items/item-lantern.png
   name: { cs: "Lucerna", en: "Lantern" }
   kind: tool
   weight: 1.5
   description: { cs: "Ruší postih za tmu.", en: "Cancels the darkness penalty." }
 - id: lockpick-set
+  image: images/items/item-lockpick-set.png
   name: { cs: "Sada paklíčů", en: "Lockpick set" }
   kind: tool
   weight: 0.3
   modifiers: [{ skill: lockpicking, value: 15, carried: true }]
 - id: bandage
+  image: images/items/item-bandage.png
   name: { cs: "Obvaz", en: "Bandage" }
   kind: consumable
   weight: 0.1
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: whisky
+  image: images/items/item-whisky.png
   name: { cs: "Whisky", en: "Whisky" }
   kind: consumable
   weight: 0.8
@@ -39,18 +46,22 @@
       - { type: changeResource, resource: sanity, delta: 2 }
       - { type: addCondition, condition: shaken }
 - id: professors-letters
+  image: images/items/item-professors-letters.png
   name: { cs: "Profesorovy dopisy", en: "Professor's letters" }
   kind: clue
   weight: 0.2
 - id: study-key
+  image: images/items/item-study-key.png
   name: { cs: "Klíč od pracovny", en: "Study key" }
   kind: misc
   weight: 0.1
 - id: order-medallion
+  image: images/items/item-order-medallion.png
   name: { cs: "Medailon Řádu", en: "Order medallion" }
   kind: clue
   weight: 0.1
 - id: cellar-key
+  image: images/items/item-cellar-key.png
   name: { cs: "Klíč od sklepa", en: "Cellar key" }
   kind: misc
   weight: 0.1

@@ -1,6 +1,8 @@
 import { Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
+import { AssetImage } from '../content/asset-image';
+import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { pickScene, scenePool, sceneUrl } from '../content/scenes';
@@ -23,7 +25,7 @@ type Panel = 'menu' | 'party' | 'saves';
  */
 @Component({
   selector: 'app-title-screen',
-  imports: [TextPipe, UiPipe, RouterLink, SceneScreen],
+  imports: [TextPipe, UiPipe, RouterLink, SceneScreen, AssetImage],
   template: `
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="panel() !== 'menu'">
       @switch (panel()) {
@@ -35,7 +37,7 @@ type Panel = 'menu' | 'party' | 'saves';
           <div class="cards">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
               <button type="button" class="card selectable" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
-                <div class="portrait"></div>
+                <app-asset-image class="portrait" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
                 <strong>{{ a.name | t }} @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</strong>
                 <span class="small">{{ a.description | t }}</span>
                 <span class="muted small">{{ skillSummary(a.skills) }}</span>
@@ -288,6 +290,10 @@ export class TitleScreen {
     if (minutes < 60) return this.ui.t('time.minAgo', { n: minutes });
     if (minutes < 1440) return this.ui.t('time.hoursAgo', { n: Math.round(minutes / 60) });
     return new Date(savedAt).toLocaleDateString(this.ui.language());
+  }
+
+  protected universeAsset(path: string | undefined): string | undefined {
+    return assetUrl(this.content.universeDir(), path);
   }
 
   protected skillSummary(skills: Record<string, number>): string {

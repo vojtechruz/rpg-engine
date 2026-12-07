@@ -26,7 +26,7 @@ background overrides** (`tokens.yaml` → `asset_types`), with the canon example
 | --- | --- | --- |
 | portrait | the three archetypes, the party cards, character creation, NPC portraits in dialogues (`portrait:` in dialogue YAML) | background flat `color.base.surface`; bust, three-quarter, eye level; the hat or collar is the silhouette; no hands, no props covering the face. Example: [portrait](canon/style/portrait.png) |
 | item | the inventory (`items.yaml`: revolver, knife, wool coat, lantern, lockpick set, bandage, whisky, letters, keys, medallion) | transparent; a charcoal study cut out, slight three-quarter top-down, no ground shadow; emitters (the lantern) light only themselves. Example: [item](canon/style/item.png) |
-| location | the location image with clue hotspots (`image:` of every location) | opaque scene, 3:2; horizon at one third, fog as the depth cue, one wrong detail named in the prompt, no characters unless the scene says so (the cellar ritual and the office with the professor are the exceptions and say so). Example: [location](canon/style/location.png) |
+| location | the location image with clue hotspots (`image:` of every location) | opaque scene, 3:2; horizon at one third, fog as the depth cue, one wrong detail named in the prompt, no characters unless the scene says so (the cellar ritual and the office with the professor are the exceptions and say so); applied 2026-12-07: a person an unconditional clue or the description names (the witness in the cell, the librarian, the guard) is painted small, a person behind a conditional clue is not (the image has no per-state variants); interiors the party has entered are seen from inside, never through their grille. Example: [location](canon/style/location.png) |
 | enemy | combat cards (`enemies.yaml`: cultist, armed cultist, hound; scenario opponents) | transparent; full body, three-quarter, facing left, mostly silhouette with lost edges, feet on the ground, mouth closed; human enemies are drawn as characters full length. Example: [enemy](canon/style/enemy.png) |
 | icon (families `attribute`, `skill`, `status`, `clue`) | the character sheet, party cards, condition tags, hotspot glyphs | transparent sheet per family, 3 × 2 (clue 3 × 1), stamp marks per 04. Example: [status sheet](canon/style/icons-status.png) |
 | scene | the title screen (pool: the harbour at dusk, the street in fog, the shore in the morning) and the settings screen (the investigator's desk, the university archive); `universe.yaml -> scenes`, files in `content/universes/lovecraft/images/scenes/` | the location medium and lamp, 3:2; the subject in the left two thirds, the right third fog over water, blank sky or a dark panelled wall; people allowed as small figures, never a portrait; one wrong detail as in every location (2026-12-07, one variant each, not canon) |
@@ -45,8 +45,20 @@ are drawn over the location image and are the only chrome allowed on it.
 Audio types used: all six, framework defaults, with music tracks at 90–150 s (11). The
 narrator's lines already live next to their scenario (`audio/<lang>/<key>.mp3`, produced by
 `tools/narrator-tts`), and campaign location images already live next to their scenario
-(`images/<id>.png`); universe-wide art (archetype portraits, items, enemies, icons) goes where
-the engine's production chapter decides.
+(`images/<id>.webp`); universe-wide art (archetype portraits, items, enemies, icons) lives in
+`content/universes/lovecraft/images/<type>s/` per the engine's production chapter.
+
+### Produced (2026-12-07)
+
+First full round: 3 portraits (Harriet Cole as the investigator per canon, a fighter, a
+mystic), 3 enemies (the canon hound redrawn, cultist, armed cultist regenerated once to face
+left), 11 items (the canon lantern subject reused; the revolver passed only as "a small old
+six-shot pistol of the kind a town constable carried", the lockpick set as "a locksmith's tool
+roll", see 10), icon sheets `attribute`, `skill` (two sheets) and `status` (the canon sheet
+copied and cut), 24 tiles; the 19 location paintings and 3 NPC portraits of the campaign next
+to their scenarios. Accepted with notes: the revolver has a swing-out cylinder rather than a
+top-break; the armed cultist's tide-green sheen covers the whole sou'wester. The icon prompt
+of the canon status sheet transferred to the other families without change.
 
 ## Machine block
 

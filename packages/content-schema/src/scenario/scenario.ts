@@ -23,6 +23,8 @@ export const Act = z.strictObject({
   intro: z.strictObject({ text: LocalizedText, audio: LocalizedAsset.optional() }).optional(),
   /** Places available on the map during this act. Rooms follow their place. */
   locations: z.array(Id).min(1),
+  /** Painting behind the node overlay of the map screen (design bible 03 `map`); without one the nodes sit on the plain surface. */
+  map: AssetPath.optional(),
   /** All goals must be met to complete the act. */
   goals: z.array(Goal).min(1),
   /** Minutes from scenario start when the act fails if not complete; omit for no deadline. */

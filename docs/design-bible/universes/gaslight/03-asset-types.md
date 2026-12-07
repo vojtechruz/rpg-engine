@@ -32,9 +32,11 @@ background overrides** (`tokens.yaml` → `asset_types`), with the canon example
 | scene | the title screen (pool: the department's gate, the river stair, the reading room at night) and the settings screen (the instrument table, the cloakroom); `universe.yaml -> scenes`, files in `content/universes/gaslight/images/scenes/` | the location medium and lamp, 3:2; the subject in the left two thirds, the right third fog, black river or dark panelling; people allowed as small figures; the lamp and the older thing beneath or behind the scene named as in every location (2026-12-07, one variant each, not canon) |
 | ui_mock | the frame language of 05, once; not shipped | engine zones in reading order, blank bone-white label bars where text would be, paintings inside the frames in the oil medium, chrome flat and matte. Example: [ui mock](canon/ui/ui-mock.png) |
 
-Dropped for this universe: `map` (the engine draws the node map from `mapPosition`; a drawn
-chart of London could come later as a background and would be a propagation candidate),
-`ui_frame` (the theme is CSS, 05). `ui_mock` was generated once in calibration to decide the
+Dropped for this universe: `ui_frame` (the theme is CSS, 05). `map` was dropped in
+calibration and **re-added 2026-12-07** when the engine's map screen took a painting behind
+the node cards: a district plan of the river bank seen from above in the oil medium, umber
+blocks and fog-green river, very low contrast, no letters, no compass, no routes
+(`river-stair/new-file/images/map-act-1.webp`); the node map still works without one. `ui_mock` was generated once in calibration to decide the
 frame language and stays in `canon/ui/` as the reference for the first themed screenshot,
 which will sit next to it.
 
@@ -47,9 +49,23 @@ chrome allowed on it.
 
 Audio types used: all six, framework defaults, with music tracks at 90–150 s (11). The
 narrator's lines live next to their scenario (`audio/<lang>/<key>.mp3`, produced by
-`tools/narrator-tts`), campaign location images next to their scenario (`images/<id>.png`);
-universe-wide art (archetype portraits, items, enemies, icons) goes where the engine's
-production chapter decides.
+`tools/narrator-tts`), campaign location images next to their scenario (`images/<id>.webp`);
+universe-wide art (archetype portraits, items, enemies, icons) lives in
+`content/universes/gaslight/images/<type>s/` per the engine's production chapter.
+
+### Produced (2026-12-07)
+
+First full round: 3 portraits (the canon investigator and porter, a new alienist with a tall
+wing collar), 2 enemies (the canon lodge member with the one violet disc, a hired bruiser),
+15 items (revolver, derringer, sword-cane and lock picks refused once or twice and passed in
+the antique-object register, see 10; the sword-cane regenerated once to show the steel; the
+telegram and timetable carry blank bars only), icon sheets `attribute`, `skill` (two sheets)
+and `status` (regenerated once: a plain prompt drifts to shaded relief, the explicit
+"completely flat, no shading, no relief, no bevel" sentence fixed it), 24 tiles, all with the
+canon mixed sheet as `--ref`; the 2 locations and the act map of `new-file`. Sizes used:
+1024 x 1024 for enemies and sheets (the engine's 03), not the 1024 x 1536 / 1536 x 1024 the
+style block's per-type lines said; the style block now follows. Known weak reads at 16 px:
+the melee sword-cane and the intimidation cane thin to a slanted line.
 
 ## Machine block
 

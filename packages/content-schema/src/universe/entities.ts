@@ -14,6 +14,8 @@ const Named = {
 export const Attribute = z.strictObject({
   ...Named,
   abbreviation: z.string().max(4).optional(),
+  /** Icon tile, relative to the universe folder (design bible 03 `icon_attribute`). */
+  icon: AssetPath.optional(),
 });
 export type Attribute = z.infer<typeof Attribute>;
 
@@ -25,6 +27,8 @@ export const Skill = z.strictObject({
   baseAttribute: Id.optional(),
   /** Skills that cannot grow by use (e.g. derived or story skills). */
   growsByUse: z.boolean().default(true),
+  /** Icon tile, relative to the universe folder (design bible 03 `icon_skill`). */
+  icon: AssetPath.optional(),
 });
 export type Skill = z.infer<typeof Skill>;
 
@@ -58,6 +62,8 @@ export const StatusCondition = z.strictObject({
   ...Named,
   kind: z.enum(['condition', 'trauma']).default('condition'),
   duration: z.enum(['scene', 'rest', 'scenario', 'permanent']).default('rest'),
+  /** Icon tile, relative to the universe folder (design bible 03 `icon_status`). */
+  icon: AssetPath.optional(),
   modifiers: z.array(PassiveModifier).default([]),
   /** Permanent change to a resource maximum, typical for traumas. */
   resourceMaxDelta: z.array(z.strictObject({ resource: Id, delta: Delta })).default([]),

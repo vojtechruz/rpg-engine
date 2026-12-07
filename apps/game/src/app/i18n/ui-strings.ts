@@ -127,7 +127,7 @@ export const EN = {
   'degree.failure': 'failure',
   'degree.fumble': 'fumble',
 
-  'map.placeholder': 'Act map (image placeholder)',
+  'map.placeholder': 'no map image',
   'map.here': 'you are here',
   'map.unvisited': 'unvisited',
   'map.leavesFirst': 'Travelling from the map leaves the building first.',
@@ -355,7 +355,7 @@ export const CS: Record<UiKey, string> = {
   'degree.failure': 'neúspěch',
   'degree.fumble': 'fatální neúspěch',
 
-  'map.placeholder': 'Mapa aktu (zástupný obrázek)',
+  'map.placeholder': 'bez obrázku mapy',
   'map.here': 'jste tady',
   'map.unvisited': 'nenavštíveno',
   'map.leavesFirst': 'Cesta z mapy nejdřív opustí budovu.',
