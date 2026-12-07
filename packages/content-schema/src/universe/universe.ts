@@ -129,6 +129,12 @@ export const UniverseScenes = z.strictObject({
   title: z.array(Scene).min(1),
   /** Behind the settings panel; empty means the title pool serves there too. */
   settings: z.array(Scene).default([]),
+  /**
+   * The pictures of the title menu's cards that belong to no campaign (design bible 06): setting
+   * out for New campaign, the archive for Saved games. Without them a title painting stands in.
+   */
+  newCampaign: Scene.optional(),
+  saves: Scene.optional(),
 });
 export type UniverseScenes = z.infer<typeof UniverseScenes>;
 

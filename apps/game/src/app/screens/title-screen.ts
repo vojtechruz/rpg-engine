@@ -133,7 +133,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
           <nav class="menu-cards">
             @if (autosave(); as auto) {
               <button class="cover-card selectable lead" type="button" (click)="load(auto)" [disabled]="!content.ready()">
-                <app-asset-image class="cover" [src]="thumbOf(auto)" alt="" />
+                <app-asset-image class="cover" [src]="continueCover()" alt="" />
                 <span class="cover-text">
                   <strong class="cover-name">{{ 'menu.continue' | ui }}</strong>
                   <span class="muted small">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
@@ -141,7 +141,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               </button>
             }
             <button class="cover-card selectable" type="button" [class.lead]="!autosave()" (click)="panel.set('campaigns')" [disabled]="!content.ready()">
-              <app-asset-image class="cover" [src]="campaignCover()" alt="" />
+              <app-asset-image class="cover" [src]="menuScene('newCampaign', 0)" alt="" />
               <span class="cover-text">
                 <strong class="cover-name">{{ 'menu.newCampaign' | ui }}</strong>
                 <span class="muted small">{{ 'title.newCampaignHint' | ui: { n: campaigns().length } }}</span>
@@ -157,11 +157,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
               </button>
             }
             <button class="cover-card selectable" type="button" (click)="panel.set('saves')">
-              <span class="cover fan" aria-hidden="true">
-                @for (src of fanThumbs(); track $index) {
-                  <app-asset-image class="fan-item" [src]="src" alt="" />
-                }
-              </span>
+              <app-asset-image class="cover" [src]="menuScene('saves', 1)" alt="" />
               <span class="cover-text">
                 <strong class="cover-name">{{ 'menu.savedGames' | ui }}</strong>
                 <span class="muted small">{{ 'title.savesLine' | ui: { n: saves.saves().length } }}</span>
@@ -222,20 +218,16 @@ export class TitleScreen {
     const auto = this.saves.saves().find((s) => s.id === AUTOSAVE_ID);
     return auto && auto.summary.universeId === this.universe() ? auto : undefined;
   });
-  /** The loaded campaign's cover on the "New campaign" card. */
-  protected readonly campaignCover = computed(() => {
-    const list = this.campaigns();
-    const i = Math.max(0, list.findIndex((c) => c.id === this.content.campaignId()));
-    return list[i] ? this.coverOf(list[i], i) : this.fallbackScene(this.world(), 0);
-  });
   /**
-   * Up to three saves of this universe fanned out on the "Saved games" card, the newest in
-   * front (last). Another world's save never shows here: it would break this world's look.
+   * Continue shows the cover of the campaign the autosave plays, the only card that carries a
+   * campaign's cover; New campaign and Saved games have the universe's own pictures.
    */
-  protected readonly fanThumbs = computed(() => {
-    const own = this.saves.saves().filter((s) => s.summary.universeId === this.universe());
-    const recent = [...own].sort((a, b) => b.savedAt - a.savedAt).slice(0, 3).reverse();
-    return recent.length > 0 ? recent.map((r, i) => r.thumb ?? this.fallbackScene(this.world(), i)) : [this.fallbackScene(this.world(), 1)];
+  protected readonly continueCover = computed(() => {
+    const auto = this.autosave();
+    if (!auto) return undefined;
+    const list = this.campaigns();
+    const i = list.findIndex((c) => c.scenarioIds.includes(auto.summary.scenarioId));
+    return i >= 0 ? this.coverOf(list[i]!, i) : this.thumbOf(auto);
   });
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;
@@ -282,6 +274,13 @@ export class TitleScreen {
   /** The location the save was made in, else a title painting of the save's universe. */
   protected thumbOf(record: SaveRecord): string | undefined {
     return record.thumb ?? this.fallbackScene(this.content.universes().find((u) => u.id === record.summary.universeId), 0);
+  }
+
+  /** A menu card's picture from `universe.yaml -> scenes`, else a title painting. */
+  protected menuScene(card: 'newCampaign' | 'saves', fallback: number): string | undefined {
+    const w = this.world();
+    const scene = w?.scenes?.[card];
+    return w && scene ? sceneUrl(w.dir, scene) : this.fallbackScene(w, fallback);
   }
 
   private fallbackScene(world: UniverseChoice | undefined, index: number): string | undefined {

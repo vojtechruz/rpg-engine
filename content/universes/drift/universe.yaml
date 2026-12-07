@@ -53,3 +53,11 @@ scenes:
     - id: suit-rack
       image: images/scenes/scene-settings-suit-rack.webp
       alt: { cs: "Skafandr na stojanu ve skafandrové místnosti: helma na polici, opasek s nářadím, popruhy, jedna pracovní lampa.", en: "A vac-suit on its rack in the suit room: the helmet on the shelf, a tool belt, webbing straps, one work lamp." }
+  newCampaign:
+    id: menu-new-campaign
+    image: images/menu/menu-new-campaign.webp
+    alt: { cs: "Přechodová komora stanice: vnější poklop se otevírá do hvězd nad okrajem planety, na lavici leží helma skafandru.", en: "The station's airlock: the outer hatch opening onto stars over the planet's limb, a suit helmet resting on the bench." }
+  saves:
+    id: menu-saves
+    image: images/menu/menu-saves.webp
+    alt: { cs: "Stojan s datovými kazetami lodního deníku pod pracovní lampou, jedna kazeta vysunutá, prázdné štítky.", en: "A rack of ship's log data cartridges under a work light, one cartridge pulled out, blank labels." }

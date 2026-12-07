@@ -66,3 +66,11 @@ scenes:
     - id: archive-shelf
       image: images/scenes/scene-settings-archive-shelf.webp
       alt: { cs: "Univerzitní archiv ve světle lampy: dlouhý dubový stůl, lístkové zásuvky, folianty, žebřík, jedna zásuvka vytažená a prázdná.", en: "The university archive by lamplight: a long oak table, card-index drawers, folios, a ladder, one drawer pulled out and empty." }
+  newCampaign:
+    id: menu-new-campaign
+    image: images/menu/menu-new-campaign.webp
+    alt: { cs: "Kufr a pláštěnka na mokrém molu za soumraku, k přístavu připlouvá parník, za mlhou staré město.", en: "A suitcase and a raincoat on a wet pier at dusk, a steamer coming into the harbour, an old town beyond the fog." }
+  saves:
+    id: menu-saves
+    image: images/menu/menu-saves.webp
+    alt: { cs: "Psací stůl v noci: svázané zápisníky s lupou, prázdné výstřižky a fotografie, petrolejka, déšť za oknem.", en: "A desk at night: tied notebooks with a magnifier, blank clippings and photographs, a kerosene lamp, rain on the window." }

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-07T22:40:01+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "high",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\drift\\style-block.md",
+  "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Menu card painting \"saved games, the archive\": a recessed wall rack aboard an orbital station holding rows of small rugged data cartridges of a ship's log, each slotted in its bay with a tiny dim status light, a few slots empty, one cartridge pulled half out towards the viewer. Blank grey label strips. Lit by a single cold work light from above, deep shadow around, steel and worn polymer. Composition for a small menu card (3:2, shown about 260 px wide): one clear subject in the centre of the frame, read at a glance, simple dark surroundings, nothing important near the edges. No people's faces. Absolutely no text, letters, numbers, labels or writing anywhere; every label, tag, card and screen is blank.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nMenu card painting \"saved games, the archive\": a recessed wall rack aboard an orbital station holding rows of small rugged data cartridges of a ship's log, each slotted in its bay with a tiny dim status light, a few slots empty, one cartridge pulled half out towards the viewer. Blank grey label strips. Lit by a single cold work light from above, deep shadow around, steel and worn polymer. Composition for a small menu card (3:2, shown about 260 px wide): one clear subject in the centre of the frame, read at a glance, simple dark surroundings, nothing important near the edges. No people's faces. Absolutely no text, letters, numbers, labels or writing anywhere; every label, tag, card and screen is blank.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\drift\\canon\\style\\location.png",
+      "sha256": "dd96eeaa438695973ae1b6448298e8f664276126e2cb5bdd82f6ace262d783a3"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2283,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 747
+    },
+    "output_tokens": 1372,
+    "output_tokens_details": {
+      "image_tokens": 1372,
+      "text_tokens": 0
+    },
+    "total_tokens": 3655
+  },
+  "notes": "title menu card picture (Saved games: the archive), 2026-12-07; quality high, style ref canon/style/location.png; first take accepted, no text; PNG master not committed",
+  "output": "menu-saves.webp",
+  "sha256": "1995e2351d0ed89e96e0751250c5b386410c38669ffb6e861db0a308fa483793",
+  "shipped": "webp q85, 1536 x 1024",
+  "asset_type": "scene"
+}

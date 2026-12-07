@@ -69,3 +69,11 @@ scenes:
     - id: cloakroom
       image: images/scenes/scene-settings-cloakroom.webp
       alt: { cs: "Šatna katedry u plynového držáku: ulstery a buřinky na mosazných háčcích, hůl s kordem a deštníky ve stojanu, lucerna na lavici, zablácené boty.", en: "The department's cloakroom by a gas bracket: Ulster coats and bowler hats on brass hooks, a sword-cane and umbrellas in a stand, a lantern on the bench, muddy boots." }
+  newCampaign:
+    id: menu-new-campaign
+    image: images/menu/menu-new-campaign.webp
+    alt: { cs: "Otevřené domovní dveře do mlhy: v předsíni sbalená brašna a deštník, venku plynová lampa a čekající drožka.", en: "An open front door onto the fog: a packed bag and an umbrella in the hall, a gas lamp and a waiting hansom outside." }
+  saves:
+    id: menu-saves
+    image: images/menu/menu-saves.webp
+    alt: { cs: "Dubová kartotéka katedry u nástěnné lampy, jedna zásuvka vysunutá s řadou prázdných kartiček.", en: "The department's oak card index by a wall lamp, one drawer pulled out with a row of blank cards." }

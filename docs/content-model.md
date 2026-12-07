@@ -26,7 +26,7 @@ content/
                          world picker (id, image relative to content/, alt), one drawn per opening
   images/scenes/         the picker paintings (WebP q85, with their .gen.json)
   universes/<universe-id>/
-    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings)
+    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml

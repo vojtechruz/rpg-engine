@@ -24,6 +24,7 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   for (const pool of ['title', 'settings'] as const) {
     universe.scenes?.[pool].forEach((s, i) => check('universe.yaml', `scenes.${pool}[${i}].image`, s.image));
   }
+  for (const card of ['newCampaign', 'saves'] as const) check('universe.yaml', `scenes.${card}.image`, universe.scenes?.[card]?.image);
   return issues;
 }
 
