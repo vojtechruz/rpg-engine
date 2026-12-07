@@ -10,6 +10,8 @@ export interface SaveRecord {
   savedAt: number;
   summary: SaveSummary;
   state: GameState;
+  /** Image of the location the game was saved in (an app URL), for the save card; old saves have none. */
+  thumb?: string;
 }
 
 const DB_NAME = 'rpg-engine';

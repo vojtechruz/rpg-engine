@@ -3,7 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
-import { ContentService } from '../content/content.service';
+import { ContentService, type CampaignChoice, type UniverseChoice } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { TextPipe } from '../content/text.pipe';
@@ -16,7 +16,7 @@ import { ScreenNav } from '../shell/screen-nav';
 import { SceneScreen } from './scene-screen';
 
 /** What the title panel shows: the menu, the party pick for a new campaign, or the saved games. */
-type Panel = 'menu' | 'party' | 'saves';
+type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
 
 /**
  * The title screen of one universe (design bible 06, screen "Title"): one of the universe's
@@ -30,6 +30,8 @@ type Panel = 'menu' | 'party' | 'saves';
   template: `
     @if (panel() === 'menu') {
       <app-screen-nav backLabel="title.changeWorld" backTo="/" [settings]="true" />
+    } @else if (panel() === 'party') {
+      <app-screen-nav backLabel="title.backToCampaigns" [settings]="true" (back)="panel.set('campaigns')" />
     } @else {
       <app-screen-nav backLabel="menu.backToMenu" [settings]="true" (back)="panel.set('menu')" />
     }
@@ -56,36 +58,60 @@ type Panel = 'menu' | 'party' | 'saves';
             </button>
           </div>
         }
+        @case ('campaigns') {
+          <div class="row between">
+            <strong>{{ 'title.campaignsTitle' | ui }}</strong>
+            <span class="muted small">{{ 'title.campaignsHint' | ui }}</span>
+          </div>
+          <div class="cover-cards">
+            @for (c of campaigns(); track c.id; let i = $index) {
+              <button type="button" class="cover-card selectable" [class.selected]="c.id === content.campaignId()" [disabled]="content.loading()" (click)="chooseCampaign(c.id)">
+                <app-asset-image class="cover" [src]="coverOf(c, i)" [alt]="c.name | t" />
+                <span class="cover-text">
+                  <strong>{{ c.name | t }}</strong>
+                  <span class="small">{{ c.summary | t }}</span>
+                  <span class="muted small">{{ 'title.scenarioCount' | ui: { n: c.scenarioIds.length } }}</span>
+                </span>
+              </button>
+            }
+          </div>
+        }
         @case ('saves') {
           <div class="row between">
             <strong>{{ 'menu.savedGames' | ui }}</strong>
             <span class="muted small">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</span>
           </div>
-          @for (id of slots; track id) {
-            @if (saves.get(id); as record) {
-              <div class="row gap slot" [class.focus]="id === 'autosave'">
-                <div class="thumb"></div>
-                <div class="stack grow small">
-                  <strong>{{ record.label }} @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</strong>
-                  <span>{{ describe(record) }}</span>
-                  <span class="muted">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
+          <div class="cover-cards">
+            @for (id of slots; track id) {
+              @if (saves.get(id); as record) {
+                <div class="cover-card" [class.focus]="id === 'autosave'">
+                  <app-asset-image class="cover" [src]="thumbOf(record)" alt="" />
+                  <div class="cover-text">
+                    <strong>{{ record.label }} @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</strong>
+                    <span class="small">{{ describe(record) }}</span>
+                    <span class="muted small">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
+                    <div class="row gap wrap cover-actions">
+                      <button type="button" class="btn primary" [disabled]="!content.ready()" (click)="load(record)">{{ 'menu.load' | ui }}</button>
+                      @if (session.running() && id !== 'autosave') {
+                        <button type="button" class="btn" (click)="save(id)">{{ 'title.overwrite' | ui }}</button>
+                      }
+                      <button type="button" class="btn danger subtle" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
+                    </div>
+                  </div>
                 </div>
-                @if (session.running() && id !== 'autosave') {
-                  <button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button>
-                }
-                <button type="button" class="btn" [disabled]="!content.ready()" (click)="load(record)">{{ 'menu.load' | ui }}</button>
-                <button type="button" class="btn danger" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
-              </div>
-            } @else {
-              <div class="row gap slot empty">
-                <div class="thumb"></div>
-                <span class="muted small grow">{{ id === 'autosave' ? ('menu.autosaveEmpty' | ui) : ('menu.slotEmpty' | ui: { n: id.slice(-1) }) }}</span>
-                @if (session.running() && id !== 'autosave') {
-                  <button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button>
-                }
-              </div>
+              } @else {
+                <div class="cover-card empty">
+                  <div class="cover"></div>
+                  <div class="cover-text">
+                    <span class="muted small">{{ id === 'autosave' ? ('menu.autosaveEmpty' | ui) : ('menu.slotEmpty' | ui: { n: id.slice(-1) }) }}</span>
+                    @if (session.running() && id !== 'autosave') {
+                      <div class="row gap cover-actions"><button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button></div>
+                    }
+                  </div>
+                </div>
+              }
             }
-          }
+          </div>
           <div class="row gap wrap">
             <button type="button" class="btn small subtle" [disabled]="!session.running()" (click)="exportSave()">{{ 'menu.export' | ui }}</button>
             <button type="button" class="btn small subtle" [disabled]="!content.ready()" (click)="fileInput().nativeElement.click()">{{ 'menu.import' | ui }}</button>
@@ -101,16 +127,6 @@ type Panel = 'menu' | 'party' | 'saves';
             <div class="rule" aria-hidden="true"><span>{{ content.campaign()?.name | t }}</span></div>
             <p class="tagline">{{ world()?.description | t }}</p>
           </header>
-          @if (campaigns().length > 1) {
-            <label class="field">
-              <span class="muted small">{{ 'menu.campaign' | ui }}</span>
-              <select (change)="pickCampaign($event)" [disabled]="content.loading()">
-                @for (c of campaigns(); track c.id) {
-                  <option [value]="c.id" [selected]="c.id === content.campaignId()">{{ c.name | t }}</option>
-                }
-              </select>
-            </label>
-          }
           <nav class="title-actions">
             @if (autosave(); as auto) {
               <button class="btn primary big" type="button" (click)="load(auto)" [disabled]="!content.ready()">
@@ -118,9 +134,9 @@ type Panel = 'menu' | 'party' | 'saves';
                 <span class="muted">{{ describe(auto) }} · {{ ago(auto.savedAt) }}</span>
               </button>
             }
-            <button class="btn big" type="button" [class.primary]="!autosave()" (click)="panel.set('party')" [disabled]="!content.ready()">
+            <button class="btn big" type="button" [class.primary]="!autosave()" (click)="panel.set('campaigns')" [disabled]="!content.ready()">
               <strong>{{ 'menu.newCampaign' | ui }}</strong>
-              <span class="muted">{{ content.campaign()?.name ?? content.scenario()?.name | t }} · {{ 'title.newCampaignHint' | ui }}</span>
+              <span class="muted">{{ 'title.newCampaignHint' | ui: { n: campaigns().length } }}</span>
             </button>
             @if (session.running()) {
               <button class="btn big" type="button" (click)="resume()"><strong>{{ 'menu.backToGame' | ui }}</strong><span class="muted">{{ session.clockText() }}</span></button>
@@ -214,8 +230,28 @@ export class TitleScreen {
     if (!ok && this.universe() === id) await this.router.navigateByUrl('/');
   }
 
-  protected pickCampaign(event: Event): void {
-    void this.content.loadCampaign((event.target as HTMLSelectElement).value);
+  /** A campaign card: load it when it is not the loaded one, then pick the party. */
+  protected async chooseCampaign(id: string): Promise<void> {
+    if (id !== this.content.campaignId()) await this.content.loadCampaign(id);
+    this.panel.set('party');
+  }
+
+  /** The campaign's cover, else one of the universe's title paintings (not the one behind the panel). */
+  protected coverOf(c: CampaignChoice, index: number): string | undefined {
+    if (c.campaign?.cover) return assetUrl(c.dir, c.campaign.cover);
+    return this.fallbackScene(this.world(), index);
+  }
+
+  /** The location the save was made in, else a title painting of the save's universe. */
+  protected thumbOf(record: SaveRecord): string | undefined {
+    return record.thumb ?? this.fallbackScene(this.content.universes().find((u) => u.id === record.summary.universeId), 0);
+  }
+
+  private fallbackScene(world: UniverseChoice | undefined, index: number): string | undefined {
+    if (!world) return undefined;
+    const pool = scenePool(world.scenes, 'title').filter((s) => s !== this.scene());
+    const scene = pool[index % Math.max(pool.length, 1)] ?? scenePool(world.scenes, 'title')[0];
+    return scene ? sceneUrl(world.dir, scene) : undefined;
   }
 
   protected toggle(id: string): void {

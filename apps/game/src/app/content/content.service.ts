@@ -25,6 +25,8 @@ export interface CampaignChoice {
   name: LocalizedText;
   summary: LocalizedText;
   universeId: string;
+  /** Folder under `content/`, the base of its cover. */
+  dir: string;
   scenarioIds: string[];
   /** The parsed campaign file, when it is valid. */
   campaign?: Campaign;
@@ -215,7 +217,7 @@ export class ContentService {
 
   /** Reads `campaign.yaml` for the menu; a broken file still lists the campaign by id. */
   private async describeCampaign(entry: ContentManifest['campaigns'][number]): Promise<CampaignChoice> {
-    const fallback: CampaignChoice = { id: entry.id, name: entry.id, summary: '', universeId: '', scenarioIds: entry.scenarios.map((s) => s.id) };
+    const fallback: CampaignChoice = { id: entry.id, name: entry.id, summary: '', universeId: '', dir: entry.dir, scenarioIds: entry.scenarios.map((s) => s.id) };
     try {
       const text = await firstValueFrom(this.http.get(`${this.base}${entry.file}`, { responseType: 'text' }));
       const parsed = Campaign.safeParse(parseYamlText(text, entry.file, []));

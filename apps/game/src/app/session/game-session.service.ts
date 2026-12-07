@@ -38,6 +38,7 @@ import {
   type LogEntry,
   type PartyMember,
 } from '@rpg-engine/core';
+import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { UiTextService } from '../i18n/ui-text.service';
 import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
@@ -201,7 +202,8 @@ export class GameSessionService {
     const ctx = this.ctx();
     const state = this.state();
     if (!ctx || !state) return false;
-    return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state) });
+    const thumb = assetUrl(this.content.scenarioDir(), ctx.locations.get(state.locationId)?.image);
+    return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state), ...(thumb ? { thumb } : {}) });
   }
 
   /** What the narrator reads after an action: narration lines, and the ending text when the scenario just ended. */
