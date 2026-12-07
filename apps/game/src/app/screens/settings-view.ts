@@ -1,9 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { resolveText } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
-import { pickScene, scenePool, sceneUrl } from '../content/scenes';
+import { gameSceneUrl, pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
@@ -11,6 +11,7 @@ import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
 import { SettingsService } from '../settings/settings.service';
+import { ThemeService } from '../theme/theme.service';
 import { SceneScreen } from './scene-screen';
 
 const SAMPLE: Record<string, string> = {
@@ -20,7 +21,9 @@ const SAMPLE: Record<string, string> = {
 
 /**
  * Player preferences: content language, narrator voice, saves kept in this browser. Stands on
- * one of the loaded universe's settings paintings (design bible 06, screen "Settings").
+ * one of the loaded universe's settings paintings (design bible 06, screen "Settings"). Opened
+ * from the world picker (`?from=worlds`) it is universe-neutral like the picker: the neutral
+ * palette, the game's picker painting, no universe name, and Back leads to the picker.
  */
 @Component({
   selector: 'app-settings-view',
@@ -28,7 +31,7 @@ const SAMPLE: Record<string, string> = {
   template: `
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="true">
       <header class="title-head">
-        <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
+        @if (!fromWorlds) { <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span> }
         <h1 class="wordmark">{{ 'set.title' | ui }}</h1>
         <div class="rule" aria-hidden="true"><span>{{ 'set.subtitle' | ui }}</span></div>
       </header>
@@ -36,7 +39,11 @@ const SAMPLE: Record<string, string> = {
         @if (session.running()) {
           <a routerLink="/play" class="btn primary">{{ 'menu.backToGame' | ui }} <span class="muted">{{ session.clockText() }}</span></a>
         }
-        <a routerLink="/menu" class="btn" [class.primary]="!session.running()">{{ 'menu.backToMenu' | ui }}</a>
+        @if (fromWorlds) {
+          <a routerLink="/" class="btn" [class.primary]="!session.running()">{{ 'title.changeWorld' | ui }}</a>
+        } @else {
+          <a routerLink="/menu" class="btn" [class.primary]="!session.running()">{{ 'menu.backToMenu' | ui }}</a>
+        }
         <button type="button" class="btn subtle" (click)="settings.reset()">{{ 'set.reset' | ui }}</button>
       </div>
         <div class="panel">
@@ -63,9 +70,9 @@ const SAMPLE: Record<string, string> = {
         <div class="panel">
           <div class="row between">
             <strong>{{ 'set.narrator' | ui }}</strong>
-            <span class="muted small">{{ content.universe()?.narrator?.name | t }} · {{ 'set.subtitles' | ui }}</span>
+            <span class="muted small">@if (!fromWorlds) {{{ content.universe()?.narrator?.name | t }} · }{{ 'set.subtitles' | ui }}</span>
           </div>
-          @if (content.universe()?.narrator?.voice; as v) { <p class="muted small">{{ 'set.intendedVoice' | ui: { v: v } }}</p> }
+          @if (!fromWorlds && content.universe()?.narrator?.voice; as v) { <p class="muted small">{{ 'set.intendedVoice' | ui: { v: v } }}</p> }
           <label class="field">
             <span>{{ 'set.readAloud' | ui }}</span>
             <input type="checkbox" [checked]="s().narrator.audio" (change)="settings.updateNarrator({ audio: checked($event) })" />
@@ -138,6 +145,8 @@ export class SettingsView {
   protected readonly saves = inject(SaveService);
   protected readonly ui = inject(UiTextService);
   protected readonly s = this.settings.settings;
+  /** Opened from the world picker: universe-neutral (see the class comment). */
+  protected readonly fromWorlds = inject(ActivatedRoute).snapshot.queryParamMap.get('from') === 'worlds';
   protected readonly confirmDelete = signal(false);
   protected readonly languages = computed(() => this.content.universe()?.languages ?? [this.language.current()]);
   protected readonly voicesForLanguage = computed(() => this.narrator.voicesFor(this.language.current()));
@@ -150,12 +159,14 @@ export class SettingsView {
   protected readonly saveNames = computed(() => this.saves.saves().map((r) => r.label).join(', ') || this.ui.t('set.none'));
   /** One of the universe's settings paintings (its title pool when it has none), kept for this opening. */
   protected readonly scene = computed(() => {
+    if (this.fromWorlds) return pickScene('game', 'picker', this.content.gameScenes()?.picker ?? []);
     const w = this.content.universeChoice();
     return w ? pickScene(w.id, 'settings', scenePool(w.scenes, 'settings')) : undefined;
   });
   protected readonly sceneSrc = computed(() => {
-    const w = this.content.universeChoice();
     const s = this.scene();
+    if (this.fromWorlds) return s ? gameSceneUrl(s) : undefined;
+    const w = this.content.universeChoice();
     return w && s ? sceneUrl(w.dir, s) : undefined;
   });
   protected readonly sceneAlt = computed(() => {
@@ -164,6 +175,11 @@ export class SettingsView {
   });
 
   constructor() {
+    if (this.fromWorlds) {
+      const theme = inject(ThemeService);
+      theme.neutral.set(true);
+      inject(DestroyRef).onDestroy(() => theme.neutral.set(false));
+    }
     void this.content.loadDefault();
   }
 
