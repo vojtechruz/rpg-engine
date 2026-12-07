@@ -25,6 +25,21 @@ describe('SettingsService', () => {
     expect(service.settings().language).toBeUndefined();
   });
 
+  it('applies a fixed interface size to the root and drops it again for automatic', () => {
+    const service = TestBed.inject(SettingsService);
+    service.update({ uiScale: 150 });
+    TestBed.tick();
+    expect(document.documentElement.style.fontSize).toBe('150%');
+    service.update({ uiScale: undefined });
+    TestBed.tick();
+    expect(document.documentElement.style.fontSize).toBe('');
+  });
+
+  it('keeps only an offered interface size when reading', () => {
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ version: 1, narrator: {}, uiScale: 333 }));
+    expect(TestBed.inject(SettingsService).settings().uiScale).toBeUndefined();
+  });
+
   it('falls back to defaults on an unknown version or invalid JSON', () => {
     localStorage.setItem(SETTINGS_KEY, '{not json');
     expect(TestBed.inject(SettingsService).settings()).toEqual(DEFAULT_SETTINGS);

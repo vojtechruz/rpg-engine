@@ -10,7 +10,7 @@ import { UiTextService } from '../i18n/ui-text.service';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
-import { SettingsService } from '../settings/settings.service';
+import { SettingsService, UI_SCALES } from '../settings/settings.service';
 import { ThemeService } from '../theme/theme.service';
 import { SceneScreen } from './scene-screen';
 
@@ -62,6 +62,19 @@ const SAMPLE: Record<string, string> = {
               <option value="">{{ 'set.uiAuto' | ui }} · {{ ui.language() }}</option>
               @for (l of ui.available; track l) {
                 <option [value]="l">{{ l }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <div class="panel">
+          <div class="row between"><strong>{{ 'set.display' | ui }}</strong><span class="muted small">{{ 'set.displayHint' | ui }}</span></div>
+          <label class="field">
+            <span>{{ 'set.uiScale' | ui }}</span>
+            <select [value]="s().uiScale ?? ''" (change)="setUiScale($event)">
+              <option value="">{{ 'set.uiScaleAuto' | ui }}</option>
+              @for (p of uiScales; track p) {
+                <option [value]="p">{{ p }} %</option>
               }
             </select>
           </label>
@@ -190,6 +203,13 @@ export class SettingsView {
   protected setUiLanguage(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.settings.update({ uiLanguage: value === '' ? undefined : value });
+  }
+
+  protected readonly uiScales = UI_SCALES;
+
+  protected setUiScale(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.settings.update({ uiScale: value === '' ? undefined : Number(value) });
   }
 
   protected setVoice(event: Event): void {

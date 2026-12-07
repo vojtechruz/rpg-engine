@@ -118,8 +118,10 @@ token files stay in px), and so are the layout sizes in the stylesheets; only ha
 borders, strokes, focus ring) stay px. The root font size is
 `clamp(100%, 0.8333vw, 175%)`: designed at 1920 px wide = 16 px, 1.33x at 2560, capped at
 1.75x on 4K, never below the browser's default. JS positioning (tooltips) works in measured
-pixels and needs nothing. Still to come: a manual UI size in Settings (auto, 100-175 %), and
-propagation to the framework as a general rule.
+pixels and needs nothing. Settings offer "Interface size": automatic (the clamp above) or a
+fixed 100 / 125 / 150 / 175 % of the browser's default, kept with the other settings and set
+as an inline root font size that replaces the clamp. Propagated to the framework as a general
+rule (2026-12-07).
 
 ### Fonts per universe (decided 2026-12-06)
 

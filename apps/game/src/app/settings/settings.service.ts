@@ -1,4 +1,4 @@
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, Injectable, effect, inject, signal } from '@angular/core';
 import { LanguageService } from '../content/language.service';
 
 export interface NarratorSettings {
@@ -19,7 +19,12 @@ export interface Settings {
   /** Interface language; undefined follows the content language. */
   uiLanguage?: string;
   narrator: NarratorSettings;
+  /** Interface size in percent of the root font size; undefined scales with the window (bible 05, UI scale). */
+  uiScale?: number;
 }
+
+/** The fixed interface sizes offered next to automatic. */
+export const UI_SCALES = [100, 125, 150, 175] as const;
 
 export const DEFAULT_SETTINGS: Settings = {
   version: 1,
@@ -35,6 +40,7 @@ export const SETTINGS_KEY = 'rpg-engine.settings';
 @Injectable({ providedIn: 'root' })
 export class SettingsService {
   private readonly language = inject(LanguageService);
+  private readonly document = inject(DOCUMENT);
   readonly settings = signal<Settings>(readSettings());
 
   constructor() {
@@ -42,6 +48,11 @@ export class SettingsService {
       const s = this.settings();
       writeSettings(s);
       if (s.language !== undefined) this.language.current.set(s.language);
+    });
+    // A fixed size replaces the fluid root font size of styles.scss; automatic removes the override.
+    effect(() => {
+      const scale = this.settings().uiScale;
+      this.document.documentElement.style.fontSize = scale === undefined ? '' : `${scale}%`;
     });
   }
 
@@ -87,6 +98,7 @@ function readSettings(): Settings {
     };
     if (typeof parsed.language === 'string') settings.language = parsed.language;
     if (typeof parsed.uiLanguage === 'string') settings.uiLanguage = parsed.uiLanguage;
+    if ((UI_SCALES as readonly unknown[]).includes(parsed.uiScale)) settings.uiScale = parsed.uiScale;
     return settings;
   } catch {
     return defaults;
