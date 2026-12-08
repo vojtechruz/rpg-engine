@@ -507,7 +507,24 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
     &:disabled { cursor: default; opacity: 0.7; }
   }
-  &.selected, &.lead { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); }
+  /*
+   * The chosen card: a primary frame drawn by `::after` above the picture, so it is the same
+   * width and colour all round (an inset shadow hides under the picture and doubles below it).
+   * In a menu row the frame follows the keyboard focus; the lead card holds it while nothing
+   * in the row is focused.
+   */
+  position: relative;
+  &.selected, &.lead { border-color: var(--color-primary); }
+  &.selected::after, &.lead::after, :is(.menu-cards, .worlds) > &.selectable:focus-visible::after {
+    content: ''; position: absolute; inset: 0; border: 1px solid var(--color-primary); border-radius: inherit; pointer-events: none;
+  }
+  :is(.menu-cards, .worlds):focus-within > &.lead:not(:focus) { border-color: var(--color-border); &::after { content: none; } }
+  :is(.menu-cards, .worlds) > &.selectable:focus-visible { border-color: var(--color-primary); background: var(--color-surface-raised); outline-offset: 3px; }
+  /* The party pick: picked cards carry their order (the first is the lead character). */
+  .pick-badge {
+    position: absolute; top: var(--space-2); right: var(--space-2); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
+    background: var(--color-primary); color: var(--color-background); font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+  }
   &.focus { border-color: var(--color-primary); }
   &.empty { border-style: dashed; background: transparent; .cover { border-bottom-style: dashed; background: transparent; } }
 }

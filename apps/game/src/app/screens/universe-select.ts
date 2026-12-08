@@ -9,6 +9,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
 import { ThemeService } from '../theme/theme.service';
 import { ScreenNav } from '../shell/screen-nav';
+import { CardNav } from './card-nav';
 
 /**
  * The first screen (design bible 06, "World picker"): one card per universe with its title
@@ -19,7 +20,7 @@ import { ScreenNav } from '../shell/screen-nav';
  */
 @Component({
   selector: 'app-universe-select',
-  imports: [TextPipe, UiPipe, RouterLink, ScreenNav],
+  imports: [TextPipe, UiPipe, RouterLink, ScreenNav, CardNav],
   template: `
     @if (backdrop(); as b) {
       <img class="worlds-backdrop" [src]="b.src" [alt]="b.alt" />
@@ -34,7 +35,7 @@ import { ScreenNav } from '../shell/screen-nav';
       @if (worlds().length === 0) {
         <p class="muted">{{ (listed() ? 'select.none' : 'menu.loadingContent') | ui }}</p>
       }
-      <div class="worlds">
+      <div class="worlds" appCardNav [cardNavFocus]="true">
         @for (w of worlds(); track w.id) {
           <a class="cover-card selectable" [routerLink]="['/u', w.id]">
             @if (w.src) {

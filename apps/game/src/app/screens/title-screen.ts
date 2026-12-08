@@ -13,6 +13,7 @@ import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 import { ScreenNav } from '../shell/screen-nav';
+import { CardNav } from './card-nav';
 import { SceneScreen } from './scene-screen';
 
 /** What the title panel shows: the menu, the party pick for a new campaign, or the saved games. */
@@ -27,7 +28,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
  */
 @Component({
   selector: 'app-title-screen',
-  imports: [TextPipe, UiPipe, SceneScreen, AssetImage, ScreenNav],
+  imports: [TextPipe, UiPipe, SceneScreen, AssetImage, ScreenNav, CardNav],
   template: `
     @if (panel() === 'menu') {
       <app-screen-nav backLabel="title.changeWorld" backTo="/" [settings]="true" />
@@ -44,10 +45,11 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             <h1 class="wordmark step">{{ 'menu.partyTitle' | ui }}</h1>
             <p class="tagline">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</p>
           </header>
-          <div class="menu-cards party">
+          <div class="menu-cards party" appCardNav [cardNavFocus]="true">
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
-              <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" (click)="toggle(a.id)">
+              <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" [attr.aria-pressed]="selected().includes(a.id)" (click)="toggle(a.id)" (keydown.enter)="$event.preventDefault(); proceed()">
                 <app-asset-image class="cover" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
+                @if (selected().includes(a.id)) { <span class="pick-badge" aria-hidden="true">{{ selected().indexOf(a.id) + 1 }}</span> }
                 <span class="cover-text">
                   <span class="cover-title"><strong class="cover-name">{{ a.name | t }}</strong> @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</span>
                   <span class="small">{{ a.description | t }}</span>
@@ -57,9 +59,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             }
           </div>
           <div class="row gap stage-actions">
-            <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">
-              {{ 'title.next' | ui }} <span class="muted">{{ 'menu.partyOf' | ui: { n: selected().length } }}</span>
-            </button>
+            <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">{{ 'title.next' | ui }}</button>
           </div>
         }
         @case ('campaigns') {
@@ -68,7 +68,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             <h1 class="wordmark step">{{ 'title.campaignsTitle' | ui }}</h1>
             <p class="tagline">{{ 'title.campaignsHint' | ui }}</p>
           </header>
-          <div class="menu-cards">
+          <div class="menu-cards" appCardNav [cardNavFocus]="true">
             @for (c of campaigns(); track c.id; let i = $index) {
               <button type="button" class="cover-card selectable" [class.selected]="c.id === content.campaignId()" [disabled]="content.loading()" (click)="chooseCampaign(c.id)">
                 <app-asset-image class="cover" [src]="coverOf(c, i)" [alt]="c.name | t" />
@@ -133,7 +133,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             <div class="rule" aria-hidden="true"><span>{{ content.campaign()?.name | t }}</span></div>
             <p class="tagline">{{ world()?.description | t }}</p>
           </header>
-          <nav class="menu-cards">
+          <nav class="menu-cards" appCardNav [cardNavFocus]="true">
             @if (autosave(); as auto) {
               <button class="cover-card selectable lead" type="button" (click)="load(auto)" [disabled]="!content.ready()">
                 <app-asset-image class="cover" [src]="continueCover()" alt="" />
@@ -307,6 +307,11 @@ export class TitleScreen {
   }
 
   /** Hands the picked archetypes to the character creation screen, which starts the game. */
+  /** Enter on a party card: go on when the party is complete. */
+  protected proceed(): void {
+    if (this.canStart()) void this.newGame();
+  }
+
   protected async newGame(): Promise<void> {
     this.draft.begin(this.validSelection());
     await this.router.navigateByUrl('/create');
