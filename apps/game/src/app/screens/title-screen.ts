@@ -11,6 +11,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
+import { pickForUniverse, togglePick } from '../session/party-pick';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 import { ScreenNav } from '../shell/screen-nav';
 import { CardNav } from './card-nav';
@@ -49,9 +50,12 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             @for (a of content.universe()?.archetypes ?? []; track a.id) {
               <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" [attr.aria-pressed]="selected().includes(a.id)" (click)="toggle(a.id)" (keydown.enter)="$event.preventDefault(); proceed()">
                 <app-asset-image class="cover" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
-                @if (selected().includes(a.id)) { <span class="pick-badge" aria-hidden="true">{{ selected().indexOf(a.id) + 1 }}</span> }
+                @if (selected().includes(a.id)) {
+                  <span class="pick-badge" aria-hidden="true">{{ selected().indexOf(a.id) + 1 }}</span>
+                  @if (selected()[0] === a.id) { <span class="tag main-tag">{{ 'common.main' | ui }}</span> }
+                }
                 <span class="cover-text">
-                  <span class="cover-title"><strong class="cover-name">{{ a.name | t }}</strong> @if (selected()[0] === a.id) { <span class="tag">{{ 'common.main' | ui }}</span> }</span>
+                  <span class="cover-title"><strong class="cover-name">{{ a.name | t }}</strong></span>
                   <span class="small">{{ a.description | t }}</span>
                   <span class="muted small">{{ skillSummary(a.skills) }}</span>
                 </span>
@@ -199,7 +203,9 @@ export class TitleScreen {
   protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
   protected readonly panel = signal<Panel>('menu');
-  protected readonly selected = signal<string[]>(['investigator', 'fighter']);
+  protected readonly selected = signal<string[]>([]);
+  /** The universe the pick was last fitted to. */
+  private pickUniverse: string | undefined;
   protected readonly world = computed(() => this.content.universes().find((u) => u.id === this.universe()));
   protected readonly campaigns = computed(() => this.content.campaignsOf(this.universe()));
   protected readonly scene = computed(() => {
@@ -258,10 +264,14 @@ export class TitleScreen {
         void this.enter(id);
       });
     });
-    // A new universe brings its own archetypes: when none of the picked ones exist in it, start from its first two.
+    // Another universe brings its own archetypes: keep the picked ones it has, else its first two.
+    // Only when the universe changes: a pick the player emptied stays empty.
     effect(() => {
-      const ids = (this.content.universe()?.archetypes ?? []).map((a) => a.id);
-      if (ids.length > 0 && !this.selected().some((id) => ids.includes(id))) this.selected.set(ids.slice(0, 2));
+      const universe = this.content.universe();
+      if (!universe || universe.id === this.pickUniverse) return;
+      this.pickUniverse = universe.id;
+      const ids = universe.archetypes.map((a) => a.id);
+      untracked(() => this.selected.set(pickForUniverse(this.selected(), ids, this.partySize().max)));
     });
   }
 
@@ -303,7 +313,7 @@ export class TitleScreen {
   }
 
   protected toggle(id: string): void {
-    this.selected.update((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
+    this.selected.update((s) => togglePick(s, id, this.partySize().max));
   }
 
   /** Hands the picked archetypes to the character creation screen, which starts the game. */
