@@ -67,8 +67,13 @@ export class GameSessionService {
   readonly locationThumb = computed(() => {
     const ctx = this.ctx();
     const state = this.state();
-    return ctx && state ? assetUrl(this.content.scenarioDir(), ctx.locations.get(state.locationId)?.image) : undefined;
+    return ctx && state ? assetUrl(this.scenarioDir(), ctx.locations.get(state.locationId)?.image) : undefined;
   });
+  /**
+   * The folder of the scenario the game plays. The content service's folder follows what the
+   * menu browses (another campaign, another world), so the game keeps its own.
+   */
+  private readonly scenarioDir = signal<string | undefined>(undefined);
   readonly universe = computed(() => this.ctx()?.universe);
   readonly scenario = computed(() => this.ctx()?.scenario);
   readonly act = computed(() => {
@@ -133,6 +138,7 @@ export class GameSessionService {
       const campaignId = this.content.campaignId();
       const result = start(ctx, { party, seed, campaignId });
       this.ctx.set(ctx);
+      this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(result.state);
       this.lastEvents.set(result.events);
       this.narrator.narrate(this.narration(result));
@@ -164,6 +170,7 @@ export class GameSessionService {
     try {
       const result = continueCampaign(ctx, previous, { rest: step.restBefore });
       this.ctx.set(ctx);
+      this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(result.state);
       this.lastEvents.set(result.events);
       this.narrator.narrate(this.narration(result));
@@ -196,6 +203,7 @@ export class GameSessionService {
     const ctx = this.contextFor(record.state);
     if (!ctx) return false;
     this.ctx.set(ctx);
+    this.scenarioDir.set(this.content.scenarioDir());
     this.state.set(structuredClone(record.state));
     this.lastEvents.set([]);
     this.narrator.stop();
@@ -245,6 +253,7 @@ export class GameSessionService {
       const ctx = createContext(universe, scenario);
       const state = deserializeState(ctx, text);
       this.ctx.set(ctx);
+      this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(state);
       this.lastEvents.set([]);
     this.narrator.stop();

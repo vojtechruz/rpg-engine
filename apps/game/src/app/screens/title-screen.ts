@@ -152,7 +152,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
             </button>
             @if (session.running()) {
               <button class="cover-card selectable" type="button" (click)="resume()">
-                <app-asset-image class="cover" [src]="session.locationThumb()" alt="" />
+                <app-asset-image class="cover" [src]="backCover()" alt="" />
                 <span class="cover-text">
                   <strong class="cover-name">{{ 'menu.backToGame' | ui }}</strong>
                   <span class="muted small">{{ session.clockText() }}</span>
@@ -232,6 +232,15 @@ export class TitleScreen {
     const i = list.findIndex((c) => c.scenarioIds.includes(auto.summary.scenarioId));
     return i >= 0 ? this.coverOf(list[i]!, i) : this.thumbOf(auto);
   });
+  /** Back to the game: the current location's picture, else the running campaign's cover. */
+  protected readonly backCover = computed(() => {
+    const thumb = this.session.locationThumb();
+    if (thumb) return thumb;
+    const id = this.session.scenario()?.id;
+    const list = this.campaigns();
+    const i = id ? list.findIndex((c) => c.scenarioIds.includes(id)) : -1;
+    return i >= 0 ? this.coverOf(list[i]!, i) : this.fallbackScene(this.world(), 2);
+  });
   protected readonly canStart = computed(() => {
     const n = this.validSelection().length;
     return this.content.ready() && n >= this.partySize().min && n <= this.partySize().max;
@@ -303,7 +312,10 @@ export class TitleScreen {
     await this.router.navigateByUrl('/create');
   }
 
+  /** Back to the running game; the menu may have loaded other content meanwhile, so load the game's scenario again. */
   protected async resume(): Promise<void> {
+    const state = this.session.state();
+    if (state && this.content.scenario()?.id !== state.scenarioId) await this.content.loadForSave(state.universeId, state.scenarioId);
     await this.router.navigateByUrl('/play');
   }
 
