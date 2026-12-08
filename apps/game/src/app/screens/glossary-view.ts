@@ -52,7 +52,6 @@ export const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toL
     <app-screen-nav backLabel="nav.back" backTo="/menu" [history]="true" />
     <main class="glossary-screen">
       <header class="stack">
-        <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
         <h1 class="wordmark">{{ 'glossary.title' | ui }}</h1>
         <label class="field">
           <span>{{ 'glossary.search' | ui }}</span>

@@ -39,7 +39,6 @@ interface MemberView {
     <app-screen-nav backLabel="create.backToParty" [backTo]="'/u/' + (content.universe()?.id ?? '') + '?panel=party'" />
     <main class="menu">
       <section class="menu-left">
-        <span class="muted">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span>
         <h1>{{ 'create.title' | ui }}<br /><small>{{ content.campaign()?.name ?? content.scenario()?.name | t }}</small></h1>
         <button class="btn primary big" type="button" (click)="begin()" [disabled]="!canStart()">
           <strong>{{ 'create.begin' | ui }}</strong>

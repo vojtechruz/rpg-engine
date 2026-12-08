@@ -42,7 +42,7 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
       @switch (panel()) {
         @case ('party') {
           <header class="title-head">
-            <span class="muted eyebrow">{{ world()?.name | t }}</span>
+            <span class="muted eyebrow">{{ content.campaign()?.name | t }}</span>
             <h1 class="wordmark step">{{ 'menu.partyTitle' | ui }}</h1>
             <p class="tagline">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</p>
           </header>
@@ -68,7 +68,6 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
         }
         @case ('campaigns') {
           <header class="title-head">
-            <span class="muted eyebrow">{{ world()?.name | t }}</span>
             <h1 class="wordmark step">{{ 'title.campaignsTitle' | ui }}</h1>
             <p class="tagline">{{ 'title.campaignsHint' | ui }}</p>
           </header>
@@ -87,7 +86,6 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
         }
         @case ('saves') {
           <header class="title-head">
-            <span class="muted eyebrow">{{ world()?.name | t }}</span>
             <h1 class="wordmark step">{{ 'menu.savedGames' | ui }}</h1>
             <p class="tagline">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</p>
           </header>

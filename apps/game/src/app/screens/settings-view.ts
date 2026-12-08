@@ -24,7 +24,7 @@ const SAMPLE: Record<string, string> = {
  * Player preferences: content language, narrator voice, saves kept in this browser. Stands on
  * one of the loaded universe's settings paintings (design bible 06, screen "Settings"). Opened
  * from the world picker (`?from=worlds`) it is universe-neutral like the picker: the neutral
- * palette, the game's picker painting, no universe name, and Back leads to the picker.
+ * palette, the game's picker painting, and Back leads to the picker.
  */
 @Component({
   selector: 'app-settings-view',
@@ -37,7 +37,6 @@ const SAMPLE: Record<string, string> = {
     }
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [wide]="true">
       <header class="title-head">
-        @if (!fromWorlds) { <span class="muted eyebrow">{{ 'common.universe' | ui }}: {{ content.universe()?.name | t }}</span> }
         <h1 class="wordmark">{{ 'set.title' | ui }}</h1>
         <div class="rule" aria-hidden="true"><span>{{ 'set.subtitle' | ui }}</span></div>
       </header>
