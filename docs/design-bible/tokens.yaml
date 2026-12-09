@@ -102,6 +102,8 @@ behavior:
   tooltip_max_width: 320
   tooltip_pin: deferred
   tooltip_links: deferred
+  tooltip_lock_ms: 1000          # 07, Lock and pin (2026-12-09)
+  tooltip_lock_grace_ms: 500
   dialog_stack_max: 1
   destructive_enter: cancel
   autosave: after_every_action

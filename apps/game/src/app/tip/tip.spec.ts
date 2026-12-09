@@ -1,10 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import type { Universe } from '@rpg-engine/content-schema';
 import { ContentService } from '../content/content.service';
 import { resolveTip, type TipTopic } from './tip';
 import { TipDirective } from './tip.directive';
-import { TIP_ID, TIP_OPEN_MS, TipService } from './tip.service';
+import { TipHost } from './tip-host';
+import { TIP_CLOSE_MS, TIP_ID, TIP_LOCK_GRACE_MS, TIP_LOCK_MS, TIP_OPEN_MS, TipService } from './tip.service';
 
 const UNIVERSE = {
   id: 'u',
@@ -68,7 +70,7 @@ class Host {
 describe('TipService and TipDirective', () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     TestBed.inject(ContentService).universe.set(UNIVERSE);
   });
   afterEach(() => vi.useRealTimers());
@@ -146,5 +148,44 @@ describe('TipService and TipDirective', () => {
     named.dispatchEvent(new MouseEvent('mouseenter'));
     vi.advanceTimersByTime(TIP_OPEN_MS);
     expect(tips.current()?.anchor).toBe(term);
+  });
+
+  it('locks a tooltip rested on: other triggers do not replace it, and it still closes on leaving, after a longer grace', () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const tips = TestBed.inject(TipService);
+    const term: HTMLElement = fixture.nativeElement.querySelector('#term');
+    const named: HTMLElement = fixture.nativeElement.querySelector('#named');
+    term.dispatchEvent(new MouseEvent('mouseenter'));
+    vi.advanceTimersByTime(TIP_OPEN_MS);
+    expect(tips.current()?.locked).toBe(false);
+    vi.advanceTimersByTime(TIP_LOCK_MS);
+    expect(tips.current()?.locked).toBe(true);
+    expect(tips.current()?.pinned).toBe(false);
+    named.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tips.current()?.anchor).toBe(term);
+    term.dispatchEvent(new MouseEvent('mouseleave'));
+    vi.advanceTimersByTime(TIP_CLOSE_MS + 1);
+    expect(tips.current()).toBeDefined();
+    vi.advanceTimersByTime(TIP_LOCK_GRACE_MS);
+    expect(tips.current()).toBeUndefined();
+  });
+
+  it('pins from the pin in the tooltip, which then turns into the close button', () => {
+    const host = TestBed.createComponent(TipHost);
+    const tips = TestBed.inject(TipService);
+    const anchor = document.body.appendChild(document.createElement('span'));
+    tips.request(anchor, { kind: 'condition', id: 'wounded' });
+    vi.advanceTimersByTime(TIP_OPEN_MS);
+    host.detectChanges();
+    const el = host.nativeElement as HTMLElement;
+    const pin = el.querySelector('.tip-pin') as HTMLButtonElement;
+    expect(pin).not.toBeNull();
+    pin.click();
+    host.detectChanges();
+    expect(tips.current()?.pinned).toBe(true);
+    expect(el.querySelector('.tip-pin')).toBeNull();
+    expect(el.querySelector('.tip-close')).not.toBeNull();
+    anchor.remove();
   });
 });

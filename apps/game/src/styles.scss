@@ -458,9 +458,27 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
     &:hover { border-color: var(--color-border); color: var(--color-text); }
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
   }
+  /* The pin (07): a click pins; its ring fills from the top while the pointer rests and is full once locked. */
+  .tip-pin {
+    margin-left: auto; align-self: flex-start; flex: none; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%;
+    background: none; color: var(--color-text-muted); cursor: pointer;
+    &:hover { color: var(--color-primary); }
+    svg { display: block; width: 100%; height: 100%; }
+    .pin { fill: currentColor; }
+    .ring-track { fill: none; stroke: currentColor; stroke-width: 1.2; opacity: 0.3; }
+    .ring { fill: none; stroke: var(--color-primary); stroke-width: 1.6; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: center; }
+    &.locked { color: var(--color-primary); }
+  }
   &.pinned { border-color: var(--color-primary); }
   &:focus-visible { outline: none; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .tip[popover] .tip-pin .ring { animation: tip-lock-a 1000ms linear forwards; }
+  .tip[popover] .tip-pin.run-b .ring { animation-name: tip-lock-b; }
+}
+@keyframes tip-lock-a { to { stroke-dashoffset: 0; } }
+@keyframes tip-lock-b { to { stroke-dashoffset: 0; } }
+.tip[popover] .tip-pin.locked .ring { animation: none; stroke-dashoffset: 0; }
 
 /* Glossary (07, tooltips phase 3): one reading column, sections by kind, an entry per topic. */
 .glossary-screen { display: flex; flex-direction: column; gap: var(--space-5); max-width: 51.25rem; margin: 0 auto; padding: var(--space-6) var(--space-5); }

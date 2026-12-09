@@ -114,6 +114,17 @@ anchors. From the keyboard, Enter on a term pins it and puts focus on its first 
 close button), so links can be followed with Tab and Enter. On buttons (hotspots, enemy cards)
 the click stays the button's; there a click inside the tooltip pins it.
 
+**Lock and pin (2026-12-09, shared with northward and drd-game).** Three states. *Preview* as
+above. *Locked*: resting 1 s (`TIP_LOCK_MS`) on the trigger or in the tooltip locks it; other
+triggers no longer replace it and it waits 500 ms (`TIP_LOCK_GRACE_MS`) for the pointer, but it
+still closes once the pointer leaves for good (the Paradox lock, without its obligation to
+close by hand). *Pinned*: a click on the term, on a link, inside the tooltip or on the pin keeps
+it until the close button, Escape or a press outside. Every unpinned tooltip shows the pin top
+right (the only way to pin a button's tooltip, and the clear one on touch); a `primary` ring
+round it fills while the pointer rests and is full once locked; pinned, the pin becomes the
+close button. The pin is mouse only (`tabindex=-1`), the keyboard pins with Enter on the term.
+Reduced motion: the ring shows only its end state.
+
 **Phase 3 (2026-12-07): the glossary.** `/glossary` lists every topic of the loaded universe
 in one reading column: attributes, skills (by skill group, with the base attribute), conditions
 (condition or trauma, and how long it lasts), perks, items (kind and weight), each with its

@@ -13,7 +13,8 @@ const EDGE = 8;
  * layer, placed next to its anchor (above when there is room, else below, inside the viewport).
  * Links in a description open the linked topic's tooltip on hover or focus and pin it on click;
  * the deepest level shows names without links. A pinned tooltip is a small non-modal dialog
- * with a close button: Escape closes the topmost and returns focus to what opened it, a click
+ * with a close button; an unpinned one shows the pin, whose ring fills while the pointer rests
+ * and locks the tooltip when full (it then waits longer, but still closes on leaving): Escape closes the topmost and returns focus to what opened it, a click
  * outside every tooltip closes them all. Unpinned tooltips close on scroll; pinned ones follow.
  */
 @Component({
@@ -43,6 +44,15 @@ const EDGE = 8;
           </div>
           @if (entry?.pinned) {
             <button type="button" class="tip-close" [attr.aria-label]="'tip.close' | ui" (click)="closeAt(level, $event)">×</button>
+          } @else {
+            <!-- The pin: a click pins at once; resting fills its ring and locks (07). Mouse only: the keyboard pins with Enter on the trigger. -->
+            <button type="button" class="tip-pin" tabindex="-1" [attr.aria-label]="'tip.pin' | ui" [class.locked]="entry?.locked" [class.run-b]="(entry?.serial ?? 0) % 2 === 1" (click)="pinAt(level, $event)">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="ring-track" cx="12" cy="12" r="10.5" />
+                <circle class="ring" cx="12" cy="12" r="10.5" pathLength="100" />
+                <path class="pin" d="M14.6 4.8 19.2 9.4 17.6 10.2 14.9 12.9 15.2 16.2 13.9 17.5 10.7 14.3 6.6 18.4 5.6 18.4 5.6 17.4 9.7 13.3 6.5 10.1 7.8 8.8 11.1 9.1 13.8 6.4Z" />
+              </svg>
+            </button>
           }
         </div>
         @if (v.parts.length) {
@@ -116,6 +126,11 @@ export class TipHost {
   protected follow(anchor: HTMLElement, topic: TipTopic, level: number, event: MouseEvent): void {
     event.stopPropagation();
     this.tips.pin(anchor, topic, level, event.detail === 0);
+  }
+
+  protected pinAt(level: number, event: Event): void {
+    event.stopPropagation();
+    this.tips.pinLevel(level);
   }
 
   protected closeAt(level: number, event: Event): void {
