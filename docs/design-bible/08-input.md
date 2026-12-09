@@ -36,7 +36,7 @@ gestures are deferred; no gamepad.
 | G / N | the glossary / the narrator on and off |
 | Left, Right | in combat: move the target between the enemies still standing; on the character sheet: the previous and the next party member |
 | 1 – 9 on the map | travel to the place with that number |
-| 1 – 4, Left, Right in character creation | the step with that number; the previous and the next party member |
+| 1 – 5, Left, Right in character creation | the step with that number; the previous and the next slot of the party, the free one included |
 
 Shortcuts are shown on the control: the digit on an option, the key in an icon's tooltip, the
 digits and Escape as a hint in the party strip; they never fire while a text field has the

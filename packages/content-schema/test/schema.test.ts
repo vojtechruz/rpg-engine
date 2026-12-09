@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Check, Condition, Effect, Location, LocalizedAsset, Option, resolveAsset, resolveText } from '../src/index.js';
+import { CampaignParty, Check, Condition, Effect, Location, LocalizedAsset, Option, resolveAsset, resolveText } from '../src/index.js';
 
 describe('Condition', () => {
   it('parses nested boolean expressions and applies atom defaults', () => {
@@ -76,5 +76,17 @@ describe('LocalizedAsset', () => {
     expect(resolveAsset('audio/hallway-enter.mp3', 'de')).toBe('audio/hallway-enter.mp3');
     expect(resolveAsset(undefined, 'cs')).toBeUndefined();
     expect(() => LocalizedAsset.parse({ cs: '/absolute.mp3' })).toThrow();
+  });
+});
+
+describe('CampaignParty', () => {
+  it('defaults to an open party with no members of its own', () => {
+    expect(CampaignParty.parse(undefined)).toEqual({ mode: 'open', members: [], recommended: [] });
+  });
+
+  it('refuses a fixed party without members and a member named twice', () => {
+    expect(CampaignParty.safeParse({ mode: 'fixed' }).success).toBe(false);
+    expect(CampaignParty.safeParse({ members: ['a', 'a'] }).success).toBe(false);
+    expect(CampaignParty.safeParse({ mode: 'fixed', members: ['a', 'b'] }).success).toBe(true);
   });
 });

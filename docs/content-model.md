@@ -59,6 +59,20 @@ namespace across a campaign; a flag set in scenario one can gate a clue or an
 exit in scenario two. The loader checks that `start` and every branch point at
 a node and that every node's scenario exists.
 
+`party` says how the party of a new campaign is put together (its size is the
+start scenario's `partySize`). `mode: open` (default) lets the player fill the
+slots from the universe's archetypes and change each one as far as
+`settings.creation` goes; `archetypes` lets them pick who comes, everyone
+plays as written; `fixed` makes the party exactly `members` and leaves
+nothing to pick. `members` lists the archetypes the story needs, in party
+order (the first is the lead): they sit in the first slots and cannot be
+removed or changed, in any mode. `recommended` is what the "Recommended party"
+button fills the free slots with (default: the universe's first two
+archetypes). The loader checks that the ids are archetypes of the campaign's
+universe and that `members` fit the start scenario's size. The modes are an
+interface rule: the engine's `start` still checks only the size and each
+sheet against `settings.creation`.
+
 Two universes ship with the repository: `lovecraft` (the main example, with
 the two-scenario `missing-scholar` campaign: the harbor follows the cellar
 only when the professor survived) and `drift`, a hard sci-fi stub with the

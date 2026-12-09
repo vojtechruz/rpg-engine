@@ -228,7 +228,17 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   .portrait { width: 100%; height: auto; aspect-ratio: 1; max-height: 46cqh; border-radius: var(--radius-md); flex-shrink: 0; }
   .showcase-text { margin: 0; font-style: italic; }
   .showcase-facts { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
-  .showcase-reset { align-self: flex-start; margin-top: auto; }
+  .showcase-actions { margin-top: auto; }
+  .empty-portrait { display: grid; place-items: center; border: 1px dashed var(--color-border); background: var(--color-surface-raised); color: var(--color-text-muted); font-size: 4rem; }
+}
+.origin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: var(--space-3); }
+.card.origin-card { flex-direction: row; align-items: flex-start; gap: var(--space-3); text-align: left;
+  .portrait { width: 5.5rem; height: 5.5rem; border-radius: var(--radius-sm); flex-shrink: 0; }
+  .stack { min-width: 0; }
+  &:disabled { opacity: 0.55; cursor: default; }
+}
+.strip-card.add { border-style: dashed;
+  .add-mark { display: grid; place-items: center; border: 1px dashed var(--color-border); color: var(--color-text-muted); font-size: 1.5rem; }
 }
 .create-stage { container-type: size; }
 .todo { color: var(--color-accent); }
@@ -676,13 +686,6 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
   }
   :is(.menu-cards, .worlds):focus-within > &.lead:not(:focus) { border-color: var(--color-border); &::after { content: none; } }
   :is(.menu-cards, .worlds) > &.selectable:focus-visible { border-color: var(--color-primary); background: var(--color-surface-raised); outline-offset: 3px; }
-  /* The party pick: picked cards carry their order (the first is the lead character, tagged on the
-     portrait, so the tag never wraps the name and the cards keep one height). */
-  .main-tag { position: absolute; top: var(--space-2); left: var(--space-2); background: color-mix(in srgb, var(--color-surface) 88%, transparent); box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
-  .pick-badge {
-    position: absolute; top: var(--space-2); right: var(--space-2); display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%;
-    background: var(--color-primary); color: var(--color-background); font-weight: 600; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
-  }
   &.focus { border-color: var(--color-primary); }
   &.empty { border-style: dashed; background: transparent; .cover { border-bottom-style: dashed; background: transparent; } }
 }

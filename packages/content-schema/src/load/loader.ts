@@ -125,6 +125,21 @@ export function loadContentRoot(root: string): ContentRoot {
       if (!out.universes.has(campaign.universe)) {
         out.issues.push({ level: 'error', file: prefixFile, path: 'universe', message: `unknown universe "${campaign.universe}"` });
       }
+      const archetypes = new Set(out.universes.get(campaign.universe)?.archetypes.map((x) => x.id) ?? []);
+      for (const key of ['members', 'recommended'] as const) {
+        campaign.party[key].forEach((id, i) => {
+          if (out.universes.has(campaign!.universe) && !archetypes.has(id)) {
+            out.issues.push({ level: 'error', file: prefixFile, path: `party.${key}.${i}`, message: `unknown archetype "${id}"` });
+          }
+        });
+      }
+      const startSize = out.scenarios.get(campaign.start)?.partySize;
+      if (startSize && campaign.party.members.length > startSize.max) {
+        out.issues.push({ level: 'error', file: prefixFile, path: 'party.members', message: `${campaign.party.members.length} members, the start scenario takes at most ${startSize.max}` });
+      }
+      if (startSize && campaign.party.mode === 'fixed' && campaign.party.members.length < startSize.min) {
+        out.issues.push({ level: 'error', file: prefixFile, path: 'party.members', message: `a fixed party of ${campaign.party.members.length}, the start scenario needs at least ${startSize.min}` });
+      }
       const ids = new Set(campaign.nodes.map((n) => n.scenario));
       if (!ids.has(campaign.start)) out.issues.push({ level: 'error', file: prefixFile, path: 'start', message: `start scenario "${campaign.start}" is not a node` });
       if (campaign.cover !== undefined && !existsSync(join(dir, campaign.cover))) out.issues.push({ level: 'warning', file: prefixFile, path: 'cover', message: `image file not found: ${campaign.cover}` });

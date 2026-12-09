@@ -11,21 +11,21 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
-import { pickForUniverse, togglePick } from '../session/party-pick';
+import { partyRules } from '../session/party-rules';
 import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 import { ScreenNav } from '../shell/screen-nav';
 import { CardNav } from './card-nav';
 import { SceneScreen } from './scene-screen';
 
-/** What the title panel shows: the menu, the party pick for a new campaign, or the saved games. */
-type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
+/** What the title panel shows: the menu, the campaigns for a new game, or the saved games. */
+type Panel = 'menu' | 'campaigns' | 'saves';
 
 /**
  * The title screen of one universe (design bible 06, screen "Title"): one of the universe's
  * title paintings with its name as the wordmark and a row of cover cards along the bottom
  * (continue, new campaign, back to the game, saved games), each with a picture the content
- * already has. The campaigns, the party pick and the saves replace it on the same stage, a
- * heading and a row of cover cards each; character creation starts from the party pick.
+ * already has. The campaigns and the saves replace it on the same stage, a heading and a row of
+ * cover cards each; a campaign card leads to character creation, where its party is put together.
  */
 @Component({
   selector: 'app-title-screen',
@@ -33,39 +33,11 @@ type Panel = 'menu' | 'campaigns' | 'party' | 'saves';
   template: `
     @if (panel() === 'menu') {
       <app-screen-nav backLabel="title.changeWorld" backTo="/" [settings]="true" />
-    } @else if (panel() === 'party') {
-      <app-screen-nav backLabel="title.backToCampaigns" [settings]="true" (back)="panel.set('campaigns')" />
     } @else {
       <app-screen-nav backLabel="menu.backToMenu" [settings]="true" (back)="panel.set('menu')" />
     }
     <app-scene-screen [image]="sceneSrc()" [alt]="sceneAlt()" [stage]="true">
       @switch (panel()) {
-        @case ('party') {
-          <header class="title-head">
-            <span class="muted eyebrow">{{ content.campaign()?.name | t }}</span>
-            <h1 class="wordmark step">{{ 'menu.partyTitle' | ui }}</h1>
-            <p class="tagline">{{ 'menu.partyHint' | ui: { min: partySize().min, max: partySize().max } }}</p>
-          </header>
-          <div class="menu-cards party" appCardNav [cardNavFocus]="true">
-            @for (a of content.universe()?.archetypes ?? []; track a.id) {
-              <button type="button" class="cover-card selectable square" [class.selected]="selected().includes(a.id)" [attr.aria-pressed]="selected().includes(a.id)" (click)="toggle(a.id)" (keydown.enter)="$event.preventDefault(); proceed()">
-                <app-asset-image class="cover" [src]="universeAsset(a.portrait)" [alt]="a.name | t" />
-                @if (selected().includes(a.id)) {
-                  <span class="pick-badge" aria-hidden="true">{{ selected().indexOf(a.id) + 1 }}</span>
-                  @if (selected()[0] === a.id) { <span class="tag main-tag">{{ 'common.main' | ui }}</span> }
-                }
-                <span class="cover-text">
-                  <span class="cover-title"><strong class="cover-name">{{ a.name | t }}</strong></span>
-                  <span class="small">{{ a.description | t }}</span>
-                  <span class="muted small">{{ skillSummary(a.skills) }}</span>
-                </span>
-              </button>
-            }
-          </div>
-          <div class="row gap stage-actions">
-            <button type="button" class="btn primary" (click)="newGame()" [disabled]="!canStart()">{{ 'title.next' | ui }}</button>
-          </div>
-        }
         @case ('campaigns') {
           <header class="title-head">
             <h1 class="wordmark step">{{ 'title.campaignsTitle' | ui }}</h1>
@@ -201,9 +173,6 @@ export class TitleScreen {
   protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
   protected readonly panel = signal<Panel>('menu');
-  protected readonly selected = signal<string[]>([]);
-  /** The universe the pick was last fitted to. */
-  private pickUniverse: string | undefined;
   protected readonly world = computed(() => this.content.universes().find((u) => u.id === this.universe()));
   protected readonly campaigns = computed(() => this.content.campaignsOf(this.universe()));
   protected readonly scene = computed(() => {
@@ -219,7 +188,6 @@ export class TitleScreen {
     const s = this.scene();
     return s ? resolveText(s.alt, this.language.current(), this.language.fallback()) : '';
   });
-  protected readonly partySize = computed(() => this.content.scenario()?.partySize ?? { min: 1, max: 4 });
   /** The autosave, when it belongs to this universe; another world's autosave waits in the saves panel. */
   protected readonly autosave = computed(() => {
     const auto = this.saves.saves().find((s) => s.id === AUTOSAVE_ID);
@@ -245,31 +213,15 @@ export class TitleScreen {
     const i = id ? list.findIndex((c) => c.scenarioIds.includes(id)) : -1;
     return i >= 0 ? this.coverOf(list[i]!, i) : this.fallbackScene(this.world(), 2);
   });
-  protected readonly canStart = computed(() => {
-    const n = this.validSelection().length;
-    return this.content.ready() && n >= this.partySize().min && n <= this.partySize().max;
-  });
-
   constructor() {
     // Another universe in the route: load it (through one of its campaigns) and start from the menu panel.
     effect(() => {
       const id = this.universe();
       untracked(() => {
-        // Back from character creation (`?panel=party`) returns to the party pick with the same choice.
-        const toParty = this.route.snapshot.queryParamMap.get('panel') === 'party';
-        if (toParty && this.draft.archetypes().length > 0) this.selected.set(this.draft.archetypes());
-        this.panel.set(toParty ? 'party' : 'menu');
+        // Back from character creation (`?panel=campaigns`) returns to the campaign pick.
+        this.panel.set(this.route.snapshot.queryParamMap.get('panel') === 'campaigns' ? 'campaigns' : 'menu');
         void this.enter(id);
       });
-    });
-    // Another universe brings its own archetypes: keep the picked ones it has, else its first two.
-    // Only when the universe changes: a pick the player emptied stays empty.
-    effect(() => {
-      const universe = this.content.universe();
-      if (!universe || universe.id === this.pickUniverse) return;
-      this.pickUniverse = universe.id;
-      const ids = universe.archetypes.map((a) => a.id);
-      untracked(() => this.selected.set(pickForUniverse(this.selected(), ids, this.partySize().max)));
     });
   }
 
@@ -279,10 +231,13 @@ export class TitleScreen {
     if (!ok && this.universe() === id) await this.router.navigateByUrl('/');
   }
 
-  /** A campaign card: load it when it is not the loaded one, then pick the party. */
+  /** A campaign card: load it when it is not the loaded one, then put its party together on the creation screen. */
   protected async chooseCampaign(id: string): Promise<void> {
     if (id !== this.content.campaignId()) await this.content.loadCampaign(id);
-    this.panel.set('party');
+    const universe = this.content.universe();
+    if (!universe) return;
+    this.draft.begin(partyRules(universe, this.content.campaign(), this.content.scenario()));
+    await this.router.navigateByUrl('/create');
   }
 
   /** The campaign's cover, else one of the universe's title paintings (not the one behind the panel). */
@@ -308,21 +263,6 @@ export class TitleScreen {
     const pool = scenePool(world.scenes, 'title').filter((s) => s !== this.scene());
     const scene = pool[index % Math.max(pool.length, 1)] ?? scenePool(world.scenes, 'title')[0];
     return scene ? sceneUrl(world.dir, scene) : undefined;
-  }
-
-  protected toggle(id: string): void {
-    this.selected.update((s) => togglePick(s, id, this.partySize().max));
-  }
-
-  /** Hands the picked archetypes to the character creation screen, which starts the game. */
-  /** Enter on a party card: go on when the party is complete. */
-  protected proceed(): void {
-    if (this.canStart()) void this.newGame();
-  }
-
-  protected async newGame(): Promise<void> {
-    this.draft.begin(this.validSelection());
-    await this.router.navigateByUrl('/create');
   }
 
   /** Back to the running game; the menu may have loaded other content meanwhile, so load the game's scenario again. */
@@ -401,18 +341,6 @@ export class TitleScreen {
     return assetUrl(this.content.universeDir(), path);
   }
 
-  protected skillSummary(skills: Record<string, number>): string {
-    return Object.entries(skills)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(([k, v]) => `${k} ${v}`)
-      .join(' · ');
-  }
-
-  private validSelection(): string[] {
-    const archetypes = this.content.universe()?.archetypes ?? [];
-    return this.selected().filter((id) => archetypes.some((a) => a.id === id));
-  }
 }
 
 /** The universe and scenario an exported save names, before it is parsed in full. */
