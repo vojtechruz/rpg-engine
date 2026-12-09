@@ -16,6 +16,20 @@ settings:
   combat: { fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
   # A crew is trained, not built: small adjustments only, and a larger step.
   creation:
+    # Names: a custom character starts with one, the dice beside the name field draws another.
+    names:
+      given:
+        feminine: [Anika, Chidi, Darya, Freya, Ines, Kirra, Leilani, Mirela, Noor, Sana, Tamsin, Yuki]
+        masculine: [Arjun, Bram, Dmitri, Emeka, Hiro, Joaquin, Kofi, Lukas, Mateo, Nikolai, Tomas, Viktor]
+      family: [Adeyemi, Brandt, Castillo, Dvorak, Eriksen, Haddad, Ishikawa, Kowal, Lindqvist, Moreau, Nakata, Okafor, Petrov, Rao, Sandoval, Vasquez]
+      portraits:
+        images/portraits/portrait-engineer.png: feminine
+        images/portraits/portrait-marine.png: masculine
+        images/portraits/portrait-medic.png: masculine
+        images/portraits/portrait-custom-1.png: feminine
+        images/portraits/portrait-custom-2.png: masculine
+        images/portraits/portrait-custom-3.png: feminine
+        images/portraits/portrait-custom-4.png: masculine
     attributePoints: 5
     attributeShift: 10
     skillPoints: 20

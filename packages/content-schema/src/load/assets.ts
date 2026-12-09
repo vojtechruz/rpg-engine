@@ -16,6 +16,7 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
     if (asset !== undefined && !existsSync(join(dir, asset))) issues.push({ level: 'warning', file, path, message: `image file not found: ${asset}` });
   };
   universe.archetypes.forEach((a, i) => check('archetypes.yaml', `archetypes[${i}].portrait`, a.portrait));
+  Object.keys(universe.settings.creation.names?.portraits ?? {}).forEach((p) => check('universe.yaml', `settings.creation.names.portraits[${p}]`, p));
   check('universe.yaml', 'settings.creation.custom.image', universe.settings.creation.custom?.image);
   universe.settings.creation.custom?.portraits.forEach((p, i) => check('universe.yaml', `settings.creation.custom.portraits[${i}]`, p));
   universe.enemies.forEach((e, i) => check('enemies.yaml', `enemies[${i}].image`, e.image));

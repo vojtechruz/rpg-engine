@@ -32,6 +32,20 @@ settings:
     unit: kg
   # Character creation: a few points on top of the archetype, nobody becomes a superhuman in 1920s Arkham.
   creation:
+    # Names: a custom character starts with one, the dice beside the name field draws another.
+    names:
+      given:
+        feminine: [Abigail, Dorothy, Edith, Florence, Hazel, Josephine, Mabel, Nora, Ruth, Winifred, Agnes, Clara]
+        masculine: [Amos, Clarence, Elias, Harold, Jonas, Nathaniel, Obed, Silas, Walter, Ezra, Lester, Roscoe]
+      family: [Abbott, Bishop, Crane, Dunham, Fenner, Gardner, Holt, Peabody, Sawyer, Tillinghast, Whitlock, Pickman, Marsh, Coffin, Hale, Prescott]
+      portraits:
+        images/portraits/portrait-investigator.png: feminine
+        images/portraits/portrait-fighter.png: masculine
+        images/portraits/portrait-mystic.png: feminine
+        images/portraits/portrait-custom-1.png: masculine
+        images/portraits/portrait-custom-2.png: masculine
+        images/portraits/portrait-custom-3.png: feminine
+        images/portraits/portrait-custom-4.png: masculine
     attributePoints: 10
     attributeShift: 15
     attributeRange: { min: 15, max: 90 }

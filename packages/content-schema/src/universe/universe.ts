@@ -51,6 +51,21 @@ export const UniverseSettings = z.strictObject({
   creation: z
     .strictObject({
       enabled: z.boolean().default(true),
+      /**
+       * Names for the party: a custom character is prefilled with one and the dice beside the
+       * name field draws another for anybody. `given` holds groups of first names (say
+       * `feminine`, `masculine`), `family` surnames joined after one, and `portraits` says
+       * which group a portrait draws from, so a face and a name agree; a portrait not listed
+       * draws from every group. Names are the same in every language.
+       */
+      names: z
+        .strictObject({
+          given: z.record(Id, z.array(z.string().min(1)).min(1)).default({}),
+          family: z.array(z.string().min(1)).default([]),
+          portraits: z.record(AssetPath, Id).default({}),
+        })
+        .refine((n) => Object.values(n.portraits).every((g) => g in n.given), { message: 'a portrait names a group that `given` does not have' })
+        .optional(),
       attributePoints: z.number().int().min(0).default(0),
       attributeShift: z.number().int().min(0).default(10),
       attributeRange: z.strictObject({ min: Percent.default(1), max: Percent.default(100) }).prefault({}),

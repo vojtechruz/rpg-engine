@@ -185,7 +185,13 @@ triggers and conditions) and settings. Image paths are relative to the universe 
 - `creation`: what character creation may change on an archetype: `enabled`,
   `attributePoints` and `skillPoints` on top of the archetype (lowering a
   value refunds), `attributeShift` / `skillShift` (how far from the
-  archetype), `attributeRange` / `skillRange`, `step`; and `custom`, the
+  archetype), `attributeRange` / `skillRange`, `step`; `names`, the lists a
+  party is named from: `given` (groups of first names, say `feminine` and
+  `masculine`), `family` (surnames, joined after a first name; may be empty)
+  and `portraits` (portrait path to group, so a face and a name agree; a
+  portrait not listed draws from every group). A custom character is
+  prefilled with a name and the dice beside the name field draws another for
+  anybody. Names are plain strings, the same in every language; and `custom`, the
   template of the custom character the player may build instead of picking an
   archetype (absent: none): `name` and `description` for its card,
   `attributes` (the flat value every attribute starts at), `skills` (starting

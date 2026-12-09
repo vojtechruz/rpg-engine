@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
 import { CUSTOM_ARCHETYPE, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
@@ -180,7 +181,14 @@ type Step = (typeof STEPS)[number];
                 @if (m.editable) {
                   <label class="field">
                     <span>{{ 'create.name' | ui }}</span>
-                    <input type="text" maxlength="40" [value]="m.typedName" [placeholder]="m.archetype.name | t" (input)="setName(m.index, $event)" />
+                    <span class="row gap name-field">
+                      <input type="text" maxlength="40" [value]="m.typedName" [placeholder]="m.archetype.name | t" (input)="setName(m.index, $event)" />
+                      @if (nameLists()) {
+                        <button type="button" class="btn icon-btn" [attr.aria-label]="'create.rollName' | ui" [title]="'create.rollName' | ui" (click)="rollName(m)">
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><circle cx="8.500" cy="8.500" r="1.200" fill="currentColor" /><circle cx="15.500" cy="15.500" r="1.200" fill="currentColor" /><circle cx="12" cy="12" r="1.200" fill="currentColor" /><circle cx="15.500" cy="8.500" r="1.200" fill="currentColor" /><circle cx="8.500" cy="15.500" r="1.200" fill="currentColor" /></svg>
+                        </button>
+                      }
+                    </span>
                   </label>
                 }
                 @if (m.custom) {
@@ -553,6 +561,10 @@ export class CharacterCreation {
 
   protected setPortrait(index: number, portrait: string): void {
     this.draft.update(index, (s) => ({ ...s, portrait }));
+    // A name drawn for another kind of face follows the new portrait; a typed name stays.
+    const names = this.nameLists();
+    const name = this.draft.sheets()[index]?.name;
+    if (names && typeof name === 'string' && misfits(names, name, portrait)) this.nameFromLists(index, portrait);
   }
 
   protected perkNames(m: MemberView): string {
@@ -617,6 +629,27 @@ export class CharacterCreation {
     const at = m ? m.index : this.members().length;
     this.draft.set(m ? replaceMember(this.party(), this.draft.value(), m.index, id) : addMember(this.party(), this.draft.value(), id));
     this.who.set(at);
+    // A custom character has no name of its own to fall back on: it starts with one from the lists.
+    if (id === CUSTOM_ARCHETYPE && this.draft.archetypes()[at] === id && this.draft.sheets()[at]?.name === undefined) this.nameFromLists(at, undefined);
+  }
+
+  /** The universe's name lists, when it has any first names. */
+  protected readonly nameLists = computed(() => {
+    const names = this.content.universe()?.settings.creation.names;
+    return names && Object.keys(names.given).length ? names : undefined;
+  });
+
+  /** The dice beside the name: another name from the lists that fits the member's portrait. */
+  protected rollName(m: MemberView): void {
+    this.nameFromLists(m.index, m.sheet.portrait ?? (m.custom ? undefined : m.archetype.portrait));
+  }
+
+  private nameFromLists(index: number, portrait: string | undefined): void {
+    const names = this.nameLists();
+    if (!names) return;
+    const taken = this.draft.sheets().map((s) => (typeof s.name === 'string' ? s.name : '')).filter((n) => n !== '');
+    const name = randomName(names, portrait, taken);
+    if (name !== undefined) this.draft.update(index, (s) => ({ ...s, name }));
   }
 
   protected remove(index: number): void {

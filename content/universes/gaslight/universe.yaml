@@ -35,6 +35,20 @@ settings:
     unit: kg
   # Character creation: a few points on top of the archetype; the department hires people, not heroes.
   creation:
+    # Names: a custom character starts with one, the dice beside the name field draws another.
+    names:
+      given:
+        feminine: [Adelaide, Beatrice, Constance, Eliza, Harriet, Lavinia, Maud, Rosalind, Tabitha, Violet, Agatha, Henrietta]
+        masculine: [Albert, Barnaby, Cornelius, Edmund, Gideon, Horace, Jasper, Leopold, Percival, Silas, Tobias, Wilfred]
+      family: [Ashdown, Blackwood, Carrow, Dyer, Fairchild, Grimshaw, Hawtrey, Lockhart, Mayhew, Pennington, Quill, Redfern, Stroud, Thackeray, Wainwright, Yardley]
+      portraits:
+        images/portraits/portrait-investigator.png: feminine
+        images/portraits/portrait-porter.png: masculine
+        images/portraits/portrait-alienist.png: masculine
+        images/portraits/portrait-custom-1.png: masculine
+        images/portraits/portrait-custom-2.png: feminine
+        images/portraits/portrait-custom-3.png: masculine
+        images/portraits/portrait-custom-4.png: feminine
     attributePoints: 10
     attributeShift: 15
     attributeRange: { min: 15, max: 90 }
