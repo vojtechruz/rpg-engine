@@ -36,12 +36,13 @@ gestures are deferred; no gamepad.
 | G / N | the glossary / the narrator on and off |
 | Left, Right | in combat: move the target between the enemies still standing; on the character sheet: the previous and the next party member |
 | 1 – 9 on the map | travel to the place with that number |
+| 1 – 4, Left, Right in character creation | the step with that number; the previous and the next party member |
 
 Shortcuts are shown on the control: the digit on an option, the key in an icon's tooltip, the
 digits and Escape as a hint in the party strip; they never fire while a text field has the
 focus or with Ctrl, Alt or Meta; no rebinding. Focus ring:
-2 px `primary` outline with 2 px offset, never removed. Arrow keys inside the stepper controls
-of character creation move the value one step (deferred).
+2 px `primary` outline with 2 px offset, never removed. The stepper controls of character creation are plain − and + buttons named after their
+attribute or skill.
 
 ### Mouse
 

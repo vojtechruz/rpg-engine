@@ -203,6 +203,57 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   &.down .sheet-id .portrait { opacity: 0.6; }
   .sheet-id .portrait { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-md); flex-shrink: 0; }
 }
+/*
+ * Character creation as a showcase (06): the window's height, never a page scroll. The title
+ * painting stands dimmed behind; the member on the left, the step being decided on the right,
+ * the party and Begin along the bottom.
+ */
+.create { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100dvh; overflow: hidden; background: var(--color-background);
+  > * { position: relative; }
+  > .create-scene { position: absolute; opacity: 0.22; filter: blur(2px); }
+}
+.create-head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-5); flex-wrap: wrap; padding: var(--space-4) 1.25rem var(--space-3) 5rem;
+  h1 { margin: 0; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-xl); color: var(--color-primary); line-height: 1.1; }
+}
+.create-title { display: flex; flex-direction: column; gap: 2px; }
+.create-steps { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.step-tab { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.875rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-muted); font: inherit; cursor: pointer;
+  &:hover { color: var(--color-text); border-color: var(--color-primary); }
+  &.active { color: var(--color-text); border-color: var(--color-primary); background: var(--color-surface-raised); box-shadow: 0 0 0 1px var(--color-primary); }
+}
+.create-stage { display: grid; grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr); gap: var(--column-gap); min-height: 0; padding: 0 1.25rem var(--space-4); width: min(100%, 84rem); margin: 0 auto; box-sizing: border-box;
+  > .panel { min-height: 0; overflow-y: auto; }
+}
+.showcase {
+  .portrait { width: 100%; height: auto; aspect-ratio: 1; max-height: 46cqh; border-radius: var(--radius-md); flex-shrink: 0; }
+  .showcase-text { margin: 0; font-style: italic; }
+  .showcase-facts { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+  .showcase-reset { align-self: flex-start; margin-top: auto; }
+}
+.create-stage { container-type: size; }
+.todo { color: var(--color-accent); }
+.create-step { gap: var(--space-4);
+  .step-foot { margin-top: auto; padding-top: var(--space-3); }
+  input[type='text'] { min-height: 2.25rem; padding: 0.25rem 0.625rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-background); color: var(--color-text); font: inherit; }
+  p { margin: 0; }
+}
+.stat-list { display: flex; flex-direction: column; gap: 0.375rem; }
+.create-step > .stat-list { max-width: 30rem; }
+.stat-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: 2rem; }
+.stepper { gap: 0.375rem; flex-shrink: 0;
+  .value { min-width: 2.75em; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .value.changed { color: var(--color-primary); font-weight: 600; }
+  .btn.small { min-width: 2rem; }
+}
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-4) var(--space-6); }
+.kit-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); .card { text-align: left; align-items: stretch; } }
+.kit-items { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: var(--text-sm); }
+.create-foot { align-items: center;
+  button.strip-card { font: inherit; text-align: left; cursor: pointer; }
+  .strip-card.flawed { border-color: var(--color-error); }
+  .strip-hint { margin-left: auto; }
+}
+.create-begin { display: flex; align-items: center; gap: var(--space-3); flex-shrink: 0; .btn { min-height: 2.75rem; padding-inline: 1.25rem; white-space: nowrap; } }
 /* The party strip: always there, a card per member. */
 .party-strip { display: flex; align-items: stretch; gap: var(--space-3); padding: var(--space-2) 1.25rem; background: var(--color-surface); border-top: 1px solid var(--color-border); overflow-x: auto; }
 .strip-card {
@@ -243,6 +294,8 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   .play-side { overflow: visible; }
   .sheet { grid-template-columns: minmax(0, 1fr); height: auto; > .panel { overflow: visible; } }
   .strip-hint { display: none; }
+  .create { height: auto; min-height: 100dvh; overflow: visible; }
+  .create-stage { grid-template-columns: minmax(0, 1fr); container-type: normal; > .panel { overflow: visible; } }
 }
 .columns { display: flex; gap: var(--column-gap); align-items: stretch; }
 .main-col { flex: 0 0 66%; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
