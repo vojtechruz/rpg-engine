@@ -35,6 +35,7 @@ export function customArchetype(universe: Universe): Archetype | undefined {
   return {
     id: CUSTOM_ARCHETYPE,
     name: t.name,
+    ...(t.image !== undefined ? { portrait: t.image } : {}),
     description: t.description,
     attributes: Object.fromEntries(universe.attributes.map((a) => [a.id, t.attributes])),
     skills: { ...t.skills },

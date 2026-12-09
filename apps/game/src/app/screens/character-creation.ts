@@ -154,6 +154,9 @@ type Step = (typeof STEPS)[number];
               }
               @if (customTemplate(); as tpl) {
                 <button type="button" class="card selectable origin-card custom" [class.selected]="shown()?.custom" [attr.aria-pressed]="shown()?.custom === true" [disabled]="originBlocked(customId)" (click)="pickOrigin(customId)">
+                  @if (universeAsset(tpl.image); as img) {
+                    <app-asset-image class="portrait" [src]="img" alt="" />
+                  } @else {
                   <span class="portrait custom-mark" aria-hidden="true">
                     <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <circle cx="21" cy="17" r="8" />
@@ -161,6 +164,7 @@ type Step = (typeof STEPS)[number];
                       <path d="M37 30v12M31 36h12" />
                     </svg>
                   </span>
+                  }
                   <span class="stack">
                     <strong>{{ tpl.name | t }}</strong>
                     <span class="small">{{ tpl.description | t }}</span>

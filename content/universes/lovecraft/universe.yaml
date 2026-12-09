@@ -51,6 +51,7 @@ settings:
       perks: [bookworm, old-soldier, good-listener]
       perkPicks: 1
       # Spare portraits of nobody in particular; one worn by another member of the party is off.
+      image: images/portraits/portrait-custom-blank.png
       portraits: [images/portraits/portrait-custom-1.png, images/portraits/portrait-custom-2.png, images/portraits/portrait-custom-3.png, images/portraits/portrait-custom-4.png]
       money: 40
 narrator:

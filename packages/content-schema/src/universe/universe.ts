@@ -77,6 +77,8 @@ export const UniverseSettings = z.strictObject({
           perks: z.array(Id).default([]),
           perkPicks: z.number().int().min(0).default(1),
           portraits: z.array(AssetPath).default([]),
+          /** The template's own picture: an empty place in the universe's style, shown on its card and until a portrait is picked. */
+          image: AssetPath.optional(),
           money: z.number().int().min(0).default(0),
           resources: z.record(Id, z.number().int().min(1)).default({}),
         })

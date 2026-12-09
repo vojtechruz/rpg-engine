@@ -192,7 +192,9 @@ triggers and conditions) and settings. Image paths are relative to the universe 
   values; an unlisted skill follows its base attribute, so list them all to
   start low), `attributePoints` / `skillPoints` (they replace the ones above;
   the shifts do not apply, only the ranges), `perks` and `perkPicks` (the
-  perks it may pick and how many), `portraits` (the pool it picks one from; the shipped universes keep four spare
+  perks it may pick and how many), `image` (its own picture: an empty place in the universe's style, on its card and
+  until a portrait is picked; without it the card shows a line icon),
+  `portraits` (the pool it picks one from; the shipped universes keep four spare
   `portrait-custom-N.png` there),
   `money` (what it buys its kit for), `resources`,
 - `money`: optional money, `{ enabled, currency }`. Off by default: nobody
