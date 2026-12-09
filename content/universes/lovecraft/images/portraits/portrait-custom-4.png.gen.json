@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-09T16:37:46+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Portrait of a different person from the reference, a man, a travelling musician in 1920s New England: a Black man in his mid-thirties, a lean face with high cheekbones, a thin neat moustache, close-cut hair, dark watchful eyes, mouth closed. He wears a dark bowler hat set straight and a well-kept dark overcoat with a velvet collar, a white shirt collar and a narrow dark tie. Composed, guarded, courteous expression, not posed. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene, no vignette, no fog painted on the background.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nPortrait of a different person from the reference, a man, a travelling musician in 1920s New England: a Black man in his mid-thirties, a lean face with high cheekbones, a thin neat moustache, close-cut hair, dark watchful eyes, mouth closed. He wears a dark bowler hat set straight and a well-kept dark overcoat with a velvet collar, a white shirt collar and a narrow dark tie. Composed, guarded, courteous expression, not posed. Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene, no vignette, no fog painted on the background.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\portrait.png",
+      "sha256": "47af5852a90ee5f76244cccfe0050e83728567829a85e66e2de5e4caa58e9e39"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1764,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 740
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2203
+  },
+  "notes": "Spare portrait for the custom character's pool (settings.creation.custom.portraits): musician in his thirties, bowler hat, velvet-collar overcoat; a new person, unlike the archetypes. Accepted at first generation.",
+  "output": "portrait-custom-4.png",
+  "sha256": "cb3e0154e749f759a46b3d6408e3d54ec8890ce9b55c565992ef93d4d4df8715",
+  "sha256_generated": "f3e0d4b366f845a6651b7efaf4a1753614b7675be96c7347e699a9a47a1f3102",
+  "post_processing": [
+    "resized 1024 x 1024 -> 512 x 512 (Pillow LANCZOS), in place",
+    "saved opaque RGB"
+  ],
+  "asset_type": "portrait",
+  "shipped": "png 512 px, resized from 1024 (LANCZOS)"
+}

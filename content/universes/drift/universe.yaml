@@ -33,8 +33,8 @@ settings:
       skillPoints: 200
       perks: [tinkerer, spacer, field-medic]
       perkPicks: 1
-      # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
-      portraits: [images/portraits/portrait-engineer.png, images/portraits/portrait-marine.png, images/portraits/portrait-medic.png]
+      # Spare portraits of nobody in particular; one worn by another member of the party is off.
+      portraits: [images/portraits/portrait-custom-1.png, images/portraits/portrait-custom-2.png, images/portraits/portrait-custom-3.png, images/portraits/portrait-custom-4.png]
       money: 100
   # Mass in kilograms; a suit is most of it. Overloaded crew drift badly.
   # Money is on: what a custom character does not spend at the start stays in the purse.

@@ -192,7 +192,8 @@ triggers and conditions) and settings. Image paths are relative to the universe 
   values; an unlisted skill follows its base attribute, so list them all to
   start low), `attributePoints` / `skillPoints` (they replace the ones above;
   the shifts do not apply, only the ranges), `perks` and `perkPicks` (the
-  perks it may pick and how many), `portraits` (the pool it picks one from),
+  perks it may pick and how many), `portraits` (the pool it picks one from; the shipped universes keep four spare
+  `portrait-custom-N.png` there),
   `money` (what it buys its kit for), `resources`,
 - `money`: optional money, `{ enabled, currency }`. Off by default: nobody
   carries any. On, every character has a purse (an archetype's `money`, or
