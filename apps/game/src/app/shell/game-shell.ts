@@ -1,5 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import type { UiKey } from '../i18n/ui-strings';
@@ -8,21 +10,30 @@ import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
 import { ThemeService } from '../theme/theme.service';
+import { TipDirective } from '../tip/tip.directive';
+import { typing } from './digit-keys';
+import { PartyStrip } from './party-strip';
 
-/** Header with scenario, act goals, clock and navigation; the active screen renders below. */
+/**
+ * The skeleton of play (design bible 06): a title bar with the place, the act goals, the clock
+ * and the corner icons; the stage, the only part that scrolls; the party strip. The page itself
+ * never scrolls. Keys: M the map, D the character sheets (both toggle back to the location),
+ * G the glossary, N the narrator, Escape one step back and from the location to the menu.
+ */
 @Component({
   selector: 'app-game-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TextPipe, UiPipe, CombatView],
+  imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, PartyStrip, TipDirective],
+  host: { '[class.play]': 'session.running()', '(document:keydown)': 'onKey($event)' },
   template: `
     @if (session.running()) {
       <header class="topbar">
-        <div class="stack">
-          <span class="muted">{{ 'shell.scenario' | ui }}</span>
-          <strong>{{ session.scenario()?.name | t }} · {{ session.act()?.name | t }}</strong>
+        <div class="stack topbar-place">
+          <strong>{{ session.location()?.name | t }}</strong>
+          <span class="muted small">{{ session.scenario()?.name | t }} · {{ session.act()?.name | t }}</span>
         </div>
         <div class="stack grow">
-          <span class="muted">{{ 'shell.actGoals' | ui }}</span>
-          <span class="row gap">
+          <span class="muted small">{{ 'shell.actGoals' | ui }}</span>
+          <span class="row gap wrap">
             @for (goal of session.goals(); track goal.id) {
               <span [class.done]="goal.met">{{ goal.label | t }} <span class="muted">{{ goal.progress }}/{{ goal.required }}</span></span>
             }
@@ -32,26 +43,43 @@ import { ThemeService } from '../theme/theme.service';
           <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
           <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
         </div>
-        <nav class="row">
-          <a routerLink="/play" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="btn">{{ 'shell.location' | ui }}</a>
-          <a routerLink="/play/map" routerLinkActive="active" class="btn">{{ 'shell.map' | ui }}</a>
-          <a routerLink="/play/party" routerLinkActive="active" class="btn">{{ 'shell.party' | ui }}</a>
-          <button type="button" class="btn subtle" [class.active]="narrator.enabled()" (click)="toggleNarrator()">
-            {{ (narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui }}
+        <nav class="row corner-nav" [attr.aria-label]="'shell.menu' | ui">
+          <button type="button" class="icon-btn" [class.active]="view() === 'map'" [disabled]="locked()" [attr.aria-label]="'shell.map' | ui" [attr.aria-pressed]="view() === 'map'" aria-keyshortcuts="M"
+            [appTip]="{ kind: 'text', title: ('shell.map' | ui) + ' · M' }" [appTipNamesOnly]="true" (click)="toggle('map')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" /></svg>
           </button>
-          <a routerLink="/glossary" class="btn subtle">{{ 'glossary.title' | ui }}</a>
-          <a routerLink="/settings" class="btn subtle">{{ 'menu.settings' | ui }}</a>
-          <a routerLink="/menu" class="btn subtle">{{ 'shell.menu' | ui }}</a>
+          <button type="button" class="icon-btn" [class.active]="view() === 'party'" [disabled]="locked()" [attr.aria-label]="'shell.sheet' | ui" [attr.aria-pressed]="view() === 'party'" aria-keyshortcuts="D"
+            [appTip]="{ kind: 'text', title: ('shell.sheet' | ui) + ' · D' }" [appTipNamesOnly]="true" (click)="toggle('party')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.100.9 3.500 3 3.500 5.7" /></svg>
+          </button>
+          <a routerLink="/glossary" class="icon-btn" [attr.aria-label]="'glossary.title' | ui" aria-keyshortcuts="G"
+            [appTip]="{ kind: 'text', title: ('glossary.title' | ui) + ' · G' }" [appTipNamesOnly]="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6" /></svg>
+          </a>
+          <button type="button" class="icon-btn" [class.active]="narrator.enabled()" [attr.aria-label]="(narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui" [attr.aria-pressed]="narrator.enabled()" aria-keyshortcuts="N"
+            [appTip]="{ kind: 'text', title: ((narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui) + ' · N' }" [appTipNamesOnly]="true" (click)="toggleNarrator()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" />@if (narrator.enabled()) { <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> } @else { <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /> }</svg>
+          </button>
+          <a routerLink="/settings" class="icon-btn" [attr.aria-label]="'menu.settings' | ui"
+            [appTip]="{ kind: 'text', title: ('menu.settings' | ui) }" [appTipNamesOnly]="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.100 2.100M16.6 16.6l2.100 2.100M5.3 18.7l2.100-2.100M16.6 7.400l2.100-2.100" /></svg>
+          </a>
+          <a routerLink="/menu" class="icon-btn" [attr.aria-label]="'shell.menu' | ui" aria-keyshortcuts="Escape"
+            [appTip]="{ kind: 'text', title: ('shell.menu' | ui) + ' · Esc' }" [appTipNamesOnly]="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </a>
         </nav>
       </header>
+      <div class="play-bars">
       @if (narrator.current(); as line) {
         <div class="narrator-bar"><span class="muted">{{ 'shell.narrator' | ui }}</span> <em>“{{ line }}”</em> <button type="button" class="btn small subtle" (click)="narrator.stop()">{{ 'shell.stop' | ui }}</button></div>
       }
       @if (session.error(); as error) {
         <div class="error-bar">{{ error }} <button type="button" class="btn small" (click)="session.error.set(undefined)">{{ 'shell.dismiss' | ui }}</button></div>
       }
+      </div>
       @if (session.ending(); as ending) {
-        <main class="screen centered ending">
+        <main class="screen play-stage centered ending">
           <span class="muted">{{ 'ending.over' | ui: { outcome: outcomeKey(ending.outcome) | ui } }}</span>
           <h1>{{ ending.title | t }}</h1>
           <p class="ending-text">{{ ending.text | t }}</p>
@@ -72,10 +100,11 @@ import { ThemeService } from '../theme/theme.service';
           </div>
         </main>
       } @else if (session.inCombat()) {
-        <main class="screen"><app-combat-view /></main>
+        <main class="screen play-stage"><app-combat-view /></main>
       } @else {
-        <main class="screen"><router-outlet /></main>
+        <main class="screen play-stage"><router-outlet /></main>
       }
+      <app-party-strip />
     } @else {
       <main class="screen centered">
         <p>{{ 'shell.noScenario' | ui }}</p>
@@ -92,6 +121,19 @@ export class GameShell {
   private readonly theme = inject(ThemeService);
 
   protected readonly continuing = signal(false);
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+  /** What the stage shows outside a fight. */
+  protected readonly view = computed<'location' | 'map' | 'party'>(() =>
+    this.url().startsWith('/play/map') ? 'map' : this.url().startsWith('/play/party') ? 'party' : 'location',
+  );
+  /** A fight or an ending holds the stage: the map and the sheets wait. */
+  protected readonly locked = computed(() => this.session.inCombat() || this.session.ending() !== undefined);
   /** The clock turns low or critical by the theme's thresholds in game minutes before the deadline (05 `controls.clock`). */
   protected readonly clockState = computed(() => {
     const left = this.session.clock()?.untilDeadline;
@@ -117,6 +159,36 @@ export class GameShell {
 
   protected outcomeKey(outcome: 'success' | 'partial' | 'failure'): UiKey {
     return `outcome.${outcome}`;
+  }
+
+  /** The map and the sheets toggle: the same icon or key leads back to the location. */
+  protected toggle(view: 'map' | 'party'): void {
+    if (this.locked()) return;
+    void this.router.navigateByUrl(this.view() === view ? '/play' : `/play/${view}`);
+  }
+
+  protected onKey(event: KeyboardEvent): void {
+    if (!this.session.running() || event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) return;
+    switch (event.key.toLowerCase()) {
+      case 'm':
+        this.toggle('map');
+        break;
+      case 'd':
+        this.toggle('party');
+        break;
+      case 'g':
+        void this.router.navigateByUrl('/glossary');
+        break;
+      case 'n':
+        this.toggleNarrator();
+        break;
+      case 'escape':
+        // After every other listener: a tooltip or a selected clue takes the key first.
+        setTimeout(() => {
+          if (!event.defaultPrevented) void this.router.navigateByUrl(this.view() === 'location' || this.locked() ? '/menu' : '/play');
+        });
+        break;
+    }
   }
 
   protected toggleNarrator(): void {

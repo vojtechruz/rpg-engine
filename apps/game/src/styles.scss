@@ -152,13 +152,88 @@ strong { font-weight: var(--weight-strong); }
 }
 
 .topbar {
-  display: flex; align-items: center; gap: var(--space-5); height: 3.5rem; padding: 0 1.25rem; background: var(--color-surface); border-bottom: 1px solid var(--color-border);
-  .clock { width: 16.25rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  display: flex; align-items: center; gap: var(--space-5); min-height: 3.5rem; padding: 0.25rem 1.25rem; box-sizing: border-box; background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+  .clock { min-width: 16.25rem; white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
   .clock.low .muted { color: var(--clock-low-color); }
   .clock.critical .muted { color: var(--clock-critical-color); }
   nav .btn { white-space: nowrap; }
 }
 .screen { padding: var(--screen-padding); }
+/*
+ * The skeleton of play (06): title bar, bars, stage, party strip. The page never scrolls; the
+ * stage scrolls by itself when a sheet or a small window needs it.
+ */
+app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; height: 100dvh; }
+.play-stage { overflow: auto; min-height: 0; }
+.topbar-place { flex: 0 1 18rem; min-width: 0; strong, span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+.corner-nav { gap: var(--space-2); flex-shrink: 0;
+  .icon-btn { width: 2.25rem; height: 2.25rem; padding: 0; font: inherit; cursor: pointer;
+    svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    &.active { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-surface-raised); }
+    &:disabled { cursor: default; color: var(--color-text-muted); border-color: var(--color-border); opacity: 0.5; }
+  }
+}
+/* Location and combat: the painting side and the reading side. */
+.play-cols { display: grid; grid-template-columns: minmax(0, 2fr) minmax(21rem, 1fr); gap: var(--column-gap); height: 100%; min-height: 0; }
+.play-main { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; }
+.play-side { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; overflow-y: auto; counter-reset: opt; }
+/* The painting keeps its whole 3:2 in whatever room the column has (container units). */
+.scene-box { flex: 1 1 auto; min-height: 14rem; container-type: size; display: flex; justify-content: center; align-items: flex-start; }
+.image-frame.scene-frame { width: min(100cqw, 150cqh); height: auto; aspect-ratio: 3 / 2; flex-shrink: 0; }
+.panel.exits-row { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0;
+  .exit { flex-direction: column; align-items: flex-start; gap: 0; }
+}
+.play-log { flex: 1 1 8rem; min-height: 8rem; overflow-y: auto; }
+/* A key cap, and the options of play: numbered in order, the digit presses them (08). */
+.key, .opt::before {
+  display: inline-grid; place-items: center; flex-shrink: 0; min-width: 1.375rem; height: 1.375rem; padding: 0 0.25rem; box-sizing: border-box;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); color: var(--color-text-muted);
+  font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 400;
+}
+.btn.opt { justify-content: flex-start; gap: var(--space-2); width: 100%; text-align: left;
+  &::before { counter-increment: opt; content: counter(opt); }
+  > span:first-of-type { flex: 1 1 auto; }
+  > span:last-of-type:not(:first-of-type) { text-align: right; }
+}
+/* The party strip: always there, a card per member. */
+.party-strip { display: flex; align-items: stretch; gap: var(--space-3); padding: var(--space-2) 1.25rem; background: var(--color-surface); border-top: 1px solid var(--color-border); overflow-x: auto; }
+.strip-card {
+  position: relative; display: flex; align-items: center; gap: var(--space-2); flex: 0 1 20rem; min-width: 14rem; padding: 0.375rem 0.5rem 0.375rem 0.375rem;
+  border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); text-decoration: none;
+  transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
+  &:hover { border-color: var(--color-primary); background: var(--color-surface-raised); }
+  &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+  &.acting { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+  &.down { opacity: 0.6; }
+}
+.portrait.strip-portrait { width: 3.25rem; height: 3.25rem; border-radius: var(--radius-sm); flex-shrink: 0; }
+.strip-body { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.strip-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.strip-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.strip-tags { display: flex; gap: 0.25rem; flex-shrink: 0; .tag { align-self: center; } }
+.strip-res { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 3rem; align-items: center; gap: 0.375rem; font-size: var(--text-xs);
+  > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar { display: block; .fill { display: block; } }
+}
+.strip-num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.strip-hint { margin-left: auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 0.25rem; white-space: nowrap; }
+/* Combat on the same skeleton: the enemies stand on the dimmed painting of the place. */
+.panel.turn-row { flex-direction: row; flex-shrink: 0; }
+.combat-stage {
+  position: relative; flex: 1 1 auto; min-height: 16rem; display: flex; align-items: center; justify-content: center; padding: var(--space-4); overflow: auto;
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface) center / cover no-repeat;
+  &::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--color-background) 72%, transparent); }
+  .enemies { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  .card { width: 13rem; background: color-mix(in srgb, var(--color-surface) 94%, transparent); .portrait { width: 100%; height: auto; aspect-ratio: 1; } }
+}
+@media (max-width: 56rem) {
+  app-game-shell.play { height: auto; min-height: 100dvh; }
+  .play-cols { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .scene-box { container-type: inline-size; flex: none; min-height: 0; }
+  .image-frame.scene-frame { width: 100%; }
+  .play-side { overflow: visible; }
+  .strip-hint { display: none; }
+}
 .columns { display: flex; gap: var(--column-gap); align-items: stretch; }
 .main-col { flex: 0 0 66%; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 .side-col { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }

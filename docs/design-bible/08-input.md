@@ -28,12 +28,17 @@ gestures are deferred; no gamepad.
 
 | Key | Everywhere in play |
 | --- | --- |
-| Tab / Shift+Tab | moves through the topbar, then `main_col`, then `side_col` in reading order |
+| Tab / Shift+Tab | moves through the topbar, then `play_main`, then `play_side`, then the party strip in reading order |
 | Enter, Space | activates the focused button |
-| Escape | clears the selected clue or target; closes a dialog |
-| Alt+1 / Alt+2 / Alt+3 | Location / Map / Party (deferred until shortcuts are shown in the UI) |
+| 1 – 9 | takes the option with that number (2026-12-09): the options of the focus panel or the selected clue, the actions in combat; the number is drawn on the option, a disabled option keeps its number and does nothing |
+| Escape | one step back: closes a tooltip, else leaves the selected clue, else returns from the map or the sheets to the location, else opens the menu (the game stays running, "Back to the game" returns) |
+| M / D | the map / the character sheets; the same key returns to the location; they wait during a fight or an ending |
+| G / N | the glossary / the narrator on and off |
+| Left, Right | in combat: move the target between the enemies still standing |
 
-Shortcuts are shown as a muted hint on the control once they exist; no rebinding. Focus ring:
+Shortcuts are shown on the control: the digit on an option, the key in an icon's tooltip, the
+digits and Escape as a hint in the party strip; they never fire while a text field has the
+focus or with Ctrl, Alt or Meta; no rebinding. Focus ring:
 2 px `primary` outline with 2 px offset, never removed. Arrow keys inside the stepper controls
 of character creation move the value one step (deferred).
 

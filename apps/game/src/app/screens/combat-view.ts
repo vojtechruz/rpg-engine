@@ -11,21 +11,24 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
+import { DigitKeys, typing } from '../shell/digit-keys';
 import { LogLinePipe } from '../session/log-line.pipe';
 import { TipDirective } from '../tip/tip.directive';
 
 /**
- * Turn-based combat: turn order, enemies to target, the acting character's
- * actions with exact odds, party status and the fight log.
+ * Turn-based combat on the skeleton of the location screen (design bible 06): the turn order and
+ * the enemies on the dimmed painting of the place; beside them the acting character's numbered
+ * actions with exact odds and the fight log. The party is the shell's strip.
  */
 @Component({
   selector: 'app-combat-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys],
+  host: { '(document:keydown)': 'onKey($event)' },
   template: `
     @if (session.combatView(); as cv) {
-      <div class="columns">
-        <section class="main-col">
-          <div class="panel row between">
+      <div class="play-cols" appDigitKeys>
+        <section class="play-main">
+          <div class="panel row between turn-row">
             <div class="stack">
               <strong class="title">{{ 'combat.title' | ui }} · {{ session.location()?.name | t }}</strong>
               <span class="muted small">
@@ -43,12 +46,14 @@ import { TipDirective } from '../tip/tip.directive';
             </div>
           </div>
 
-          <div class="cards enemies">
+          <div class="combat-stage" [style.background-image]="stageImage()">
+          <div class="enemies">
             @for (e of cv.enemies; track e.state.id) {
               <button
                 type="button"
                 class="card selectable"
-                [class.selected]="targetId() === e.state.id"
+                [class.selected]="target()?.state.id === e.state.id"
+                [attr.aria-pressed]="target()?.state.id === e.state.id"
                 [appTip]="{ kind: 'enemy', id: e.enemy.id }"
                 [disabled]="e.state.down"
                 (click)="targetId.set(e.state.id)"
@@ -61,9 +66,11 @@ import { TipDirective } from '../tip/tip.directive';
               </button>
             }
           </div>
-
+          </div>
+        </section>
+        <aside class="play-side">
           @if (cv.actor; as actor) {
-            <div class="panel">
+            <div class="panel focus">
               <div class="row between">
                 <strong class="title">{{ actor.name | t }} · {{ 'combat.acting' | ui }}</strong>
                 <span class="muted small">
@@ -74,7 +81,7 @@ import { TipDirective } from '../tip/tip.directive';
               <div class="actions">
                 @if (target(); as t) {
                   @for (a of t.attacks; track $index) {
-                    <button type="button" class="btn left between" (click)="session.combatAttack(t.state.id, a.weapon.item?.id)">
+                    <button type="button" class="btn opt" (click)="session.combatAttack(t.state.id, a.weapon.item?.id)">
                       <span>{{ 'combat.attack' | ui: { target: t.name | t, weapon: a.weapon.name | t } }}</span>
                       <span class="muted small">{{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }}</span>
                     </button>
@@ -84,20 +91,20 @@ import { TipDirective } from '../tip/tip.directive';
                 } @else {
                   <span class="muted small">{{ 'combat.nothingToAttack' | ui }}</span>
                 }
-                <button type="button" class="btn left between" (click)="session.combatGuard()">
+                <button type="button" class="btn opt" (click)="session.combatGuard()">
                   <span>{{ 'combat.guard' | ui }}</span><span class="muted small">{{ 'combat.guardHint' | ui: { n: guardModifier() } }}</span>
                 </button>
                 @for (i of cv.items; track i.item.id) {
-                  <button type="button" class="btn left between" (click)="session.combatUseItem(i.item.id)">
+                  <button type="button" class="btn opt" (click)="session.combatUseItem(i.item.id)">
                     <span>{{ 'combat.use' | ui: { item: i.item.name | t } }}@if (i.quantity > 1) { ×{{ i.quantity }} }</span><span class="muted small">{{ 'combat.costsTurn' | ui }}</span>
                   </button>
                 }
                 @for (a of cv.abilities; track a.id) {
-                  <button type="button" class="btn left between" [disabled]="!a.affordable" (click)="session.combatAbility(a.id)">
+                  <button type="button" class="btn opt" [disabled]="!a.affordable" (click)="session.combatAbility(a.id)">
                     <span>{{ a.name | t }}</span><span class="muted small">{{ 'combat.abilityCostsTurn' | ui }}</span>
                   </button>
                 }
-                <button type="button" class="btn left between" [disabled]="!cv.flee.allowed" (click)="session.combatFlee()">
+                <button type="button" class="btn opt" [disabled]="!cv.flee.allowed" (click)="session.combatFlee()">
                   <span>{{ 'combat.flee' | ui }}</span>
                   <span class="muted small">
                     @if (!cv.flee.allowed) { {{ 'combat.notAllowed' | ui }} } @else if (cv.flee.preview; as p) { {{ odds(p) }} · {{ 'combat.fleeFail' | ui }} } @else { {{ 'combat.alwaysSucceeds' | ui }} }
@@ -106,18 +113,7 @@ import { TipDirective } from '../tip/tip.directive';
               </div>
             </div>
           }
-        </section>
-        <aside class="side-col">
-          <div class="panel">
-            <strong>{{ 'combat.party' | ui }}</strong>
-            @for (c of session.party(); track c.id) {
-              <div class="row between small" [class.muted]="c.down">
-                <span>{{ c.name | t }}@if (c.down) { · {{ 'common.down' | ui }} }</span>
-                <span>@for (r of session.universe()?.resources ?? []; track r.id) { {{ c.resources[r.id]?.current }}/{{ c.resources[r.id]?.max }} · }</span>
-              </div>
-            }
-          </div>
-          <div class="panel grow log">
+          <div class="panel log play-log">
             <strong>{{ 'combat.log' | ui }}</strong>
             @for (e of recentLog(); track $index) {
               @if (e.kind === 'attack') {
@@ -154,7 +150,25 @@ export class CombatView {
     return log.slice(Math.max(0, startIndex)).reverse();
   });
 
-  /** The enemy's card image: universe assets are relative to the universe folder. */
+  /** The painting of the place the fight is in, behind the enemies. */
+  protected readonly stageImage = computed(() => {
+    const url = this.session.locationThumb();
+    return url ? `url("${url}")` : null;
+  });
+
+  /** Left and right move the target between the enemies still standing. */
+  protected onKey(event: KeyboardEvent): void {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) return;
+    const standing = (this.session.combatView()?.enemies ?? []).filter((e) => !e.state.down);
+    if (standing.length < 2) return;
+    const at = standing.findIndex((e) => e.state.id === this.target()?.state.id);
+    const next = standing[(at + (event.key === 'ArrowRight' ? 1 : -1) + standing.length) % standing.length];
+    if (!next) return;
+    event.preventDefault();
+    this.targetId.set(next.state.id);
+  }
+
   /** A condition's name in the universe, its id when the universe does not know it. */
   protected conditionName(id: string): LocalizedText {
     return this.session.universe()?.conditions.find((c) => c.id === id)?.name ?? id;

@@ -11,22 +11,26 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
+import { DigitKeys } from '../shell/digit-keys';
 import { LogLinePipe } from '../session/log-line.pipe';
 import type { TipTopic } from '../tip/tip';
 import { TipDirective } from '../tip/tip.directive';
 
 /**
- * The investigation screen: image with clue hotspots, description, exits, the
- * selected clue (or the pending dialogue, event or combat) and the log.
+ * The investigation screen (design bible 06, variant B): the location painting whole in 3:2 with
+ * nothing over it but the clue marks, the exits in a row under it; beside it the description,
+ * the selected clue (or the pending dialogue or event) with numbered options, and the log.
  */
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys],
+  host: { '(document:keydown.escape)': 'leaveClue($event)' },
   template: `
     @if (session.view(); as view) {
-      <div class="columns">
-        <section class="main-col">
-          <app-asset-image class="image-frame" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
+      <div class="play-cols" appDigitKeys>
+        <section class="play-main">
+          <div class="scene-box">
+          <app-asset-image class="image-frame scene-frame" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
             @for (c of view.clues; track c.clue.id) {
               <button
                 type="button"
@@ -45,31 +49,30 @@ import { TipDirective } from '../tip/tip.directive';
               </button>
             }
           </app-asset-image>
-          <div class="row gap">
-            <div class="panel grow">
-              <div class="row between">
-                <strong class="title">{{ view.location.name | t }}</strong>
-                <span class="muted small">{{ session.place()?.name | t }} · {{ kindKey(view.location.kind) | ui }}</span>
-              </div>
-              <p>{{ view.location.description | t }}</p>
-              @if (view.location.narration; as n) {
-                <p class="narration"><em>{{ 'loc.narrator' | ui }}: “{{ n.text | t }}”</em></p>
-              }
-            </div>
-            <div class="panel exits">
-              <span class="muted">{{ 'loc.exits' | ui }}</span>
-              @for (e of view.exits; track e.exit.to) {
-                <button type="button" class="btn left" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
-                  <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
-                  @if (!e.open && e.lockedText) {
-                    <span class="muted small">{{ e.lockedText | t }}</span>
-                  }
-                </button>
-              }
-            </div>
+          </div>
+          <div class="panel exits-row">
+            <span class="muted small">{{ 'loc.exits' | ui }}</span>
+            @for (e of view.exits; track e.exit.to) {
+              <button type="button" class="btn exit" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
+                <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
+                @if (!e.open && e.lockedText) {
+                  <span class="muted small">{{ e.lockedText | t }}</span>
+                }
+              </button>
+            }
           </div>
         </section>
-        <aside class="side-col">
+        <aside class="play-side">
+          <div class="panel">
+            <div class="row between">
+              <strong class="title">{{ view.location.name | t }}</strong>
+              <span class="muted small">{{ session.place()?.name | t }} · {{ kindKey(view.location.kind) | ui }}</span>
+            </div>
+            <p>{{ view.location.description | t }}</p>
+            @if (view.location.narration; as n) {
+              <p class="narration"><em>{{ 'loc.narrator' | ui }}: “{{ n.text | t }}”</em></p>
+            }
+          </div>
           @if (session.pending(); as pending) {
             @switch (pending.type) {
               @case ('dialogue') {
@@ -86,13 +89,13 @@ import { TipDirective } from '../tip/tip.directive';
                     </div>
                     <p>{{ dlg.text | t }}</p>
                     @for (o of dlg.options; track o.index) {
-                      <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
+                      <button type="button" class="btn opt" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
                         <span>{{ o.label | t }}</span>
                         @if (o.check; as ch) { <span class="muted small">{{ oddsText(ch) }}</span> }
                       </button>
                     }
                     @if (dlg.options.length === 0) {
-                      <button type="button" class="btn" (click)="session.endDialogue()">{{ 'loc.continue' | ui }}</button>
+                      <button type="button" class="btn opt" (click)="session.endDialogue()">{{ 'loc.continue' | ui }}</button>
                     }
                   </div>
                 }
@@ -103,7 +106,7 @@ import { TipDirective } from '../tip/tip.directive';
                     <div class="row between"><strong>{{ 'loc.somethingHappens' | ui }}</strong><span class="muted small">{{ 'loc.event' | ui }}</span></div>
                     <p>{{ opts.text | t }}</p>
                     @for (o of opts.options; track o.option.id) {
-                      <button type="button" class="btn left between" [disabled]="!o.available" (click)="session.choose({ event: pending.event }, o.option.id)">
+                      <button type="button" class="btn opt" [disabled]="!o.available" (click)="session.choose({ event: pending.event }, o.option.id)">
                         <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
                         <span class="muted small">{{ o.check ? oddsText(o.check) : ('loc.noRoll' | ui) }} · {{ 'common.min' | ui: { n: o.costMinutes } }}</span>
                       </button>
@@ -122,7 +125,7 @@ import { TipDirective } from '../tip/tip.directive';
                     <p>{{ c.clue.interaction.text | t }}</p>
                     @if (session.options({ clue: c.clue.id }); as opts) {
                       @for (o of opts.options; track o.option.id) {
-                        <button type="button" class="btn left between" [disabled]="!o.available || busy()" (click)="session.choose({ clue: c.clue.id }, o.option.id)">
+                        <button type="button" class="btn opt" [disabled]="!o.available || busy()" (click)="session.choose({ clue: c.clue.id }, o.option.id)">
                           <span>
                             {{ o.option.label | t }}
                             @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }
@@ -138,17 +141,17 @@ import { TipDirective } from '../tip/tip.directive';
                     @if (session.cluePreview(c.clue.id); as pv) {
                       <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ 'common.min' | ui: { n: c.clue.costMinutes } }}</p>
                     }
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.investigate' | ui }}</button>
+                    <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.investigate' | ui }}</button>
                   }
                   @case ('describe') {
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.lookCloser' | ui }} @if (c.clue.costMinutes) { · {{ 'common.min' | ui: { n: c.clue.costMinutes } }} }</button>
+                    <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.lookCloser' | ui }} @if (c.clue.costMinutes) { · {{ 'common.min' | ui: { n: c.clue.costMinutes } }} }</button>
                   }
                   @case ('dialogue') {
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.talk' | ui }}</button>
+                    <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.talk' | ui }}</button>
                   }
                   @case ('combat') {
                     <p>{{ c.clue.interaction.text | t }}</p>
-                    <button type="button" class="btn" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.engage' | ui }}</button>
+                    <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.engage' | ui }}</button>
                   }
                 }
               } @else {
@@ -180,7 +183,7 @@ import { TipDirective } from '../tip/tip.directive';
               }
             </div>
           }
-          <div class="panel grow log">
+          <div class="panel log play-log">
             <strong>{{ 'loc.log' | ui }}</strong>
             @for (e of recentLog(); track $index) {
               @if (e | logLine; as line) {
@@ -213,6 +216,13 @@ export class LocationView {
       this.session.state()?.locationId;
       this.selectedId.set(undefined);
     });
+  }
+
+  /** Escape leaves the selected clue before it does anything else (the shell's step back comes after). */
+  protected leaveClue(event: Event): void {
+    if (event.defaultPrevented || this.selected() === undefined) return;
+    event.preventDefault();
+    this.selectedId.set(undefined);
   }
 
   /** The hotspot's tooltip: its label (or the glimpsed text) and what its state means. */
