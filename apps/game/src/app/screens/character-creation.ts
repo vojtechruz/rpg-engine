@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
-import { carryBudget, carryLoad, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget } from '@rpg-engine/core';
+import { CUSTOM_ARCHETYPE, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -12,7 +12,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
-import { addMember, canAdd, fillRecommended, isLocked, makeLead, partyRules, removeMember, replaceMember, sizeFits, type PartyRules } from '../session/party-rules';
+import { addMember, canAdd, fillRecommended, isLocked, makeLead, partyRules, removeMember, replaceMember, sizeFits, taken, type PartyRules } from '../session/party-rules';
 import { pickScene, scenePool, sceneUrl } from '../content/scenes';
 import { typing } from '../shell/digit-keys';
 import { ScreenNav } from '../shell/screen-nav';
@@ -24,6 +24,10 @@ interface MemberView {
   sheet: CharacterSheet;
   budget: SheetBudget;
   carry: CarryState;
+  /** A custom character: built from the universe's template, with its own portrait, perks and bought items. */
+  custom: boolean;
+  /** The archetype's perks and the picked ones. */
+  perks: string[];
   /** The campaign put this member here: not removable, not changeable. */
   locked: boolean;
   /** Name and kit may be chosen. */
@@ -35,7 +39,7 @@ interface MemberView {
 }
 
 /** The steps of one member's creation, in order; digits jump to them. A fixed party has no origin to pick. */
-const STEPS = ['origin', 'who', 'attributes', 'skills', 'kit'] as const;
+const STEPS = ['origin', 'who', 'attributes', 'skills', 'perk', 'kit'] as const;
 type Step = (typeof STEPS)[number];
 
 /**
@@ -72,21 +76,25 @@ type Step = (typeof STEPS)[number];
       <div class="create-stage">
         @if (shown(); as m) {
           <section class="panel showcase">
-            <app-asset-image class="portrait" [src]="universeAsset(m.archetype.portrait)" [alt]="m.archetype.name | t" />
+            <app-asset-image class="portrait" [src]="portraitOf(m)" [alt]="m.archetype.name | t" />
             <div class="row between">
               <strong class="title">{{ m.typedName || (m.archetype.name | t) }} @if (m.index === 0) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (m.locked && party().mode !== 'fixed') { <span class="tag">{{ 'create.given' | ui }}</span> }</strong>
               <span class="muted small">{{ m.archetype.name | t }}</span>
             </div>
             @if (m.archetype.description) { <p class="muted small showcase-text">{{ m.archetype.description | t }}</p> }
-            @if (m.archetype.perks.length) {
+            @if (m.perks.length) {
               <div class="row gap wrap">
-                @for (id of m.archetype.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
+                @for (id of m.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
               </div>
             }
             <div class="stack showcase-facts">
               @if (m.tunable) {
                 <div class="row between small"><span>{{ 'create.attributes' | ui }}</span><span [class.todo]="m.budget.attributePointsLeft > 0">{{ 'create.left' | ui: { n: m.budget.attributePointsLeft } }}</span></div>
                 <div class="row between small"><span>{{ 'party.skills' | ui }}</span><span [class.todo]="m.budget.skillPointsLeft > 0">{{ 'create.left' | ui: { n: m.budget.skillPointsLeft } }}</span></div>
+              }
+              @if (m.custom) {
+                <div class="row between small"><span>{{ 'create.stepPerk' | ui }}</span><span [class.todo]="m.budget.perkPicksLeft > 0">{{ m.budget.perkPicksLeft > 0 ? ('create.notPicked' | ui) : perkNames(m) }}</span></div>
+                <div class="row between small"><span>{{ 'create.money' | ui }}</span><span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span></div>
               }
               <div class="row between small"><span>{{ 'create.equipment' | ui }}</span><span>{{ kitName(m) }}</span></div>
               @if (m.carry.enabled) {
@@ -95,7 +103,7 @@ type Step = (typeof STEPS)[number];
             </div>
             @if (m.budget.issues.length > 0) {
               <ul class="issues">
-                @for (issue of m.budget.issues; track $index) { <li class="error">{{ issue.message }}</li> }
+                @for (issue of m.budget.issues; track $index) { <li class="error">{{ issueText(issue) }}</li> }
               </ul>
             }
             @if (!m.locked) {
@@ -131,6 +139,16 @@ type Step = (typeof STEPS)[number];
                   </span>
                 </button>
               }
+              @if (customTemplate(); as tpl) {
+                <button type="button" class="card selectable origin-card custom" [class.selected]="shown()?.custom" [attr.aria-pressed]="shown()?.custom === true" [disabled]="originBlocked(customId)" (click)="pickOrigin(customId)">
+                  <span class="portrait custom-mark" aria-hidden="true">✎</span>
+                  <span class="stack">
+                    <strong>{{ tpl.name | t }}</strong>
+                    <span class="small">{{ tpl.description | t }}</span>
+                    <span class="muted small">{{ 'create.customPoints' | ui: { a: tpl.attributePoints, s: tpl.skillPoints, money: money(tpl.money) } }}</span>
+                  </span>
+                </button>
+              }
             </div>
           } @else if (shown(); as m) {
             @switch (activeStep()) {
@@ -142,8 +160,17 @@ type Step = (typeof STEPS)[number];
                     <input type="text" maxlength="40" [value]="m.typedName" [placeholder]="m.archetype.name | t" (input)="setName(m.index, $event)" />
                   </label>
                 }
-                @if (m.archetype.description) { <p>{{ m.archetype.description | t }}</p> }
-                @for (id of m.archetype.perks; track id) {
+                @if (m.custom) {
+                  <div class="row between"><span>{{ 'create.portrait' | ui }}</span>@if (!m.sheet.portrait) { <span class="small todo">{{ 'create.notPicked' | ui }}</span> }</div>
+                  <div class="portrait-grid">
+                    @for (p of customTemplate()?.portraits ?? []; track p) {
+                      <button type="button" class="portrait-pick" [class.selected]="m.sheet.portrait === p" [attr.aria-pressed]="m.sheet.portrait === p" [attr.aria-label]="('create.portrait' | ui) + ' ' + ($index + 1)" [disabled]="portraitTaken(m, p)" (click)="setPortrait(m.index, p)">
+                        <app-asset-image class="portrait" [src]="universeAsset(p)" alt="" />
+                      </button>
+                    }
+                  </div>
+                } @else if (m.archetype.description) { <p>{{ m.archetype.description | t }}</p> }
+                @for (id of m.custom ? [] : m.perks; track id) {
                   <div class="card">
                     <strong><span class="tag perk">{{ perkName(id) | t }}</span></strong>
                     @if (perkText(id); as d) { <span class="small">{{ d | t }}</span> }
@@ -151,6 +178,8 @@ type Step = (typeof STEPS)[number];
                 }
                 @if (!m.editable) {
                   <p class="muted small">{{ (m.locked ? 'create.lockedHint' : 'create.originHintAsWritten') | ui }}</p>
+                } @else if (m.custom) {
+                  <p class="muted small">{{ 'create.customRules' | ui: { a: customTemplate()?.attributePoints ?? 0, s: customTemplate()?.skillPoints ?? 0, base: customTemplate()?.attributes ?? 0 } }}</p>
                 } @else if (rules(); as r) {
                   <p class="muted small">
                     @if (r.enabled) {
@@ -210,7 +239,47 @@ type Step = (typeof STEPS)[number];
                   }
                 </div>
               }
+              @case ('perk') {
+                <div class="row between">
+                  <strong>{{ stepLabel('perk') }}</strong>
+                  <span class="small" [class.todo]="m.budget.perkPicksLeft > 0">{{ 'create.perkPicks' | ui: { n: perkPicks() } }}</span>
+                </div>
+                <div class="kit-cards">
+                  @for (id of customTemplate()?.perks ?? []; track id) {
+                    <button type="button" class="card selectable" [class.selected]="m.perks.includes(id)" [attr.aria-pressed]="m.perks.includes(id)" (click)="togglePerk(m, id)">
+                      <strong>{{ perkName(id) | t }}</strong>
+                      @if (perkText(id); as d) { <span class="small">{{ d | t }}</span> }
+                    </button>
+                  }
+                </div>
+              }
               @case ('kit') {
+                @if (m.custom) {
+                  <div class="row between">
+                    <strong>{{ stepLabel('kit') }}</strong>
+                    <span class="small">
+                      <span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span>
+                      @if (m.carry.enabled) { · <span [class.error]="m.carry.overloaded">{{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}</span> }
+                    </span>
+                  </div>
+                  <p class="muted small">{{ 'create.shopHint' | ui }}</p>
+                  <div class="shop">
+                    @for (w of wares(m); track w.id) {
+                      <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason">
+                        @if (w.icon) { <img class="ware-icon" [src]="w.icon" alt="" /> } @else { <span class="ware-icon"></span> }
+                        <span class="ware-body">
+                          <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id }">{{ w.name }}@if (w.count > 1) { ×{{ w.count }} }</strong>
+                          <span class="muted small">{{ w.weight }}@if (w.reason) { · {{ w.reason }} }</span>
+                        </span>
+                        <span class="ware-price">{{ money(w.price) }}</span>
+                        <span class="row stepper">
+                          <button type="button" class="btn small" [attr.aria-label]="('create.sell' | ui) + ' ' + w.name" (click)="sell(m, w.id)" [disabled]="w.count === 0">−</button>
+                          <button type="button" class="btn small" [attr.aria-label]="('create.buy' | ui) + ' ' + w.name" (click)="buy(m, w.id)" [disabled]="!!w.reason">+</button>
+                        </span>
+                      </div>
+                    } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
+                  </div>
+                } @else {
                 <div class="row between">
                   <strong>{{ stepLabel('kit') }}</strong>
                   @if (m.carry.enabled) {
@@ -242,6 +311,7 @@ type Step = (typeof STEPS)[number];
                     </button>
                   }
                 </div>
+                }
               }
             }
           }
@@ -254,7 +324,7 @@ type Step = (typeof STEPS)[number];
       <footer class="party-strip create-foot">
         @for (m of members(); track m.index) {
           <button type="button" class="strip-card" [class.selected]="shown()?.index === m.index" [class.flawed]="m.budget.issues.length > 0" [attr.aria-pressed]="shown()?.index === m.index" (click)="who.set(m.index)">
-            <app-asset-image class="portrait strip-portrait" [src]="universeAsset(m.archetype.portrait)" alt="" />
+            <app-asset-image class="portrait strip-portrait" [src]="portraitOf(m)" alt="" />
             <span class="strip-body">
               <span class="strip-head">
                 <strong class="strip-name">{{ m.typedName || (m.archetype.name | t) }}</strong>
@@ -296,9 +366,20 @@ export class CharacterCreation {
   /** Who may come and what may change: the campaign's `party` over the start scenario's size. */
   protected readonly party = computed<PartyRules>(() => {
     const u = this.content.universe();
-    return u ? partyRules(u, this.content.campaign(), this.content.scenario()) : { min: 1, max: 4, mode: 'custom', locked: [], recommended: [] };
+    return u ? partyRules(u, this.content.campaign(), this.content.scenario()) : { min: 1, max: 4, mode: 'custom', locked: [], recommended: [], custom: false };
   });
-  protected readonly steps = computed<readonly Step[]>(() => (this.party().mode === 'fixed' ? STEPS.filter((s) => s !== 'origin') : STEPS));
+  /** The steps of the shown slot: a fixed party has no origin to pick, only a custom character picks a perk. */
+  protected readonly steps = computed<readonly Step[]>(() => {
+    const custom = this.shown()?.custom ?? false;
+    return STEPS.filter((s) => (s !== 'origin' || this.party().mode !== 'fixed') && (s !== 'perk' || custom));
+  });
+  protected readonly customId = CUSTOM_ARCHETYPE;
+  /** The custom character's template, while this party may hold one. */
+  protected readonly customTemplate = computed(() => (this.party().custom ? this.content.universe()?.settings.creation.custom : undefined));
+  protected readonly perkPicks = computed(() => {
+    const t = this.customTemplate();
+    return t ? Math.min(t.perkPicks, t.perks.length) : 0;
+  });
   protected readonly step = signal<Step>('origin');
   /** Index of the slot on the stage; one past the last member is the free slot being filled. */
   protected readonly who = signal(0);
@@ -325,14 +406,16 @@ export class CharacterCreation {
     return this.draft
       .archetypes()
       .map((id, index) => {
-        const archetype = universe.archetypes.find((a) => a.id === id);
+        const custom = id === CUSTOM_ARCHETYPE;
+        const archetype = custom ? customArchetype(universe) : universe.archetypes.find((a) => a.id === id);
         if (!archetype) return undefined;
         const sheet = sheets[index] ?? {};
         const budget = sheetBudget(universe, archetype, sheet);
-        const carry = carryBudget(universe, budget.attributes, sheetItems(archetype, sheet));
+        const carry = carryBudget(universe, budget.attributes, sheetItems(archetype, sheet, universe));
         const locked = isLocked(this.party(), index);
         const editable = !locked && this.party().mode === 'custom';
-        return { index, archetype, sheet, budget, carry, locked, editable, tunable: editable && universe.settings.creation.enabled, typedName: this.typedName(sheet) };
+        const perks = [...archetype.perks, ...(sheet.perks ?? [])];
+        return { index, archetype, sheet, budget, carry, custom, perks, locked, editable, tunable: editable && (custom || universe.settings.creation.enabled), typedName: this.typedName(sheet) };
       })
       .filter((m): m is MemberView => m !== undefined);
   });
@@ -353,6 +436,8 @@ export class CharacterCreation {
 
   protected stepLabel(step: Step): string {
     if (step === 'origin') return this.ui.t('create.stepOrigin');
+    if (step === 'perk') return this.ui.t('create.stepPerk');
+    if (step === 'who' && this.shown()?.custom) return this.ui.t('create.stepLooks');
     return this.ui.t(step === 'who' ? 'create.stepWho' : step === 'attributes' ? 'create.attributes' : step === 'skills' ? 'party.skills' : 'create.equipment');
   }
 
@@ -379,7 +464,7 @@ export class CharacterCreation {
   /** What a member's card in the strip says: the first problem, else what is still to spend, else ready. */
   protected memberLine(m: MemberView): string {
     const issue = m.budget.issues[0];
-    if (issue) return issue.message;
+    if (issue) return this.issueText(issue);
     if (m.tunable && (m.budget.attributePointsLeft > 0 || m.budget.skillPointsLeft > 0)) {
       return this.ui.t('create.pointsLeft', { a: m.budget.attributePointsLeft, s: m.budget.skillPointsLeft });
     }
@@ -392,7 +477,76 @@ export class CharacterCreation {
   }
 
   protected inParty(id: string): boolean {
-    return this.draft.archetypes().includes(id);
+    return taken(this.draft.value(), id);
+  }
+
+  /** A problem of a sheet in the player's language where the interface has the words, else the engine's own. */
+  protected issueText(issue: SheetIssue): string {
+    if (issue.kind === 'portrait' && issue.id === undefined) return this.ui.t('create.todoPortrait');
+    if (issue.kind === 'perk' && issue.id === undefined) return this.ui.t('create.todoPerk');
+    if (issue.kind === 'money') return this.ui.t('create.todoMoney');
+    return issue.message;
+  }
+
+  protected portraitOf(m: MemberView): string | undefined {
+    return this.universeAsset(m.sheet.portrait ?? m.archetype.portrait);
+  }
+
+  /** A portrait another custom character of the party wears. */
+  protected portraitTaken(m: MemberView, portrait: string): boolean {
+    return this.members().some((o) => o.index !== m.index && (o.sheet.portrait ?? o.archetype.portrait) === portrait);
+  }
+
+  protected setPortrait(index: number, portrait: string): void {
+    this.draft.update(index, (s) => ({ ...s, portrait }));
+  }
+
+  protected perkNames(m: MemberView): string {
+    return (m.sheet.perks ?? []).map((id) => resolveText(this.perkName(id), this.language.current(), this.language.fallback())).join(', ');
+  }
+
+  /** A perk card: with one pick another card replaces it, with more a picked one is dropped and a new one joins while there is room. */
+  protected togglePerk(m: MemberView, id: string): void {
+    const picked = m.sheet.perks ?? [];
+    const picks = this.perkPicks();
+    const next = picked.includes(id) ? picked.filter((p) => p !== id) : picks <= 1 ? [id] : picked.length < picks ? [...picked, id] : picked;
+    this.draft.update(m.index, (s) => ({ ...s, perks: next }));
+  }
+
+  /** An amount of money with the universe's sign. */
+  protected money(amount: number): string {
+    const sign = this.content.universe()?.settings.creation.custom?.currency ?? '';
+    return sign ? `${sign} ${amount}` : String(amount);
+  }
+
+  /** The starting shop: every item flagged `buyableAtStart`, cheapest first, with what the member bought and why one more cannot be. */
+  protected wares(m: MemberView): { id: string; name: string; icon: string | undefined; price: number; weight: string; count: number; reason: string }[] {
+    const u = this.content.universe();
+    if (!u) return [];
+    const bought = m.sheet.items ?? [];
+    return u.items
+      .filter((i) => i.buyableAtStart && i.price !== undefined)
+      .map((i) => {
+        const price = i.price ?? 0;
+        const count = bought.filter((b) => b === i.id).length;
+        const reason = count > 0 && !buyableTwice(i) ? this.ui.t('create.shopOwned') : price > m.budget.moneyLeft ? this.ui.t('create.shopShort', { n: this.money(price - m.budget.moneyLeft) }) : '';
+        return { id: i.id, name: this.itemName(i.id), icon: this.universeAsset(i.image), price, weight: u.settings.carry.enabled ? `${i.weight} ${u.settings.carry.unit ?? ''}`.trim() : '', count, reason };
+      })
+      .sort((a, b) => a.price - b.price);
+  }
+
+  protected buy(m: MemberView, id: string): void {
+    this.draft.update(m.index, (s) => ({ ...s, items: [...(s.items ?? []), id] }));
+  }
+
+  /** Returns one piece of a bought item for its full price. */
+  protected sell(m: MemberView, id: string): void {
+    this.draft.update(m.index, (s) => {
+      const items = [...(s.items ?? [])];
+      const at = items.lastIndexOf(id);
+      if (at >= 0) items.splice(at, 1);
+      return { ...s, items };
+    });
   }
 
   /** An archetype cannot be picked into a locked slot, twice, or into a full party. */
@@ -444,6 +598,7 @@ export class CharacterCreation {
   }
 
   protected kitName(m: MemberView): string {
+    if (m.custom) return this.ui.t('create.itemsCount', { n: (m.sheet.items ?? []).length });
     const kit = m.archetype.kits.find((k) => k.id === m.sheet.kit);
     return kit ? resolveText(kit.name, this.language.current(), this.language.fallback()) : this.ui.t('create.asWritten');
   }

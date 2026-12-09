@@ -8,3 +8,13 @@
   description: { cs: "{skill:occult-lore} +5 po třech přemožených členech lóže.", en: "{skill:occult-lore} +5 after three lodge members put down." }
   requirement: { counter: lodge-members-down, gte: 3 }
   modifiers: [{ skill: occult-lore, value: 5 }]
+- id: sickroom-hands
+  name: { cs: "Ruce od lůžka", en: "Sickroom hands" }
+  description: { cs: "{skill:medicine} +10.", en: "{skill:medicine} +10." }
+  requirement: { skill: medicine, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: medicine, value: 10 }]
+- id: street-bred
+  name: { cs: "Dítě ulice", en: "Street-bred" }
+  description: { cs: "{skill:stealth} +5, {skill:locks} +5.", en: "{skill:stealth} +5, {skill:locks} +5." }
+  requirement: { skill: stealth, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: stealth, value: 5 }, { skill: locks, value: 5 }]

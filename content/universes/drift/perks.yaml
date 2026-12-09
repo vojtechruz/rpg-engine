@@ -8,3 +8,13 @@
   description: { cs: "{skill:hacking} +5 po třech vyřazených dronech.", en: "{skill:hacking} +5 after three drones disabled." }
   requirement: { counter: drones-disabled, gte: 3 }
   modifiers: [{ skill: hacking, value: 5 }]
+- id: spacer
+  name: { cs: "Zvyklá na beztíži", en: "Spacer" }
+  description: { cs: "{skill:zero-g} +10.", en: "{skill:zero-g} +10." }
+  requirement: { skill: zero-g, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: zero-g, value: 10 }]
+- id: field-medic
+  name: { cs: "Polní ošetřovatel", en: "Field medic" }
+  description: { cs: "{skill:medic} +10.", en: "{skill:medic} +10." }
+  requirement: { skill: medic, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: medic, value: 10 }]

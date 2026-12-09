@@ -185,8 +185,23 @@ triggers and conditions) and settings. Image paths are relative to the universe 
 - `creation`: what character creation may change on an archetype: `enabled`,
   `attributePoints` and `skillPoints` on top of the archetype (lowering a
   value refunds), `attributeShift` / `skillShift` (how far from the
-  archetype), `attributeRange` / `skillRange`, `step`,
+  archetype), `attributeRange` / `skillRange`, `step`; and `custom`, the
+  template of the custom character the player may build instead of picking an
+  archetype (absent: none): `name` and `description` for its card,
+  `attributes` (the flat value every attribute starts at), `skills` (starting
+  values; an unlisted skill follows its base attribute, so list them all to
+  start low), `attributePoints` / `skillPoints` (they replace the ones above;
+  the shifts do not apply, only the ranges), `perks` and `perkPicks` (the
+  perks it may pick and how many), `portraits` (the pool it picks one from),
+  `money` and `currency` (what it buys its kit for and the sign written
+  before an amount), `resources`,
 - `narrator`: voice and style description, and `tts.<provider>` settings (voice id, model, provider keys) for `tools/narrator-tts`.
+
+**Starting shop.** An item with `buyableAtStart: true` and a `price` is sold to a custom
+character before the game; nothing else is, however cheap. A piece of a `consumable` or
+`stackable` item may be bought more than once, anything else once. The first weapon and the
+first armour bought are worn from the start. Money left over is not kept: the engine has no
+money in play yet, `price` is read only here.
 
 **Links in descriptions.** An entity's `description` may link to another entity of the
 universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens

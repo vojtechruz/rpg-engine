@@ -76,9 +76,9 @@ export class PartyStrip {
   /** The party member whose turn it is in a fight. */
   protected readonly actingId = computed(() => (this.session.inCombat() ? this.session.combatView()?.actor?.id : undefined));
 
-  /** Party members wear their archetype's portrait until named portraits exist (design bible 03). */
+  /** A member's own portrait (a custom character picked one), else the archetype's. */
   protected portraitOf(c: CharacterState): string | undefined {
-    const portrait = c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined;
+    const portrait = c.portrait ?? (c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined);
     return assetUrl(this.content.universeDir(), portrait);
   }
 

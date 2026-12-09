@@ -3,6 +3,8 @@
   description: { cs: "{skill:firearms}, zranění 3, šest ran. Těžký, hlučný a přesvědčivý.", en: "{skill:firearms}, damage 3, six rounds. Heavy, loud and persuasive." }
   kind: weapon
   weight: 1
+  price: 4
+  buyableAtStart: true
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 6 }
   image: images/items/item-revolver.png
 - id: derringer
@@ -10,6 +12,8 @@
   description: { cs: "Dvě rány a kapsa, ve které se nepozná.", en: "Two shots and a pocket it does not show in." }
   kind: weapon
   weight: 0.3
+  price: 3
+  buyableAtStart: true
   weapon: { skill: firearms, damage: 2, ranged: true, ammoMax: 2 }
   image: images/items/item-derringer.png
 - id: sword-cane
@@ -17,6 +21,8 @@
   description: { cs: "{skill:melee}, zranění 2. Vycházková hůl, dokud ji neotočíte.", en: "{skill:melee}, damage 2. A walking stick until you twist it." }
   kind: weapon
   weight: 0.8
+  price: 3
+  buyableAtStart: true
   weapon: { skill: melee, damage: 2 }
   image: images/items/item-sword-cane.png
 - id: ulster-coat
@@ -24,6 +30,8 @@
   description: { cs: "Těžký vlněný plášť s pelerínou. Drží déšť i ránu holí.", en: "A heavy wool coat with a cape. Keeps out rain and a cane blow alike." }
   kind: armor
   weight: 3
+  price: 2
+  buyableAtStart: true
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
   image: images/items/item-ulster-coat.png
@@ -32,6 +40,8 @@
   description: { cs: "Černý plech, čočka, klapka. Svítí jen tam, kam ji otočíte.", en: "Black tin, a lens, a shutter. Lights only where you point it." }
   kind: tool
   weight: 1.2
+  price: 1
+  buyableAtStart: true
   modifiers: [{ skill: search, value: 10, carried: true }]
   image: images/items/item-bullseye-lantern.png
 - id: plate-camera
@@ -39,6 +49,8 @@
   description: { cs: "Suché desky, stativ, hořčíkový blesk. Zaznamená, co oči odmítnou.", en: "Dry plates, a tripod, a magnesium flash. Records what the eyes refuse." }
   kind: tool
   weight: 4
+  price: 5
+  buyableAtStart: true
   modifiers: [{ skill: archive, value: 10, carried: true }]
   image: images/items/item-plate-camera.png
 - id: magnesium-flash
@@ -46,6 +58,8 @@
   description: { cs: "Bílý záblesk a štiplavý dým. Kdo ho zapálí, je {condition:shaken|otřesený}.", en: "A white flash and acrid smoke. Whoever fires it is {condition:shaken|shaken}." }
   kind: consumable
   weight: 0.1
+  price: 1
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: addCondition, condition: shaken, who: actor }] }
   image: images/items/item-magnesium-flash.png
@@ -54,6 +68,8 @@
   description: { cs: "Srdcovité prkénko na kolečkách. Píše, i když nikdo netlačí.", en: "A heart-shaped board on castors. Writes even when nobody pushes." }
   kind: tool
   weight: 0.3
+  price: 1
+  buyableAtStart: true
   modifiers: [{ skill: occult-lore, value: 10, carried: true }]
   image: images/items/item-planchette.png
 - id: notebook
@@ -61,6 +77,8 @@
   description: { cs: "{skill:archive} +5, když ho nosíte. Co jste zapsali, už nezapomenete.", en: "{skill:archive} +5 while carried. What you have written down, you no longer forget." }
   kind: tool
   weight: 0.2
+  price: 1
+  buyableAtStart: true
   modifiers: [{ skill: archive, value: 5, carried: true }]
   image: images/items/item-notebook.png
 - id: lock-picks
@@ -68,6 +86,8 @@
   description: { cs: "{skill:locks} +15, když je nosíte. Strážníkovi se těžko vysvětlují.", en: "{skill:locks} +15 while carried. Awkward to explain to a constable." }
   kind: tool
   weight: 0.2
+  price: 2
+  buyableAtStart: true
   modifiers: [{ skill: locks, value: 15, carried: true }]
   image: images/items/item-lock-picks.png
 - id: chloral
@@ -75,6 +95,8 @@
   description: { cs: "Lahvička na spaní. Vrátí rozvahu a vezme ostrost: kdo ji vypije, je {condition:sedated|pod chloralem}.", en: "A bottle for sleep. Gives composure back and takes the edge: whoever drinks it is {condition:sedated|under chloral}." }
   kind: consumable
   weight: 0.2
+  price: 1
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: composure, delta: 3 }, { type: addCondition, condition: sedated, who: actor }] }
   image: images/items/item-chloral.png
@@ -83,6 +105,8 @@
   description: { cs: "Obnoví 2 zdraví. Čisté plátno a pevný uzel.", en: "Restores 2 health. Clean linen and a firm knot." }
   kind: consumable
   weight: 0.1
+  price: 1
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 2 }] }
   image: images/items/item-bandage.png

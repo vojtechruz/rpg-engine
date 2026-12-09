@@ -158,9 +158,9 @@ export class PartyView {
     return assetUrl(this.content.universeDir(), path);
   }
 
-  /** Party members wear their archetype's portrait until named portraits exist (design bible 03). */
+  /** A member's own portrait (a custom character picked one), else the archetype's. */
   protected portraitOf(c: CharacterState): string | undefined {
-    return this.universeAsset(c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined);
+    return this.universeAsset(c.portrait ?? (c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined));
   }
 
   protected conditionIcon(id: string): string | undefined {

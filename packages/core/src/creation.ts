@@ -13,10 +13,51 @@ export interface CharacterSheet {
   skills?: Record<string, number> | undefined;
   /** Id of one of the archetype's `kits`; none means the archetype's `items`. */
   kit?: string | undefined;
+  /** Custom character only: one of the template's `portraits`. */
+  portrait?: string | undefined;
+  /** Custom character only: the perks picked from the template's `perks`. */
+  perks?: string[] | undefined;
+  /** Custom character only: the items bought for the template's `money`, one id per piece. */
+  items?: string[] | undefined;
+}
+
+/** The archetype id of the custom character (`universe.settings.creation.custom`). */
+export const CUSTOM_ARCHETYPE = 'custom';
+
+/**
+ * The custom character's template as an archetype: flat attributes, the template's skills, no
+ * perks or items of its own. The engine treats it like any archetype; what the player picked
+ * (portrait, perks, bought items) is on the sheet. None when the universe has no template.
+ */
+export function customArchetype(universe: Universe): Archetype | undefined {
+  const t = universe.settings.creation.custom;
+  if (!t) return undefined;
+  return {
+    id: CUSTOM_ARCHETYPE,
+    name: t.name,
+    description: t.description,
+    attributes: Object.fromEntries(universe.attributes.map((a) => [a.id, t.attributes])),
+    skills: { ...t.skills },
+    perks: [],
+    abilities: [],
+    items: [],
+    kits: [],
+    resources: { ...t.resources },
+  };
+}
+
+/** Whether the starting shop sells more than one piece: things that pile up or get used up. */
+export function buyableTwice(item: { stackable: boolean; kind: string }): boolean {
+  return item.stackable || item.kind === 'consumable';
+}
+
+/** Whether the archetype is the custom character's template. */
+export function isCustom(archetype: Pick<Archetype, 'id'>): boolean {
+  return archetype.id === CUSTOM_ARCHETYPE;
 }
 
 export interface SheetIssue {
-  kind: 'attribute' | 'skill' | 'kit' | 'points' | 'disabled';
+  kind: 'attribute' | 'skill' | 'kit' | 'points' | 'disabled' | 'portrait' | 'perk' | 'item' | 'money';
   id?: string | undefined;
   message: string;
 }
@@ -33,6 +74,11 @@ export interface SheetBudget {
   baseSkills: Record<string, number>;
   attributePointsLeft: number;
   skillPointsLeft: number;
+  /** Money a custom character starts with and what is left after the bought items; 0 for an archetype. */
+  money: number;
+  moneyLeft: number;
+  /** Perks a custom character still has to pick; 0 for an archetype. */
+  perkPicksLeft: number;
   issues: SheetIssue[];
 }
 
@@ -58,7 +104,11 @@ export function archetypeSkills(universe: Universe, archetype: Archetype, attrib
  * invalid one.
  */
 export function sheetBudget(universe: Universe, archetype: Archetype, sheet: CharacterSheet = {}): SheetBudget {
-  const rules = universe.settings.creation;
+  const template = isCustom(archetype) ? universe.settings.creation.custom : undefined;
+  // A custom character spends the template's points from its flat base: only the ranges bound it.
+  const rules = template
+    ? { ...universe.settings.creation, enabled: true, attributePoints: template.attributePoints, skillPoints: template.skillPoints, attributeShift: 100, skillShift: 100 }
+    : universe.settings.creation;
   const issues: SheetIssue[] = [];
   const baseAttributes: Record<string, number> = {};
   const attributes: Record<string, number> = {};
@@ -110,11 +160,59 @@ export function sheetBudget(universe: Universe, archetype: Archetype, sheet: Cha
   if (sheet.kit !== undefined && !archetype.kits.some((k) => k.id === sheet.kit)) {
     issues.push({ kind: 'kit', id: sheet.kit, message: `archetype ${archetype.id} has no kit ${sheet.kit}` });
   }
-  return { attributes, skills, baseAttributes, baseSkills, attributePointsLeft, skillPointsLeft, issues };
+  let money = 0;
+  let moneyLeft = 0;
+  let perkPicksLeft = 0;
+  if (template) {
+    if (sheet.portrait !== undefined && !template.portraits.includes(sheet.portrait)) {
+      issues.push({ kind: 'portrait', id: sheet.portrait, message: `${sheet.portrait} is not a portrait of the custom character` });
+    } else if (sheet.portrait === undefined && template.portraits.length > 0) {
+      issues.push({ kind: 'portrait', message: 'pick a portrait' });
+    }
+    const perks = sheet.perks ?? [];
+    const picks = Math.min(template.perkPicks, template.perks.length);
+    for (const id of perks) {
+      if (!template.perks.includes(id)) issues.push({ kind: 'perk', id, message: `${id} is not a perk a custom character may pick` });
+    }
+    if (new Set(perks).size !== perks.length) issues.push({ kind: 'perk', message: 'a perk is picked twice' });
+    perkPicksLeft = picks - perks.length;
+    if (perkPicksLeft > 0) issues.push({ kind: 'perk', message: `pick ${perkPicksLeft} more perk(s)` });
+    if (perkPicksLeft < 0) issues.push({ kind: 'perk', message: `${-perkPicksLeft} perk(s) over the ${picks} allowed` });
+    money = template.money;
+    let spent = 0;
+    const bought = new Set<string>();
+    for (const id of sheet.items ?? []) {
+      const item = universe.items.find((i) => i.id === id);
+      if (!item?.buyableAtStart || item.price === undefined) {
+        issues.push({ kind: 'item', id, message: `${id} cannot be bought at the start` });
+        continue;
+      }
+      if (bought.has(id) && !buyableTwice(item)) issues.push({ kind: 'item', id, message: `${id} can be bought only once` });
+      bought.add(id);
+      spent += item.price;
+    }
+    moneyLeft = money - spent;
+    if (moneyLeft < 0) issues.push({ kind: 'money', message: `${-moneyLeft} over the starting money of ${money}` });
+  } else {
+    for (const key of ['portrait', 'perks', 'items'] as const) {
+      if (sheet[key] !== undefined) issues.push({ kind: 'disabled', id: key, message: `only a custom character picks its ${key}` });
+    }
+  }
+  return { attributes, skills, baseAttributes, baseSkills, attributePointsLeft, skillPointsLeft, money, moneyLeft, perkPicksLeft, issues };
 }
 
-/** The items a sheet starts with: the chosen kit's, else the archetype's. */
-export function sheetItems(archetype: Archetype, sheet: CharacterSheet = {}): Archetype['items'] {
+/** The items a sheet starts with: the chosen kit's, else the archetype's; a custom character's are the bought ones. */
+export function sheetItems(archetype: Archetype, sheet: CharacterSheet = {}, universe?: Universe): Archetype['items'] {
+  if (isCustom(archetype)) {
+    // Bought items: the first weapon and the first armour are worn from the start.
+    const worn = new Set<string>();
+    return (sheet.items ?? []).map((id) => {
+      const kind = universe?.items.find((i) => i.id === id)?.kind;
+      const equipped = (kind === 'weapon' || kind === 'armor') && !worn.has(kind);
+      if (equipped) worn.add(kind);
+      return { item: id, equipped };
+    });
+  }
   const kit = sheet.kit !== undefined ? archetype.kits.find((k) => k.id === sheet.kit) : undefined;
   return kit ? kit.items : archetype.items;
 }

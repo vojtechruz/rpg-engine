@@ -1,3 +1,4 @@
+import { customArchetype } from './creation.js';
 import type {
   Ability,
   Archetype,
@@ -40,6 +41,7 @@ export interface EngineContext {
 const byId = <T extends { id: string }>(xs: T[]): Map<string, T> => new Map(xs.map((x) => [x.id, x]));
 
 export function createContext(universe: Universe, scenario: Scenario, scripts = new ScriptRegistry()): EngineContext {
+  const custom = customArchetype(universe);
   return {
     universe,
     scenario,
@@ -51,7 +53,8 @@ export function createContext(universe: Universe, scenario: Scenario, scripts = 
     items: byId(universe.items),
     abilities: byId(universe.abilities),
     enemies: byId(universe.enemies),
-    archetypes: byId(universe.archetypes),
+    // The custom character's template plays as one more archetype.
+    archetypes: byId([...universe.archetypes, ...(custom ? [custom] : [])]),
     events: byId(universe.events),
     locations: byId(scenario.locations),
     clues: new Map(scenario.locations.flatMap((l) => l.clues.map((c) => [c.id, { clue: c, locationId: l.id }] as const))),

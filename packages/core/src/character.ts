@@ -98,14 +98,15 @@ export function createCharacter(
     skillXp: {},
     resources,
     conditions: [],
-    perks: [...archetype.perks],
+    perks: [...archetype.perks, ...(sheet.perks ?? [])],
     abilities: [...archetype.abilities],
     inventory: [],
     counters: {},
     down: false,
   };
-  if (archetype.portrait !== undefined) c.portrait = archetype.portrait;
-  for (const i of sheetItems(archetype, sheet)) {
+  const portrait = sheet.portrait ?? archetype.portrait;
+  if (portrait !== undefined) c.portrait = portrait;
+  for (const i of sheetItems(archetype, sheet, ctx.universe)) {
     const stackable = ctx.items.get(i.item)?.stackable ?? false;
     const existing = stackable ? c.inventory.find((e) => e.item === i.item) : undefined;
     if (existing) existing.quantity += 1;

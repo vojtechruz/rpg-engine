@@ -1,5 +1,5 @@
 import type { Campaign, ScenarioManifest, Universe } from '@rpg-engine/content-schema';
-import type { CharacterSheet } from '@rpg-engine/core';
+import { CUSTOM_ARCHETYPE, type CharacterSheet } from '@rpg-engine/core';
 
 /**
  * The party of a new campaign as slots: who may come, how many, what may be changed. Pure
@@ -15,6 +15,8 @@ export interface PartyRules {
   locked: string[];
   /** What "Recommended party" fills the free slots with. */
   recommended: string[];
+  /** Whether a slot may hold a custom character (the universe has a template and the party is open). */
+  custom: boolean;
 }
 
 /** The party as the draft holds it: archetype ids in party order and one sheet each. */
@@ -26,16 +28,18 @@ export interface PartyDraft {
 type SizeOf = Pick<ScenarioManifest, 'partySize'>;
 
 /** The rules for a campaign's party: the size from its start scenario, the rest from `campaign.party`. */
-export function partyRules(universe: Pick<Universe, 'archetypes'>, campaign: Pick<Campaign, 'party'> | undefined, scenario: SizeOf | undefined): PartyRules {
+export function partyRules(universe: Pick<Universe, 'archetypes'> & Partial<Pick<Universe, 'settings'>>, campaign: Pick<Campaign, 'party'> | undefined, scenario: SizeOf | undefined): PartyRules {
   const known = universe.archetypes.map((a) => a.id);
   const { min, max } = scenario?.partySize ?? { min: 1, max: 4 };
   const party = campaign?.party;
   const locked = (party?.members ?? []).filter((id) => known.includes(id)).slice(0, max);
   const wished = (party?.recommended ?? []).filter((id) => known.includes(id));
+  const mode = party?.mode === 'fixed' ? 'fixed' : party?.mode === 'archetypes' ? 'archetypes' : 'custom';
   return {
     min,
     max,
-    mode: party?.mode === 'fixed' ? 'fixed' : party?.mode === 'archetypes' ? 'archetypes' : 'custom',
+    mode,
+    custom: mode === 'custom' && universe.settings?.creation.custom !== undefined,
     locked,
     recommended: wished.length > 0 ? wished : known.slice(0, 2),
   };
@@ -56,9 +60,17 @@ export function canAdd(rules: PartyRules, draft: PartyDraft): boolean {
   return rules.mode !== 'fixed' && draft.archetypes.length < rules.max;
 }
 
-/** An archetype joins at the end as written; one already in the party or a full party changes nothing. */
+/** Whether the party already holds the archetype; a custom character may come more than once. */
+export function taken(draft: PartyDraft, id: string): boolean {
+  return id !== CUSTOM_ARCHETYPE && draft.archetypes.includes(id);
+}
+
+/**
+ * An archetype joins at the end as written; one already in the party or a full party changes
+ * nothing. The custom character joins only where the rules allow it, as often as there is room.
+ */
 export function addMember(rules: PartyRules, draft: PartyDraft, id: string): PartyDraft {
-  if (!canAdd(rules, draft) || draft.archetypes.includes(id)) return draft;
+  if (!canAdd(rules, draft) || taken(draft, id) || (id === CUSTOM_ARCHETYPE && !rules.custom)) return draft;
   return { archetypes: [...draft.archetypes, id], sheets: [...draft.sheets, {}] };
 }
 
@@ -70,7 +82,7 @@ export function removeMember(rules: PartyRules, draft: PartyDraft, index: number
 
 /** Another archetype takes a free slot and starts as written; one already in the party changes nothing. */
 export function replaceMember(rules: PartyRules, draft: PartyDraft, index: number, id: string): PartyDraft {
-  if (isLocked(rules, index) || index >= draft.archetypes.length || draft.archetypes.includes(id)) return draft;
+  if (isLocked(rules, index) || index >= draft.archetypes.length || draft.archetypes[index] === id || taken(draft, id) || (id === CUSTOM_ARCHETYPE && !rules.custom)) return draft;
   return { archetypes: draft.archetypes.map((a, i) => (i === index ? id : a)), sheets: draft.sheets.map((s, i) => (i === index ? {} : s)) };
 }
 

@@ -40,6 +40,21 @@ settings:
     skillShift: 25
     skillRange: { min: 5, max: 85 }
     step: 5
+    # The custom character: a blank sheet beside the archetypes. Skills start low on purpose,
+    # so the points say what the character is good at.
+    custom:
+      name: { cs: "Vlastní postava", en: "Your own character" }
+      description: { cs: "Nový člověk katedry: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "A new hand of the department: you choose the looks, the numbers, one perk and the kit." }
+      attributes: 45
+      skills: { search: 20, occult-lore: 20, archive: 20, medicine: 20, persuasion: 20, intimidation: 20, firearms: 20, melee: 20, evasion: 20, locks: 20, stealth: 20, athletics: 20 }
+      attributePoints: 60
+      skillPoints: 200
+      perks: [department-reader, sickroom-hands, street-bred]
+      perkPicks: 1
+      # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
+      portraits: [images/portraits/portrait-investigator.png, images/portraits/portrait-porter.png, images/portraits/portrait-alienist.png]
+      money: 10
+      currency: "£"
 narrator:
   name: { cs: "Čtenář případů", en: "Reader of cases" }
   voice: human, low-mid register, dry, precise and faintly amused; clipped sentences with exact pauses; never theatrical, never a whisper

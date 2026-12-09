@@ -15,7 +15,28 @@ settings:
   skillGrowth: false
   combat: { fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
   # A crew is trained, not built: small adjustments only, and a larger step.
-  creation: { attributePoints: 5, attributeShift: 10, skillPoints: 20, skillShift: 15, skillRange: { min: 10, max: 80 }, step: 5 }
+  creation:
+    attributePoints: 5
+    attributeShift: 10
+    skillPoints: 20
+    skillShift: 15
+    skillRange: { min: 10, max: 80 }
+    step: 5
+    # The custom character: a blank sheet beside the archetypes. Skills start low on purpose,
+    # so the points say what the character is good at.
+    custom:
+      name: { cs: "Vlastní postava", en: "Your own character" }
+      description: { cs: "Další člen posádky: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "One more of the crew: you choose the looks, the numbers, one perk and the kit." }
+      attributes: 45
+      skills: { systems: 20, hacking: 20, repair: 20, medic: 20, zero-g: 20, stealth: 20, firearms: 20, brawling: 20, negotiation: 20, composure: 20 }
+      attributePoints: 60
+      skillPoints: 200
+      perks: [tinkerer, spacer, field-medic]
+      perkPicks: 1
+      # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
+      portraits: [images/portraits/portrait-engineer.png, images/portraits/portrait-marine.png, images/portraits/portrait-medic.png]
+      money: 100
+      currency: "cr"
   # Mass in kilograms; a suit is most of it. Overloaded crew drift badly.
   carry:
     enabled: true

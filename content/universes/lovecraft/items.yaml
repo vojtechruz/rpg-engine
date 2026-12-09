@@ -4,6 +4,8 @@
   description: { cs: "Používá {skill:firearms|střelné zbraně}, zranění 4, v bubínku šest nábojů.", en: "Uses {skill:firearms}, 4 damage, six rounds in the cylinder." }
   kind: weapon
   weight: 1
+  price: 22
+  buyableAtStart: true
   weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
 - id: knife
   image: images/items/item-knife.png
@@ -11,6 +13,8 @@
   description: { cs: "Používá {skill:melee|boj na blízko}, zranění 2. Krátká čepel, snadno se schová.", en: "Uses {skill:melee}, 2 damage. A short blade, easy to hide." }
   kind: weapon
   weight: 0.3
+  price: 3
+  buyableAtStart: true
   weapon: { skill: melee, damage: 2 }
 - id: wool-coat
   image: images/items/item-wool-coat.png
@@ -18,6 +22,8 @@
   description: { cs: "Zbroj 1, ale {skill:stealth} −5. Těžký kabát, který nikdy úplně neuschne.", en: "Armor 1, but {skill:stealth} −5. A heavy coat that never quite dries." }
   kind: armor
   weight: 2
+  price: 9
+  buyableAtStart: true
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
 - id: lantern
@@ -25,6 +31,8 @@
   name: { cs: "Lucerna", en: "Lantern" }
   kind: tool
   weight: 1.5
+  price: 5
+  buyableAtStart: true
   description: { cs: "Ruší postih za tmu.", en: "Cancels the darkness penalty." }
 - id: lockpick-set
   image: images/items/item-lockpick-set.png
@@ -32,6 +40,8 @@
   description: { cs: "{skill:lockpicking} +15, dokud ji neseš.", en: "{skill:lockpicking} +15 while carried." }
   kind: tool
   weight: 0.3
+  price: 8
+  buyableAtStart: true
   modifiers: [{ skill: lockpicking, value: 15, carried: true }]
 - id: bandage
   image: images/items/item-bandage.png
@@ -39,6 +49,8 @@
   description: { cs: "Obnoví 3 zdraví. Čisté plátno a trocha jódu.", en: "Restores 3 health. Clean linen and a little iodine." }
   kind: consumable
   weight: 0.1
+  price: 1
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: whisky
@@ -47,6 +59,8 @@
   description: { cs: "Obnoví 2 rozumu, ale způsobí stav {condition:shaken|otřesený}. Pašovaná, ze zásob pod pultem.", en: "Restores 2 sanity, but leaves you {condition:shaken}. Bootleg, from under the counter." }
   kind: consumable
   weight: 0.8
+  price: 2
+  buyableAtStart: true
   consumable:
     effects:
       - { type: changeResource, resource: sanity, delta: 2 }

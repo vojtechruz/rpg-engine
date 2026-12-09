@@ -154,6 +154,12 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     });
     e.loot.forEach((l, li) => ck.ref(`enemies[${i}].loot[${li}].item`, 'items', l.item));
   });
+  const custom = u.settings.creation.custom;
+  if (custom) {
+    Object.keys(custom.skills).forEach((k) => ck.ref(`settings.creation.custom.skills.${k}`, 'skills', k));
+    Object.keys(custom.resources).forEach((k) => ck.ref(`settings.creation.custom.resources.${k}`, 'resources', k));
+    custom.perks.forEach((p, pi) => ck.ref(`settings.creation.custom.perks[${pi}]`, 'perks', p));
+  }
   u.archetypes.forEach((a, i) => {
     Object.keys(a.attributes).forEach((k) => ck.ref(`archetypes[${i}].attributes.${k}`, 'attributes', k));
     Object.keys(a.skills).forEach((k) => ck.ref(`archetypes[${i}].skills.${k}`, 'skills', k));

@@ -51,6 +51,17 @@ app calls it on every click and `createCharacter` refuses a sheet with issues
 without its own archetype value follows the moved attribute. A chosen kit
 replaces the archetype's `items`.
 
+**The custom character** is the archetype id `custom` (`CUSTOM_ARCHETYPE`):
+`customArchetype(universe)` turns `settings.creation.custom` into a flat
+archetype and `createContext` registers it beside the real ones, so the rest
+of the engine does not tell them apart. Its sheet also carries `portrait`,
+`perks` and `items` (the bought ones, one id per piece); `sheetBudget` spends
+the template's points with no shift limit, requires a portrait of the pool
+and exactly the allowed number of perks, and counts the items' prices against
+the template's `money` (`money`, `moneyLeft`, `perkPicksLeft` on the budget).
+On an ordinary archetype those three sheet fields are an issue. A party may
+hold the custom character more than once.
+
 **Effective skill** = base skill + passive modifiers from status conditions,
 perks and items (equipped items always, `carried: true` modifiers when merely
 carried), each filtered by its optional `when` condition. The breakdown names

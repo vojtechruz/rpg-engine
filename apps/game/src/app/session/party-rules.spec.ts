@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CUSTOM_ARCHETYPE } from '@rpg-engine/core';
 import { addMember, canAdd, fillRecommended, isLocked, makeLead, partyRules, removeMember, replaceMember, sizeFits, startDraft, type PartyDraft, type PartyRules } from './party-rules';
 
 const universe = { archetypes: [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }] } as Parameters<typeof partyRules>[0];
@@ -6,7 +7,7 @@ const size = (min: number, max: number) => ({ partySize: { min, max } });
 const party = (p: Partial<{ mode: 'open' | 'archetypes' | 'fixed'; members: string[]; recommended: string[] }>) => ({
   party: { mode: 'open' as const, members: [], recommended: [], ...p },
 });
-const open: PartyRules = { min: 1, max: 3, mode: 'custom', locked: [], recommended: ['a', 'b'] };
+const open: PartyRules = { min: 1, max: 3, mode: 'custom', locked: [], recommended: ['a', 'b'], custom: false };
 const draft = (...ids: string[]): PartyDraft => ({ archetypes: ids, sheets: ids.map(() => ({})) });
 
 describe('partyRules', () => {
@@ -90,5 +91,20 @@ describe('party slots', () => {
     const rules: PartyRules = { ...open, min: 2 };
     expect(sizeFits(rules, draft('a'))).toBe(false);
     expect(sizeFits(rules, draft('a', 'b'))).toBe(true);
+  });
+
+  it('a custom character joins only where the rules allow it, and more than once', () => {
+    const rules: PartyRules = { ...open, custom: true };
+    expect(addMember(open, draft('a'), CUSTOM_ARCHETYPE)).toEqual(draft('a'));
+    const two = addMember(rules, addMember(rules, draft('a'), CUSTOM_ARCHETYPE), CUSTOM_ARCHETYPE);
+    expect(two).toEqual(draft('a', CUSTOM_ARCHETYPE, CUSTOM_ARCHETYPE));
+    expect(replaceMember(rules, draft('a', 'b'), 1, CUSTOM_ARCHETYPE)).toEqual(draft('a', CUSTOM_ARCHETYPE));
+  });
+
+  it('offers the custom character only in an open party of a universe with a template', () => {
+    const withTemplate = { ...universe, settings: { creation: { custom: {} } } } as Parameters<typeof partyRules>[0];
+    expect(partyRules(withTemplate, party({}), size(1, 3)).custom).toBe(true);
+    expect(partyRules(withTemplate, party({ mode: 'archetypes' }), size(1, 3)).custom).toBe(false);
+    expect(partyRules(universe, party({}), size(1, 3)).custom).toBe(false);
   });
 });

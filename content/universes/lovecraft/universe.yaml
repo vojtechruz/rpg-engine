@@ -37,6 +37,21 @@ settings:
     skillShift: 25
     skillRange: { min: 5, max: 85 }
     step: 5
+    # The custom character: a blank sheet beside the archetypes. Skills start low on purpose,
+    # so the points say what the character is good at.
+    custom:
+      name: { cs: "Vlastní postava", en: "Your own character" }
+      description: { cs: "Nepopsaný list: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "A blank sheet: you choose the looks, the numbers, one perk and the kit." }
+      attributes: 45
+      skills: { spot: 20, occultism: 20, library-use: 20, lockpicking: 20, persuasion: 20, intimidation: 20, firearms: 20, melee: 20, dodge: 20, stealth: 20, medicine: 20, athletics: 20 }
+      attributePoints: 60
+      skillPoints: 200
+      perks: [bookworm, old-soldier, good-listener]
+      perkPicks: 1
+      # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
+      portraits: [images/portraits/portrait-investigator.png, images/portraits/portrait-fighter.png, images/portraits/portrait-mystic.png]
+      money: 40
+      currency: "$"
 narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: human, male, low register, slightly weary; dry and unhurried, literary without theatre; the gravity comes from restraint, not volume

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Condition } from '../common/condition.js';
-import { Delta, Id, Percent } from '../common/ids.js';
+import { AssetPath, Delta, Id, Percent } from '../common/ids.js';
 import { LanguageCode, LocalizedText } from '../common/text.js';
 import { Interaction } from '../scenario/interaction.js';
 import { Ability, Archetype, Attribute, Enemy, Item, PassiveModifier, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
@@ -59,6 +59,30 @@ export const UniverseSettings = z.strictObject({
       skillRange: z.strictObject({ min: Percent.default(0), max: Percent.default(100) }).prefault({}),
       /** Step the creation controls move by. */
       step: z.number().int().min(1).default(5),
+      /**
+       * The custom character: a blank archetype the player builds instead of picking one.
+       * Every attribute starts at `attributes`, skills at `skills` (an unlisted one follows its
+       * base attribute), and the points here replace the ones above; the shifts do not apply,
+       * only the ranges. The player picks a portrait from `portraits`, `perkPicks` of `perks`,
+       * and buys items marked `buyableAtStart` for `money`. Absent: no custom characters.
+       */
+      custom: z
+        .strictObject({
+          name: LocalizedText,
+          description: LocalizedText,
+          attributes: Percent.default(40),
+          skills: z.record(Id, Percent).default({}),
+          attributePoints: z.number().int().min(0).default(0),
+          skillPoints: z.number().int().min(0).default(0),
+          perks: z.array(Id).default([]),
+          perkPicks: z.number().int().min(0).default(1),
+          portraits: z.array(AssetPath).default([]),
+          money: z.number().int().min(0).default(0),
+          /** Sign written before an amount of money ("$", "£"). */
+          currency: z.string().default(''),
+          resources: z.record(Id, z.number().int().min(1)).default({}),
+        })
+        .optional(),
     })
     .prefault({}),
   /**

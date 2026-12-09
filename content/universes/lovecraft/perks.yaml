@@ -18,3 +18,13 @@
   description: { cs: "{skill:melee} +5, {skill:firearms} +5. Získá ten, kdo přemohl deset kultistů.", en: "{skill:melee} +5, {skill:firearms} +5. Earned by defeating ten cultists." }
   requirement: { counter: cultists-defeated, gte: 10 }
   modifiers: [{ skill: melee, value: 5 }, { skill: firearms, value: 5 }]
+- id: old-soldier
+  name: { cs: "Starý voják", en: "Old soldier" }
+  description: { cs: "{skill:firearms} +5, {skill:dodge} +5.", en: "{skill:firearms} +5, {skill:dodge} +5." }
+  requirement: { skill: firearms, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: firearms, value: 5 }, { skill: dodge, value: 5 }]
+- id: good-listener
+  name: { cs: "Umí naslouchat", en: "Good listener" }
+  description: { cs: "{skill:persuasion} +10.", en: "{skill:persuasion} +10." }
+  requirement: { skill: persuasion, gte: 101 }   # picked at creation, never earned
+  modifiers: [{ skill: persuasion, value: 10 }]

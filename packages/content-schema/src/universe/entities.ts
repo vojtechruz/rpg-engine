@@ -113,7 +113,11 @@ export const Item = z.strictObject({
   /** Modifiers while equipped or carried (`carried: true`). */
   modifiers: z.array(PassiveModifier.extend({ carried: z.boolean().default(false) })).default([]),
   scripts: z.strictObject({ onUse: ScriptId.optional(), onEquip: ScriptId.optional() }).default({}),
-});
+  /** What the item costs, in the universe's money. Only the starting shop of a custom character uses it so far. */
+  price: z.number().int().min(0).optional(),
+  /** Whether a custom character may buy the item before the game (`settings.creation.custom`). Needs a `price`. */
+  buyableAtStart: z.boolean().default(false),
+}).refine((i) => !i.buyableAtStart || i.price !== undefined, { message: 'an item buyable at the start needs a price', path: ['price'] });
 export type Item = z.infer<typeof Item>;
 
 export const EnemyAttack = z.strictObject({

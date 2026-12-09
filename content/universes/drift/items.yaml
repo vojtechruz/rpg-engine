@@ -4,6 +4,8 @@
   description: { cs: "Zbraň na dálku, zranění 3, zásobník na 8 ran. Používá {skill:firearms|střelné zbraně}.", en: "Ranged weapon, damage 3, holds 8 shots. Uses {skill:firearms}." }
   kind: weapon
   weight: 1.2
+  price: 55
+  buyableAtStart: true
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 8 }
 - id: wrench
   image: images/items/item-wrench.png
@@ -11,6 +13,8 @@
   description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Vyrobený na šrouby trupu, ne na lidi.", en: "Damage 2 in melee, uses {skill:brawling}. Made for hull bolts, not people." }
   kind: weapon
   weight: 1.5
+  price: 10
+  buyableAtStart: true
   weapon: { skill: brawling, damage: 2 }
 - id: stun-baton
   name: { cs: "Paralyzér", en: "Stun baton" }
@@ -18,6 +22,8 @@
   kind: weapon
   image: images/items/item-stun-baton.png
   weight: 0.8
+  price: 30
+  buyableAtStart: true
   weapon: { skill: brawling, damage: 2 }
 - id: vac-suit
   image: images/items/item-vac-suit.png
@@ -25,6 +31,8 @@
   description: { cs: "Zbroj 1, {skill:stealth|plížení} −5. Drží vzduch i teplo, ale je těžký a neforemný.", en: "Armor 1, {skill:stealth} −5. Keeps the air and warmth in, but it is heavy and bulky." }
   kind: armor
   weight: 6
+  price: 30
+  buyableAtStart: true
   armor: { value: 1 }
   modifiers: [{ skill: stealth, value: -5 }]
 - id: toolkit
@@ -33,6 +41,8 @@
   description: { cs: "{skill:repair|Opravy} +15, stačí ho mít u sebe.", en: "{skill:repair} +15 while carried." }
   kind: tool
   weight: 3
+  price: 25
+  buyableAtStart: true
   modifiers: [{ skill: repair, value: 15, carried: true }]
 - id: medkit
   image: images/items/item-medkit.png
@@ -40,6 +50,8 @@
   description: { cs: "Obnoví 3 zdraví. Na jedno použití.", en: "Restores 3 health. Single use." }
   kind: consumable
   weight: 0.5
+  price: 15
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: power-cell
@@ -48,6 +60,8 @@
   description: { cs: "Doplní 3 energie obleku. Na jedno použití.", en: "Restores 3 suit power. Single use." }
   kind: consumable
   weight: 0.4
+  price: 10
+  buyableAtStart: true
   stackable: true
   consumable: { effects: [{ type: changeResource, resource: power, delta: 3 }] }
 - id: keycard
