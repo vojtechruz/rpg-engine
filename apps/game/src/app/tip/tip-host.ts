@@ -55,6 +55,7 @@ const EDGE = 8;
             </button>
           }
         </div>
+        @if (v.scene) { <img class="tip-scene" [src]="v.scene" alt="" /> }
         @if (v.parts.length) {
           <p class="tip-body">
             @for (p of v.parts; track $index) {

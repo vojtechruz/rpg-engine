@@ -1,6 +1,6 @@
 import type { LocalizedText, Option } from '@rpg-engine/content-schema';
 import { createCharacter } from './character.js';
-import type { CharacterSheet } from './creation.js';
+import { CUSTOM_ARCHETYPE, type CharacterSheet } from './creation.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import {
@@ -44,6 +44,41 @@ export interface StartOptions {
   seed?: string | undefined;
   /** Campaign the game belongs to; `continueCampaign` moves it to the next scenario. */
   campaignId?: string | undefined;
+  /** The campaign's rules for its party (`campaign.party`); `start` refuses a party that breaks them. */
+  partyRule?: PartyRule | undefined;
+}
+
+/** What a campaign asks of its party: the shape of `campaign.party` in the content schema. */
+export interface PartyRule {
+  mode: 'open' | 'archetypes' | 'fixed';
+  members: string[];
+}
+
+/** Whether the player changed anything on the sheet. */
+function untouched(sheet: CharacterSheet | undefined): boolean {
+  return Object.values(sheet ?? {}).every((v) => v === undefined || (typeof v === 'object' && v !== null && !Array.isArray(v) ? Object.keys(v).length === 0 : Array.isArray(v) && v.length === 0));
+}
+
+/**
+ * The first thing about a party that breaks the campaign's rule, or nothing. The creation
+ * screen never lets such a party through; this keeps a save editor or another client honest.
+ */
+export function partyRuleBreach(rule: PartyRule, party: PartyMember[]): string | undefined {
+  const ids = party.map((m) => m.archetype);
+  const twice = ids.find((id, i) => id !== CUSTOM_ARCHETYPE && ids.indexOf(id) !== i);
+  if (twice !== undefined) return `archetype ${twice} is in the party twice`;
+  for (const id of rule.members) {
+    const member = party.find((m) => m.archetype === id);
+    if (!member) return `the campaign's member ${id} is missing`;
+    if (!untouched(member.sheet)) return `the campaign's member ${id} cannot be changed`;
+  }
+  if (rule.mode === 'fixed' && party.length !== rule.members.length) return "a fixed party holds the campaign's members and nobody else";
+  if (rule.mode !== 'open') {
+    if (ids.includes(CUSTOM_ARCHETYPE)) return 'this campaign takes no custom character';
+    const changed = party.find((m) => !untouched(m.sheet));
+    if (changed) return `${changed.archetype} plays as written in this campaign`;
+  }
+  return undefined;
 }
 
 function finish(state: GameState, from: number): ActionResult {
@@ -65,6 +100,8 @@ export function start(ctx: EngineContext, opts: StartOptions): ActionResult {
   if (opts.party.length < scenario.partySize.min || opts.party.length > scenario.partySize.max) {
     throw new EngineError('party-size', `party size must be ${scenario.partySize.min}..${scenario.partySize.max}`);
   }
+  const breach = opts.partyRule ? partyRuleBreach(opts.partyRule, opts.party) : undefined;
+  if (breach !== undefined) throw new EngineError('party-rule', breach);
   const state = blankState(ctx, opts.seed);
   if (opts.campaignId !== undefined) state.campaignId = opts.campaignId;
   const hasMain = opts.party.some((m) => m.main);

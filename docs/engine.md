@@ -62,6 +62,14 @@ the template's `money` (`money`, `moneyLeft`, `perkPicksLeft` on the budget).
 On an ordinary archetype those three sheet fields are an issue. A party may
 hold the custom character more than once.
 
+**The campaign's party rule.** `start` takes `partyRule` (the campaign's
+`party`: `mode` and `members`) and refuses a party that breaks it with
+`party-rule`: an archetype twice, a member of the campaign missing or
+changed, anybody beside the members in a `fixed` party, a custom character
+or a changed sheet outside `open`. `partyRuleBreach` returns the first such
+problem in words. The creation screen never lets such a party through; the
+check is for every other caller.
+
 **Money** is optional (`settings.money.enabled`). When on, `createCharacter`
 sets `CharacterState.money` to the budget's `moneyLeft`: an archetype's own
 `money`, or what the custom character kept after the shop. When off the

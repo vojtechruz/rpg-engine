@@ -137,7 +137,14 @@ import { TipDirective } from '../tip/tip.directive';
                     }
                   }
                   @case ('check') {
+                    @if (session.skillScene(c.clue.interaction.check.skill); as sc) {
+                      <div class="check-ahead">
+                        <img class="check-scene" [src]="sc" alt="" />
+                        <p>{{ c.clue.interaction.text | t }}</p>
+                      </div>
+                    } @else {
                     <p>{{ c.clue.interaction.text | t }}</p>
+                    }
                     @if (session.cluePreview(c.clue.id); as pv) {
                       <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ 'common.min' | ui: { n: c.clue.costMinutes } }}</p>
                     }
@@ -164,7 +171,8 @@ import { TipDirective } from '../tip/tip.directive';
               <strong>{{ 'loc.justHappened' | ui }}</strong>
               @for (e of session.lastEvents(); track $index) {
                 @if (e.kind === 'check') {
-                  <div [class]="'check ' + e.check.degree">
+                  <div [class]="'check ' + e.check.degree" [class.with-scene]="!!session.skillScene(e.check.skill)">
+                    @if (session.skillScene(e.check.skill); as sc) { <img class="check-scene" [src]="sc" alt="" /> }
                     <div class="row between">
                       <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
                       <strong>{{ degreeKey(e.check.degree) | ui }}</strong>

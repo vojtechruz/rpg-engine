@@ -121,6 +121,7 @@ export const EN = {
   'create.ready': 'ready',
   'create.keysSteps': 'the steps',
   'create.keysMembers': 'the next character',
+  'create.keysRows': 'the row',
 
   'shell.scenario': 'Scenario',
   'shell.actGoals': 'Act goals',
@@ -440,6 +441,7 @@ export const CS: Record<UiKey, string> = {
   'create.ready': 'připraveno',
   'create.keysSteps': 'kroky',
   'create.keysMembers': 'další postava',
+  'create.keysRows': 'řádek',
 
   'shell.scenario': 'Scénář',
   'shell.actGoals': 'Cíle aktu',

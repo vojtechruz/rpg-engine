@@ -120,4 +120,19 @@ describe('custom character', () => {
     const party = start(createContext(rich, scenario), { party: [{ archetype: CUSTOM_ARCHETYPE, main: true, sheet }, { archetype: 'fighter' }], seed: 's' }).state.party;
     expect(party.map((c) => c.money)).toEqual([37, 12]);
   });
+
+  it("start refuses a party that breaks the campaign's rule", () => {
+    const ctx = createContext(universe, scenario);
+    const go = (partyRule: { mode: 'open' | 'archetypes' | 'fixed'; members: string[] }, party: Parameters<typeof start>[1]['party']) => () => start(ctx, { party, seed: 's', partyRule });
+    const custom = { archetype: CUSTOM_ARCHETYPE, sheet: done };
+    expect(go({ mode: 'open', members: ['fighter'] }, [{ archetype: 'fighter', main: true }, custom])).not.toThrow();
+    expect(go({ mode: 'open', members: ['fighter'] }, [custom])).toThrow(/missing/);
+    expect(go({ mode: 'open', members: ['fighter'] }, [{ archetype: 'fighter', sheet: { name: 'Bill' } }])).toThrow(/cannot be changed/);
+    expect(go({ mode: 'open', members: [] }, [{ archetype: 'fighter' }, { archetype: 'fighter' }])).toThrow(/twice/);
+    expect(go({ mode: 'archetypes', members: [] }, [custom])).toThrow(/no custom/);
+    expect(go({ mode: 'archetypes', members: [] }, [{ archetype: 'fighter', sheet: { name: 'Bill' } }])).toThrow(/as written/);
+    expect(go({ mode: 'archetypes', members: [] }, [{ archetype: 'fighter', sheet: {} }])).not.toThrow();
+    expect(go({ mode: 'fixed', members: ['fighter'] }, [{ archetype: 'fighter' }, { archetype: 'mystic' }])).toThrow(/nobody else/);
+    expect(go({ mode: 'fixed', members: ['fighter'] }, [{ archetype: 'fighter' }])).not.toThrow();
+  });
 });

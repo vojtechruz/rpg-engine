@@ -136,7 +136,7 @@ export class GameSessionService {
     const ctx = createContext(universe, scenario);
     try {
       const campaignId = this.content.campaignId();
-      const result = start(ctx, { party, seed, campaignId });
+      const result = start(ctx, { party, seed, campaignId, partyRule: this.content.campaign()?.party });
       this.ctx.set(ctx);
       this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(result.state);
@@ -404,6 +404,11 @@ export class GameSessionService {
 
   locationName(id: string) {
     return this.ctx()?.locations.get(id)?.name ?? id;
+  }
+
+  /** The skill at work (design bible 03 `ability_scene`), when the universe has a picture of it. */
+  skillScene(id: string): string | undefined {
+    return assetUrl(this.content.universeDir(), this.ctx()?.skills.get(id)?.scene);
   }
 
   skillName(id: string) {

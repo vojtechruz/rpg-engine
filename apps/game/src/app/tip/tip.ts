@@ -25,6 +25,8 @@ export interface TipView {
   /** A skill's base attribute by name, shown beside the kind. */
   base?: string;
   icon?: string;
+  /** An attribute's or skill's picture at work, shown over the description. */
+  scene?: string;
 }
 
 /** The parts of the app state a topic resolves against. */
@@ -56,6 +58,7 @@ export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
     kindKey: KIND_KEYS[topic.kind],
     parts: body(entity?.description),
     icon: assetUrl(ctx.universeDir, path as string | undefined),
+    scene: entity && 'scene' in entity ? assetUrl(ctx.universeDir, entity.scene) : undefined,
     base: entity && 'baseAttribute' in entity ? (text(ctx.universe?.attributes.find((a) => a.id === entity.baseAttribute)?.name) ?? entity.baseAttribute) : undefined,
   };
 }

@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
@@ -27,7 +27,14 @@ import { TipDirective } from '../tip/tip.directive';
     @if (shown(); as c) {
       <div class="sheet" [class.down]="c.down">
         <div class="panel sheet-id">
-          <app-asset-image class="portrait" [src]="portraitOf(c)" [alt]="c.name | t" />
+          @if (stage(); as st) {
+            <div class="stage-scene">
+              <app-asset-image class="portrait" [src]="st.image" [alt]="st.name | t" />
+              <app-asset-image class="portrait medallion" [src]="portraitOf(c)" alt="" />
+            </div>
+          } @else {
+            <app-asset-image class="portrait" [src]="portraitOf(c)" [alt]="c.name | t" />
+          }
           <div class="row between">
             <strong class="title">{{ c.name | t }} @if (c.main) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (c.down) { <span class="tag">{{ 'common.down' | ui }}</span> }</strong>
             <span class="muted small">{{ archetypeName(c) | t }}</span>
@@ -60,7 +67,7 @@ import { TipDirective } from '../tip/tip.directive';
               <div class="stack">
                 <span class="muted small">{{ g.group.name | t }}</span>
                 @for (s of g.skills; track s.id) {
-                  <div class="row between small">
+                  <div class="row between small skill-row" [class.focused]="stage()?.id === s.id" (mouseenter)="focus.set(s.id)" (focusin)="focus.set(s.id)">
                     <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                     <span>{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
@@ -158,6 +165,14 @@ export class PartyView {
   protected universeAsset(path: string | undefined): string | undefined {
     return assetUrl(this.content.universeDir(), path);
   }
+
+  /** The skill row last pointed at: its scene takes the portrait's place, as on character creation (06). */
+  protected readonly focus = signal<string | undefined>(undefined);
+  protected readonly stage = computed(() => {
+    const skill = this.session.universe()?.skills.find((s) => s.id === this.focus());
+    const image = this.universeAsset(skill?.scene);
+    return skill && image ? { id: skill.id, name: skill.name, image } : undefined;
+  });
 
   /** The member's money with the universe's sign; none where the universe has no money. */
   protected purse(c: CharacterState): string | undefined {

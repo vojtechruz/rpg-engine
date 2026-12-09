@@ -1,4 +1,5 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { creationKey } from './creation-keys';
 import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
@@ -228,7 +229,7 @@ type Step = (typeof STEPS)[number];
                 </div>
                 <div class="stat-list">
                   @for (a of attributes(); track a.id) {
-                    <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" [attr.tabindex]="m.tunable ? null : 0" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
+                    <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" [attr.tabindex]="m.tunable ? -1 : 0" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
                       <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                       <span class="row stepper">
                         @if (m.tunable) {
@@ -253,7 +254,7 @@ type Step = (typeof STEPS)[number];
                     <div class="stat-list">
                       <span class="muted small">{{ g.group.name | t }}</span>
                       @for (s of g.skills; track s.id) {
-                        <div class="stat-row" [class.focused]="isFocus('skill', s.id)" [attr.tabindex]="m.tunable ? null : 0" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
+                        <div class="stat-row" [class.focused]="isFocus('skill', s.id)" [attr.tabindex]="m.tunable ? -1 : 0" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
                           <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                           <span class="row stepper">
                             @if (m.tunable) {
@@ -377,6 +378,7 @@ type Step = (typeof STEPS)[number];
         <span class="strip-hint muted small">
           <span><kbd class="key">1</kbd>–<kbd class="key">{{ steps().length }}</kbd> {{ 'create.keysSteps' | ui }}</span>
           @if (slots() > 1) { <span><kbd class="key">←</kbd> <kbd class="key">→</kbd> {{ 'create.keysMembers' | ui }}</span> }
+          @if (activeStep() === 'attributes' || activeStep() === 'skills') { <span><kbd class="key">↑</kbd> <kbd class="key">↓</kbd> {{ 'create.keysRows' | ui }}@if (shown()?.tunable) { · <kbd class="key">+</kbd> <kbd class="key">−</kbd> }</span> }
         </span>
         <span class="create-begin">
           @if (session.error(); as e) { <span class="error small">{{ e }}</span> }
@@ -387,6 +389,7 @@ type Step = (typeof STEPS)[number];
   `,
 })
 export class CharacterCreation {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly content = inject(ContentService);
   protected readonly session = inject(GameSessionService);
   protected readonly draft = inject(PartyDraftService);
@@ -501,16 +504,16 @@ export class CharacterCreation {
   /** Digits jump to a step, left and right turn to the previous and the next member. */
   protected onKey(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) return;
-    const step = this.steps()[Number(event.key) - 1];
-    if (/^[1-9]$/.test(event.key) && step) {
-      event.preventDefault();
-      if (this.shown()) this.step.set(step);
-      return;
-    }
-    const count = this.slots();
-    if ((event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') || count < 2) return;
+    const rows = [...this.host.nativeElement.querySelectorAll<HTMLElement>('.create-step .stat-row')];
+    const row = rows.findIndex((r) => r.classList.contains('focused') || r.contains(document.activeElement));
+    const steps = this.steps();
+    const action = creationKey(event.key, { steps: steps.length, slots: this.slots(), slot: this.who(), shown: this.shown() !== undefined, rows: rows.length, row });
+    if (!action) return;
     event.preventDefault();
-    this.who.update((i) => (Math.min(i, count - 1) + (event.key === 'ArrowRight' ? 1 : -1) + count) % count);
+    if (action.kind === 'step') this.step.set(steps[action.index]!);
+    else if (action.kind === 'slot') this.who.set(action.index);
+    else if (action.kind === 'row') rows[action.index]?.focus();
+    else rows[row]?.querySelectorAll<HTMLButtonElement>('button')[action.by > 0 ? 1 : 0]?.click();
   }
 
   /** What a member's card in the strip says: the first problem, else what is still to spend, else ready. */
@@ -538,8 +541,8 @@ export class CharacterCreation {
   }
 
   protected isFocus(kind: 'attribute' | 'skill', id: string): boolean {
-    const st = this.stage();
-    return st?.kind === kind && st.id === id;
+    const f = this.focus();
+    return f?.kind === kind && f.id === id;
   }
 
   /** A problem of a sheet in the player's language where the interface has the words, else the engine's own. */
