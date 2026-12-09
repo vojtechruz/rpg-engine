@@ -179,7 +179,7 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 .play-side { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; min-height: 0; overflow-y: auto; counter-reset: opt; }
 /* The painting keeps its whole 3:2 in whatever room the column has (container units). */
 .scene-box { flex: 1 1 auto; min-height: 14rem; container-type: size; display: flex; justify-content: center; align-items: flex-start; }
-.image-frame.scene-frame { width: min(100cqw, 150cqh); height: auto; aspect-ratio: 3 / 2; flex-shrink: 0; }
+.image-frame.scene-frame, .image-frame.map.scene-frame { width: min(100cqw, 150cqh); height: auto; aspect-ratio: 3 / 2; flex-shrink: 0; }
 .panel.exits-row { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0;
   .exit { flex-direction: column; align-items: flex-start; gap: 0; }
 }
@@ -195,6 +195,14 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   > span:first-of-type { flex: 1 1 auto; }
   > span:last-of-type:not(:first-of-type) { text-align: right; }
 }
+/* The map's list of places: where the party stands is marked, not offered. */
+.btn.opt.current { border-color: var(--color-accent); color: var(--color-text); }
+/* The character sheet: who they are, what they can do, what they carry; one member at a time. */
+.sheet { display: grid; grid-template-columns: minmax(15rem, 21rem) minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--column-gap); height: 100%; min-height: 0;
+  > .panel { min-height: 0; overflow-y: auto; }
+  &.down .sheet-id .portrait { opacity: 0.6; }
+  .sheet-id .portrait { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-md); flex-shrink: 0; }
+}
 /* The party strip: always there, a card per member. */
 .party-strip { display: flex; align-items: stretch; gap: var(--space-3); padding: var(--space-2) 1.25rem; background: var(--color-surface); border-top: 1px solid var(--color-border); overflow-x: auto; }
 .strip-card {
@@ -204,6 +212,7 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   &:hover { border-color: var(--color-primary); background: var(--color-surface-raised); }
   &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
   &.acting { border-color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
+  &.selected { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); background: var(--color-surface-raised); }
   &.down { opacity: 0.6; }
 }
 .portrait.strip-portrait { width: 3.25rem; height: 3.25rem; border-radius: var(--radius-sm); flex-shrink: 0; }
@@ -232,6 +241,7 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   .scene-box { container-type: inline-size; flex: none; min-height: 0; }
   .image-frame.scene-frame { width: 100%; }
   .play-side { overflow: visible; }
+  .sheet { grid-template-columns: minmax(0, 1fr); height: auto; > .panel { overflow: visible; } }
   .strip-hint { display: none; }
 }
 .columns { display: flex; gap: var(--column-gap); align-items: stretch; }

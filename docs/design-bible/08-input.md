@@ -34,7 +34,8 @@ gestures are deferred; no gamepad.
 | Escape | one step back: closes a tooltip, else leaves the selected clue, else returns from the map or the sheets to the location, else opens the menu (the game stays running, "Back to the game" returns) |
 | M / D | the map / the character sheets; the same key returns to the location; they wait during a fight or an ending |
 | G / N | the glossary / the narrator on and off |
-| Left, Right | in combat: move the target between the enemies still standing |
+| Left, Right | in combat: move the target between the enemies still standing; on the character sheet: the previous and the next party member |
+| 1 – 9 on the map | travel to the place with that number |
 
 Shortcuts are shown on the control: the digit on an option, the key in an icon's tooltip, the
 digits and Escape as a hint in the party strip; they never fire while a text field has the

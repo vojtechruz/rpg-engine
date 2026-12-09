@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs';
 import type { CharacterState } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -21,7 +23,7 @@ import { TipDirective } from '../tip/tip.directive';
   host: { class: 'party-strip' },
   template: `
     @for (c of session.party(); track c.id) {
-      <a class="strip-card" routerLink="/play/party" [class.down]="c.down" [class.acting]="actingId() === c.id" [attr.aria-label]="(c.name | t) + ' · ' + ('shell.sheet' | ui)">
+      <a class="strip-card" routerLink="/play/party" [queryParams]="{ who: c.id }" [class.selected]="sheetOf() === c.id" [class.down]="c.down" [class.acting]="actingId() === c.id" [attr.aria-label]="(c.name | t) + ' · ' + ('shell.sheet' | ui)">
         <app-asset-image class="portrait strip-portrait" [src]="portraitOf(c)" alt="" />
         <span class="strip-body">
           <span class="strip-head">
@@ -54,8 +56,23 @@ export class PartyStrip {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
   protected readonly barState = barState;
-  protected readonly resources = computed(() => this.session.universe()?.resources ?? []);
+  protected readonly resources = computed(() => [...(this.session.universe()?.resources ?? [])].sort((a, b) => a.order - b.order));
   protected readonly mentalResource = computed(() => this.session.universe()?.settings.mentalResource);
+  private readonly router = inject(Router);
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => this.router.url),
+    ),
+    { initialValue: this.router.url },
+  );
+  /** The member whose sheet is open: the one `?who=` names, else the first; none off the sheets. */
+  protected readonly sheetOf = computed(() => {
+    const tree = this.router.parseUrl(this.url());
+    if (!this.url().startsWith('/play/party') || this.session.inCombat()) return undefined;
+    const party = this.session.party();
+    return (party.find((c) => c.id === tree.queryParamMap.get('who')) ?? party[0])?.id;
+  });
   /** The party member whose turn it is in a fight. */
   protected readonly actingId = computed(() => (this.session.inCombat() ? this.session.combatView()?.actor?.id : undefined));
 

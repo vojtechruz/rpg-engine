@@ -1,4 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, Router } from '@angular/router';
+import { map } from 'rxjs';
 import { carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -8,16 +11,22 @@ import { barState } from '../theme/bar-state';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
+import { typing } from '../shell/digit-keys';
 import { TipDirective } from '../tip/tip.directive';
 
-/** Character sheets: resources, conditions, perks, skills by group and inventory. */
+/**
+ * The character sheet on the skeleton of play (design bible 06): one party member at a time,
+ * picked on the party strip (`?who=`) or with Left and Right; who they are with resources,
+ * conditions and perks, then the skills by group, then the inventory.
+ */
 @Component({
   selector: 'app-party-view',
   imports: [TextPipe, UiPipe, AssetImage, TipDirective],
+  host: { '(document:keydown)': 'onKey($event)' },
   template: `
-    <div class="cards party">
-      @for (c of session.party(); track c.id) {
-        <div class="card" [class.down]="c.down">
+    @if (shown(); as c) {
+      <div class="sheet" [class.down]="c.down">
+        <div class="panel sheet-id">
           <app-asset-image class="portrait" [src]="portraitOf(c)" [alt]="c.name | t" />
           <div class="row between">
             <strong class="title">{{ c.name | t }} @if (c.main) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (c.down) { <span class="tag">{{ 'common.down' | ui }}</span> }</strong>
@@ -42,6 +51,9 @@ import { TipDirective } from '../tip/tip.directive';
               @for (id of c.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
             </div>
           }
+        </div>
+        <div class="panel sheet-skills">
+          <strong>{{ 'party.skills' | ui }}</strong>
           <div class="skills">
             @for (g of groups(); track g.group.id) {
               <div class="stack">
@@ -55,9 +67,11 @@ import { TipDirective } from '../tip/tip.directive';
               </div>
             }
           </div>
+        </div>
+        <div class="panel sheet-inv">
           <div class="stack">
             <div class="row between">
-              <span class="muted small">{{ 'party.inventory' | ui }}</span>
+              <strong>{{ 'party.inventory' | ui }}</strong>
               @if (carry(c); as w) {
                 @if (w.enabled) {
                   <span class="small" [class.error]="w.overloaded">
@@ -89,13 +103,33 @@ import { TipDirective } from '../tip/tip.directive';
             @if (c.inventory.length === 0) { <span class="muted small">{{ 'party.empty' | ui }}</span> }
           </div>
         </div>
-      }
-    </div>
+      </div>
+    }
   `,
 })
 export class PartyView {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
+  private readonly router = inject(Router);
+  private readonly who = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('who'))), { initialValue: null });
+  /** The member on the sheet: the one the strip named, else the first. */
+  protected readonly shown = computed(() => {
+    const party = this.session.party();
+    return party.find((c) => c.id === this.who()) ?? party[0];
+  });
+
+  /** Left and right turn to the previous and the next member. */
+  protected onKey(event: KeyboardEvent): void {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) return;
+    const party = this.session.party();
+    if (party.length < 2) return;
+    const at = party.findIndex((c) => c.id === this.shown()?.id);
+    const next = party[(at + (event.key === 'ArrowRight' ? 1 : -1) + party.length) % party.length];
+    if (!next) return;
+    event.preventDefault();
+    void this.router.navigate(['/play/party'], { queryParams: { who: next.id }, replaceUrl: true });
+  }
   protected readonly resources = computed(() => [...(this.session.universe()?.resources ?? [])].sort((a, b) => a.order - b.order));
   protected readonly groups = computed(() => skillGroups(this.session.universe()));
 

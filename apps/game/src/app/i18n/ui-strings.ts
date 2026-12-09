@@ -173,9 +173,11 @@ export const EN = {
   'map.here': 'you are here',
   'map.unvisited': 'unvisited',
   'map.leavesFirst': 'Travelling from the map leaves the building first.',
+  'map.places': 'Places',
   'map.timedEvents': 'Timed events',
   'map.passed': 'passed',
 
+  'party.skills': 'Skills',
   'party.inventory': 'Inventory',
   'party.equipped': 'equipped',
   'party.use': 'Use',
@@ -447,9 +449,11 @@ export const CS: Record<UiKey, string> = {
   'map.here': 'jste tady',
   'map.unvisited': 'nenavštíveno',
   'map.leavesFirst': 'Cesta z mapy nejdřív opustí budovu.',
+  'map.places': 'Místa',
   'map.timedEvents': 'Časované události',
   'map.passed': 'proběhlo',
 
+  'party.skills': 'Dovednosti',
   'party.inventory': 'Inventář',
   'party.equipped': 'nasazeno',
   'party.use': 'Použít',
