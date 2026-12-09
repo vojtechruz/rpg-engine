@@ -43,6 +43,7 @@ import { TipDirective } from '../tip/tip.directive';
               </div>
             }
           </div>
+          @if (purse(c); as m) { <div class="row between small"><span>{{ 'party.money' | ui }}</span><span>{{ m }}</span></div> }
           @if (c.conditions.length || c.perks.length) {
             <div class="row gap wrap">
               @for (id of c.conditions; track id) {
@@ -156,6 +157,13 @@ export class PartyView {
 
   protected universeAsset(path: string | undefined): string | undefined {
     return assetUrl(this.content.universeDir(), path);
+  }
+
+  /** The member's money with the universe's sign; none where the universe has no money. */
+  protected purse(c: CharacterState): string | undefined {
+    const money = this.session.universe()?.settings.money;
+    if (!money?.enabled || c.money === undefined) return undefined;
+    return money.currency ? `${money.currency} ${c.money}` : String(c.money);
   }
 
   /** A member's own portrait (a custom character picked one), else the archetype's. */

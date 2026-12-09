@@ -36,8 +36,9 @@ settings:
       # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
       portraits: [images/portraits/portrait-engineer.png, images/portraits/portrait-marine.png, images/portraits/portrait-medic.png]
       money: 100
-      currency: "cr"
   # Mass in kilograms; a suit is most of it. Overloaded crew drift badly.
+  # Money is on: what a custom character does not spend at the start stays in the purse.
+  money: { enabled: true, currency: "cr" }
   carry:
     enabled: true
     base: 4

@@ -104,6 +104,8 @@ export function createCharacter(
     counters: {},
     down: false,
   };
+  // What the starting shop left stays in the purse, where the universe has money at all.
+  if (ctx.universe.settings.money.enabled) c.money = budget.moneyLeft;
   const portrait = sheet.portrait ?? archetype.portrait;
   if (portrait !== undefined) c.portrait = portrait;
   for (const i of sheetItems(archetype, sheet, ctx.universe)) {

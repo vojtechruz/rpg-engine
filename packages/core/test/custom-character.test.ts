@@ -16,6 +16,7 @@ const universe: Universe = {
   items: loaded.items.map((i) => (prices[i.id] !== undefined ? { ...i, price: prices[i.id], buyableAtStart: true } : { ...i, buyableAtStart: false })),
   settings: {
     ...loaded.settings,
+    money: { enabled: true, currency: '$' },
     creation: {
       ...loaded.settings.creation,
       custom: {
@@ -29,7 +30,6 @@ const universe: Universe = {
         perkPicks: 1,
         portraits: ['images/portraits/a.png', 'images/portraits/b.png'],
         money: 40,
-        currency: '$',
         resources: {},
       },
     },
@@ -99,6 +99,8 @@ describe('custom character', () => {
       { item: 'bandage', quantity: 2, equipped: false },
     ]);
     expect(state.party[1]!.portrait).toBe('images/portraits/b.png');
+    expect(erik.money).toBe(40 - 24);
+    expect(state.party[1]!.money).toBe(40);
   });
 
   it('refuses an unfinished custom character and an archetype with custom picks', () => {
@@ -106,5 +108,16 @@ describe('custom character', () => {
     const investigator = ctx.archetypes.get('investigator')!;
     expect(sheetBudget(universe, investigator, { items: ['knife'] }).issues.map((i) => i.kind)).toEqual(['disabled']);
     expect(sheetBudget(universe, investigator).money).toBe(0);
+  });
+
+  it('keeps the unspent money only where the universe has money', () => {
+    const sheet = { ...done, items: ['knife'] };
+    const without: Universe = { ...universe, settings: { ...universe.settings, money: { enabled: false, currency: '$' } } };
+    const poor = start(createContext(without, scenario), { party: [{ archetype: CUSTOM_ARCHETYPE, main: true, sheet }], seed: 's' }).state.party[0]!;
+    expect(poor.money).toBeUndefined();
+    expect(poor.inventory.map((e) => e.item)).toEqual(['knife']);
+    const rich: Universe = { ...universe, archetypes: universe.archetypes.map((a) => (a.id === 'fighter' ? { ...a, money: 12 } : a)) };
+    const party = start(createContext(rich, scenario), { party: [{ archetype: CUSTOM_ARCHETYPE, main: true, sheet }, { archetype: 'fighter' }], seed: 's' }).state.party;
+    expect(party.map((c) => c.money)).toEqual([37, 12]);
   });
 });

@@ -23,6 +23,8 @@ settings:
   skillGrowth: true
   combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
   # Weight in kilograms: an Ulster coat, a lantern and a camera add up fast.
+  # Money is on: what a custom character does not spend at the start stays in the purse.
+  money: { enabled: true, currency: "£" }
   carry:
     enabled: true
     base: 5
@@ -54,7 +56,6 @@ settings:
       # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
       portraits: [images/portraits/portrait-investigator.png, images/portraits/portrait-porter.png, images/portraits/portrait-alienist.png]
       money: 10
-      currency: "£"
 narrator:
   name: { cs: "Čtenář případů", en: "Reader of cases" }
   voice: human, low-mid register, dry, precise and faintly amused; clipped sentences with exact pauses; never theatrical, never a whisper

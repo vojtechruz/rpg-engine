@@ -30,6 +30,8 @@ export interface CharacterState {
   abilities: string[];
   inventory: InventoryEntry[];
   counters: Record<string, number>;
+  /** The purse, in a universe whose `settings.money` is on; absent otherwise (and in older saves). */
+  money?: number;
   /** Unconscious after a resource hit zero; recovers on rest. */
   down: boolean;
 }

@@ -43,6 +43,7 @@ export function customArchetype(universe: Universe): Archetype | undefined {
     items: [],
     kits: [],
     resources: { ...t.resources },
+    money: 0,
   };
 }
 
@@ -74,7 +75,7 @@ export interface SheetBudget {
   baseSkills: Record<string, number>;
   attributePointsLeft: number;
   skillPointsLeft: number;
-  /** Money a custom character starts with and what is left after the bought items; 0 for an archetype. */
+  /** Money the character starts with and what is left after the items a custom character bought. */
   money: number;
   moneyLeft: number;
   /** Perks a custom character still has to pick; 0 for an archetype. */
@@ -160,8 +161,9 @@ export function sheetBudget(universe: Universe, archetype: Archetype, sheet: Cha
   if (sheet.kit !== undefined && !archetype.kits.some((k) => k.id === sheet.kit)) {
     issues.push({ kind: 'kit', id: sheet.kit, message: `archetype ${archetype.id} has no kit ${sheet.kit}` });
   }
-  let money = 0;
-  let moneyLeft = 0;
+  // An archetype's money is its own; nothing is bought from it before the game.
+  let money = archetype.money;
+  let moneyLeft = archetype.money;
   let perkPicksLeft = 0;
   if (template) {
     if (sheet.portrait !== undefined && !template.portraits.includes(sheet.portrait)) {

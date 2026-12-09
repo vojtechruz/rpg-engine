@@ -78,13 +78,18 @@ export const UniverseSettings = z.strictObject({
           perkPicks: z.number().int().min(0).default(1),
           portraits: z.array(AssetPath).default([]),
           money: z.number().int().min(0).default(0),
-          /** Sign written before an amount of money ("$", "£"). */
-          currency: z.string().default(''),
           resources: z.record(Id, z.number().int().min(1)).default({}),
         })
         .optional(),
     })
     .prefault({}),
+  /**
+   * Money. Optional: with `enabled: false` (the default) characters carry none, and what a
+   * custom character does not spend in the starting shop is gone. With it on, every
+   * character has a purse: the unspent rest stays in it and the sheet shows it. `currency`
+   * is the sign written before an amount ("$", "£"); the starting shop uses it either way.
+   */
+  money: z.strictObject({ enabled: z.boolean().default(false), currency: z.string().default('') }).prefault({}),
   /**
    * Encumbrance. A character carries `base + perPoint × attribute` of item
    * `weight` (the attribute is optional); above that the `penalty` modifiers

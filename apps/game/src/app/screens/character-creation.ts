@@ -262,7 +262,7 @@ type Step = (typeof STEPS)[number];
                       @if (m.carry.enabled) { · <span [class.error]="m.carry.overloaded">{{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}</span> }
                     </span>
                   </div>
-                  <p class="muted small">{{ 'create.shopHint' | ui }}</p>
+                  <p class="muted small">{{ (content.universe()?.settings?.money?.enabled ? 'create.shopHintKept' : 'create.shopHint') | ui }}</p>
                   <div class="shop">
                     @for (w of wares(m); track w.id) {
                       <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason">
@@ -515,7 +515,7 @@ export class CharacterCreation {
 
   /** An amount of money with the universe's sign. */
   protected money(amount: number): string {
-    const sign = this.content.universe()?.settings.creation.custom?.currency ?? '';
+    const sign = this.content.universe()?.settings.money.currency ?? '';
     return sign ? `${sign} ${amount}` : String(amount);
   }
 

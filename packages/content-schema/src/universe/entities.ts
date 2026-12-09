@@ -166,5 +166,7 @@ export const Archetype = z.strictObject({
   items: z.array(ArchetypeItem).default([]),
   kits: z.array(ArchetypeKit).default([]),
   resources: z.record(Id, z.number().int().min(1)).default({}),
+  /** Money the archetype starts with; counts only when the universe's `settings.money` is on. */
+  money: z.number().int().min(0).default(0),
 });
 export type Archetype = z.infer<typeof Archetype>;

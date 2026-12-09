@@ -62,6 +62,11 @@ the template's `money` (`money`, `moneyLeft`, `perkPicksLeft` on the budget).
 On an ordinary archetype those three sheet fields are an issue. A party may
 hold the custom character more than once.
 
+**Money** is optional (`settings.money.enabled`). When on, `createCharacter`
+sets `CharacterState.money` to the budget's `moneyLeft`: an archetype's own
+`money`, or what the custom character kept after the shop. When off the
+field is absent. No action changes it yet.
+
 **Effective skill** = base skill + passive modifiers from status conditions,
 perks and items (equipped items always, `carried: true` modifiers when merely
 carried), each filtered by its optional `when` condition. The breakdown names

@@ -20,6 +20,8 @@ settings:
   skillGrowth: true
   combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
   # Weight in kilograms: 5 kg plus a quarter of Strength (15 kg at STR 40, 22.5 kg at STR 70). Over it, the body pays.
+  # Money is on: what a custom character does not spend at the start stays in the purse.
+  money: { enabled: true, currency: "$" }
   carry:
     enabled: true
     base: 5
@@ -51,7 +53,6 @@ settings:
       # No spare portraits yet: the pool is the archetypes' own, one in use by the party is off.
       portraits: [images/portraits/portrait-investigator.png, images/portraits/portrait-fighter.png, images/portraits/portrait-mystic.png]
       money: 40
-      currency: "$"
 narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: human, male, low register, slightly weary; dry and unhurried, literary without theatre; the gravity comes from restraint, not volume
