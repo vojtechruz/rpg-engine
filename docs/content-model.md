@@ -202,6 +202,10 @@ triggers and conditions) and settings. Image paths are relative to the universe 
   uses it even with money off,
 - `narrator`: voice and style description, and `tts.<provider>` settings (voice id, model, provider keys) for `tools/narrator-tts`.
 
+**Ability scenes.** An attribute or a skill may carry `scene`, a square picture of the ability
+at work (design bible 03 `ability_scene`). Character creation shows it in place of the portrait
+while the ability's row is in focus; without it nothing changes.
+
 **Starting shop.** An item with `buyableAtStart: true` and a `price` is sold to a custom
 character before the game; nothing else is, however cheap. A piece of a `consumable` or
 `stackable` item may be bought more than once, anything else once. The first weapon and the

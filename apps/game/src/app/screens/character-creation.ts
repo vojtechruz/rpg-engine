@@ -76,12 +76,25 @@ type Step = (typeof STEPS)[number];
       <div class="create-stage">
         @if (shown(); as m) {
           <section class="panel showcase">
-            <app-asset-image class="portrait" [src]="portraitOf(m)" [alt]="m.archetype.name | t" />
+            @if (stage(); as st) {
+              <div class="stage-scene">
+                <app-asset-image class="portrait" [src]="st.image" [alt]="st.name | t" />
+                <app-asset-image class="portrait medallion" [src]="portraitOf(m)" alt="" />
+              </div>
+            } @else {
+              <app-asset-image class="portrait" [src]="portraitOf(m)" [alt]="m.archetype.name | t" />
+            }
             <div class="row between">
               <strong class="title">{{ m.typedName || (m.archetype.name | t) }} @if (m.index === 0) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (m.locked && party().mode !== 'fixed') { <span class="tag">{{ 'create.given' | ui }}</span> }</strong>
               <span class="muted small">{{ m.archetype.name | t }}</span>
             </div>
-            @if (m.archetype.description) { <p class="muted small showcase-text">{{ m.archetype.description | t }}</p> }
+            @if (stage(); as st) {
+              <div class="stack stage-caption" aria-live="polite">
+                <strong>@if (st.icon) { <img class="icon" [src]="st.icon" alt="" /> }{{ st.name | t }} <span class="value">{{ st.kind === 'attribute' ? m.budget.attributes[st.id] : m.budget.skills[st.id] }}</span></strong>
+                @if (st.description) { <span class="small">{{ st.description | t }}</span> }
+                @if (st.related) { <span class="muted small">{{ st.related }}</span> }
+              </div>
+            } @else if (m.archetype.description) { <p class="muted small showcase-text">{{ m.archetype.description | t }}</p> }
             @if (m.perks.length) {
               <div class="row gap wrap">
                 @for (id of m.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
@@ -197,7 +210,7 @@ type Step = (typeof STEPS)[number];
                 </div>
                 <div class="stat-list">
                   @for (a of attributes(); track a.id) {
-                    <div class="stat-row">
+                    <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
                       <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                       <span class="row stepper">
                         @if (m.tunable) {
@@ -222,7 +235,7 @@ type Step = (typeof STEPS)[number];
                     <div class="stat-list">
                       <span class="muted small">{{ g.group.name | t }}</span>
                       @for (s of g.skills; track s.id) {
-                        <div class="stat-row">
+                        <div class="stat-row" [class.focused]="isFocus('skill', s.id)" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
                           <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                           <span class="row stepper">
                             @if (m.tunable) {
@@ -373,6 +386,27 @@ export class CharacterCreation {
     const custom = this.shown()?.custom ?? false;
     return STEPS.filter((s) => (s !== 'origin' || this.party().mode !== 'fixed') && (s !== 'perk' || custom));
   });
+  /** The attribute or skill row the player last pointed at or tabbed into. */
+  private readonly focus = signal<{ kind: 'attribute' | 'skill'; id: string } | undefined>(undefined);
+  /**
+   * The showcase as a stage: on the Attributes and Skills steps the focused row's scene takes
+   * the portrait's place (the portrait shrinks to a medallion) and its description the
+   * archetype's. A row without a scene, or no row yet, leaves the showcase as it is.
+   */
+  protected readonly stage = computed(() => {
+    const f = this.focus();
+    const u = this.content.universe();
+    const step = this.activeStep();
+    if (!f || !u || (f.kind === 'attribute' ? step !== 'attributes' : step !== 'skills')) return undefined;
+    const entity = f.kind === 'attribute' ? u.attributes.find((a) => a.id === f.id) : u.skills.find((s) => s.id === f.id);
+    const image = this.universeAsset(entity?.scene);
+    if (!entity || !image) return undefined;
+    const lang = (t: Parameters<typeof resolveText>[0]) => resolveText(t, this.language.current(), this.language.fallback());
+    const names = f.kind === 'attribute' ? u.skills.filter((s) => s.baseAttribute === f.id).map((s) => lang(s.name)) : [];
+    const base = f.kind === 'skill' ? u.attributes.find((a) => a.id === u.skills.find((s) => s.id === f.id)?.baseAttribute) : undefined;
+    const related = names.length ? this.ui.t('create.stageSkills', { list: names.join(', ') }) : base ? this.ui.t('create.stageBase', { name: lang(base.name) }) : '';
+    return { kind: f.kind, id: f.id, name: entity.name, description: entity.description, icon: this.universeAsset(entity.icon), image, related };
+  });
   protected readonly customId = CUSTOM_ARCHETYPE;
   /** The custom character's template, while this party may hold one. */
   protected readonly customTemplate = computed(() => (this.party().custom ? this.content.universe()?.settings.creation.custom : undefined));
@@ -478,6 +512,16 @@ export class CharacterCreation {
 
   protected inParty(id: string): boolean {
     return taken(this.draft.value(), id);
+  }
+
+  protected focusOn(kind: 'attribute' | 'skill', id: string): void {
+    const f = this.focus();
+    if (f?.kind !== kind || f.id !== id) this.focus.set({ kind, id });
+  }
+
+  protected isFocus(kind: 'attribute' | 'skill', id: string): boolean {
+    const st = this.stage();
+    return st?.kind === kind && st.id === id;
   }
 
   /** A problem of a sheet in the player's language where the interface has the words, else the engine's own. */

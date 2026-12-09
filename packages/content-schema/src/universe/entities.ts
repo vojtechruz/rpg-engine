@@ -16,6 +16,8 @@ export const Attribute = z.strictObject({
   abbreviation: z.string().max(4).optional(),
   /** Icon tile, relative to the universe folder (design bible 03 `icon_attribute`). */
   icon: AssetPath.optional(),
+  /** The ability at work, shown on character creation's stage while its row is in focus (design bible 03 `ability_scene`). */
+  scene: AssetPath.optional(),
 });
 export type Attribute = z.infer<typeof Attribute>;
 
@@ -29,6 +31,8 @@ export const Skill = z.strictObject({
   growsByUse: z.boolean().default(true),
   /** Icon tile, relative to the universe folder (design bible 03 `icon_skill`). */
   icon: AssetPath.optional(),
+  /** The ability at work, shown on character creation's stage while its row is in focus (design bible 03 `ability_scene`). */
+  scene: AssetPath.optional(),
 });
 export type Skill = z.infer<typeof Skill>;
 

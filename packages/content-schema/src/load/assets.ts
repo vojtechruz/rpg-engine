@@ -20,7 +20,9 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   universe.enemies.forEach((e, i) => check('enemies.yaml', `enemies[${i}].image`, e.image));
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].image`, it.image));
   universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].icon`, a.icon));
+  universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].scene`, a.scene));
   universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].icon`, s.icon));
+  universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].scene`, s.scene));
   universe.conditions.forEach((c, i) => check('conditions.yaml', `conditions[${i}].icon`, c.icon));
   for (const pool of ['title', 'settings'] as const) {
     universe.scenes?.[pool].forEach((s, i) => check('universe.yaml', `scenes.${pool}[${i}].image`, s.image));
