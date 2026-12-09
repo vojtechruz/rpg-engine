@@ -210,7 +210,7 @@ type Step = (typeof STEPS)[number];
                 </div>
                 <div class="stat-list">
                   @for (a of attributes(); track a.id) {
-                    <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
+                    <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" [attr.tabindex]="m.tunable ? null : 0" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
                       <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                       <span class="row stepper">
                         @if (m.tunable) {
@@ -235,7 +235,7 @@ type Step = (typeof STEPS)[number];
                     <div class="stat-list">
                       <span class="muted small">{{ g.group.name | t }}</span>
                       @for (s of g.skills; track s.id) {
-                        <div class="stat-row" [class.focused]="isFocus('skill', s.id)" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
+                        <div class="stat-row" [class.focused]="isFocus('skill', s.id)" [attr.tabindex]="m.tunable ? null : 0" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
                           <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                           <span class="row stepper">
                             @if (m.tunable) {

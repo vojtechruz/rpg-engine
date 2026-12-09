@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-09T20:46:13+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\gaslight\\style-block.md",
+  "style": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Athletics: a figure seen from behind runs along a row of wet London rooftops and jumps a narrow gap between two houses, coat flying, chimney pots and fog all around. A lit skylight at the lower left. The person is an anonymous figure in dark street clothes of about 1888, seen from behind or from the side, the face hidden or turned away: nobody in particular, the situation is the subject. Victorian London at night. Gaslight from the lower left. Square composition, the action in the middle third, medium shot, the lower left corner kept quiet and dark, no other characters unless stated, nothing supernatural, no blood.",
+  "prompt": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nAthletics: a figure seen from behind runs along a row of wet London rooftops and jumps a narrow gap between two houses, coat flying, chimney pots and fog all around. A lit skylight at the lower left. The person is an anonymous figure in dark street clothes of about 1888, seen from behind or from the side, the face hidden or turned away: nobody in particular, the situation is the subject. Victorian London at night. Gaslight from the lower left. Square composition, the action in the middle third, medium shot, the lower left corner kept quiet and dark, no other characters unless stated, nothing supernatural, no blood.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\gaslight\\canon\\style\\location.png",
+      "sha256": "77268b3ffb57d7bdceee528fef72cac2878bbebb4c0632c1c73c209b786759b0"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2413,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 877
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2852
+  },
+  "notes": "Ability scene for character creation's stage (skill athletics: athletics); an anonymous figure with the face hidden. Accepted at first generation.",
+  "output": "scene-skill-athletics.webp",
+  "sha256": "f64ade62e190344a3403660de3ae8a1bbfe690f9ae8a4ea9d35d706b2e0aca1f",
+  "sha256_generated": "b092a7f8fc175caa42b62e1ec6b1f23be5c33dc1bd945b609b7e246d94ac57a2",
+  "post_processing": [
+    "converted PNG -> WebP quality 85 (Pillow), 1024 x 1024 kept"
+  ],
+  "asset_type": "ability_scene",
+  "shipped": "webp q85, 1024 px"
+}
