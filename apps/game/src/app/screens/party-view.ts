@@ -61,13 +61,22 @@ import { TipDirective } from '../tip/tip.directive';
           }
         </div>
         <div class="panel sheet-skills">
+          <strong>{{ 'create.attributes' | ui }}</strong>
+          <div class="sheet-attrs">
+            @for (a of attributes(); track a.id) {
+              <div class="row between small skill-row" [class.focused]="focus() === 'attribute:' + a.id" (mouseenter)="focus.set('attribute:' + a.id)" (focusin)="focus.set('attribute:' + a.id)">
+                <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
+                <span>{{ c.attributes[a.id] ?? 0 }}</span>
+              </div>
+            }
+          </div>
           <strong>{{ 'party.skills' | ui }}</strong>
           <div class="skills">
             @for (g of groups(); track g.group.id) {
               <div class="stack">
                 <span class="muted small">{{ g.group.name | t }}</span>
                 @for (s of g.skills; track s.id) {
-                  <div class="row between small skill-row" [class.focused]="stage()?.id === s.id" (mouseenter)="focus.set(s.id)" (focusin)="focus.set(s.id)">
+                  <div class="row between small skill-row" [class.focused]="focus() === 'skill:' + s.id" (mouseenter)="focus.set('skill:' + s.id)" (focusin)="focus.set('skill:' + s.id)">
                     <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                     <span>{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
@@ -166,12 +175,16 @@ export class PartyView {
     return assetUrl(this.content.universeDir(), path);
   }
 
-  /** The skill row last pointed at: its scene takes the portrait's place, as on character creation (06). */
+  protected readonly attributes = computed(() => this.session.universe()?.attributes ?? []);
+
+  /** The attribute or skill row last pointed at (`kind:id`): its scene takes the portrait's place, as on character creation (06). */
   protected readonly focus = signal<string | undefined>(undefined);
   protected readonly stage = computed(() => {
-    const skill = this.session.universe()?.skills.find((s) => s.id === this.focus());
-    const image = this.universeAsset(skill?.scene);
-    return skill && image ? { id: skill.id, name: skill.name, image } : undefined;
+    const [kind, id] = (this.focus() ?? '').split(':');
+    const u = this.session.universe();
+    const entity = kind === 'attribute' ? u?.attributes.find((a) => a.id === id) : u?.skills.find((s) => s.id === id);
+    const image = this.universeAsset(entity?.scene);
+    return entity && image ? { name: entity.name, image } : undefined;
   });
 
   /** The member's money with the universe's sign; none where the universe has no money. */
