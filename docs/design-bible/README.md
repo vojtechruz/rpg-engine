@@ -1,8 +1,8 @@
 ---
 game: rpg-engine
-framework_version: 0.6.0
+framework_version: 0.7.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
-last_updated: 2026-12-07
+last_updated: 2026-12-11
 ---
 
 # Design bible: rpg-engine
@@ -98,7 +98,7 @@ get their state in the universe README.
 | V14 Semantic colours | engine roles / universe values | decided, [02](02-color.md) (rarity, damage types, factions n/a: not in the content model) |
 | V15 Dark/light modes | engine | decided, [02](02-color.md): one mode per universe; a switch deferred until a universe wants two |
 | V16, V17 Asset types | engine (composition per universe) | decided, [03](03-asset-types.md), [10](10-production.md) |
-| V18, V19 Iconography | engine UI family / universe families | decided, [04](04-iconography.md) |
+| V18, V19 Iconography | engine UI family / universe families | decided, [04](04-iconography.md); V19a inline placement (framework 0.7.0) not reviewed yet |
 | V20 Typography | engine slots / universe faces | decided, [05](05-ui-visual.md) |
 | V21–V23 Surfaces, controls, illustration meets UI | engine structure / universe theme | decided, [05](05-ui-visual.md) |
 | V24 Spacing and decoration budget | engine | decided, [05](05-ui-visual.md) |
@@ -134,6 +134,7 @@ get their state in the universe README.
 | U26 Screen readers | engine | decided scope; live regions deferred (trigger: first screen-reader test) |
 | U27 Motion language | engine | decided, [09](09-accessibility-motion.md) |
 | U28 Motion budget | engine | decided, [09](09-accessibility-motion.md): one decoding loop per screen, 1 MB per clip, VP9 + H.264, quality setting off/low/high (default high), tuned for desktop and one high-end Android device, reduced motion shows the poster or the still, still painted first and the clip crossfaded in; `tokens.yaml` -> `motion.living_stills` |
+| U29 Developer console | engine | decided (origin), [08](08-input.md), [05](05-ui-visual.md) and `docs/engine.md` "Developer console": the shared convention of `framework/process/dev-console.md`; own commands are the content effects under short names, `act`, `event`, `skill`, `attr`; `roll` queues d100 results; checkpoints deferred (trigger: first jump that needs the flags of earlier acts) |
 | A01–A09, A13, A14 | universe | see universe bibles |
 | A10 Mix | engine | decided, [11](11-audio.md) |
 | A11 Platform | engine | decided, [11](11-audio.md) |
@@ -147,7 +148,7 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.6.0 (2026-12-07), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.7.0 (2026-12-11), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |

@@ -50,7 +50,7 @@ function eventLine(e: LogEntry): string {
 
 /**
  * The developer console (docs/engine.md, "Developer console"): on in a development build, or in
- * any build after `?dev=1` (off again with `?dev=0`). The key left of 1 opens it; `window.rpgDev`
+ * any build after `?dev=1` (off again with `?dev=0`). The key left of 1 opens it; `window.gameDev`
  * gives the same commands to scripts and browser tests.
  */
 @Injectable({ providedIn: 'root' })
@@ -73,13 +73,17 @@ export class DevService {
       event.preventDefault();
       this.open.update((o) => !o);
     });
-    (globalThis as Record<string, unknown>)['rpgDev'] = {
+    const handle = {
       run: (line: string) => this.exec(line),
       start: (options: DevStartOptions = {}) => this.start(options),
       state: () => this.session.state(),
       ids: () => this.ids(),
       help: () => this.help(),
     };
+    // `gameDev` is the name shared by the sister games (framework U29); `rpgDev` came first here.
+    const global = globalThis as Record<string, unknown>;
+    global['gameDev'] = handle;
+    global['rpgDev'] = handle;
   }
 
   /** Ids of the loaded content by kind, or nothing before a game runs. */

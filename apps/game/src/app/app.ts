@@ -29,6 +29,6 @@ import { TipHost } from './tip/tip-host';
 export class App {
   /** Created with the app so the loaded universe's skin is on the page whatever the route. */
   protected readonly theme = inject(ThemeService);
-  /** The developer console: its key and `window.rpgDev` exist from the first screen on. */
+  /** The developer console: its key and `window.gameDev` exist from the first screen on. */
   protected readonly dev = inject(DevService);
 }

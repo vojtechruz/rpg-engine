@@ -288,7 +288,8 @@ that browser and `?dev=0` off again. Three ways in, one set of commands:
   window over the lower part of the screen; the same key or Escape closes it. A command line
   with Tab completion and ↑/↓ history on the left; on the right the state as chips to click:
   acts, places, flags, clues, fights, dialogues, endings, and the party's resources.
-- **Scripts.** `window.rpgDev` has `run(line)`, `start(options)`, `state()`, `ids()` and
+- **Scripts.** `window.gameDev` (the name the sister games share, framework topic U29;
+  `window.rpgDev` is the same object) has `run(line)`, `start(options)`, `state()`, `ids()` and
   `help()`; browser tests drive the game through it.
 
 Most commands are content effects under a short name (`goto`, `time`, `flag`, `counter`, `clue`,
