@@ -41,6 +41,7 @@ import {
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { UiTextService } from '../i18n/ui-text.service';
+import { ROLL_MS, rollPlays } from './roll-timing';
 import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
 import { AUTOSAVE_ID, DEV_AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
@@ -60,6 +61,8 @@ export class GameSessionService {
   readonly state = signal<GameState | undefined>(undefined);
   /** Log entries the last command produced; the UI shows them as the result of what the player just did. */
   readonly lastEvents = signal<LogEntry[]>([]);
+  /** True while the needle of the last check is still moving. */
+  readonly rolling = signal(false);
   readonly error = signal<string | undefined>(undefined);
 
   readonly running = computed(() => this.ctx() !== undefined && this.state() !== undefined);
@@ -220,6 +223,27 @@ export class GameSessionService {
     if (!ctx || !state) return false;
     const thumb = this.locationThumb();
     return this.saves.put({ id, label, savedAt: Date.now(), summary: summarizeState(ctx, state), state: structuredClone(state), ...(thumb ? { thumb } : {}) });
+  }
+
+  /**
+   * Reads the result out. A check outside combat is an event (design bible 06): its needle plays
+   * first, so the narrator and the story log wait for it; `rolling` tells the screen to hold the
+   * new log lines back. A newer result, a load or a quit takes over: the held one is dropped.
+   */
+  private present(result: ActionResult): void {
+    const waits = !this.inCombat() && rollPlays() && result.events.some((e) => e.kind === 'check');
+    if (!waits) {
+      this.rolling.set(false);
+      this.narrator.narrate(this.narration(result));
+      return;
+    }
+    this.narrator.stop();
+    this.rolling.set(true);
+    setTimeout(() => {
+      if (this.lastEvents() !== result.events) return;
+      this.rolling.set(false);
+      this.narrator.narrate(this.narration(result));
+    }, ROLL_MS);
   }
 
   /** What the narrator reads after an action: narration lines, and the ending text when the scenario just ended. */
@@ -472,7 +496,7 @@ export class GameSessionService {
       const result = fn(ctx, state);
       this.state.set(result.state);
       this.lastEvents.set(result.events);
-      this.narrator.narrate(this.narration(result));
+      this.present(result);
       this.error.set(undefined);
       void this.autosave();
       return true;

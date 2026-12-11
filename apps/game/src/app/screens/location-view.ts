@@ -212,7 +212,7 @@ export function cropPosition(x: number, y: number): string {
                     @if (e.text) { <span class="after-roll">{{ e.text | t }}</span> }
                   </div>
                 } @else if (e | logLine; as line) {
-                  <span class="small">{{ line }}</span>
+                  <span class="small after-roll">{{ line }}</span>
                 }
               }
             </div>
@@ -264,7 +264,12 @@ export class LocationView {
     return i.type === 'choice' || i.type === 'check' || i.type === 'combat' ? i.text : undefined;
   }
   protected readonly busy = computed(() => this.session.pending() !== undefined || this.session.ending() !== undefined);
-  protected readonly recentLog = computed(() => this.session.log().slice(-40).reverse());
+  /** The story log, newest first; while a check's needle moves, the lines of that action wait. */
+  protected readonly recentLog = computed(() => {
+    const log = this.session.log();
+    const held = this.session.rolling() ? this.session.lastEvents().length : 0;
+    return log.slice(0, log.length - held).slice(-40).reverse();
+  });
 
   constructor() {
     // A new location means a new set of clues: drop the previous selection.

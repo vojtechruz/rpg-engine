@@ -528,8 +528,8 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
 .roll-zone { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--color-check-success) 50%, transparent); }
 .roll-needle { position: absolute; top: -0.35rem; bottom: -0.35rem; width: 2px; margin-left: -1px; background: var(--color-text); transition: left 70ms linear; }
 .roll-number { min-width: 3ch; text-align: right; font-size: var(--text-xl); font-weight: 600; line-height: 1; }
-.check .after-roll { transition: opacity var(--motion-normal, 200ms) var(--motion-easing, ease-out); }
-.check:has(.check-roll.rolling) { border-left-color: var(--color-border); .after-roll { opacity: 0; transition: none; } }
+.result .after-roll { transition: opacity var(--motion-normal, 200ms) var(--motion-easing, ease-out); }
+.result:has(.check-roll.rolling) { .check { border-left-color: var(--color-border); } .after-roll { opacity: 0; transition: none; } }
 .check-ahead.compact { align-items: center; .check-scene { width: 3rem; height: 3rem; } &:empty { display: none; } }
 /* A clue is a photograph and a note (06): the print is a crop of the location painting around
    the clue's mark, the note a slip of the world's paper (controls.log); found clues are pinned. */

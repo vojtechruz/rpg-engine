@@ -1,8 +1,6 @@
 import { Component, effect, input, signal, untracked } from '@angular/core';
 
-/** How many positions the needle takes before it rests, and how long each lasts. */
-const STEPS = 10;
-const STEP_MS = 70;
+import { ROLL_STEPS, ROLL_STEP_MS, rollPlays } from '../session/roll-timing';
 
 /**
  * The positions of a needle that settles on `roll`: every value is a d100 face (1-100), the
@@ -57,14 +55,14 @@ export class CheckRoll {
   }
 
   private play(check: { roll: number; target: number }): ReturnType<typeof setInterval> | undefined {
-    const still = played.has(check) || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const still = played.has(check) || !rollPlays();
     played.add(check);
     if (still) {
       this.shown.set(check.roll);
       this.rolling.set(false);
       return undefined;
     }
-    const values = spinValues(check.roll, STEPS, Math.random);
+    const values = spinValues(check.roll, ROLL_STEPS, Math.random);
     let i = 0;
     this.rolling.set(true);
     this.shown.set(values[0] ?? check.roll);
@@ -75,7 +73,7 @@ export class CheckRoll {
         clearInterval(timer);
         this.rolling.set(false);
       }
-    }, STEP_MS);
+    }, ROLL_STEP_MS);
     return timer;
   }
 }
