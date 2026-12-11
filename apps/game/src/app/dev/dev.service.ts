@@ -168,7 +168,7 @@ export class DevService {
     if (!universe || !scenario || universe.id !== universeId) return `could not load ${universeId}/${choice.id}`;
     const rules = partyRules(universe, this.content.campaign(), scenario);
     const party = options.party ?? defaultParty(rules, universe.archetypes.map((a) => a.id));
-    if (!this.session.start(party.map((archetype, i) => ({ archetype, main: i === 0 })), options.seed ?? DEV_SEED)) return this.session.error() ?? 'the game did not start';
+    if (!this.session.start(party.map((archetype, i) => ({ archetype, main: i === 0 })), options.seed ?? DEV_SEED, true)) return this.session.error() ?? 'the game did not start';
     for (const line of options.run ?? []) {
       const result = await this.exec(line);
       if (!result.ok) return `${line}: ${result.lines.join(' ')}`;

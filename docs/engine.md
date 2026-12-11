@@ -309,7 +309,9 @@ The commands live in the core (`dev.ts`): `parseDevCommand(ctx, state, line)` re
 `runDevCommand(ctx, state, request)` returns a new state like any action, `completeDevCommand`
 and `DEV_COMMANDS` feed completion and help. A state the console changed carries `state.dev`
 (with the queued rolls); the save summary repeats it, so the save card and a badge in the
-corner of the game say **DEV**. A jump leaves the state as inconsistent as the commands made
+corner of the game say **DEV**. Such a game autosaves into its own slot (`autosave-dev`, listed
+under Saved games once it exists), and a quick start is a developer game from its first
+autosave on, so testing never replaces the player's autosave. A jump leaves the state as inconsistent as the commands made
 it: after `act act-2` the flags of act 1 are still unset. Named checkpoints in content (a
 place plus the effects that level the state) are the planned answer, not built yet.
 

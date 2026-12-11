@@ -42,7 +42,7 @@ import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { UiTextService } from '../i18n/ui-text.service';
 import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
-import { AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
+import { AUTOSAVE_ID, DEV_AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
 /**
  * Holds the engine context and the current game state as signals and exposes
@@ -129,7 +129,7 @@ export class GameSessionService {
   readonly history = computed(() => this.state()?.history ?? []);
 
   /** Builds the engine context from the loaded content and starts a new game. */
-  start(party: PartyMember[], seed?: string): boolean {
+  start(party: PartyMember[], seed?: string, dev = false): boolean {
     const universe = this.content.universe();
     const scenario = this.content.scenario();
     if (!universe || !scenario) return false;
@@ -137,6 +137,8 @@ export class GameSessionService {
     try {
       const campaignId = this.content.campaignId();
       const result = start(ctx, { party, seed, campaignId, partyRule: this.content.campaign()?.party });
+      // A quick start is a developer game from its first autosave on.
+      if (dev) result.state.dev ??= {};
       this.ctx.set(ctx);
       this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(result.state);
@@ -231,8 +233,9 @@ export class GameSessionService {
     return lines;
   }
 
+  /** A game the developer console touched autosaves apart, so it never replaces the player's autosave. */
   private autosave(): Promise<boolean> {
-    return this.save(AUTOSAVE_ID, 'Autosave');
+    return this.state()?.dev ? this.save(DEV_AUTOSAVE_ID, 'Dev autosave') : this.save(AUTOSAVE_ID, 'Autosave');
   }
 
   /** The running game as a downloadable JSON file. */

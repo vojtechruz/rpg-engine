@@ -12,7 +12,7 @@ import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { partyRules } from '../session/party-rules';
-import { AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
+import { AUTOSAVE_ID, DEV_AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
 import { ScreenNav } from '../shell/screen-nav';
 import { CardNav } from './card-nav';
 import { SceneScreen } from './scene-screen';
@@ -62,7 +62,7 @@ type Panel = 'menu' | 'campaigns' | 'saves';
             <p class="tagline">{{ (session.running() ? 'menu.savesHintRunning' : 'menu.savesHintIdle') | ui }}</p>
           </header>
           <div class="menu-cards">
-            @for (id of slots; track id) {
+            @for (id of slots(); track id) {
               @if (saves.get(id); as record) {
                 <div class="cover-card" [class.focus]="id === 'autosave'">
                   <app-asset-image class="cover" [src]="thumbOf(record)" alt="" />
@@ -72,7 +72,7 @@ type Panel = 'menu' | 'campaigns' | 'saves';
                     <span class="muted small">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
                     <div class="row gap wrap cover-actions">
                       <button type="button" class="btn primary" [disabled]="!content.ready()" (click)="load(record)">{{ 'menu.load' | ui }}</button>
-                      @if (session.running() && id !== 'autosave') {
+                      @if (session.running() && !isAuto(id)) {
                         <button type="button" class="btn" (click)="save(id)">{{ 'title.overwrite' | ui }}</button>
                       }
                       <button type="button" class="btn danger subtle" (click)="remove(id)">{{ 'menu.delete' | ui }}</button>
@@ -84,7 +84,7 @@ type Panel = 'menu' | 'campaigns' | 'saves';
                   <div class="cover"></div>
                   <div class="cover-text">
                     <span class="muted small">{{ id === 'autosave' ? ('menu.autosaveEmpty' | ui) : ('menu.slotEmpty' | ui: { n: id.slice(-1) }) }}</span>
-                    @if (session.running() && id !== 'autosave') {
+                    @if (session.running() && !isAuto(id)) {
                       <div class="row gap cover-actions"><button type="button" class="btn" (click)="save(id)">{{ 'menu.save' | ui }}</button></div>
                     }
                   </div>
@@ -170,7 +170,9 @@ export class TitleScreen {
   private readonly ui = inject(UiTextService);
   private readonly language = inject(LanguageService);
   protected readonly format = formatIssue;
-  protected readonly slots: readonly string[] = [AUTOSAVE_ID, ...MANUAL_SLOTS];
+  /** The developer autosave is listed only once it exists. */
+  protected readonly slots = computed<readonly string[]>(() => [AUTOSAVE_ID, ...(this.saves.get(DEV_AUTOSAVE_ID) ? [DEV_AUTOSAVE_ID] : []), ...MANUAL_SLOTS]);
+  protected readonly isAuto = (id: string): boolean => id === AUTOSAVE_ID || id === DEV_AUTOSAVE_ID;
   protected readonly fileInput = viewChild.required<ElementRef<HTMLInputElement>>('file');
   protected readonly panel = signal<Panel>('menu');
   protected readonly world = computed(() => this.content.universes().find((u) => u.id === this.universe()));

@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.7.0
+framework_version: 0.7.1
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-11
 ---
@@ -148,7 +148,7 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.7.0 (2026-12-11), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.7.1 (2026-12-11), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |

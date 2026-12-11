@@ -2,6 +2,8 @@ import { Injectable, signal } from '@angular/core';
 import type { GameState, SaveSummary } from '@rpg-engine/core';
 
 export const AUTOSAVE_ID = 'autosave';
+/** Where a game the developer console touched autosaves, so testing never overwrites the player's own autosave. */
+export const DEV_AUTOSAVE_ID = 'autosave-dev';
 export const MANUAL_SLOTS = ['slot-1', 'slot-2', 'slot-3'] as const;
 
 export interface SaveRecord {
