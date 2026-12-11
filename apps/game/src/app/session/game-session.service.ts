@@ -424,6 +424,11 @@ export class GameSessionService {
     return this.ctx()?.skills.get(id)?.name ?? id;
   }
 
+  /** A clue's name for the log; the id when the scenario no longer has it. */
+  clueLabel(id: string) {
+    return this.ctx()?.clues.get(id)?.clue.label ?? id;
+  }
+
   characterName(id: string) {
     return this.state()?.party.find((c) => c.id === id)?.name ?? id;
   }

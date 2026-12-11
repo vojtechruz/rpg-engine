@@ -40,7 +40,7 @@ export class LogLinePipe implements PipeTransform {
       case 'skill':
         return u('log.risesTo', { who: who(e.who), skill: t(this.session.skillName(e.skill)), n: e.value });
       case 'clue':
-        return u('log.clue', { state: u(`clue.${e.state}`), clue: e.clue });
+        return u('log.clue', { state: u(`clue.${e.state}`), clue: t(this.session.clueLabel(e.clue)) });
       case 'goal':
         return u('log.goal', { goal: e.goal, progress: e.progress, required: e.required });
       case 'act':

@@ -21,6 +21,18 @@ import { TipDirective } from '../tip/tip.directive';
  * nothing over it but the clue marks, the exits in a row under it; beside it the description,
  * the selected clue (or the pending dialogue or event) with numbered options, and the log.
  */
+/** How much a clue's photograph magnifies the 3:2 painting, across and down a square print. */
+const PHOTO_ZOOM = { x: 3.2, y: (3.2 * 2) / 3 };
+
+/**
+ * The background position that puts the point (x, y) of the painting, both 0-1, in the middle
+ * of a print magnified by PHOTO_ZOOM; near an edge the print stops at the painting's edge.
+ */
+export function cropPosition(x: number, y: number): string {
+  const at = (p: number, zoom: number) => Math.round(Math.min(1, Math.max(0, (p * zoom - 0.5) / (zoom - 1))) * 1000) / 10;
+  return `${at(x, PHOTO_ZOOM.x)}% ${at(y, PHOTO_ZOOM.y)}%`;
+}
+
 @Component({
   selector: 'app-location-view',
   imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys],
@@ -119,13 +131,19 @@ import { TipDirective } from '../tip/tip.directive';
               }
             }
           } @else {
-            <div class="panel">
-              <div class="row between"><strong>{{ 'loc.selectedClue' | ui }}</strong><span class="muted small">{{ oddsHint() | ui }}</span></div>
+            <div class="panel clue-pane">
               @if (selected(); as c) {
-                <strong>{{ c.clue.label | t }} @if (c.clue.blocksProgress) { <span class="tag">{{ 'loc.blocks' | ui }}</span> }</strong>
+                <div class="clue-head">
+                  <span class="clue-photo" aria-hidden="true" [style.background-image]="photoImage()" [style.background-position]="photoPosition(c.clue.position)"></span>
+                  <div class="clue-note">
+                    <strong class="clue-title">{{ c.clue.label | t }}</strong>
+                    @if (c.clue.blocksProgress) { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
+                    @if (noteText(c); as text) { <p>{{ text | t }}</p> }
+                  </div>
+                </div>
+                <span class="muted small clue-odds">{{ oddsHint() | ui }}</span>
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
-                    <p>{{ c.clue.interaction.text | t }}</p>
                     @if (session.options({ clue: c.clue.id }); as opts) {
                       @for (o of opts.options; track o.option.id) {
                         <button type="button" class="btn opt" [disabled]="!o.available || busy()" (click)="session.choose({ clue: c.clue.id }, o.option.id)">
@@ -140,17 +158,12 @@ import { TipDirective } from '../tip/tip.directive';
                     }
                   }
                   @case ('check') {
-                    @if (session.skillScene(c.clue.interaction.check.skill); as sc) {
-                      <div class="check-ahead">
-                        <img class="check-scene" [src]="sc" alt="" />
-                        <p>{{ c.clue.interaction.text | t }}</p>
-                      </div>
-                    } @else {
-                    <p>{{ c.clue.interaction.text | t }}</p>
-                    }
-                    @if (session.cluePreview(c.clue.id); as pv) {
-                      <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ 'common.min' | ui: { n: c.clue.costMinutes } }}</p>
-                    }
+                    <div class="check-ahead compact">
+                      @if (session.skillScene(c.clue.interaction.check.skill); as sc) { <img class="check-scene" [src]="sc" alt="" /> }
+                      @if (session.cluePreview(c.clue.id); as pv) {
+                        <p class="muted small">{{ session.characterName(pv.rollerId) | t }} · {{ oddsText(pv) }} · {{ 'common.min' | ui: { n: c.clue.costMinutes } }}</p>
+                      }
+                    </div>
                     <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.investigate' | ui }}</button>
                   }
                   @case ('describe') {
@@ -160,12 +173,20 @@ import { TipDirective } from '../tip/tip.directive';
                     <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.talk' | ui }}</button>
                   }
                   @case ('combat') {
-                    <p>{{ c.clue.interaction.text | t }}</p>
                     <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.engage' | ui }}</button>
                   }
                 }
               } @else {
+                <div class="row between"><strong>{{ 'loc.selectedClue' | ui }}</strong><span class="muted small">{{ oddsHint() | ui }}</span></div>
                 <p class="muted">{{ 'loc.clickHint' | ui }}</p>
+              }
+              @if (found().length > 0) {
+                <div class="clue-board">
+                  <span class="muted small">{{ 'loc.foundHere' | ui }}</span>
+                  @for (f of found(); track f.clue.id) {
+                    <span class="clue-pin" tabindex="0" role="img" [attr.aria-label]="f.clue.label | t" [appTip]="clueTip('resolved', (f.clue.label | t))" [style.background-image]="photoImage()" [style.background-position]="photoPosition(f.clue.position)"></span>
+                  }
+                </div>
               }
             </div>
           }
@@ -225,6 +246,21 @@ export class LocationView {
     const id = this.selectedId();
     return this.session.view()?.clues.find((c) => c.clue.id === id && c.display === 'available');
   });
+  /** The location painting as a CSS image: a clue's photograph is a crop of it around the mark. */
+  protected readonly photoImage = computed(() => {
+    const url = this.imageUrl();
+    return url === undefined ? undefined : `url("${url}")`;
+  });
+  /** The clues of this place already resolved: pinned as small prints under the selected clue. */
+  protected readonly found = computed(() => this.session.view()?.clues.filter((c) => c.display === 'resolved') ?? []);
+  protected photoPosition(position: { x: number; y: number } | undefined): string {
+    return cropPosition(position?.x ?? 0.5, position?.y ?? 0.5);
+  }
+  /** What the clue's note says before it is touched; a describe or a dialogue clue has only its name. */
+  protected noteText(c: ClueView) {
+    const i = c.clue.interaction;
+    return i.type === 'choice' || i.type === 'check' || i.type === 'combat' ? i.text : undefined;
+  }
   protected readonly busy = computed(() => this.session.pending() !== undefined || this.session.ending() !== undefined);
   protected readonly recentLog = computed(() => this.session.log().slice(-40).reverse());
 

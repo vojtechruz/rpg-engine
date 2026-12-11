@@ -521,6 +521,28 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
 .focus { border-width: 2px; border-color: var(--color-primary); background: var(--color-surface-raised); box-shadow: inset 0 1px 0 var(--surface-raised-edge), var(--shadow-raised); }
 .result { background: var(--color-surface-raised); }
 /* A check result in the log: the left rule carries the degree (second cue: the degree in words). */
+.check-ahead.compact { align-items: center; .check-scene { width: 3rem; height: 3rem; } &:empty { display: none; } }
+/* A clue is a photograph and a note (06): the print is a crop of the location painting around
+   the clue's mark, the note a slip of the world's paper (controls.log); found clues are pinned. */
+.clue-head { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-1) 0 0 var(--space-1); }
+.clue-photo, .clue-pin { flex: none; aspect-ratio: 1; background-color: var(--color-surface-raised); background-repeat: no-repeat; background-size: 320% 213.33%; box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 0.5); }
+.clue-photo { width: 6.5rem; border: 0.3rem solid var(--log-paper); border-bottom-width: 0.9rem; transform: rotate(-2deg); }
+.clue-note { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); p { margin: 0; } }
+.clue-title { font-family: var(--font-display); font-size: var(--text-lg); }
+.clue-odds { align-self: flex-end; }
+html[data-log-surface="paper"] .clue-note {
+  padding: var(--space-2) var(--space-3); background: var(--log-paper); color: var(--log-ink); box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 0.45);
+  transform: rotate(0.4deg);
+  p { font-family: var(--log-face); font-style: var(--log-slant); }
+  .tag { border-color: var(--log-mark); color: var(--log-mark); }
+}
+html[data-log-lines="scan"] .clue-note, html[data-log-lines="scan"] .clue-photo { transform: none; outline: 1px solid color-mix(in srgb, var(--log-ink-muted) 60%, transparent); }
+.clue-board { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--color-border); }
+.clue-pin { position: relative; width: 3rem; border: 0.15rem solid var(--log-paper); filter: saturate(0.6);
+  &::before { content: ''; position: absolute; top: -0.3rem; left: 50%; width: 0.5rem; height: 0.5rem; margin-left: -0.25rem; border-radius: 50%; background: var(--log-mark); box-shadow: 0 1px 2px rgb(0 0 0 / 0.6); }
+  &:nth-child(odd) { transform: rotate(-3deg); } &:nth-child(even) { transform: rotate(2deg); }
+  &:hover, &:focus-visible { filter: none; }
+}
 .check-ahead { display: flex; gap: var(--space-3); align-items: flex-start; p { margin: 0; } }
 .check-scene { width: 6rem; height: 6rem; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
 .check.with-scene { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); .check-scene { grid-row: 1 / span 4; width: 4.5rem; height: 4.5rem; } }
