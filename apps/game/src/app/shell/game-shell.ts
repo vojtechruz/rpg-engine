@@ -6,6 +6,8 @@ import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import type { UiKey } from '../i18n/ui-strings';
 import { CombatView } from '../screens/combat-view';
+import { ContentService } from '../content/content.service';
+import { sceneUrl } from '../content/scenes';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
@@ -23,7 +25,12 @@ import { PartyStrip } from './party-strip';
 @Component({
   selector: 'app-game-shell',
   imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, PartyStrip, TipDirective],
-  host: { '[class.play]': 'session.running()', '(document:keydown)': 'onKey($event)' },
+  host: {
+    '[class.play]': 'session.running()',
+    '[class.on-table]': 'session.running() && table() !== undefined',
+    '[style.--table-image]': 'table()',
+    '(document:keydown)': 'onKey($event)',
+  },
   template: `
     @if (session.running()) {
       <header class="topbar">
@@ -119,6 +126,14 @@ export class GameShell {
   private readonly settings = inject(SettingsService);
   private readonly router = inject(Router);
   private readonly theme = inject(ThemeService);
+  private readonly content = inject(ContentService);
+
+  /** The table the game lies on (05): the universe's `scenes.table` as a CSS image, or nothing. */
+  protected readonly table = computed(() => {
+    const world = this.content.universeChoice();
+    const scene = world?.scenes?.table;
+    return world && scene ? `url("${sceneUrl(world.dir, scene)}")` : undefined;
+  });
 
   protected readonly continuing = signal(false);
   private readonly url = toSignal(

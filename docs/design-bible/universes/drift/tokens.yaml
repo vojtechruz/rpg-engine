@@ -117,6 +117,8 @@ radius: { sm: 0, md: 2, lg: 4 }
 elevation: { levels: 3, shadows: false, raised_top_edge: "#4F6273" }   # elevation by surface step; raised panels may add a 1 px top edge
 
 controls:
+  # the log is the station terminal: a dark screen with scan lines, instrument-green type (05)
+  log: { surface: paper, lines: scan, face: mono, slant: upright, tilt_deg: 0, paper: "#06100D", ink: "#9FE3C0", ink_muted: "#4F8F78", mark: "#E07A2F" }
   height: 36                # buttons, inputs, tabs
   height_rail: 44           # exits, rail buttons, party cards
   border: 1                 # px, color.base.border

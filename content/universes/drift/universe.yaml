@@ -73,6 +73,10 @@ narrator:
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.0, sentenceSilence: 0.5 }
 # Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
 scenes:
+  table:
+    id: table
+    image: images/scenes/scene-table-workbench.webp
+    alt: { cs: "Kovový pracovní stůl údržby shora: pracovní lampa, stočený kabel, pouzdro se vzorkem, rukavice skafandru a tablet s tmavou obrazovkou.", en: "A metal maintenance bench from above: a work lamp, a coiled cable, a sample canister, a suit glove and a slate with a dark screen." }
   title:
     - id: station-approach
       image: images/scenes/scene-title-station-approach.webp

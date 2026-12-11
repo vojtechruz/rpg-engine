@@ -191,11 +191,14 @@ import { TipDirective } from '../tip/tip.directive';
               }
             </div>
           }
-          <div class="panel log play-log">
+          <div class="panel log play-log story-log">
             <strong>{{ 'loc.log' | ui }}</strong>
             @for (e of recentLog(); track $index) {
               @if (e | logLine; as line) {
-                <span class="small"><span class="muted">{{ clockAt(e.t) }}</span> {{ line }}</span>
+                <span class="small log-line" [class.log-move]="e.kind === 'move'" [class.log-said]="e.kind === 'narration'">
+                  <span class="muted log-time">{{ clockAt(e.t) }}</span>
+                  <span class="log-text">@if (e.kind === 'check') { <span [class]="'log-mark ' + e.check.degree">{{ degreeKey(e.check.degree) | ui }}</span> {{ e | logLine: true }} } @else { {{ line }} }</span>
+                </span>
               }
             }
           </div>

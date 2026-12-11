@@ -7,23 +7,58 @@
  * `ThemeService` share them, and the tests drive them directly.
  */
 
-export type BaseRole = 'background' | 'surface' | 'surface_raised' | 'text' | 'text_muted' | 'primary' | 'secondary' | 'accent' | 'border';
-export type FeedbackRole = 'positive' | 'negative' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
+export type BaseRole =
+  | 'background'
+  | 'surface'
+  | 'surface_raised'
+  | 'text'
+  | 'text_muted'
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'border';
+export type FeedbackRole =
+  'positive' | 'negative' | 'neutral' | 'info' | 'success' | 'warning' | 'error';
 export type Threshold = 'full' | 'low' | 'critical';
 export type CheckDegree = 'critical' | 'success' | 'partial' | 'failure' | 'fumble';
 export type ClueState = 'glimpsed' | 'available' | 'resolved';
 export type ScaleKey = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | 'xxl';
 
 export interface ThemeControls {
-  hotspot: { shape: 'ring' | 'pin' | 'label'; diameter: number; stroke: number; glimpsed: 'dashed' | 'faded' };
+  hotspot: {
+    shape: 'ring' | 'pin' | 'label';
+    diameter: number;
+    stroke: number;
+    glimpsed: 'dashed' | 'faded';
+  };
   map_node: { width: number; border: number };
-  resource_bar: { style: 'continuous' | 'segmented'; height: number; segment_px: number; gap_px: number };
+  resource_bar: {
+    style: 'continuous' | 'segmented';
+    height: number;
+    segment_px: number;
+    gap_px: number;
+  };
   clock: { thresholds_min: { low: number; critical: number }; low: string; critical: string };
   button: { height: number; big: number; small: number; danger: 'outline' | 'filled' };
   focus_ring: { width: number; offset: number; color: string };
   placeholder: { frame: 'dashed' | 'solid'; show_file_name: boolean };
   portrait_frame: 'none' | 'line' | 'double' | 'ornament';
   location_frame: 'none' | 'line' | 'inset';
+  /**
+   * The log as an object of the world (05): `panel` is the plain list; `paper` lays it on its own
+   * sheet with its own ink. Colours are a hex value or a colour role (`surface`, `text_muted`).
+   */
+  log: {
+    surface: 'panel' | 'paper';
+    lines: 'none' | 'ruled' | 'scan';
+    face: 'mono' | 'body' | 'display';
+    slant: 'upright' | 'italic';
+    tilt_deg: number;
+    paper: string;
+    ink: string;
+    ink_muted: string;
+    mark: string;
+  };
 }
 
 /** A universe skin as the app loads it: `themes/<universe>.json`, written by the build step. */
@@ -56,7 +91,13 @@ export interface Theme {
   };
   radius: { sm: number; md: number; lg: number };
   elevation: { levels: number; shadow?: string; raised_top_edge?: string };
-  spacing: { unit: number; scale: number[]; panel_padding: number; screen_padding: number; column_gap: number };
+  spacing: {
+    unit: number;
+    scale: number[];
+    panel_padding: number;
+    screen_padding: number;
+    column_gap: number;
+  };
   motion: { durations_ms: { fast: number; normal: number; slow: number }; easing: string };
   controls: ThemeControls;
   /** Stylesheets to link for the universe's faces, relative to the app base; filled by the build step. */
@@ -86,7 +127,17 @@ const OPTIONAL_GROUPS = new Set(['color.semantic.mental']);
 /** Groups the CSS never reads; they are checked for presence and left out of the theme. */
 const UNUSED_GROUPS = new Set(['icons', 'audio', 'color.illustration']);
 const HEX = /^#[0-9a-f]{6}$/i;
-const BASE_ROLES: BaseRole[] = ['background', 'surface', 'surface_raised', 'text', 'text_muted', 'primary', 'secondary', 'accent', 'border'];
+const BASE_ROLES: BaseRole[] = [
+  'background',
+  'surface',
+  'surface_raised',
+  'text',
+  'text_muted',
+  'primary',
+  'secondary',
+  'accent',
+  'border',
+];
 const CONTROL_ENUMS: Record<string, readonly string[]> = {
   'hotspot.shape': ['ring', 'pin', 'label'],
   'hotspot.glimpsed': ['dashed', 'faded'],
@@ -95,9 +146,15 @@ const CONTROL_ENUMS: Record<string, readonly string[]> = {
   'placeholder.frame': ['dashed', 'solid'],
   portrait_frame: ['none', 'line', 'double', 'ornament'],
   location_frame: ['none', 'line', 'inset'],
+  'log.surface': ['panel', 'paper'],
+  'log.lines': ['none', 'ruled', 'scan'],
+  'log.face': ['mono', 'body', 'display'],
+  'log.slant': ['upright', 'italic'],
 };
 /** Sub-keys a universe may add beside the engine defaults. */
-const CONTROL_EXTRAS: Record<string, readonly string[]> = { resource_bar: ['segment_px', 'gap_px'] };
+const CONTROL_EXTRAS: Record<string, readonly string[]> = {
+  resource_bar: ['segment_px', 'gap_px'],
+};
 const SEGMENT_DEFAULTS = { segment_px: 8, gap_px: 2 };
 
 function isDict(x: unknown): x is Dict {
@@ -127,25 +184,35 @@ export function buildTheme(id: string, engine: EngineTokens, universe: unknown):
     }
     for (const key of keys) {
       if (block[key] === undefined) errors.push(`${id}: missing ${group}.${key}`);
-      else if (group.startsWith('color.') && !UNUSED_GROUPS.has(group) && !HEX.test(String(block[key]))) {
-        errors.push(`${id}: ${group}.${key} must be a hex colour like #15181B, got ${JSON.stringify(block[key])}`);
+      else if (
+        group.startsWith('color.') &&
+        !UNUSED_GROUPS.has(group) &&
+        !HEX.test(String(block[key]))
+      ) {
+        errors.push(
+          `${id}: ${group}.${key} must be a hex colour like #15181B, got ${JSON.stringify(block[key])}`,
+        );
       }
     }
   }
   const scale = at(universe, 'typography.scale');
   for (const key of ['xs', 'sm', 'md', 'lg', 'xl', 'xxl'] as const) {
-    if (isDict(scale) && typeof scale[key] !== 'number') errors.push(`${id}: typography.scale.${key} must be a number in px`);
+    if (isDict(scale) && typeof scale[key] !== 'number')
+      errors.push(`${id}: typography.scale.${key} must be a number in px`);
   }
   for (const key of ['sm', 'md', 'lg'] as const) {
     const radius = at(universe, 'radius');
-    if (isDict(radius) && radius[key] !== undefined && typeof radius[key] !== 'number') errors.push(`${id}: radius.${key} must be a number in px`);
+    if (isDict(radius) && radius[key] !== undefined && typeof radius[key] !== 'number')
+      errors.push(`${id}: radius.${key} must be a number in px`);
   }
   if (errors.length > 0) return { errors, warnings };
 
   const color = universe['color'] as Dict;
   const semantic = color['semantic'] as Dict;
   const typography = universe['typography'] as Dict;
-  const base = Object.fromEntries(BASE_ROLES.map((r) => [r, (color['base'] as Dict)[r] as string])) as Record<BaseRole, string>;
+  const base = Object.fromEntries(
+    BASE_ROLES.map((r) => [r, (color['base'] as Dict)[r] as string]),
+  ) as Record<BaseRole, string>;
   const modes = Array.isArray(color['modes']) ? (color['modes'] as unknown[]).map(String) : [];
   const weights = isDict(typography['weights']) ? typography['weights'] : {};
 
@@ -155,11 +222,38 @@ export function buildTheme(id: string, engine: EngineTokens, universe: unknown):
     color: {
       base,
       semantic: {
-        ...(pick(semantic, ['positive', 'negative', 'neutral', 'info', 'success', 'warning', 'error']) as Record<FeedbackRole, string>),
-        health: pick(semantic['health'] as Dict, ['full', 'low', 'critical']) as Record<Threshold, string>,
-        ...(semantic['mental'] !== undefined ? { mental: pick(semantic['mental'] as Dict, ['full', 'low', 'critical']) as Record<Threshold, string> } : {}),
-        check: pick(semantic['check'] as Dict, ['critical', 'success', 'partial', 'failure', 'fumble']) as Record<CheckDegree, string>,
-        clue: pick(semantic['clue'] as Dict, ['glimpsed', 'available', 'resolved']) as Record<ClueState, string>,
+        ...(pick(semantic, [
+          'positive',
+          'negative',
+          'neutral',
+          'info',
+          'success',
+          'warning',
+          'error',
+        ]) as Record<FeedbackRole, string>),
+        health: pick(semantic['health'] as Dict, ['full', 'low', 'critical']) as Record<
+          Threshold,
+          string
+        >,
+        ...(semantic['mental'] !== undefined
+          ? {
+              mental: pick(semantic['mental'] as Dict, ['full', 'low', 'critical']) as Record<
+                Threshold,
+                string
+              >,
+            }
+          : {}),
+        check: pick(semantic['check'] as Dict, [
+          'critical',
+          'success',
+          'partial',
+          'failure',
+          'fumble',
+        ]) as Record<CheckDegree, string>,
+        clue: pick(semantic['clue'] as Dict, ['glimpsed', 'available', 'resolved']) as Record<
+          ClueState,
+          string
+        >,
       },
     },
     typography: {
@@ -174,8 +268,12 @@ export function buildTheme(id: string, engine: EngineTokens, universe: unknown):
         strong: numberOr(weights['strong'], 600),
         display: numberOr(weights['display'], numberOr(weights['strong'], 600)),
       },
-      ...(typeof typography['display_transform'] === 'string' ? { display_transform: typography['display_transform'] } : {}),
-      ...(typeof typography['display_tracking_em'] === 'number' ? { display_tracking_em: typography['display_tracking_em'] } : {}),
+      ...(typeof typography['display_transform'] === 'string'
+        ? { display_transform: typography['display_transform'] }
+        : {}),
+      ...(typeof typography['display_tracking_em'] === 'number'
+        ? { display_tracking_em: typography['display_tracking_em'] }
+        : {}),
       ...(typeof typography['numbers'] === 'string' ? { numbers: typography['numbers'] } : {}),
       sources: fontSources(id, typography, warnings),
     },
@@ -200,7 +298,8 @@ function numberOr(x: unknown, fallback: number): number {
 function elevationOf(e: Dict): Theme['elevation'] {
   const out: Theme['elevation'] = { levels: numberOr(e['levels'], 3) };
   if (typeof e['shadow'] === 'string' && e['shadow'] !== 'none') out.shadow = e['shadow'];
-  if (typeof e['raised_top_edge'] === 'string' && HEX.test(e['raised_top_edge'])) out.raised_top_edge = e['raised_top_edge'];
+  if (typeof e['raised_top_edge'] === 'string' && HEX.test(e['raised_top_edge']))
+    out.raised_top_edge = e['raised_top_edge'];
   return out;
 }
 
@@ -212,21 +311,39 @@ function elevationOf(e: Dict): Theme['elevation'] {
 function fontSources(id: string, typography: Dict, warnings: string[]): string[] {
   const listed = typography['sources'];
   if (Array.isArray(listed)) return [...new Set(listed.map(String))];
-  const derived = [...new Set(['display', 'body', 'mono'].map((slot) => firstFamily(String(typography[slot]))).filter((f) => f !== undefined))].map(
-    (family) => `@fontsource/${family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+  const derived = [
+    ...new Set(
+      ['display', 'body', 'mono']
+        .map((slot) => firstFamily(String(typography[slot])))
+        .filter((f) => f !== undefined),
+    ),
+  ].map((family) => `@fontsource/${family.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
+  warnings.push(
+    `${id}: typography.sources is not a list of @fontsource packages; derived ${derived.join(', ')} from the faces`,
   );
-  warnings.push(`${id}: typography.sources is not a list of @fontsource packages; derived ${derived.join(', ')} from the faces`);
   return derived;
 }
 
 /** The first family of a CSS `font-family` list, unquoted; undefined for generic families alone. */
 export function firstFamily(stack: string): string | undefined {
-  const first = stack.split(',')[0]?.trim().replace(/^['"]|['"]$/g, '');
-  if (!first || /^(serif|sans-serif|monospace|system-ui|ui-monospace|cursive|fantasy|inherit)$/i.test(first)) return undefined;
+  const first = stack
+    .split(',')[0]
+    ?.trim()
+    .replace(/^['"]|['"]$/g, '');
+  if (
+    !first ||
+    /^(serif|sans-serif|monospace|system-ui|ui-monospace|cursive|fantasy|inherit)$/i.test(first)
+  )
+    return undefined;
   return first;
 }
 
-function mergeControls(id: string, defaults: ThemeControls, given: unknown, warnings: string[]): ThemeControls {
+function mergeControls(
+  id: string,
+  defaults: ThemeControls,
+  given: unknown,
+  warnings: string[],
+): ThemeControls {
   const merged = structuredClone(defaults) as unknown as Dict;
   merged['resource_bar'] = { ...SEGMENT_DEFAULTS, ...(merged['resource_bar'] as Dict) };
   if (given === undefined) return merged as unknown as ThemeControls;
@@ -259,17 +376,27 @@ function mergeControls(id: string, defaults: ThemeControls, given: unknown, warn
       else if (acceptEnum(id, `${key}.${sub}`, v, warnings)) current[sub] = v;
     }
   }
-  if (unknownKeys.length > 0) warnings.push(`${id}: controls keys outside the contract (05) ignored: ${unknownKeys.join(', ')}`);
+  if (unknownKeys.length > 0)
+    warnings.push(
+      `${id}: controls keys outside the contract (05) ignored: ${unknownKeys.join(', ')}`,
+    );
   return merged as unknown as ThemeControls;
 }
 
 function acceptEnum(id: string, path: string, value: unknown, warnings: string[]): boolean {
   const allowed = CONTROL_ENUMS[path];
   if (allowed && !allowed.includes(String(value))) {
-    warnings.push(`${id}: controls.${path} = ${JSON.stringify(value)} is not a theme value (${allowed.join(' | ')}); engine default kept`);
+    warnings.push(
+      `${id}: controls.${path} = ${JSON.stringify(value)} is not a theme value (${allowed.join(' | ')}); engine default kept`,
+    );
     return false;
   }
   return true;
+}
+
+/** A colour a control names: a hex value as it is, else a colour role. */
+export function colorValue(value: string): string {
+  return HEX.test(value) ? value : roleVar(value);
 }
 
 /** `primary` -> `var(--color-primary)`, `health.low` -> `var(--color-health-low)`. */
@@ -285,7 +412,16 @@ export function themeVariables(theme: Theme): Record<string, string> {
   const rem = (n: number) => `${n / 16}rem`;
   for (const role of BASE_ROLES) v[`--color-${role.replace('_', '-')}`] = theme.color.base[role];
   const s = theme.color.semantic;
-  for (const role of ['positive', 'negative', 'neutral', 'info', 'success', 'warning', 'error'] as const) v[`--color-${role}`] = s[role];
+  for (const role of [
+    'positive',
+    'negative',
+    'neutral',
+    'info',
+    'success',
+    'warning',
+    'error',
+  ] as const)
+    v[`--color-${role}`] = s[role];
   for (const group of ['health', 'mental', 'check', 'clue'] as const) {
     const values = s[group];
     if (!values) continue;
@@ -303,7 +439,8 @@ export function themeVariables(theme: Theme): Record<string, string> {
   v['--weight-strong'] = String(t.weights.strong);
   v['--weight-display'] = String(t.weights.display);
   v['--display-transform'] = t.display_transform ?? 'none';
-  v['--display-tracking'] = t.display_tracking_em !== undefined ? `${t.display_tracking_em}em` : '0';
+  v['--display-tracking'] =
+    t.display_tracking_em !== undefined ? `${t.display_tracking_em}em` : '0';
   v['--numeric'] = t.numbers === 'tabular' ? 'tabular-nums' : 'normal';
 
   for (const [key, r] of Object.entries(theme.radius)) v[`--radius-${key}`] = px(r);
@@ -314,7 +451,8 @@ export function themeVariables(theme: Theme): Record<string, string> {
   v['--panel-padding'] = rem(theme.spacing.panel_padding);
   v['--screen-padding'] = rem(theme.spacing.screen_padding);
   v['--column-gap'] = rem(theme.spacing.column_gap);
-  for (const [key, ms] of Object.entries(theme.motion.durations_ms)) v[`--motion-${key}`] = `${ms}ms`;
+  for (const [key, ms] of Object.entries(theme.motion.durations_ms))
+    v[`--motion-${key}`] = `${ms}ms`;
   v['--motion-easing'] = theme.motion.easing;
 
   const c = theme.controls;
@@ -333,6 +471,16 @@ export function themeVariables(theme: Theme): Record<string, string> {
   v['--focus-ring-color'] = roleVar(c.focus_ring.color);
   v['--clock-low-color'] = roleVar(c.clock.low);
   v['--clock-critical-color'] = roleVar(c.clock.critical);
+  // A theme file written before the log control existed has no `log`: the plain list stays.
+  if (c.log) {
+    v['--log-paper'] = colorValue(c.log.paper);
+    v['--log-ink'] = colorValue(c.log.ink);
+    v['--log-ink-muted'] = colorValue(c.log.ink_muted);
+    v['--log-mark'] = colorValue(c.log.mark);
+    v['--log-face'] = `var(--font-${c.log.face})`;
+    v['--log-slant'] = c.log.slant === 'italic' ? 'italic' : 'normal';
+    v['--log-tilt'] = `${c.log.tilt_deg}deg`;
+  }
   return v;
 }
 
@@ -349,5 +497,7 @@ export function themeAttributes(theme: Theme): Record<string, string> {
     'data-placeholder-name': String(c.placeholder.show_file_name),
     'data-portrait-frame': c.portrait_frame,
     'data-location-frame': c.location_frame,
+    'data-log-surface': c.log?.surface ?? 'panel',
+    'data-log-lines': c.log?.lines ?? 'none',
   };
 }

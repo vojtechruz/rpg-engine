@@ -12,7 +12,8 @@ export class LogLinePipe implements PipeTransform {
   private readonly language = inject(LanguageService);
   private readonly ui = inject(UiTextService);
 
-  transform(e: LogEntry): string {
+  /** `bare` leaves the degree out of a check line, for a place that shows it as a mark of its own. */
+  transform(e: LogEntry, bare = false): string {
     const t = (x: LocalizedText | undefined) => (x === undefined ? '' : resolveText(x, this.language.current(), this.language.fallback()));
     const who = (id: string) => t(this.session.characterName(id));
     const u = this.ui.t.bind(this.ui);
@@ -25,7 +26,7 @@ export class LogLinePipe implements PipeTransform {
       case 'move':
         return `→ ${t(this.session.locationName(e.location))}`;
       case 'check':
-        return `${who(e.check.rollerId)}: ${t(this.session.skillName(e.check.skill))} ${e.check.roll} ${vs} ${e.check.target} → ${u(`degree.${e.check.degree}`)}${e.text !== undefined ? `. ${t(e.text)}` : ''}`;
+        return `${who(e.check.rollerId)}: ${t(this.session.skillName(e.check.skill))} ${e.check.roll} ${vs} ${e.check.target}${bare ? '' : ` → ${u(`degree.${e.check.degree}`)}`}${e.text !== undefined ? `. ${t(e.text)}` : ''}`;
       case 'item':
         return `${who(e.who)}: ${e.delta > 0 ? '+' : ''}${e.delta} ${t(this.session.itemName(e.item))}`;
       case 'money':

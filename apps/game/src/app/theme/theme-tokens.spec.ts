@@ -28,6 +28,7 @@ const engine: EngineTokens = {
     placeholder: { frame: 'dashed', show_file_name: true },
     portrait_frame: 'none',
     location_frame: 'none',
+    log: { surface: 'panel', lines: 'none', face: 'mono', slant: 'upright', tilt_deg: 0, paper: 'surface', ink: 'text', ink_muted: 'text_muted', mark: 'negative' },
   },
   spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48], panel_padding: 12, screen_padding: 16, column_gap: 16 },
   motion: { durations_ms: { fast: 120, normal: 200, slow: 320 }, easing: 'ease-out' },
@@ -131,6 +132,34 @@ describe('buildTheme', () => {
 });
 
 describe('themeVariables', () => {
+  it('keeps the log a plain list by default and lays it on paper where a universe says so', () => {
+    const plain = buildTheme('sample', engine, universe()).theme!;
+    expect(themeAttributes(plain)['data-log-surface']).toBe('panel');
+    expect(themeVariables(plain)['--log-paper']).toBe('var(--color-surface)');
+    expect(themeVariables(plain)['--log-ink-muted']).toBe('var(--color-text-muted)');
+
+    const u = universe();
+    u['controls'] = { log: { surface: 'paper', lines: 'ruled', face: 'display', slant: 'italic', tilt_deg: -0.5, paper: '#D6CDB9', ink: '#2B2620' } };
+    const theme = buildTheme('sample', engine, u).theme!;
+    const v = themeVariables(theme);
+    expect(v['--log-paper']).toBe('#D6CDB9');
+    expect(v['--log-ink']).toBe('#2B2620');
+    expect(v['--log-mark']).toBe('var(--color-negative)');
+    expect(v['--log-face']).toBe('var(--font-display)');
+    expect(v['--log-slant']).toBe('italic');
+    expect(v['--log-tilt']).toBe('-0.5deg');
+    expect(themeAttributes(theme)['data-log-surface']).toBe('paper');
+    expect(themeAttributes(theme)['data-log-lines']).toBe('ruled');
+  });
+
+  it('refuses a log look the contract does not know', () => {
+    const u = universe();
+    u['controls'] = { log: { surface: 'parchment' } };
+    const { theme, warnings } = buildTheme('sample', engine, u);
+    expect(theme?.controls.log.surface).toBe('panel');
+    expect(warnings.some((w) => w.includes('controls.log.surface'))).toBe(true);
+  });
+
   it('maps every role, face, size and control to a custom property', () => {
     const u = universe();
     u['controls'] = { button: { danger: 'filled' }, clock: { low: 'health.low' } };
@@ -168,6 +197,8 @@ describe('themeVariables', () => {
       'data-placeholder-name': 'true',
       'data-portrait-frame': 'none',
       'data-location-frame': 'none',
+      'data-log-surface': 'panel',
+      'data-log-lines': 'none',
     });
     expect(roleVar('surface_raised')).toBe('var(--color-surface-raised)');
   });

@@ -40,7 +40,7 @@ Source: the current app (`apps/game/src/app/shell`, `screens`) and the wireframe
 |                                                | selected clue, options 1-9;    |
 |                                                | what just happened; the log    |
 +------------------------------------------------+--------------------------------+
-| party_strip: a card per member (portrait, resource bars, conditions) | key hints |
+| party_strip: a medallion per member (portrait in resource rings, name, conditions) | key hints |
 +---------------------------------------------------------------------------------+
 ```
 
@@ -59,7 +59,7 @@ buttons, the picture was a 440 px frame in a 66 % column and the party had its o
 | `error_bar` | the engine error and Dismiss | | one line |
 | `play_main` | the thing the screen is about: the location painting whole in 3:2 (as large as the column allows, container units) with the clue marks and the exits in a row under it; in combat the turn order and the enemy cards on the dimmed painting of the place | panels over the painting, the log | 2/3 of the width |
 | `play_side` | the location's description; what needs a decision now: the pending dialogue or event (focus panel), else the selected clue, each option numbered; what just happened; the log (scrolls inside itself); in combat the acting character's numbered actions and the fight log | images | the rest, at least 21 rem, scrolls by itself |
-| `party_strip` | a card per party member: portrait, name, a bar per resource with numbers, conditions (with tooltips), down; the acting member framed in a fight; a card opens the character sheets; the key hints on the right | actions | one row along the bottom, always there in play |
+| `party_strip` | a medallion per party member (2026-12-11, was a card with bars): the round portrait inside one ring per resource, the first resource outermost, three at most; a ring empties clockwise from the top as the resource falls and takes the low and critical colours of its bar (02); beside it the name in tracked capitals and the conditions as tags (with tooltips), down; the numbers are in the medallion's tooltip and its accessible name ("Health 7/12 · Sanity 8/10"), and on the character sheet; the acting member ringed in the accent in a fight; a medallion opens the character sheets; the key hints on the right | actions | one row along the bottom, always there in play |
 
 ### Screens and variants
 

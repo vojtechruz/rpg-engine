@@ -131,6 +131,37 @@ The app bundles every listed package and loads a universe's font CSS when the un
 no remote font CDN (privacy, offline play). Until the loader exists the app shows the system
 fallback named after each face.
 
+### The table, the glass and the log as an object (decided 2026-12-11)
+
+Play read as a dark web dashboard: flat boxed cards on one colour. Three moves taken from
+northward after the live study `mocks/ui-game-screen/` change that, and each is a slot the
+universe fills:
+
+- **The table under play.** A universe may give `universe.yaml -> scenes.table`: a painting of a
+  desk or a bench seen straight from above, quiet in the middle two thirds, things only along
+  the edges and cut by the frame, one light source in a corner (03 `scene`, 3840 x 1648). It
+  lies behind every screen of play, vignetted towards `background` by CSS, never in the image.
+  The top bar, the party strip and every panel become **panes of glass** on it: the surface at
+  76 % over a 6 px blur with a rim of the text colour at 14 %. The stage takes wider padding and
+  gaps so the table shows between the panes, the exits pane is only as wide as its buttons, and
+  the location painting casts a shadow. Text never sits on the table itself. Without a table
+  play stands on the plain background as before. Kingsport: the investigator's desk; Silent
+  Orbit: a maintenance bench; Gaslight: a leather-topped writing desk.
+- **The log as an object** (`controls.log`). `surface: panel` is the plain list. `paper` lays the
+  story log of the location screen on its own sheet with its own ink: `paper`, `ink`,
+  `ink_muted`, `mark` (a hex or a colour role), `face` (mono, body, display), `slant`, `lines`
+  (`ruled`: a rule under every line and a margin rule; `scan`: a screen with scan lines) and
+  `tilt_deg`. The time stands in its own column, and a check's degree is a **mark** of its own
+  (a stamp on paper, a tag on a screen) with the degree left out of the sentence. Kingsport: a
+  ruled notebook page in an italic hand, half a degree askew; Gaslight: a cream ledger page in
+  the upright book face; Silent Orbit: a dark terminal in instrument green. The combat log
+  stays a plain pane: it is a tally, not a record.
+- **Party medallions** (06): the portrait in a ring per resource, see the party strip.
+
+The initial bundle's error budget went from 1 MB to 1.2 MB with this change: the bundle stood
+at 999.5 kB before it and these styles added 8 kB. The main chunk (958 kB) is the thing to
+look at, not the budget.
+
 ### Developer console (outside the skin, 2026-12-11)
 
 The developer console (docs/engine.md, "Developer console") is a tool laid over the game, not a

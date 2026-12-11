@@ -83,6 +83,10 @@ narrator:
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }
 # Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
 scenes:
+  table:
+    id: table
+    image: images/scenes/scene-table-desk.webp
+    alt: { cs: "Psací stůl s koženou deskou shora: olejová lampa, lupa, pečetní vosk, kapesní hodinky, svazek dopisů a lahvička s fialovým přísvitem.", en: "A leather-topped writing desk from above: an oil lamp, a magnifying glass, sealing wax, a pocket watch, a bundle of letters and a vial with a violet glimmer." }
   title:
     - id: department-gate
       image: images/scenes/scene-title-department-gate.webp

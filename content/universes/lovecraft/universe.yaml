@@ -80,6 +80,10 @@ narrator:
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.15 }
 # Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
 scenes:
+  table:
+    id: table
+    image: images/scenes/scene-table-desk.webp
+    alt: { cs: "Deska vyšetřovatelova stolu shora: petrolejová lampa, kapesní hodinky, složená mapa pobřeží, lístky a zašlý medailon.", en: "The investigator's desk from above: a kerosene lamp, a pocket watch, a folded coast chart, cards and a tarnished medallion." }
   title:
     - id: harbour-dusk
       image: images/scenes/scene-title-harbour-dusk.webp

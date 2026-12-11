@@ -120,6 +120,8 @@ radius: { sm: 0, md: 2, lg: 4 }                 # case-file corners: nearly squa
 elevation: { levels: 3, shadow: none, step: surface }   # background → surface → surface_raised, hairline borders, no drop shadows
 
 controls:
+  # the log is the investigator's notebook: a ruled page in a hand, lying a little askew (05)
+  log: { surface: paper, lines: ruled, face: display, slant: italic, tilt_deg: -0.5, paper: "#D6CDB9", ink: "#2B2620", ink_muted: "#6A6052", mark: "#8E3B33" }
   height: 36
   height_rail: 44
   border: 1                     # px, color.base.border

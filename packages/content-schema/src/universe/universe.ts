@@ -181,6 +181,12 @@ export const UniverseScenes = z.strictObject({
    */
   newCampaign: Scene.optional(),
   saves: Scene.optional(),
+  /**
+   * The table the game lies on (design bible 05): a top-down painting of a desk or a bench, quiet
+   * in the middle, shown behind every screen of play with the panels as panes of glass over it.
+   * Without it play stands on the plain background.
+   */
+  table: Scene.optional(),
 });
 export type UniverseScenes = z.infer<typeof UniverseScenes>;
 
