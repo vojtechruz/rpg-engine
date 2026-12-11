@@ -143,7 +143,7 @@ universe fills:
   lies behind every screen of play, vignetted towards `background` by CSS, never in the image.
   The top bar, the party strip and every panel become **panes of glass** on it: the surface at
   76 % over a 6 px blur with a rim of the text colour at 14 %. The stage takes wider padding and
-  gaps so the table shows between the panes, the exits pane is only as wide as its buttons, and
+  gaps so the table shows between the panes, the exits are separate cards with no pane around them (06), and
   the location painting casts a shadow. Text never sits on the table itself. Without a table
   play stands on the plain background as before. Kingsport: the investigator's desk; Silent
   Orbit: a maintenance bench; Gaslight: a leather-topped writing desk.

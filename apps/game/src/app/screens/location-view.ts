@@ -50,17 +50,20 @@ import { TipDirective } from '../tip/tip.directive';
             }
           </app-asset-image>
           </div>
-          <div class="panel exits-row">
-            <span class="muted small">{{ 'loc.exits' | ui }}</span>
+          <nav class="exits-row" [attr.aria-label]="'loc.exits' | ui">
             @for (e of view.exits; track e.exit.to) {
-              <button type="button" class="btn exit" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
-                <span>{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }} · {{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
-                @if (!e.open && e.lockedText) {
-                  <span class="muted small">{{ e.lockedText | t }}</span>
-                }
+              <button type="button" class="btn exit exit-card" [class.unvisited]="!e.visited" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
+                <app-asset-image class="exit-thumb" [src]="exitImage(e.target.image)" />
+                <span class="exit-body">
+                  <span class="exit-name">{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }}</span>
+                  <span class="muted small">{{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
+                  @if (!e.open && e.lockedText) {
+                    <span class="muted small">{{ e.lockedText | t }}</span>
+                  }
+                </span>
               </button>
             }
-          </div>
+          </nav>
         </section>
         <aside class="play-side">
           <div class="panel">
@@ -213,6 +216,10 @@ export class LocationView {
   private readonly uiText = inject(UiTextService);
   /** The location image: paths in a scenario are relative to its folder. */
   protected readonly imageUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.view()?.location.image));
+  /** The painting of the place an exit leads to, shown small on the exit. */
+  protected exitImage(image: string | undefined): string | undefined {
+    return assetUrl(this.content.scenarioDir(), image);
+  }
   protected readonly selectedId = signal<string | undefined>(undefined);
   protected readonly selected = computed<ClueView | undefined>(() => {
     const id = this.selectedId();

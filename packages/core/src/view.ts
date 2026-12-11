@@ -21,6 +21,8 @@ export interface ExitView {
   exit: Exit;
   target: Location;
   open: boolean;
+  /** The party has been there: the exit shows the place as they know it. */
+  visited: boolean;
   /** Locked exits with text stay visible; others are hidden. */
   lockedText?: LocalizedText | undefined;
 }
@@ -57,7 +59,8 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
     if (target.kind === 'place' && !places.includes(exit.to)) continue;
     const open = evaluate(ctx, state, exit.condition);
     if (!open && exit.lockedText === undefined) continue;
-    exits.push(open ? { exit, target, open } : { exit, target, open, lockedText: exit.lockedText });
+    const visited = state.visited.includes(exit.to);
+    exits.push(open ? { exit, target, open, visited } : { exit, target, open, visited, lockedText: exit.lockedText });
   }
   return { location, clues, exits };
 }

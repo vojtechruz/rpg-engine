@@ -180,9 +180,21 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 /* The painting keeps its whole 3:2 in whatever room the column has (container units). */
 .scene-box { flex: 1 1 auto; min-height: 14rem; container-type: size; display: flex; justify-content: center; align-items: flex-start; }
 .image-frame.scene-frame, .image-frame.map.scene-frame { width: min(100cqw, 150cqh); height: auto; aspect-ratio: 3 / 2; flex-shrink: 0; }
-.panel.exits-row { flex-direction: row; flex-wrap: wrap; align-items: center; flex-shrink: 0;
-  .exit { flex-direction: column; align-items: flex-start; gap: 0; }
+/* Exits are places (06): the painting of where the exit leads, small, beside its name and cost.
+   A place not yet visited is shown without colour until the pointer or the focus is on it. */
+.exits-row { display: flex; flex-wrap: wrap; gap: var(--space-2); flex-shrink: 0; }
+.btn.exit-card {
+  display: flex; flex-direction: row; align-items: stretch; gap: 0; padding: 0; height: auto; min-height: 0;
+  max-width: 24rem; overflow: hidden; text-align: left; white-space: normal;
+  .exit-thumb { display: block; width: 7rem; aspect-ratio: 3 / 2; flex-shrink: 0; overflow: hidden; background: var(--color-surface-raised);
+    img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter var(--motion-normal, 200ms) var(--motion-easing, ease-out), transform var(--motion-normal, 200ms) var(--motion-easing, ease-out); }
+  }
+  .exit-body { display: flex; flex-direction: column; justify-content: center; gap: 0; min-width: 0; padding: var(--space-1) var(--space-3); }
+  .exit-name { font-weight: 600; }
+  &.unvisited .exit-thumb img, &:disabled .exit-thumb img { filter: grayscale(1) brightness(0.7); }
+  &:not(:disabled):hover .exit-thumb img, &:not(:disabled):focus-visible .exit-thumb img { filter: none; transform: scale(1.06); }
 }
+@media (prefers-reduced-motion: reduce) { .btn.exit-card .exit-thumb img { transition: none; transform: none !important; } }
 .play-log { flex: 1 1 8rem; min-height: 8rem; overflow-y: auto; }
 /* A key cap, and the options of play: numbered in order, the digit presses them (08). */
 .key, .opt::before {
@@ -351,7 +363,7 @@ app-game-shell.play.on-table {
   .play-main, .play-side { gap: var(--space-4); }
   .play-side { padding: 0.25rem 0.375rem 0.5rem 0.25rem; }
   .scene-frame { box-shadow: 0 0.9rem 2.5rem rgb(0 0 0 / 0.55); }
-  .panel.exits-row { align-self: flex-start; max-width: 100%; }
+  .btn.exit-card { background: var(--glass); border-color: var(--glass-rim); backdrop-filter: blur(6px); box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 0.45); }
 }
 html[data-log-surface="panel"] app-game-shell.play.on-table .panel.story-log { background: var(--glass); border-color: var(--glass-rim); backdrop-filter: blur(6px); }
 

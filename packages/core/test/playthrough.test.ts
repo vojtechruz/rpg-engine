@@ -34,6 +34,8 @@ describe('the missing scholar', () => {
     let view = locationView(ctx, state);
     expect(view.clues).toEqual([]);
     const cellar = view.exits.find((e) => e.exit.to === 'cellar');
+    // An exit knows whether the party has seen where it leads.
+    expect(view.exits.every((e) => e.visited === state.visited.includes(e.exit.to))).toBe(true);
     expect(cellar?.open).toBe(false);
     expect(cellar?.lockedText).toBeDefined();
     expect(() => travel(ctx, state, 'cellar')).toThrow(EngineError);
