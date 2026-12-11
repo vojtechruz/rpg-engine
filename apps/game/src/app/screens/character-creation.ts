@@ -230,7 +230,7 @@ type Step = (typeof STEPS)[number];
                 <div class="stat-list">
                   @for (a of attributes(); track a.id) {
                     <div class="stat-row" [class.focused]="isFocus('attribute', a.id)" [attr.tabindex]="m.tunable ? -1 : 0" (mouseenter)="focusOn('attribute', a.id)" (focusin)="focusOn('attribute', a.id)">
-                      <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id, scene: false }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
+                      <span>@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                       <span class="row stepper">
                         @if (m.tunable) {
                           <button type="button" class="btn small" [attr.aria-label]="('create.lower' | ui) + ' ' + (a.name | t)" (click)="moveAttribute(m, a.id, -1)" [disabled]="!canMoveAttribute(m, a.id, -1)">−</button>
@@ -255,7 +255,7 @@ type Step = (typeof STEPS)[number];
                       <span class="muted small">{{ g.group.name | t }}</span>
                       @for (s of g.skills; track s.id) {
                         <div class="stat-row" [class.focused]="isFocus('skill', s.id)" [attr.tabindex]="m.tunable ? -1 : 0" (mouseenter)="focusOn('skill', s.id)" (focusin)="focusOn('skill', s.id)">
-                          <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id, scene: false }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
+                          <span>@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                           <span class="row stepper">
                             @if (m.tunable) {
                               <button type="button" class="btn small" [attr.aria-label]="('create.lower' | ui) + ' ' + (s.name | t)" (click)="moveSkill(m, s.id, -1)" [disabled]="!canMoveSkill(m, s.id, -1)">−</button>
