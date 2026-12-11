@@ -38,6 +38,7 @@ gestures are deferred; no gamepad.
 | 1 – 9 on the map | travel to the place with that number |
 | 1 – 5 (1 – 6 for a custom character), Left, Right in character creation | the step with that number; the previous and the next slot of the party, the free one included |
 | Up, Down, + (or =), − on the Attributes and Skills steps of character creation | the previous and the next row (the first press enters at the near end, the ends stop); raise and lower the row in focus. The row takes real focus, so the stage (06) follows it. The mapping is the pure `creationKey` (`screens/creation-keys.ts`) with its own spec |
+| Backquote (the key left of 1) | the developer console, only where it is on (development build or `?dev=1`): opens and closes it. While it has the focus no game shortcut fires |
 
 Shortcuts are shown on the control: the digit on an option, the key in an icon's tooltip, the
 digits and Escape as a hint in the party strip; they never fire while a text field has the

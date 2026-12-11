@@ -212,7 +212,7 @@ export function actLocations(ctx: EngineContext, state: GameState): string[] {
   return act.locations.filter((id) => evaluate(ctx, state, ctx.locations.get(id)?.discoveredIf));
 }
 
-function triggerEvent(ctx: EngineContext, state: GameState, eventId: string): void {
+export function triggerEvent(ctx: EngineContext, state: GameState, eventId: string): void {
   const event = ctx.events.get(eventId);
   if (!event) return;
   const inter = event.interaction;

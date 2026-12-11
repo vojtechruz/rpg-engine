@@ -65,6 +65,15 @@ export function previewCheck(
   return { rollerId: roller.id, target, breakdown, chance: successChance(target), band: oddsBand(ctx, target) };
 }
 
+/** A d100 for the state: a roll the developer console queued (`state.dev.rolls`) when one waits, else the dice. */
+export function rollD100(state: GameState): number {
+  const forced = state.dev?.rolls?.shift();
+  if (forced !== undefined) return forced;
+  const rolled = rollDie(state.rng, 100);
+  state.rng = rolled.state;
+  return rolled.value;
+}
+
 /**
  * Rolls the check for a character, advances the RNG and applies skill growth.
  * Does not log and does not apply outcomes; `runCheck` in effects.ts does.
@@ -76,9 +85,8 @@ export function performCheck(
   input: { skill: string; modifiers?: Modifier[] | undefined; passive?: boolean | undefined },
 ): CheckRecord {
   const preview = previewCheck(ctx, state, roller, input.skill, input.modifiers ?? []);
-  const rolled = rollDie(state.rng, 100);
-  state.rng = rolled.state;
-  const degree = degreeOf(rolled.value, preview.target, ctx.universe.settings.degrees);
+  const roll = rollD100(state);
+  const degree = degreeOf(roll, preview.target, ctx.universe.settings.degrees);
   const passive = input.passive ?? false;
   if (!passive) growSkill(ctx, state, roller, input.skill, degree);
   return {
@@ -86,7 +94,7 @@ export function performCheck(
     rollerId: roller.id,
     breakdown: preview.breakdown,
     target: preview.target,
-    roll: rolled.value,
+    roll,
     degree,
     passive,
   };

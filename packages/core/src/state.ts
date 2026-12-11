@@ -154,6 +154,11 @@ export interface GameState {
   pending?: Pending;
   combat?: CombatState;
   ending?: string;
+  /**
+   * Present once the developer console changed the game (`dev.ts`): such a state did not come from play
+   * alone. `rolls` are d100 results waiting for the next checks and attacks, in order.
+   */
+  dev?: { rolls?: number[] };
   /** Environment modifiers active for the current situation (combat sets them). */
   environment: Modifier[];
   log: LogEntry[];

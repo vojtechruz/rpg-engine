@@ -271,6 +271,47 @@ context (state, actor, target, args) and never mutate state. An unregistered
 condition script evaluates to false; an unregistered effect script logs a
 warning.
 
+## Developer console
+
+A tool for testing: it puts the game into a wanted state without playing there. It is on in
+a development build (`npm start`); in a built game `?dev=1` in the address turns it on for
+that browser and `?dev=0` off again. Three ways in, one set of commands:
+
+- **Quick start.** `/dev` or `/dev/<universe>` starts a game with the default party and goes
+  straight to play, past the menu and character creation. Query: `campaign`, `scenario`,
+  `party=a,b` (archetype ids, the first leads), `seed` (default `dev`, so two quick starts roll
+  the same dice) and `do=line;line` (console lines run before the game shows), e.g.
+  `/dev/lovecraft?do=goto general-store;money 20`. The default party is the campaign's own
+  members, then its recommended ones, then the universe's archetypes up to the scenario's
+  smallest party, all as written (`dev/dev-start-options.ts`).
+- **The console.** The key left of 1 (`Backquote`, whatever the layout prints on it) opens a
+  window over the lower part of the screen; the same key or Escape closes it. A command line
+  with Tab completion and ↑/↓ history on the left; on the right the state as chips to click:
+  acts, places, flags, clues, fights, dialogues, endings, and the party's resources.
+- **Scripts.** `window.rpgDev` has `run(line)`, `start(options)`, `state()`, `ids()` and
+  `help()`; browser tests drive the game through it.
+
+Most commands are content effects under a short name (`goto`, `time`, `flag`, `counter`, `clue`,
+`goal`, `give`, `take`, `money`, `res`, `cond`, `uncond`, `talk`, `fight`, `end`), and
+`effect <json>` takes any effect or a list of them, checked by the content schema. So whatever
+content can do, the console can do, and a new effect needs no console work. The rest reach
+where effects do not: `act <id>` (makes an act current without completing the ones before),
+`event <id>` (fires a random event), `heal`, `free` (drops the pending dialogue, event or
+fight), `win` (ends the fight as won), `skill` / `attr <id> <value>`, and `roll <n> [n…]`,
+which queues d100 results for the next checks and attacks (1 is the best roll, 100 the
+worst; the dice themselves stay untouched). `@2` in front names the acting party member.
+The app adds `start [universe] [campaign]`, `state`, `ids <kind>`, `help` and `clear`.
+Ids are checked against the loaded content: a typo is an error naming the close matches, never
+a silent no-op.
+
+The commands live in the core (`dev.ts`): `parseDevCommand(ctx, state, line)` reads a line,
+`runDevCommand(ctx, state, request)` returns a new state like any action, `completeDevCommand`
+and `DEV_COMMANDS` feed completion and help. A state the console changed carries `state.dev`
+(with the queued rolls); the save summary repeats it, so the save card and a badge in the
+corner of the game say **DEV**. A jump leaves the state as inconsistent as the commands made
+it: after `act act-2` the flags of act 1 are still unset. Named checkpoints in content (a
+place plus the effects that level the state) are the planned answer, not built yet.
+
 ## Tests
 
 `packages/core/test` covers the RNG, degree thresholds, odds bands, character
@@ -281,7 +322,8 @@ scenario to its good ending with forced dice
 (`force(state, ...predicates)` searches for an RNG state whose next rolls
 satisfy the predicates). Further cases cover failed and fumbled lockpicking,
 glimpsed and missed clues, timed events and the deadline, a drawn travel event
-and consumables.
+and consumables. `dev.test.ts` covers the developer console: parsing, the
+refusal of unknown ids, completion, the dev mark and a queued roll deciding a check.
 
 ```powershell
 npm test -w @rpg-engine/core

@@ -1,6 +1,6 @@
 import type { Enemy, Item, LocalizedText, Modifier } from '@rpg-engine/content-schema';
 import { effectiveSkill } from './character.js';
-import { degreeOf, isSuccess, performCheck, previewCheck, type CheckPreview } from './check.js';
+import { degreeOf, isSuccess, performCheck, previewCheck, rollD100, type CheckPreview } from './check.js';
 import { evaluate, findCharacter } from './condition.js';
 import type { EngineContext } from './context.js';
 import {
@@ -291,9 +291,8 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
     breakdown.push({ label: { cs: 'Krytí', en: 'Guarding' }, value: ctx.universe.settings.combat.guardModifier });
   }
   const chance = Math.max(0, breakdown.reduce((s, l) => s + l.value, 0));
-  const rolled = rollDie(state.rng, 100);
-  state.rng = rolled.state;
-  const degree = degreeOf(rolled.value, chance, ctx.universe.settings.degrees);
+  const roll = rollD100(state);
+  const degree = degreeOf(roll, chance, ctx.universe.settings.degrees);
   const resource = attack.resource ?? ctx.universe.settings.primaryResource;
   const armor = resource === ctx.universe.settings.primaryResource ? armorOf(ctx, target) : 0;
   const damage = damageFor(attack.damage, degree, armor);
@@ -304,7 +303,7 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
     weapon: attack.name,
     breakdown,
     chance,
-    roll: rolled.value,
+    roll,
     degree,
     damage,
     resource,

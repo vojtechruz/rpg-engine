@@ -131,6 +131,15 @@ The app bundles every listed package and loads a universe's font CSS when the un
 no remote font CDN (privacy, offline play). Until the loader exists the app shows the system
 fallback named after each face.
 
+### Developer console (outside the skin, 2026-12-11)
+
+The developer console (docs/engine.md, "Developer console") is a tool laid over the game, not a
+surface of it. It keeps one plain look in every universe: a dark neutral panel over the lower
+45 % of the screen, a monospaced face at a fixed 13 px, one teal accent, red for errors. It takes
+no tokens from the skin, ignores the UI scale and speaks English only, so it never passes for
+part of the game and a broken skin cannot hide it. The **DEV** badge in the corner and on a save
+card uses the same look.
+
 ## Machine block
 
 Universe `tokens.yaml -> typography, radius, elevation`; engine `tokens.yaml -> spacing`.

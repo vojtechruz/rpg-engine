@@ -67,7 +67,7 @@ type Panel = 'menu' | 'campaigns' | 'saves';
                 <div class="cover-card" [class.focus]="id === 'autosave'">
                   <app-asset-image class="cover" [src]="thumbOf(record)" alt="" />
                   <div class="cover-text">
-                    <span class="cover-title"><strong class="cover-name">{{ record.label }}</strong> @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> }</span>
+                    <span class="cover-title"><strong class="cover-name">{{ record.label }}</strong> @if (record.summary.universeId !== universe()) { <span class="tag">{{ 'title.otherWorld' | ui }}</span> } @if (record.summary.dev) { <span class="tag" title="The developer console changed this game">DEV</span> }</span>
                     <span class="small">{{ describe(record) }}</span>
                     <span class="muted small">{{ partyLine(record) }} · {{ 'save.clues' | ui: { resolved: record.summary.cluesResolved, total: record.summary.cluesTotal } }} · {{ ago(record.savedAt) }}</span>
                     <div class="row gap wrap cover-actions">

@@ -18,5 +18,8 @@ export const routes: Routes = [
   },
   { path: 'settings', loadComponent: () => import('./screens/settings-view').then((m) => m.SettingsView) },
   { path: 'glossary', loadComponent: () => import('./screens/glossary-view').then((m) => m.GlossaryView) },
+  // Quick start of the developer console: a game with the default party, no menu and no creation screen.
+  { path: 'dev', loadComponent: () => import('./dev/dev-start').then((m) => m.DevStart) },
+  { path: 'dev/:universe', loadComponent: () => import('./dev/dev-start').then((m) => m.DevStart) },
   { path: '**', redirectTo: '' },
 ];

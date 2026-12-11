@@ -23,6 +23,8 @@ export interface SaveSummary {
   cluesTotal: number;
   ending?: string;
   inCombat: boolean;
+  /** The developer console changed this game. */
+  dev?: boolean;
 }
 
 export function summarizeState(ctx: EngineContext, state: GameState): SaveSummary {
@@ -46,6 +48,7 @@ export function summarizeState(ctx: EngineContext, state: GameState): SaveSummar
   };
   if (state.ending !== undefined) summary.ending = state.ending;
   if (state.campaignId !== undefined) summary.campaignId = state.campaignId;
+  if (state.dev !== undefined) summary.dev = true;
   return summary;
 }
 

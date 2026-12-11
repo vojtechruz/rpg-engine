@@ -437,6 +437,14 @@ export class GameSessionService {
     return enemy ? (this.ctx()?.enemies.get(enemy.enemy)?.name ?? id) : id;
   }
 
+  /**
+   * Runs an engine action the service has no command of its own for (the developer console's).
+   * Returns what went wrong, or nothing.
+   */
+  command(fn: (ctx: EngineContext, state: GameState) => ActionResult): string | undefined {
+    return this.run(fn) ? undefined : (this.error() ?? 'no game is running');
+  }
+
   private derive<T>(fn: (ctx: EngineContext, state: GameState) => T): T | undefined {
     const ctx = this.ctx();
     const state = this.state();
