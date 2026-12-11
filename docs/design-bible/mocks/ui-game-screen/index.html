@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Study: game screen without the web look (Kingsport)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Live study, 2026-12-11. Three ideas taken from northward, each switchable on its own:
+  1 desk    the page background is the investigator's desk, panels are panes of glass on it
+  2 log     the log is a notebook page instead of a typewritten list
+  3 party   the party strip is medallions with ring gauges instead of cards with bars
+  The "now" state is a hand-made approximation of the shipped screen, not the app itself.
+  Serve the repository root (launch config rpg-mocks) and open
+  /docs/design-bible/mocks/ui-game-screen/index.html
+-->
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/400.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/700.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/400-italic.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/source-serif-4/400.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/source-serif-4/600.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/source-serif-4/400-italic.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/courier-prime/400.css">
+<style>
+  :root {
+    --background: #15181B; --surface: #1E2327; --raised: #293036; --text: #D9D2C3;
+    --muted: #948D80; --primary: #D8B36A; --fog: #5B6B78; --border: #3A4249;
+    --health: #8CA882; --mind: #9A9CCB; --negative: #E57F72;
+    --display: 'Libre Caslon Text', Georgia, serif;
+    --body: 'Source Serif 4', Georgia, serif;
+    --mono: 'Courier Prime', 'Courier New', monospace;
+    --paper: #D6CDB9; --ink: #2B2620; --ink-soft: #6A6052; --ink-red: #8E3B33;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #0c0d0f; color: var(--text); font: 15px/1.45 var(--body); display: flex; flex-direction: column; }
+
+  /* The study's own switchboard: outside the game, plain on purpose. */
+  .switches { flex: none; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 8px 14px; background: #0c0d0f; border-bottom: 1px solid #2a2d31; font: 13px/1.2 system-ui, sans-serif; color: #b9bcc0; }
+  .switches b { color: #fff; font-weight: 600; margin-right: 4px; }
+  .switches .group { display: flex; align-items: center; gap: 4px; }
+  .switches button { font: inherit; color: #b9bcc0; background: #1a1c1f; border: 1px solid #34383d; padding: 4px 10px; border-radius: 3px; cursor: pointer; }
+  .switches button[aria-pressed="true"] { background: #e9e2d0; color: #111; border-color: #e9e2d0; }
+  .switches .all { margin-left: auto; }
+
+  /* ---------- the game ---------- */
+  .game { flex: 1; min-height: 0; position: relative; display: grid; grid-template-rows: auto 1fr auto; background: var(--background); overflow: hidden; }
+  .game::before { content: ''; position: absolute; inset: 0; background: url(backdrop-desk.webp) center / cover no-repeat; opacity: 0; transition: opacity .25s; }
+  .game::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, transparent 45%, rgb(12 14 16 / .6) 100%); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .game > * { position: relative; z-index: 1; }
+
+  .pane { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+  .label { font: 600 12px/1.2 var(--body); color: var(--muted); }
+
+  .top { display: flex; align-items: center; gap: 28px; padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .top .where b { display: block; font: 700 16px/1.2 var(--display); }
+  .top .where span, .top .goal span { font-size: 12.5px; color: var(--muted); }
+  .top .goal b { display: block; font: 400 15px/1.3 var(--display); }
+  .top .time { margin-left: auto; font: 14px var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; }
+  .top .icons { display: flex; gap: 8px; }
+  .top .icons i { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; font-style: normal; color: var(--muted); font-size: 14px; }
+
+  .stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(300px, 1fr); gap: 16px; padding: 16px 18px; }
+  .left { min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 12px; }
+  .picture { min-height: 0; position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+  .picture img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hotspot { position: absolute; left: 52%; top: 47%; width: 34px; height: 34px; margin: -17px; border: 2px solid var(--primary); border-radius: 50%; display: grid; place-items: center; color: var(--primary); font: 700 15px var(--display); background: rgb(21 24 27 / .55); }
+  .exits { display: flex; align-items: center; gap: 10px; padding: 10px 14px; }
+  .exits button { font: 15px var(--body); color: var(--text); background: var(--raised); border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; }
+  .exits button span { color: var(--muted); }
+
+  .right { min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+  .card { padding: 14px 16px; }
+  .card h2 { margin: 0 0 6px; font: 700 19px/1.2 var(--display); }
+  .card h3 { margin: 0 0 6px; font: 600 14px/1.2 var(--body); }
+  .card p { margin: 0; }
+  .card .muted { color: var(--muted); }
+
+  /* log: typewritten list (now) */
+  .log { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; }
+  .log h3 { margin: 0 0 10px; font: 700 13px var(--mono); }
+  .log ol { list-style: none; margin: 0; padding: 0; font: 13.5px/1.5 var(--mono); }
+  .log li { display: grid; grid-template-columns: 3.4em 1fr; gap: 8px; padding: 4px 0; }
+  .log time { color: var(--muted); }
+  .log .ok { color: var(--health); }
+  .log .mark { display: none; }
+
+  /* party: cards with bars (now) */
+  .party { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-top: 1px solid var(--border); background: var(--surface); }
+  .member { display: grid; grid-template-columns: 52px 1fr; gap: 12px; align-items: center; min-width: 290px; padding: 8px 12px; background: var(--raised); border: 1px solid var(--border); border-radius: 8px; }
+  .member img { width: 52px; height: 52px; border-radius: 6px; object-fit: cover; display: block; }
+  .member b { font: 700 15px var(--display); }
+  .member .bars { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 10px; align-items: center; font-size: 12px; color: var(--muted); }
+  .member .bar { height: 6px; background: #14171a; border-radius: 3px; overflow: hidden; }
+  .member .bar u { display: block; height: 100%; border-radius: 3px; }
+  .member .medal { display: none; }
+  .party .hint { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+  /* ---------- 1 desk: the table under the game, panes of glass on it ---------- */
+  [data-desk="on"].game::before, [data-desk="on"].game::after { opacity: 1; }
+  [data-desk="on"] .pane, [data-desk="on"] .top, [data-desk="on"] .party {
+    background: rgb(21 24 27 / .78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-color: rgb(217 210 195 / .14); border-radius: 2px;
+  }
+  [data-desk="on"] .stage { padding: 26px 34px; gap: 26px; }
+  [data-desk="on"] .left { gap: 18px; }
+  [data-desk="on"] .right { gap: 18px; }
+  [data-desk="on"] .card, [data-desk="on"] .exits { background: rgb(21 24 27 / .66); }
+  [data-desk="on"] .exits { justify-self: start; }
+  [data-desk="on"] .top, [data-desk="on"] .party { background: rgb(14 16 18 / .72); }
+  [data-desk="on"] .top { border-width: 0 0 1px; }
+  [data-desk="on"] .party { border-width: 1px 0 0; }
+  [data-desk="on"] .picture { border-radius: 2px; border-color: rgb(0 0 0 / .6); box-shadow: 0 14px 40px rgb(0 0 0 / .55); }
+  [data-desk="on"] .label, [data-desk="on"] .card h3 { font: 600 11.5px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  [data-desk="on"] .exits button { background: rgb(0 0 0 / .35); border: 1px solid rgb(0 0 0 / .7); border-radius: 1px; box-shadow: inset 0 1px 0 rgb(0 0 0 / .4), 0 1px 0 rgb(217 210 195 / .1); }
+  [data-desk="on"] .top .time { border-radius: 1px; background: rgb(0 0 0 / .35); border-color: rgb(0 0 0 / .7); }
+  [data-desk="on"] .top .icons i { background: rgb(0 0 0 / .3); border-color: rgb(217 210 195 / .18); }
+  [data-desk="on"] .member { background: rgb(0 0 0 / .28); border-color: rgb(217 210 195 / .12); border-radius: 2px; }
+
+  /* ---------- 2 log: a notebook page ---------- */
+  [data-log="notebook"] .log {
+    background:
+      linear-gradient(90deg, transparent 3.1em, rgb(142 59 51 / .35) 3.1em, rgb(142 59 51 / .35) calc(3.1em + 1px), transparent calc(3.1em + 1px)),
+      repeating-linear-gradient(180deg, transparent 0 27px, rgb(43 38 32 / .16) 27px 28px),
+      radial-gradient(ellipse at 20% 0%, #e2dac7, var(--paper) 60%, #c4baa3);
+    background-position: 16px 0, 0 46px, 0 0;
+    color: var(--ink); border: 0; border-radius: 1px; backdrop-filter: none;
+    box-shadow: 0 1px 0 rgb(255 255 255 / .25) inset, 0 10px 26px rgb(0 0 0 / .55), 3px 3px 0 #b7ad96, 5px 6px 0 #a79d87;
+    transform: rotate(-.5deg); padding: 16px 18px 18px; margin: 0 4px 8px 0;
+  }
+  [data-log="notebook"] .log h3 { font: 400 italic 15px/1 var(--display); color: var(--ink-soft); margin: 0 0 13px 3.6em; letter-spacing: 0; text-transform: none; }
+  [data-log="notebook"] .log ol { font: 400 italic 15.5px/28px var(--display); }
+  [data-log="notebook"] .log li { grid-template-columns: 3.1em 1fr; gap: 12px; padding: 0; }
+  [data-log="notebook"] .log time { font: 600 10.5px/28px var(--body); font-style: normal; letter-spacing: .08em; color: var(--ink-soft); text-align: right; }
+  [data-log="notebook"] .log .go { font-style: normal; font-variant: small-caps; letter-spacing: .06em; color: var(--ink-soft); }
+  [data-log="notebook"] .log .ok { color: var(--ink); }
+  [data-log="notebook"] .log .mark { display: inline-block; font: 700 10px/1 var(--body); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-red); border: 1.5px solid var(--ink-red); border-radius: 2px; padding: 3px 5px; margin-right: 6px; transform: rotate(-3deg); opacity: .85; vertical-align: 2px; }
+  [data-log="notebook"] .log .plain { display: none; }
+  [data-log="notebook"] .log li:last-child span { text-decoration: underline; text-decoration-color: rgb(142 59 51 / .5); text-underline-offset: 4px; }
+
+  /* ---------- 3 party: medallions with ring gauges ---------- */
+  [data-party="medals"] .party { gap: 26px; padding: 8px 22px; }
+  [data-party="medals"] .member { display: flex; align-items: center; gap: 12px; min-width: 0; padding: 0; background: none; border: 0; }
+  [data-party="medals"] .member > img, [data-party="medals"] .member .bars { display: none; }
+  [data-party="medals"] .member .medal { display: block; position: relative; width: 72px; height: 72px; flex: none; }
+  [data-party="medals"] .medal img { position: absolute; inset: 9px; width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+  [data-party="medals"] .medal svg { position: absolute; inset: 0; width: 72px; height: 72px; transform: rotate(-90deg); }
+  [data-party="medals"] .medal circle { fill: none; stroke-width: 3; stroke-linecap: butt; }
+  [data-party="medals"] .medal .track { stroke: rgb(0 0 0 / .55); }
+  [data-party="medals"] .member b { display: block; font: 600 11.5px/1.3 var(--body); letter-spacing: .14em; text-transform: uppercase; }
+  [data-party="medals"] .member small { display: block; font: 400 italic 13px/1.3 var(--display); color: var(--muted); }
+  .member small { display: none; }
+</style>
+</head>
+<body>
+
+<div class="switches" role="toolbar" aria-label="Study switches">
+  <b>Studie: herní obrazovka</b>
+  <div class="group" data-key="desk">1 Stůl <button data-v="off">nyní</button><button data-v="on">stůl a skla</button></div>
+  <div class="group" data-key="log">2 Záznam <button data-v="list">nyní</button><button data-v="notebook">zápisník</button></div>
+  <div class="group" data-key="party">3 Družina <button data-v="cards">nyní</button><button data-v="medals">medailony</button></div>
+  <div class="group all"><button data-all="now">vše nyní</button><button data-all="new">vše nově</button></div>
+</div>
+
+<div class="game" id="game" data-desk="on" data-log="notebook" data-party="medals">
+  <header class="top">
+    <div class="where"><b>Obchod se smíšeným zbožím</b><span>Pohřešovaný učenec · Stopa</span></div>
+    <div class="goal"><span class="label">Cíle aktu</span><b>Najděte profesorovu stopu <span>0/3</span></b></div>
+    <div class="time">Den 1 · 08:15 · zbývá 945 min</div>
+    <div class="icons"><i>▦</i><i>☰</i><i>✎</i><i>♪</i><i>⚙</i></div>
+  </header>
+
+  <main class="stage">
+    <div class="left">
+      <div class="picture">
+        <img src="../../../../content/campaigns/missing-scholar/scenarios/the-missing-scholar/images/general-store.webp" alt="">
+        <span class="hotspot">?</span>
+      </div>
+      <div class="pane exits">
+        <span class="label">Východy</span>
+        <button>Profesorův dům <span>· 15 min</span></button>
+        <button>Univerzitní knihovna <span>· 15 min</span></button>
+        <button>Policejní stanice <span>· 20 min</span></button>
+      </div>
+    </div>
+
+    <div class="right">
+      <section class="pane card">
+        <h2>Obchod se smíšeným zbožím</h2>
+        <p>Prodává všechno a ptá se na nic.</p>
+      </section>
+      <section class="pane card">
+        <h3>Vybraná stopa</h3>
+        <p class="muted">Klikněte na otazník v obrázku.</p>
+      </section>
+      <section class="pane log">
+        <h3>Záznam</h3>
+        <ol>
+          <li><time>08:00</time><span class="go">→ Chodba</span></li>
+          <li><time>08:00</time><span>„Dům dýchá pomalu. Jako něco, co spí.“</span></li>
+          <li><time>08:00</time><span class="go">→ Obchod se smíšeným zbožím</span></li>
+          <li><time>08:15</time><span class="ok"><i class="mark">úspěch</i><span class="plain">Všímavost 42 proti 55 · úspěch. </span>Pod pultem leží účtenka s profesorovým jménem.</span></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="party">
+    <div class="member" title="Zdraví 10/10 · Rozum 10/10">
+      <img src="../../../../content/universes/lovecraft/images/portraits/portrait-investigator.png" alt="">
+      <span class="medal">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="track" cx="36" cy="36" r="34"/><circle cx="36" cy="36" r="34" stroke="#8CA882" pathLength="100" stroke-dasharray="100 100"/>
+          <circle class="track" cx="36" cy="36" r="30"/><circle cx="36" cy="36" r="30" stroke="#9A9CCB" pathLength="100" stroke-dasharray="100 100"/>
+        </svg>
+        <img src="../../../../content/universes/lovecraft/images/portraits/portrait-investigator.png" alt="">
+      </span>
+      <div>
+        <b>Vyšetřovatelka</b><small>v pořádku</small>
+        <div class="bars">
+          <span>Zdraví</span><span class="bar"><u style="width:100%;background:#8CA882"></u></span><span>10/10</span>
+          <span>Rozum</span><span class="bar"><u style="width:100%;background:#9A9CCB"></u></span><span>10/10</span>
+        </div>
+      </div>
+    </div>
+    <div class="member" title="Zdraví 7/12 · Rozum 8/10">
+      <img src="../../../../content/universes/lovecraft/images/portraits/portrait-fighter.png" alt="">
+      <span class="medal">
+        <svg viewBox="0 0 72 72" aria-hidden="true">
+          <circle class="track" cx="36" cy="36" r="34"/><circle cx="36" cy="36" r="34" stroke="#D8B36A" pathLength="100" stroke-dasharray="58 100"/>
+          <circle class="track" cx="36" cy="36" r="30"/><circle cx="36" cy="36" r="30" stroke="#9A9CCB" pathLength="100" stroke-dasharray="80 100"/>
+        </svg>
+        <img src="../../../../content/universes/lovecraft/images/portraits/portrait-fighter.png" alt="">
+      </span>
+      <div>
+        <b>Bojovník</b><small>zraněný</small>
+        <div class="bars">
+          <span>Zdraví</span><span class="bar"><u style="width:58%;background:#D8B36A"></u></span><span>7/12</span>
+          <span>Rozum</span><span class="bar"><u style="width:80%;background:#9A9CCB"></u></span><span>8/10</span>
+        </div>
+      </div>
+    </div>
+    <span class="hint">1–5 vybere volbu · Esc o krok zpět</span>
+  </footer>
+</div>
+
+<script>
+  const game = document.getElementById('game');
+  const now = { desk: 'off', log: 'list', party: 'cards' };
+  const next = { desk: 'on', log: 'notebook', party: 'medals' };
+  function paint() {
+    for (const group of document.querySelectorAll('.switches .group[data-key]'))
+      for (const button of group.querySelectorAll('button'))
+        button.setAttribute('aria-pressed', String(game.dataset[group.dataset.key] === button.dataset.v));
+  }
+  document.querySelector('.switches').addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    if (button.dataset.all) Object.assign(game.dataset, button.dataset.all === 'now' ? now : next);
+    else game.dataset[button.parentElement.dataset.key] = button.dataset.v;
+    paint();
+  });
+  // ?desk=off&log=list&party=cards opens a given combination.
+  for (const [key, value] of new URLSearchParams(location.search)) if (key in now) game.dataset[key] = value;
+  paint();
+</script>
+</body>
+</html>
