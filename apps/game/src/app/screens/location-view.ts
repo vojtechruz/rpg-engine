@@ -20,7 +20,8 @@ import { TipDirective } from '../tip/tip.directive';
  * The investigation screen (design bible 06, variant B): the location painting whole in 3:2 with
  * nothing over it but the clue marks, the exits in a row under it; beside it the description,
  * the selected clue (or the pending dialogue or event) with numbered options, and the log.
- */
+ */import { CheckRoll } from './check-roll';
+
 /** How much a clue's photograph magnifies the 3:2 painting, across and down a square print. */
 const PHOTO_ZOOM = { x: 3.2, y: (3.2 * 2) / 3 };
 
@@ -35,7 +36,7 @@ export function cropPosition(x: number, y: number): string {
 
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll],
   host: { '(document:keydown.escape)': 'leaveClue($event)' },
   template: `
     @if (session.view(); as view) {
@@ -199,15 +200,16 @@ export function cropPosition(x: number, y: number): string {
                     @if (session.skillScene(e.check.skill); as sc) { <img class="check-scene" [src]="sc" alt="" /> }
                     <div class="row between">
                       <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
-                      <strong>{{ degreeKey(e.check.degree) | ui }}</strong>
+                      <strong class="after-roll">{{ degreeKey(e.check.degree) | ui }}</strong>
                     </div>
-                    <span class="small">{{ 'loc.rolled' | ui: { roll: e.check.roll, target: e.check.target } }}</span>
+                    <app-check-roll [check]="e.check" />
+                    <span class="small after-roll">{{ 'loc.rolled' | ui: { roll: e.check.roll, target: e.check.target } }}</span>
                     <span class="muted small">
                       @for (line of e.check.breakdown; track $index) {
                         {{ line.label | t }} {{ line.value > 0 && !$first ? '+' : '' }}{{ line.value }}@if (!$last) { · }
                       }
                     </span>
-                    @if (e.text) { <span>{{ e.text | t }}</span> }
+                    @if (e.text) { <span class="after-roll">{{ e.text | t }}</span> }
                   </div>
                 } @else if (e | logLine; as line) {
                   <span class="small">{{ line }}</span>

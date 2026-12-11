@@ -54,7 +54,9 @@ horizontally; a text-size setting is deferred.
 ### Reduced motion
 
 Under `prefers-reduced-motion` all transitions are cut to 0 ms; nothing is conveyed by motion
-alone, so nothing is lost. Living stills (below) rest too: a loop shows its poster, ambience
+alone, so nothing is lost. The needle of a check (06) stands on the roll at once and the outcome
+is not held back; the needle and its number are hidden from assistive technology, the words of
+the outcome carry the result. Living stills (below) rest too: a loop shows its poster, ambience
 shows the still.
 
 ### Screen readers

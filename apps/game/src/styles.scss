@@ -521,6 +521,15 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
 .focus { border-width: 2px; border-color: var(--color-primary); background: var(--color-surface-raised); box-shadow: inset 0 1px 0 var(--surface-raised-edge), var(--shadow-raised); }
 .result { background: var(--color-surface-raised); }
 /* A check result in the log: the left rule carries the degree (second cue: the degree in words). */
+/* The roll as an event (06): the d100 as a scale, the part that succeeds tinted, a needle that
+   swings and rests on the roll; the outcome of the card waits until it rests. */
+.check-roll { display: flex; align-items: center; gap: var(--space-3); margin: var(--space-1) 0; }
+.roll-scale { position: relative; flex: 1 1 auto; height: 0.5rem; border: 1px solid var(--color-border); background: var(--color-surface-raised); }
+.roll-zone { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--color-check-success) 50%, transparent); }
+.roll-needle { position: absolute; top: -0.35rem; bottom: -0.35rem; width: 2px; margin-left: -1px; background: var(--color-text); transition: left 70ms linear; }
+.roll-number { min-width: 3ch; text-align: right; font-size: var(--text-xl); font-weight: 600; line-height: 1; }
+.check .after-roll { transition: opacity var(--motion-normal, 200ms) var(--motion-easing, ease-out); }
+.check:has(.check-roll.rolling) { border-left-color: var(--color-border); .after-roll { opacity: 0; transition: none; } }
 .check-ahead.compact { align-items: center; .check-scene { width: 3rem; height: 3rem; } &:empty { display: none; } }
 /* A clue is a photograph and a note (06): the print is a crop of the location painting around
    the clue's mark, the note a slip of the world's paper (controls.log); found clues are pinned. */
@@ -545,7 +554,7 @@ html[data-log-lines="scan"] .clue-note, html[data-log-lines="scan"] .clue-photo 
 }
 .check-ahead { display: flex; gap: var(--space-3); align-items: flex-start; p { margin: 0; } }
 .check-scene { width: 6rem; height: 6rem; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
-.check.with-scene { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); .check-scene { grid-row: 1 / span 4; width: 4.5rem; height: 4.5rem; } }
+.check.with-scene { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); .check-scene { grid-row: 1 / span 5; width: 4.5rem; height: 4.5rem; } }
 .sheet-attrs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); row-gap: 0.125rem; padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .sheet-skills .skill-row { margin-inline: -0.375rem; padding-inline: 0.375rem; border-radius: var(--radius-sm); &.focused { background: var(--color-surface-raised); box-shadow: inset 2px 0 0 var(--color-primary); } }
 .check {
