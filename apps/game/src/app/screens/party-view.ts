@@ -65,7 +65,7 @@ import { TipDirective } from '../tip/tip.directive';
           <div class="sheet-attrs">
             @for (a of attributes(); track a.id) {
               <div class="row between small skill-row" [class.focused]="focus() === 'attribute:' + a.id" (mouseenter)="focus.set('attribute:' + a.id)" (focusin)="focus.set('attribute:' + a.id)">
-                <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
+                <span class="tip-term" [appTip]="{ kind: 'attribute', id: a.id, scene: false }">@if (universeAsset(a.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ a.name | t }}</span>
                 <span>{{ c.attributes[a.id] ?? 0 }}</span>
               </div>
             }
@@ -77,7 +77,7 @@ import { TipDirective } from '../tip/tip.directive';
                 <span class="muted small">{{ g.group.name | t }}</span>
                 @for (s of g.skills; track s.id) {
                   <div class="row between small skill-row" [class.focused]="focus() === 'skill:' + s.id" (mouseenter)="focus.set('skill:' + s.id)" (focusin)="focus.set('skill:' + s.id)">
-                    <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
+                    <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id, scene: false }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
                     <span>{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
                 }

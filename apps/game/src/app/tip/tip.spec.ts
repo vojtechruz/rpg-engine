@@ -34,6 +34,7 @@ describe('resolveTip', () => {
     const u = { ...UNIVERSE, skills: [{ id: 'spot', name: 'Spot', scene: 'images/skills/scene-skill-spot.webp' }, { id: 'dodge', name: 'Dodge' }] } as unknown as Universe;
     expect(resolveTip({ kind: 'skill', id: 'spot' }, { ...ctx, universe: u }).scene).toBe('content/universes/u/images/skills/scene-skill-spot.webp');
     expect(resolveTip({ kind: 'skill', id: 'dodge' }, { ...ctx, universe: u }).scene).toBeUndefined();
+    expect(resolveTip({ kind: 'skill', id: 'spot', scene: false }, { ...ctx, universe: u }).scene).toBeUndefined();
     expect(resolveTip({ kind: 'condition', id: 'wounded' }, ctx).scene).toBeUndefined();
   });
 

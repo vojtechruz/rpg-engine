@@ -9,7 +9,8 @@ import type { UiKey } from '../i18n/ui-strings';
  * an icon button) that have no entity behind them.
  */
 export type TipTopic =
-  | { kind: LinkKind; id: string }
+  /** `scene: false` leaves the entity's scene out, for a screen that already shows it large (06). */
+  | { kind: LinkKind; id: string; scene?: false }
   | { kind: 'text'; title: LocalizedText | string; body?: LocalizedText | string; icon?: string };
 
 /** A run of the description: plain text, or a link to another topic shown by its label. */
@@ -58,7 +59,7 @@ export function resolveTip(topic: TipTopic, ctx: TipContext): TipView {
     kindKey: KIND_KEYS[topic.kind],
     parts: body(entity?.description),
     icon: assetUrl(ctx.universeDir, path as string | undefined),
-    scene: entity && 'scene' in entity ? assetUrl(ctx.universeDir, entity.scene) : undefined,
+    scene: topic.scene !== false && entity && 'scene' in entity ? assetUrl(ctx.universeDir, entity.scene) : undefined,
     base: entity && 'baseAttribute' in entity ? (text(ctx.universe?.attributes.find((a) => a.id === entity.baseAttribute)?.name) ?? entity.baseAttribute) : undefined,
   };
 }
