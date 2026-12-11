@@ -28,6 +28,8 @@ export class LogLinePipe implements PipeTransform {
         return `${who(e.check.rollerId)}: ${t(this.session.skillName(e.check.skill))} ${e.check.roll} ${vs} ${e.check.target} → ${u(`degree.${e.check.degree}`)}${e.text !== undefined ? `. ${t(e.text)}` : ''}`;
       case 'item':
         return `${who(e.who)}: ${e.delta > 0 ? '+' : ''}${e.delta} ${t(this.session.itemName(e.item))}`;
+      case 'money':
+        return `${who(e.who)}: ${e.delta > 0 ? '+' : '−'}${this.session.moneyText(Math.abs(e.delta))} (${this.session.moneyText(e.current)})`;
       case 'resource':
         return `${who(e.who)}: ${e.resource} ${e.delta > 0 ? '+' : ''}${e.delta} (${e.current})`;
       case 'condition':

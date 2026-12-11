@@ -31,6 +31,10 @@
           "permanent"
         ]
       },
+      "icon": {
+        "type": "string",
+        "pattern": "^[^/\\\\][^\\\\]*$"
+      },
       "modifiers": {
         "default": [],
         "type": "array",
@@ -299,6 +303,31 @@
           },
           "required": [
             "item"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "money": {
+              "type": "string",
+              "enum": [
+                "actor",
+                "party"
+              ]
+            },
+            "gte": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "lte": {
+              "$ref": "#/$defs/__schema6"
+            },
+            "eq": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "money"
           ],
           "additionalProperties": false
         },

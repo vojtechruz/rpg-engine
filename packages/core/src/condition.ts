@@ -94,6 +94,11 @@ export function evaluate(ctx: EngineContext, state: GameState, cond: Condition |
         : state.party.some((c) => hasItem(c, cond.item));
     return present === cond.present;
   }
+  if ('money' in cond) {
+    if (!ctx.universe.settings.money.enabled) return false;
+    if (cond.money === 'actor') return numericHolds(state, scope, 'actor', (c) => c.money ?? 0, cond);
+    return inRange(state.party.reduce((sum, c) => sum + (c.money ?? 0), 0), cond);
+  }
   if ('hasCondition' in cond) return boolHolds(state, scope, cond.who, (c) => c.conditions.includes(cond.hasCondition));
   if ('perk' in cond) return boolHolds(state, scope, cond.who, (c) => c.perks.includes(cond.perk));
   if ('clue' in cond) {

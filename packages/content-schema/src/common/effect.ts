@@ -15,6 +15,12 @@ export const Effect = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('changeResource'), resource: Id, delta: Delta, who: Target.default('actor') }),
   z.strictObject({ type: z.literal('addItem'), item: Id, quantity: z.number().int().min(1).default(1), who: Target.default('actor') }),
   z.strictObject({ type: z.literal('removeItem'), item: Id, quantity: z.number().int().min(1).default(1), who: Target.default('party') }),
+  /**
+   * Money in or out of the purse. Gained money goes to the actor (`party`: the leader). Spent money comes from
+   * the actor alone, or with `party` from the actor first and then the others; a purse never goes below zero,
+   * so gate the spending with a `money` condition. Does nothing where the universe has no money.
+   */
+  z.strictObject({ type: z.literal('changeMoney'), delta: Delta, who: Target.default('actor') }),
   z.strictObject({ type: z.literal('addCondition'), condition: Id, who: Target.default('actor') }),
   z.strictObject({ type: z.literal('removeCondition'), condition: Id, who: Target.default('actor') }),
   z.strictObject({ type: z.literal('incrementCounter'), counter: Id, by: z.number().int().default(1), who: Target.default('actor') }),

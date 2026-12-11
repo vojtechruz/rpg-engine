@@ -17,6 +17,12 @@
       "abbreviation": {
         "type": "string",
         "maxLength": 4
+      },
+      "icon": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "scene": {
+        "$ref": "#/$defs/__schema1"
       }
     },
     "required": [
@@ -44,6 +50,10 @@
           }
         }
       ]
+    },
+    "__schema1": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
     }
   }
 }

@@ -93,6 +93,7 @@ atoms:
 | `skill`, `attribute`, `resource`, `counter` | a numeric value | `gte`, `lte`, `eq`; `who`: `actor`, `party-best`, `party-any`, `party-all` |
 | `flag` | a story flag | `value` (default true) |
 | `item` | inventory | `who`: `actor` or `party`; `present` |
+| `money` | the purse: `actor` (the acting character's) or `party` (all purses together) | `gte`, `lte`, `eq`; never true where the universe has no money |
 | `hasCondition`, `perk` | character state | `who` |
 | `clue` | discovery state | `state`: `glimpsed`, `noticed`, `resolved` |
 | `time` | scenario clock | `before`, `after` in minutes |
@@ -117,10 +118,25 @@ condition:
 The only way content changes state. Each effect has a `type` and is logged by
 the engine:
 
-`setFlag`, `changeResource`, `addItem`, `removeItem`, `addCondition`,
+`setFlag`, `changeResource`, `addItem`, `removeItem`, `changeMoney`, `addCondition`,
 `removeCondition`, `incrementCounter`, `passTime`, `revealClue`, `resolveClue`,
 `progressGoal`, `moveTo`, `startCombat`, `startDialogue`, `narrate`,
 `endScenario`, `script`.
+
+`changeMoney` takes a `delta` and `who`. A gain goes to the actor, or with
+`who: party` to the leader. A cost comes from the actor alone, or with
+`who: party` from the actor first and then from the others. A purse never
+goes below zero, so an option that costs money carries a `money` condition
+for the same amount (and an `unavailableText`, and the price in its `hint`):
+
+```yaml
+- id: whisky
+  label: { cs: "Whisky", en: "Whisky" }
+  hint: { cs: "$ 2", en: "$ 2" }
+  condition: { money: party, gte: 2 }
+  unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
+  effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: whisky, who: party }]
+```
 
 ### Check
 
@@ -218,8 +234,9 @@ while the ability's row is in focus; without it nothing changes.
 character before the game; nothing else is, however cheap. A piece of a `consumable` or
 `stackable` item may be bought more than once, anything else once. The first weapon and the
 first armour bought are worn from the start. Money left over stays with the character when
-the universe's `settings.money` is on, and is gone when it is off. Nothing in play spends or
-earns money yet: `price` is read only here.
+the universe's `settings.money` is on, and is gone when it is off. In play a scenario spends
+and earns money with the `changeMoney` effect and gates on it with the `money` condition;
+an item's `price` is still read only here, a scenario names its own prices.
 
 **Links in descriptions.** An entity's `description` may link to another entity of the
 universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens

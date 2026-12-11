@@ -79,12 +79,18 @@
         options:
           - id: bandages
             label: { cs: "Obvazy", en: "Bandages" }
+            hint: { cs: "dva kusy · $ 2", en: "two · $ 2" }
+            condition: { money: party, gte: 2 }
+            unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
             text: { cs: "Čisté, aspoň podle obalu.", en: "Clean, according to the wrapper at least." }
-            effects: [{ type: addItem, item: bandage, quantity: 2, who: party }]
+            effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: bandage, quantity: 2, who: party }]
           - id: whisky
             label: { cs: "Whisky", en: "Whisky" }
+            hint: { cs: "$ 2", en: "$ 2" }
+            condition: { money: party, gte: 2 }
+            unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
             text: { cs: "Lék na všechno, co nelze vyléčit.", en: "A cure for everything that cannot be cured." }
-            effects: [{ type: addItem, item: whisky, who: party }]
+            effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: whisky, who: party }]
           - id: gossip
             label: { cs: "Zeptat se na profesora", en: "Ask about the professor" }
             check:

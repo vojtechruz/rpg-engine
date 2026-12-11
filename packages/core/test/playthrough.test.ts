@@ -102,7 +102,9 @@ describe('the missing scholar', () => {
     // Witness dialogue: persuade succeeds, the key and the third trail piece complete act 1.
     state = interact(ctx, state, 'witness').state;
     let dlg = dialogueView(ctx, state)!;
-    expect(dlg.options.map((o) => o.label)).toHaveLength(3);
+    expect(dlg.options.map((o) => o.label)).toHaveLength(4);
+    // The bottle is within the investigator's pocket money.
+    expect(dlg.options[2]!.available).toBe(true);
     expect(dlg.options[0]!.check?.rollerId).toBe('c1');
     result = dialogueChoose(ctx, force(state, low), 0);
     state = result.state;

@@ -107,7 +107,7 @@ describe('custom character', () => {
     expect(() => start(ctx, { party: [{ archetype: CUSTOM_ARCHETYPE, main: true }], seed: 's' })).toThrow(EngineError);
     const investigator = ctx.archetypes.get('investigator')!;
     expect(sheetBudget(universe, investigator, { items: ['knife'] }).issues.map((i) => i.kind)).toEqual(['disabled']);
-    expect(sheetBudget(universe, investigator).money).toBe(0);
+    expect(sheetBudget(universe, investigator).money).toBe(universe.archetypes.find((a) => a.id === 'investigator')!.money);
   });
 
   it('keeps the unspent money only where the universe has money', () => {

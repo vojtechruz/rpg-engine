@@ -60,6 +60,7 @@ export type LogEntry = { t: number } & (
   | { kind: 'move'; location: string }
   | { kind: 'check'; check: CheckRecord; text?: LocalizedText }
   | { kind: 'item'; who: string; item: string; delta: number }
+  | { kind: 'money'; who: string; delta: number; current: number }
   | { kind: 'resource'; who: string; resource: string; delta: number; current: number }
   | { kind: 'condition'; who: string; condition: string; added: boolean }
   | { kind: 'perk'; who: string; perk: string }

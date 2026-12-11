@@ -17,6 +17,8 @@ const ResourceAtom = z.strictObject({ resource: Id, who: Who.default('actor'), .
 const CounterAtom = z.strictObject({ counter: Id, who: Who.default('party-any'), ...Range });
 const FlagAtom = z.strictObject({ flag: Id, value: z.boolean().default(true) });
 const ItemAtom = z.strictObject({ item: Id, who: z.enum(['actor', 'party']).default('party'), present: z.boolean().default(true) });
+/** Money in the purse: the actor's own, or the whole party's together. Never true where the universe has no money. */
+const MoneyAtom = z.strictObject({ money: z.enum(['actor', 'party']), ...Range });
 const HasConditionAtom = z.strictObject({ hasCondition: Id, who: Who.default('actor') });
 const PerkAtom = z.strictObject({ perk: Id, who: Who.default('party-any') });
 const ClueAtom = z.strictObject({ clue: Id, state: z.enum(['glimpsed', 'noticed', 'resolved']).default('noticed') });
@@ -34,6 +36,7 @@ export type Condition =
   | z.infer<typeof CounterAtom>
   | z.infer<typeof FlagAtom>
   | z.infer<typeof ItemAtom>
+  | z.infer<typeof MoneyAtom>
   | z.infer<typeof HasConditionAtom>
   | z.infer<typeof PerkAtom>
   | z.infer<typeof ClueAtom>
@@ -57,6 +60,7 @@ export const Condition: z.ZodType<Condition, unknown> = z.lazy(() =>
     CounterAtom,
     FlagAtom,
     ItemAtom,
+    MoneyAtom,
     HasConditionAtom,
     PerkAtom,
     ClueAtom,

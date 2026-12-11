@@ -124,6 +124,34 @@ export function removeItem(state: GameState, holders: CharacterState[], item: st
   return quantity - left;
 }
 
+/**
+ * Money in or out of the given purses, in order: a gain goes whole to the first, a cost is taken from each in
+ * turn until it is paid or the purses are empty. Returns what actually changed hands.
+ */
+export function changeMoney(ctx: EngineContext, state: GameState, holders: CharacterState[], delta: number): number {
+  if (!ctx.universe.settings.money.enabled) {
+    log(state, { kind: 'warning', message: 'changeMoney in a universe without money' });
+    return 0;
+  }
+  if (delta > 0) {
+    const c = holders[0];
+    if (!c) return 0;
+    c.money = (c.money ?? 0) + delta;
+    log(state, { kind: 'money', who: c.id, delta, current: c.money });
+    return delta;
+  }
+  let left = -delta;
+  for (const c of holders) {
+    const take = Math.min(left, c.money ?? 0);
+    if (take <= 0) continue;
+    c.money = (c.money ?? 0) - take;
+    left -= take;
+    log(state, { kind: 'money', who: c.id, delta: -take, current: c.money });
+    if (left === 0) break;
+  }
+  return delta + left;
+}
+
 export function applyEffects(ctx: EngineContext, state: GameState, effects: readonly Effect[], scope: Scope = {}): void {
   for (const e of effects) {
     if (state.ending !== undefined) return;
@@ -151,6 +179,12 @@ function applyEffect(ctx: EngineContext, state: GameState, e: Effect, scope: Sco
     case 'removeItem':
       removeItem(state, e.who === 'party' ? state.party : targets(state, scope, e.who), e.item, e.quantity);
       return;
+    case 'changeMoney': {
+      const own = targets(state, scope, e.who === 'party' ? 'actor' : e.who);
+      const holders = e.who !== 'party' ? own : e.delta > 0 ? [leader(state)] : [...own, ...state.party.filter((c) => !own.includes(c))];
+      changeMoney(ctx, state, holders, e.delta);
+      return;
+    }
     case 'addCondition':
       for (const c of targets(state, scope, e.who)) addCondition(ctx, state, c, e.condition);
       return;

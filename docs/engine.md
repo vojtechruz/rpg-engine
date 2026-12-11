@@ -73,7 +73,11 @@ check is for every other caller.
 **Money** is optional (`settings.money.enabled`). When on, `createCharacter`
 sets `CharacterState.money` to the budget's `moneyLeft`: an archetype's own
 `money`, or what the custom character kept after the shop. When off the
-field is absent. No action changes it yet.
+field is absent. In play the `changeMoney` effect changes it (`changeMoney`
+in `effects.ts`: a gain to the first purse given, a cost from each in turn,
+never below zero) and leaves a `money` log entry with the new balance; the
+`money` condition reads one purse or the party's sum. Both do nothing in a
+universe without money (the effect logs a warning).
 
 **Effective skill** = base skill + passive modifiers from status conditions,
 perks and items (equipped items always, `carried: true` modifiers when merely

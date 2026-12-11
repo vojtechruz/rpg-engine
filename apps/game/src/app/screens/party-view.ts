@@ -191,7 +191,7 @@ export class PartyView {
   protected purse(c: CharacterState): string | undefined {
     const money = this.session.universe()?.settings.money;
     if (!money?.enabled || c.money === undefined) return undefined;
-    return money.currency ? `${money.currency} ${c.money}` : String(c.money);
+    return this.session.moneyText(c.money);
   }
 
   /** A member's own portrait (a custom character picked one), else the archetype's. */

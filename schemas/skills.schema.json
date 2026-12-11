@@ -22,6 +22,12 @@
       "growsByUse": {
         "default": true,
         "type": "boolean"
+      },
+      "icon": {
+        "$ref": "#/$defs/__schema2"
+      },
+      "scene": {
+        "$ref": "#/$defs/__schema2"
       }
     },
     "required": [
@@ -54,6 +60,10 @@
           }
         }
       ]
+    },
+    "__schema2": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
     }
   }
 }

@@ -25,6 +25,11 @@ nodes:
             failure: { effects: [{ type: setFlag, flag: witness-hostile }] }
         next: confession
         nextOnFailure: silence
+      # Money in play: the party's purses together pay; the option is greyed out when they cannot.
+      - label: { cs: "Dát mu tři dolary na láhev", en: "Give him three dollars for a bottle" }
+        condition: { money: party, gte: 3 }
+        effects: [{ type: changeMoney, delta: -3, who: party }]
+        next: confession
       - label: { cs: "Odejít", en: "Leave" }
         next: end
   - id: confession

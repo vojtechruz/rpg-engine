@@ -81,13 +81,11 @@
                   "$ref": "#/$defs/__schema0"
                 },
                 "delta": {
-                  "type": "integer",
-                  "minimum": -9007199254740991,
-                  "maximum": 9007199254740991
+                  "$ref": "#/$defs/__schema3"
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
@@ -115,7 +113,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
@@ -142,12 +140,33 @@
                 },
                 "who": {
                   "default": "party",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
                 "type",
                 "item"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "changeMoney"
+                },
+                "delta": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "who": {
+                  "default": "actor",
+                  "$ref": "#/$defs/__schema4"
+                }
+              },
+              "required": [
+                "type",
+                "delta"
               ],
               "additionalProperties": false
             },
@@ -163,7 +182,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
@@ -184,7 +203,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
@@ -211,7 +230,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema3"
+                  "$ref": "#/$defs/__schema4"
                 }
               },
               "required": [
@@ -368,7 +387,7 @@
                 "audio": {
                   "anyOf": [
                     {
-                      "$ref": "#/$defs/__schema4"
+                      "$ref": "#/$defs/__schema5"
                     },
                     {
                       "type": "object",
@@ -376,7 +395,7 @@
                         "$ref": "#/$defs/__schema2"
                       },
                       "additionalProperties": {
-                        "$ref": "#/$defs/__schema4"
+                        "$ref": "#/$defs/__schema5"
                       }
                     }
                   ]
@@ -413,7 +432,7 @@
                   "const": "script"
                 },
                 "script": {
-                  "$ref": "#/$defs/__schema5"
+                  "$ref": "#/$defs/__schema6"
                 },
                 "args": {
                   "type": "object",
@@ -439,7 +458,7 @@
         }
       },
       "script": {
-        "$ref": "#/$defs/__schema5"
+        "$ref": "#/$defs/__schema6"
       }
     },
     "required": [
@@ -476,6 +495,11 @@
       "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
     },
     "__schema3": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "__schema4": {
       "type": "string",
       "enum": [
         "actor",
@@ -483,11 +507,11 @@
         "target"
       ]
     },
-    "__schema4": {
+    "__schema5": {
       "type": "string",
       "pattern": "^[^/\\\\][^\\\\]*$"
     },
-    "__schema5": {
+    "__schema6": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*(\\.[a-z][a-z0-9-]*)+$"
     }

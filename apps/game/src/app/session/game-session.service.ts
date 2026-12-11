@@ -402,6 +402,12 @@ export class GameSessionService {
     return this.derive((ctx, state) => cluePreview(ctx, state, clueId, actorId));
   }
 
+  /** An amount with the universe's currency sign. */
+  moneyText(amount: number): string {
+    const currency = this.universe()?.settings.money.currency;
+    return currency ? `${currency} ${amount}` : String(amount);
+  }
+
   locationName(id: string) {
     return this.ctx()?.locations.get(id)?.name ?? id;
   }
