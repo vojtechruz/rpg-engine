@@ -71,11 +71,12 @@ export function loadContentRoot(root: string): ContentRoot {
   const gameFile = join(root, 'game.yaml');
   if (existsSync(gameFile)) {
     const issues: Issue[] = [];
-    out.game = parseSource(readFileSync(gameFile, 'utf8'), GameManifest, 'game.yaml', issues);
+    const game = parseSource(readFileSync(gameFile, 'utf8'), GameManifest, 'game.yaml', issues);
     out.issues.push(...issues);
-    if (out.game) {
+    if (game) {
+      out.game = game;
       out.manifest.game = 'game.yaml';
-      out.issues.push(...gameAssetIssues(out.game, root));
+      out.issues.push(...gameAssetIssues(game, root));
     }
   }
 

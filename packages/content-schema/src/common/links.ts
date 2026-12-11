@@ -31,7 +31,8 @@ export function parseLinks(text: string): TextPart[] {
     const [whole, kind, id, label] = m;
     if (!isKind(kind!) || !id) continue;
     if (m.index > last) parts.push({ text: text.slice(last, m.index) });
-    parts.push({ link: { kind: kind, id: id.trim(), label: label?.trim() || undefined } });
+    const shown = label?.trim();
+    parts.push({ link: shown ? { kind, id: id.trim(), label: shown } : { kind, id: id.trim() } });
     last = m.index + whole.length;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
