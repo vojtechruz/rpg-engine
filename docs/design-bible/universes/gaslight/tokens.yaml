@@ -127,7 +127,7 @@ controls:                       # engine contract keys (docs/design-bible/tokens
   hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }   # a brass ring on the painting, as in the UI mock
   map_node: { width: 180, border: 2 }
   resource_bar: { style: continuous, height: 6 }
-  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error }
+  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error, face: dial }
   button: { height: 36, big: 48, small: 26, danger: outline }
   focus_ring: { width: 2, offset: 1, color: primary }
   placeholder: { frame: solid, show_file_name: true }

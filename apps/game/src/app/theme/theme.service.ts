@@ -33,6 +33,9 @@ export class ThemeService {
   /** Game minutes under which the clock turns low or critical (05 `controls.clock`). */
   readonly clockThresholds = computed(() => this.theme()?.controls.clock.thresholds_min ?? DEFAULT_CLOCK_THRESHOLDS);
 
+  /** True when the universe shows the time on a watch dial beside the text (05 `controls.clock.face`). */
+  readonly clockDial = computed(() => this.theme()?.controls.clock.face === 'dial');
+
   constructor() {
     effect(() => {
       const id = this.neutral() ? undefined : this.content.universe()?.id;

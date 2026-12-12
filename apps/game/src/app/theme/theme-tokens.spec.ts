@@ -22,7 +22,7 @@ const engine: EngineTokens = {
     hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed' },
     map_node: { width: 180, border: 2 },
     resource_bar: { style: 'continuous', height: 8, segment_px: 8, gap_px: 2 },
-    clock: { thresholds_min: { low: 60, critical: 30 }, low: 'warning', critical: 'error' },
+    clock: { thresholds_min: { low: 60, critical: 30 }, low: 'warning', critical: 'error', face: 'text' },
     button: { height: 36, big: 48, small: 26, danger: 'outline' },
     focus_ring: { width: 2, offset: 2, color: 'primary' },
     placeholder: { frame: 'dashed', show_file_name: true },
@@ -150,6 +150,14 @@ describe('themeVariables', () => {
     expect(v['--log-tilt']).toBe('-0.5deg');
     expect(themeAttributes(theme)['data-log-surface']).toBe('paper');
     expect(themeAttributes(theme)['data-log-lines']).toBe('ruled');
+  });
+
+  it('takes a watch dial for the clock and keeps the thresholds beside it', () => {
+    const u = universe();
+    u['controls'] = { clock: { face: 'dial' } };
+    const { theme } = buildTheme('sample', engine, u);
+    expect(theme?.controls.clock.face).toBe('dial');
+    expect(theme?.controls.clock.thresholds_min).toEqual({ low: 60, critical: 30 });
   });
 
   it('refuses a log look the contract does not know', () => {

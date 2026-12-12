@@ -94,6 +94,7 @@ component reads the value; the universe never reimplements the control.
 | `controls.map_node` | card 180 px, 2 px border | border weight, colours of the current, visited and unreachable states |
 | `controls.resource_bar` | `style: continuous`, `height: 8` | `segmented` (one segment per point, for small maxima) or `continuous`; height 6 to 10 |
 | `controls.clock` | `thresholds_min: { low: 60, critical: 30 }`, `low: warning`, `critical: error` | the two thresholds in game minutes and which semantic roles colour the clock in those states; a scenario may override the thresholds in its YAML (deferred to the content model) |
+| `controls.clock.face` | `text` | `text`: the time as words only; `dial` (2026-12-12): a watch dial beside the words, twelve ticks, an hour and a minute hand that sweep forward as game time passes (travel, a search) and never run back, the rim in the low and critical colours; decoration, hidden from assistive technology, the words stay. Kingsport and Gaslight: `dial` (a pocket watch); Silent Orbit: `text` (a station chronometer is digits) |
 | `controls.button` | `height: 36`, `big: 48`, `small: 26`, `danger: outline` | heights within 32 to 44, danger look (`outline`, `filled`) |
 | `controls.focus_ring` | `width: 2`, `offset: 2`, `color: primary` | colour role only |
 | `controls.placeholder` | dashed frame with file name | dashed or solid frame, whether the file name shows |

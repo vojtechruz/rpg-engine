@@ -32,7 +32,7 @@ const SAMPLE: Theme = {
     hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed' },
     map_node: { width: 180, border: 2 },
     resource_bar: { style: 'segmented', height: 8, segment_px: 8, gap_px: 2 },
-    clock: { thresholds_min: { low: 45, critical: 15 }, low: 'health.low', critical: 'health.critical' },
+    clock: { thresholds_min: { low: 45, critical: 15 }, low: 'health.low', critical: 'health.critical', face: 'text' },
     button: { height: 36, big: 48, small: 26, danger: 'filled' },
     focus_ring: { width: 2, offset: 2, color: 'primary' },
     placeholder: { frame: 'dashed', show_file_name: true },

@@ -154,6 +154,19 @@ strong { font-weight: var(--weight-strong); }
 .topbar {
   display: flex; align-items: center; gap: var(--space-5); min-height: 3.5rem; padding: 0.25rem 1.25rem; box-sizing: border-box; background: var(--color-surface); border-bottom: 1px solid var(--color-border);
   .clock { min-width: 16.25rem; white-space: nowrap; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .clock { gap: var(--space-3); }
+  .clock-text { flex: 1 1 auto; min-width: 0; }
+  /* The watch (05 controls.clock.face): rim and ticks in the text colours, hands that sweep with game time. */
+  .clock-dial { flex: none; width: 2.75rem; height: 2.75rem; overflow: visible;
+    .dial-rim { fill: color-mix(in srgb, var(--color-text) 6%, transparent); stroke: var(--color-text-muted); stroke-width: 1.5; }
+    .dial-tick { stroke: var(--color-text-muted); stroke-width: 1; }
+    .dial-hand { stroke: var(--color-text); stroke-linecap: round; transform-box: view-box; transform-origin: 20px 20px; transition: transform var(--motion-slow, 320ms) var(--motion-easing, ease-out); }
+    .dial-hand.hour { stroke-width: 2.2; }
+    .dial-hand.minute { stroke-width: 1.4; }
+    .dial-pin { fill: var(--color-accent, var(--color-text)); }
+  }
+  .clock.low .dial-rim { stroke: var(--clock-low-color); }
+  .clock.critical .dial-rim { stroke: var(--clock-critical-color); }
   .clock.low .muted { color: var(--clock-low-color); }
   .clock.critical .muted { color: var(--clock-critical-color); }
   nav .btn { white-space: nowrap; }

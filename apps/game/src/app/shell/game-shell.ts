@@ -22,6 +22,11 @@ import { PartyStrip } from './party-strip';
  * never scrolls. Keys: M the map, D the character sheets (both toggle back to the location),
  * G the glossary, N the narrator, Escape one step back and from the location to the menu.
  */
+/** Degrees of the hour and the minute hand after `minutes` of game time counted from a midnight. */
+export function handAngles(minutes: number): { hour: number; minute: number } {
+  return { hour: minutes * 0.5, minute: minutes * 6 };
+}
+
 @Component({
   selector: 'app-game-shell',
   imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, PartyStrip, TipDirective],
@@ -46,9 +51,22 @@ import { PartyStrip } from './party-strip';
             }
           </span>
         </div>
-        <div class="stack clock" [class.low]="clockState() === 'low'" [class.critical]="clockState() === 'critical'">
-          <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
-          <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
+        <div class="row clock" [class.low]="clockState() === 'low'" [class.critical]="clockState() === 'critical'">
+          @if (theme.clockDial()) {
+            <svg class="clock-dial" viewBox="0 0 40 40" aria-hidden="true">
+              <circle class="dial-rim" cx="20" cy="20" r="18" />
+              @for (h of dialHours; track h) {
+                <line class="dial-tick" x1="20" y1="3.5" x2="20" [attr.y2]="h % 3 === 0 ? 7.5 : 5.5" [attr.transform]="'rotate(' + h * 30 + ' 20 20)'" />
+              }
+              <line class="dial-hand hour" x1="20" y1="21.5" x2="20" y2="11" [style.transform]="'rotate(' + hands().hour + 'deg)'" />
+              <line class="dial-hand minute" x1="20" y1="22.5" x2="20" y2="6" [style.transform]="'rotate(' + hands().minute + 'deg)'" />
+              <circle class="dial-pin" cx="20" cy="20" r="1.3" />
+            </svg>
+          }
+          <div class="stack clock-text">
+            <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
+            <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
+          </div>
         </div>
         <nav class="row corner-nav" [attr.aria-label]="'shell.menu' | ui">
           <button type="button" class="icon-btn" [class.active]="view() === 'map'" [disabled]="locked()" [attr.aria-label]="'shell.map' | ui" [attr.aria-pressed]="view() === 'map'" aria-keyshortcuts="M"
@@ -125,7 +143,7 @@ export class GameShell {
   protected readonly narrator = inject(NarratorService);
   private readonly settings = inject(SettingsService);
   private readonly router = inject(Router);
-  private readonly theme = inject(ThemeService);
+  protected readonly theme = inject(ThemeService);
   private readonly content = inject(ContentService);
 
   /** The table the game lies on (05): the universe's `scenes.table` as a CSS image, or nothing. */
@@ -149,6 +167,12 @@ export class GameShell {
   );
   /** A fight or an ending holds the stage: the map and the sheets wait. */
   protected readonly locked = computed(() => this.session.inCombat() || this.session.ending() !== undefined);
+  protected readonly dialHours = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+  /** The hands of the dial: angles that only grow with game time, so a hand never runs back. */
+  protected readonly hands = computed(() => {
+    const c = this.session.clock();
+    return handAngles(c ? c.day * 1440 + c.hour * 60 + c.minute : 0);
+  });
   /** The clock turns low or critical by the theme's thresholds in game minutes before the deadline (05 `controls.clock`). */
   protected readonly clockState = computed(() => {
     const left = this.session.clock()?.untilDeadline;
