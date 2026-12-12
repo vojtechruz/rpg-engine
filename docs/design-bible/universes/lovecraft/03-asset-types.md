@@ -31,8 +31,13 @@ background overrides** (`tokens.yaml` → `asset_types`), with the canon example
 | icon (families `attribute`, `skill`, `status`, `clue`) | the character sheet, party cards, condition tags, hotspot glyphs | transparent sheet per family, 3 × 2 (clue 3 × 1), stamp marks per 04. Example: [status sheet](canon/style/icons-status.png) |
 | scene | the title screen (pool: the harbour at dusk, the street in fog, the shore in the morning) and the settings screen (the investigator's desk, the university archive); `universe.yaml -> scenes`, files in `content/universes/lovecraft/images/scenes/` | the location medium and lamp, 3840 x 1648 (21:9, since 2026-12-07; was 3:2); the subject left of centre in the middle 16:9, the right third fog over water, blank sky or a dark panelled wall; people allowed as small figures, never a portrait; one wrong detail as in every location (2026-12-07, one variant each, not canon) |
 
-Dropped for this universe: `map` (the engine draws the node map from `mapPosition`; a drawn
-chart could come later as a background and would be a propagation candidate), `ui_frame`
+`map` (added 2026-12-12, was dropped): one chart per scenario, used by all its acts, `images/map.webp`
+in the scenario: a hand-drawn surveyor's plan in smudged charcoal and thin ink on brine-stained
+paper, the sheet edge to edge seen from above, quiet and low in contrast, no writing of any kind;
+what stands at each place is drawn under its `mapPosition`; the one wrong thing is a tide-green
+ring stain in a corner; reference `canon/style/location.png`, 1536 x 1024, quality medium.
+
+Dropped for this universe: `ui_frame`
 (the theme is CSS, 05), `ui_mock` (not generated in calibration; deferred until the first
 themed screenshot of the location screen replaces it in `canon/ui/`).
 

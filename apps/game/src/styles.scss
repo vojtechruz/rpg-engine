@@ -532,11 +532,27 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
   &.resolved { border-color: var(--color-clue-resolved); color: var(--color-clue-resolved); background: var(--color-surface); cursor: var(--cursor-arrow); }
 }
 /* Map node: a card on the map image; default, current (accent), visited, unreachable (disabled). */
+/* A place on the map (06): a pin stuck in the chart at its position and a tag hanging under it;
+   the party's pin is the accent one, an unvisited place a hollow pin. The ways open from the
+   party's pin are dashed lines on the chart. */
 .node {
-  position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: var(--map-node-width); margin: -26px 0 0 calc(var(--map-node-width) / -2); padding: 0.5rem 0.625rem;
-  border: var(--map-node-border) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: var(--cursor-hand);
-  &.current { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-background); .muted { color: inherit; opacity: 0.9; } }
-  &:disabled:not(.current) { color: var(--color-text-muted); cursor: var(--cursor-arrow); }
+  position: absolute; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; width: var(--map-node-width); margin: -0.5rem 0 0 calc(var(--map-node-width) / -2); padding: 0;
+  border: 0; background: none; color: var(--color-text); font: inherit; text-align: center; cursor: var(--cursor-hand);
+  .node-pin { width: 1rem; height: 1rem; flex: none; border-radius: 50%; border: 0.2rem solid var(--color-primary); background: var(--color-primary); box-shadow: 0 0.15rem 0.3rem rgb(0 0 0 / 0.7), inset 0 0.1rem 0.15rem rgb(255 255 255 / 0.35); }
+  &:not(.visited):not(.current) .node-pin { background: var(--color-surface); }
+  .node-tag { display: flex; flex-direction: column; gap: 1px; max-width: 100%; padding: 0.25rem 0.625rem; border: var(--map-node-border) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.5); }
+  &:hover:not(:disabled) .node-tag, &:focus-visible .node-tag { border-color: var(--color-primary); }
+  &.current .node-pin { border-color: var(--color-accent); background: var(--color-accent); }
+  &.current .node-tag { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-background); .muted { color: inherit; opacity: 0.9; } }
+  &:disabled:not(.current) { cursor: var(--cursor-arrow); .node-tag { color: var(--color-text-muted); } }
+}
+html[data-log-surface="paper"] .node:not(.current) .node-tag { border-color: transparent; background: var(--log-paper); color: var(--log-ink); .muted { color: var(--log-ink-muted); } }
+html[data-log-surface="paper"] .node:not(.current):hover:not(:disabled) .node-tag { border-color: var(--log-mark); }
+html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: var(--log-ink-muted); }
+.map-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  /* A light dash on a dark one, so the way reads on a pale chart and on a dark one alike. */
+  line { stroke: var(--color-text); stroke-opacity: 0.9; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  line.under { stroke: #000; stroke-opacity: 0.65; stroke-width: 5; }
 }
 
 .menu { display: flex; min-height: 100vh; }

@@ -5,7 +5,7 @@
     cs: Dvoupatrový dům na Miskatonic Hill. Okenice zavřené, i když je den.
     en: A two-storey house on Miskatonic Hill. Shutters closed, though it is day.
   image: images/professors-house.webp
-  mapPosition: { x: 0.22, y: 0.3 }
+  mapPosition: { x: 0.18, y: 0.17 }
   exits:
     - { to: hallway, costMinutes: 1, label: { cs: "Vejít dovnitř", en: "Go inside" } }
     - { to: university-library, costMinutes: 20 }

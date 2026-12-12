@@ -11,6 +11,7 @@ partySize: { min: 1, max: 4 }
 acts:
   - id: act-1
     name: { cs: "Stopa", en: "The trail" }
+    map: images/map.webp
     intro:
       text:
         cs: Hospodyně vás pustila dovnitř a odešla. Profesor se nevrátil tři dny. Policie nemá čas.
@@ -26,6 +27,7 @@ acts:
 
   - id: act-2
     name: { cs: "Sklep", en: "The cellar" }
+    map: images/map.webp
     intro:
       text:
         cs: Všechno vede zpátky do domu. Pod ním.

@@ -5,7 +5,7 @@
     cs: Dlouhá dřevěná budova s jedinými dveřmi. Zevnitř je slyšet kapání.
     en: A long wooden building with a single door. From inside, dripping.
   image: images/salt-warehouse.webp
-  mapPosition: { x: 0.55, y: 0.3 }
+  mapPosition: { x: 0.56, y: 0.25 }
   discoveredIf: { flag: warehouse-named }
   exits:
     - { to: warehouse-floor, costMinutes: 1, label: { cs: "Vejít dovnitř", en: "Go inside" } }

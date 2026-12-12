@@ -11,6 +11,7 @@ partySize: { min: 1, max: 4 }
 acts:
   - id: act-1
     name: { cs: "Mlha", en: "The fog" }
+    map: images/map.webp
     intro:
       text:
         cs: Ráno po sklepě. Spali jste tři hodiny. Mlha z moře leží na přístavu jako mokrá deka a někde v ní je profesor Wright. Příliv přijde v deset.

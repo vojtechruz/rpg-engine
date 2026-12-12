@@ -11,6 +11,7 @@ partySize: { min: 1, max: 4 }
 acts:
   - id: act-1
     name: { cs: "Jméno", en: "The name" }
+    map: images/map.webp
     intro:
       text:
         cs: "Profesor Wright zašeptal jedno jméno a víc ne. Obadiah Crane. Archivář, osmatřicet let mrtvý. Jeho pozůstalost leží někde v univerzitním archivu a Řád si v ní vede účetní knihu. Řád po sobě uklízí. Do svítání z archivu nezbude nic."
@@ -26,6 +27,7 @@ acts:
 
   - id: act-2
     name: { cs: "Účetní kniha", en: "The ledger" }
+    map: images/map.webp
     intro:
       text:
         cs: "Suterén, mříž čtrnáct. Teď víte kam. Zbývá se tam dostat, opsat, co se opsat dá, a zmizet dřív, než přijde kouř."

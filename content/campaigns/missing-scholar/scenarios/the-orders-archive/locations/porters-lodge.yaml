@@ -5,7 +5,7 @@
     cs: "Okénko, kamna, konvice. Za sklem visí klíče od všeho, co univerzita zamyká."
     en: "A hatch, a stove, a kettle. Behind glass hang the keys to everything the university locks."
   image: images/porters-lodge.webp
-  mapPosition: { x: 0.2, y: 0.8 }
+  mapPosition: { x: 0.16, y: 0.76 }
   exits:
     - { to: university-quad, costMinutes: 3 }
     - { to: faculty-office, costMinutes: 5 }
