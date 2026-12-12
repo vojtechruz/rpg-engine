@@ -187,6 +187,12 @@ export const UniverseScenes = z.strictObject({
    * Without it play stands on the plain background.
    */
   table: Scene.optional(),
+  /**
+   * The face of the watch in the title bar (design bible 05 `controls.clock.face: dial`): a round
+   * case with a blank dial seen from the front, cut to a circle; the engine draws the hour marks,
+   * the hands and the time left over it. Without it the dial is a drawn rim.
+   */
+  watch: Scene.optional(),
 });
 export type UniverseScenes = z.infer<typeof UniverseScenes>;
 

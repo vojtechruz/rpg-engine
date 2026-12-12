@@ -83,6 +83,10 @@ narrator:
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }
 # Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
 scenes:
+  watch:
+    id: watch
+    image: images/ui/watch-face.webp
+    alt: { cs: "Ciferník pánských kapesních hodinek v mosazném pouzdře.", en: "The face of a gentleman's pocket watch in a brass case." }
   table:
     id: table
     image: images/scenes/scene-table-desk.webp

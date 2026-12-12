@@ -27,6 +27,26 @@ export function handAngles(minutes: number): { hour: number; minute: number } {
   return { hour: minutes * 0.5, minute: minutes * 6 };
 }
 
+/** Radius of the ring on the dial that shows the time left, in the dial's own units. */
+export const LEFT_RING_RADIUS = 18;
+
+/**
+ * The time left as a stretch of the dial's rim: it starts at the hour hand and runs to where the
+ * hand will stand at the deadline. A dial holds twelve hours, so anything longer fills the ring.
+ */
+export function deadlineArc(nowMinutes: number, left: number): { start: number; dash: string } {
+  const round = 2 * Math.PI * LEFT_RING_RADIUS;
+  const sweep = Math.min(Math.max(left, 0), 720) * 0.5;
+  return { start: (nowMinutes * 0.5) % 360, dash: `${((round * sweep) / 360).toFixed(2)} ${round.toFixed(2)}` };
+}
+
+/** Game minutes in words a watch owner would use: "6 h 40 min", "2 h", "35 min". */
+export function durationText(minutes: number): string {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return h === 0 ? `${m} min` : m === 0 ? `${h} h` : `${h} h ${m} min`;
+}
+
 @Component({
   selector: 'app-game-shell',
   imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, PartyStrip, TipDirective],
@@ -53,20 +73,35 @@ export function handAngles(minutes: number): { hour: number; minute: number } {
         </div>
         <div class="row clock" [class.low]="clockState() === 'low'" [class.critical]="clockState() === 'critical'">
           @if (theme.clockDial()) {
-            <svg class="clock-dial" viewBox="0 0 40 40" aria-hidden="true">
-              <circle class="dial-rim" cx="20" cy="20" r="18" />
-              @for (h of dialHours; track h) {
-                <line class="dial-tick" x1="20" y1="3.5" x2="20" [attr.y2]="h % 3 === 0 ? 7.5 : 5.5" [attr.transform]="'rotate(' + h * 30 + ' 20 20)'" />
+            <svg class="clock-dial" [class.painted]="watch()" viewBox="0 0 40 40" aria-hidden="true">
+              @if (watch(); as face) {
+                <image [attr.href]="face" x="0" y="0" width="40" height="40" />
+              } @else {
+                <circle class="dial-rim" cx="20" cy="20" r="18" />
               }
-              <line class="dial-hand hour" x1="20" y1="21.5" x2="20" y2="11" [style.transform]="'rotate(' + hands().hour + 'deg)'" />
-              <line class="dial-hand minute" x1="20" y1="22.5" x2="20" y2="6" [style.transform]="'rotate(' + hands().minute + 'deg)'" />
-              <circle class="dial-pin" cx="20" cy="20" r="1.3" />
+              <g [attr.transform]="watch() ? 'translate(20 20) scale(0.8) translate(-20 -20)' : null">
+                @for (h of dialHours; track h) {
+                  <line class="dial-tick" x1="20" y1="3.5" x2="20" [attr.y2]="h % 3 === 0 ? 7.5 : 5.5" [attr.transform]="'rotate(' + h * 30 + ' 20 20)'" />
+                }
+                @if (leftArc(); as arc) {
+                  <circle class="dial-left" cx="20" cy="20" r="18" [attr.stroke-dasharray]="arc.dash" [attr.transform]="'rotate(' + (arc.start - 90) + ' 20 20)'" />
+                }
+                <line class="dial-hand hour" x1="20" y1="21.5" x2="20" y2="11" [style.transform]="'rotate(' + hands().hour + 'deg)'" />
+                <line class="dial-hand minute" x1="20" y1="22.5" x2="20" y2="6" [style.transform]="'rotate(' + hands().minute + 'deg)'" />
+                <circle class="dial-pin" cx="20" cy="20" r="1.3" />
+              </g>
             </svg>
+            <div class="stack clock-text words">
+              <span>{{ session.clockText() }}</span>
+              @if (session.clock()?.untilDeadline; as left) { <span class="muted">{{ 'shell.left' | ui: { t: duration(left) } }}</span> }
+              @else if (session.clock()?.untilDeadline === 0) { <span class="muted">{{ 'shell.left' | ui: { t: duration(0) } }}</span> }
+            </div>
+          } @else {
+            <div class="stack clock-text">
+              <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
+              <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
+            </div>
           }
-          <div class="stack clock-text">
-            <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
-            <div class="bar deadline"><div class="fill" [style.width.%]="progress()"></div></div>
-          </div>
         </div>
         <nav class="row corner-nav" [attr.aria-label]="'shell.menu' | ui">
           <button type="button" class="icon-btn" [class.active]="view() === 'map'" [disabled]="locked()" [attr.aria-label]="'shell.map' | ui" [attr.aria-pressed]="view() === 'map'" aria-keyshortcuts="M"
@@ -153,6 +188,13 @@ export class GameShell {
     return world && scene ? `url("${sceneUrl(world.dir, scene)}")` : undefined;
   });
 
+  /** The painted face of the watch (05): the universe's `scenes.watch`, or nothing and the dial is a drawn rim. */
+  protected readonly watch = computed(() => {
+    const world = this.content.universeChoice();
+    const scene = world?.scenes?.watch;
+    return world && scene ? sceneUrl(world.dir, scene) : undefined;
+  });
+
   protected readonly continuing = signal(false);
   private readonly url = toSignal(
     this.router.events.pipe(
@@ -173,6 +215,14 @@ export class GameShell {
     const c = this.session.clock();
     return handAngles(c ? c.day * 1440 + c.hour * 60 + c.minute : 0);
   });
+  /** The time left as a stretch of the dial's ring, when the act has a deadline. */
+  protected readonly leftArc = computed(() => {
+    const c = this.session.clock();
+    return c?.untilDeadline === undefined ? undefined : deadlineArc(c.hour * 60 + c.minute, c.untilDeadline);
+  });
+  protected duration(minutes: number): string {
+    return durationText(minutes);
+  }
   /** The clock turns low or critical by the theme's thresholds in game minutes before the deadline (05 `controls.clock`). */
   protected readonly clockState = computed(() => {
     const left = this.session.clock()?.untilDeadline;

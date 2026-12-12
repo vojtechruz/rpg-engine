@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { handAngles } from './game-shell';
+import { deadlineArc, durationText, handAngles } from './game-shell';
 
 describe('handAngles', () => {
   it('puts the hands where a watch has them', () => {
@@ -11,5 +11,29 @@ describe('handAngles', () => {
   it('only grows with time, over midnight too', () => {
     expect(handAngles(1440 + 5).minute).toBeGreaterThan(handAngles(1440 - 5).minute);
     expect(handAngles(1440 + 5).hour).toBeGreaterThan(handAngles(1440 - 5).hour);
+  });
+});
+
+describe('deadlineArc', () => {
+  const round = 2 * Math.PI * 18;
+
+  it('starts at the hour hand and covers the hours left', () => {
+    const arc = deadlineArc(21 * 60, 180);
+    expect(arc.start).toBe(270);
+    expect(Number(arc.dash.split(' ')[0])).toBeCloseTo(round / 4, 1);
+  });
+
+  it('fills the ring for twelve hours or more and is empty at the deadline', () => {
+    expect(Number(deadlineArc(8 * 60, 959).dash.split(' ')[0])).toBeCloseTo(round, 1);
+    expect(Number(deadlineArc(8 * 60, 0).dash.split(' ')[0])).toBe(0);
+  });
+});
+
+describe('durationText', () => {
+  it('speaks in hours and minutes', () => {
+    expect(durationText(400)).toBe('6 h 40 min');
+    expect(durationText(120)).toBe('2 h');
+    expect(durationText(35)).toBe('35 min');
+    expect(durationText(0)).toBe('0 min');
   });
 });

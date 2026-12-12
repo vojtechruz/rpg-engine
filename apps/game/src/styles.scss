@@ -194,6 +194,19 @@ strong { font-weight: var(--weight-strong); }
     .dial-hand.minute { stroke-width: 1.4; }
     .dial-pin { fill: var(--color-accent, var(--color-text)); }
   }
+  /* The time left: a stretch of the ring from the hour hand to the deadline. */
+  .clock-dial .dial-left { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-opacity: 0.9; transition: stroke-dasharray var(--motion-slow, 320ms) var(--motion-easing, ease-out); }
+  .clock.low .dial-left { stroke: var(--clock-low-color); }
+  .clock.critical .dial-left { stroke: var(--clock-critical-color); }
+  /* A painted face (scenes.watch): the marks and hands are ink on its enamel. */
+  .clock-dial.painted { width: 3.25rem; height: 3.25rem; filter: drop-shadow(0 0.15rem 0.3rem rgb(0 0 0 / 0.6));
+    .dial-tick { stroke: var(--log-ink-muted); stroke-width: 1.2; }
+    .dial-hand { stroke: var(--log-ink); }
+    .dial-hand.hour { stroke-width: 2.8; } .dial-hand.minute { stroke-width: 1.8; }
+    .dial-pin { fill: var(--log-ink); }
+  }
+  .clock:has(.clock-text.words) { min-width: 0; font-family: var(--font-body); }
+  .clock-text.words { gap: 0; line-height: 1.25; }
   .clock.low .dial-rim { stroke: var(--clock-low-color); }
   .clock.critical .dial-rim { stroke: var(--clock-critical-color); }
   .clock.low .muted { color: var(--clock-low-color); }
