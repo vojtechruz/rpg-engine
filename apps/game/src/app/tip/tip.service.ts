@@ -65,6 +65,15 @@ export class TipService {
   /** The level-0 view, for tests and single-tooltip callers. */
   readonly view = computed(() => this.views()[0]);
 
+  /**
+   * Whether a tooltip has somewhere to go: an entity (its glossary entry) or a link in its text.
+   * Only those have the pin, lock on rest and can be pinned (07, 2026-12-12); a plain hint has
+   * nothing to click, so it just shows and goes.
+   */
+  canPin(topic: TipTopic): boolean {
+    return topic.kind !== 'text' || resolveTip(topic, this.context()).parts.some((p) => 'topic' in p);
+  }
+
   /** Hover or focus on a trigger (level 0) or on a link inside the tooltip at `level - 1`. */
   request(anchor: HTMLElement, topic: TipTopic, level = 0): void {
     if (level >= TIP_MAX_DEPTH) return;
@@ -80,7 +89,7 @@ export class TipService {
     const put = () => {
       const entry: TipEntry = { anchor, topic, pinned: false, locked: false, focus: false, serial: ++this.serial };
       this.stack.set([...this.stack().slice(0, level), entry]);
-      setTimeout(() => this.lock(entry), TIP_LOCK_MS);
+      if (this.canPin(topic)) setTimeout(() => this.lock(entry), TIP_LOCK_MS);
     };
     // Moving from one trigger to the next while a tooltip shows is immediate.
     if (stack.length > level) put();
@@ -109,6 +118,11 @@ export class TipService {
     if (level >= TIP_MAX_DEPTH) return;
     clearTimeout(this.openTimer);
     this.cancelClose();
+    if (!this.canPin(topic)) {
+      // Nothing to follow in it: a click only shows it at once, and it goes as any other.
+      if (this.stack()[level]?.anchor !== anchor) this.stack.set([...this.stack().slice(0, level), { anchor, topic, pinned: false, locked: false, focus: false, serial: ++this.serial }]);
+      return;
+    }
     const below = this.stack().slice(0, level).map((e) => ({ ...e, pinned: true }));
     this.stack.set([...below, { anchor, topic, pinned: true, locked: true, focus, serial: ++this.serial }]);
   }
@@ -116,6 +130,8 @@ export class TipService {
   /** Pins the tooltip at `level` as it is (a click inside it). */
   pinLevel(level: number): void {
     this.cancelClose();
+    const entry = this.stack()[level];
+    if (!entry || !this.canPin(entry.topic)) return;
     this.stack.update((s) => s.map((e, i) => (i <= level ? { ...e, pinned: true } : e)));
   }
 

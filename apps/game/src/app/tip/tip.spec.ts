@@ -196,4 +196,28 @@ describe('TipService and TipDirective', () => {
     expect(el.querySelector('.tip-close')).not.toBeNull();
     anchor.remove();
   });
+
+  it('gives a plain hint no pin: it does not lock on rest and a click does not pin it, unless its text has a link', () => {
+    const host = TestBed.createComponent(TipHost);
+    const tips = TestBed.inject(TipService);
+    const anchor = document.body.appendChild(document.createElement('span'));
+    const hint: TipTopic = { kind: 'text', title: 'Settings', body: 'Opens the settings.' };
+    expect(tips.canPin(hint)).toBe(false);
+    expect(tips.canPin({ kind: 'condition', id: 'wounded' })).toBe(true);
+    tips.request(anchor, hint);
+    vi.advanceTimersByTime(TIP_OPEN_MS);
+    host.detectChanges();
+    const el = host.nativeElement as HTMLElement;
+    expect(el.querySelector('.tip-pin')).toBeNull();
+    vi.advanceTimersByTime(TIP_LOCK_MS);
+    expect(tips.current()?.locked).toBe(false);
+    (el.querySelector('.tip') as HTMLElement).click();
+    expect(tips.current()?.pinned).toBe(false);
+    tips.pin(anchor, hint);
+    expect(tips.current()?.pinned).toBe(false);
+    tips.release(anchor);
+    vi.advanceTimersByTime(TIP_CLOSE_MS + 1);
+    expect(tips.current()).toBeUndefined();
+    anchor.remove();
+  });
 });

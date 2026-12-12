@@ -44,8 +44,8 @@ const EDGE = 8;
           </div>
           @if (entry?.pinned) {
             <button type="button" class="tip-close" [attr.aria-label]="'tip.close' | ui" (click)="closeAt(level, $event)">×</button>
-          } @else {
-            <!-- The pin: a click pins at once; resting fills its ring and locks (07). Mouse only: the keyboard pins with Enter on the trigger. -->
+          } @else if (entry && tips.canPin(entry.topic)) {
+            <!-- Only a tooltip with somewhere to go has it (an entity, a link in the text). The pin: a click pins at once; resting fills its ring and locks (07). Mouse only: the keyboard pins with Enter on the trigger. -->
             <button type="button" class="tip-pin" tabindex="-1" [attr.aria-label]="'tip.pin' | ui" [class.locked]="entry?.locked" [class.run-b]="(entry?.serial ?? 0) % 2 === 1" (click)="pinAt(level, $event)">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle class="ring-track" cx="12" cy="12" r="10.5" />

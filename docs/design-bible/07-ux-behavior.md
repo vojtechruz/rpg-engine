@@ -124,6 +124,10 @@ right (the only way to pin a button's tooltip, and the clear one on touch); a `p
 round it fills while the pointer rests and is full once locked; pinned, the pin becomes the
 close button. The pin is mouse only (`tabindex=-1`), the keyboard pins with Enter on the term.
 Reduced motion: the ring shows only its end state.
+**Only where there is somewhere to go (2026-12-12, shared with northward and drd-game).** The
+pin, the lock and pinning belong to tooltips of an entity (its glossary entry) or with a link in
+their text. A plain hint has nothing to click: no pin, no ring, resting does not lock it, a click
+on its trigger only shows it at once, and it goes on leaving.
 
 **Phase 3 (2026-12-07): the glossary.** `/glossary` lists every topic of the loaded universe
 in one reading column: attributes, skills (by skill group, with the base attribute), conditions
