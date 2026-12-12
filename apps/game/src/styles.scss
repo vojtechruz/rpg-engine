@@ -651,6 +651,20 @@ html[data-location-frame="inset"] .image-frame { border: 1px solid var(--color-b
   .scene-panel { animation: scene-in var(--motion-normal) var(--motion-easing) var(--motion-normal) both; }
 }
 @keyframes scene-in { from { opacity: 0; } }
+/* Moving (09): a room dissolves into the next one over the painting just left; a journey to
+   another place comes up out of the dark, twice as slowly; the clue marks follow the painting.
+   Two names for one fade, so a change right after a change starts it again. */
+@keyframes scene-turn-a { from { opacity: 0; } }
+@keyframes scene-turn-b { from { opacity: 0; } }
+@keyframes mark-in { from { opacity: 0; } }
+.image-frame.scene-frame { background-size: cover; background-position: center; }
+.image-frame.scene-frame.scene-far { background-color: #000; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene-frame.scene-a > img { animation: scene-turn-a calc(var(--motion-slow) * 1.5) var(--motion-easing) both; }
+  .scene-frame.scene-b > img { animation: scene-turn-b calc(var(--motion-slow) * 1.5) var(--motion-easing) both; }
+  .scene-frame.scene-far > img { animation-duration: calc(var(--motion-slow) * 3); }
+  .scene-frame .hotspot { animation: mark-in var(--motion-normal) var(--motion-easing) var(--motion-slow) both; }
+}
 
 /* The title panel: the universe's name as the wordmark in the display face, a rule with the campaign, the tagline, stacked actions. */
 .title-head { display: flex; flex-direction: column; gap: var(--space-2); text-align: center; }

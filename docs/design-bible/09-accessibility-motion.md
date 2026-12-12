@@ -51,6 +51,14 @@ Every universe checks its palette against these ratios in its 02.
 Body 14 px minimum; the layout tolerates browser zoom to 150 % at 1280 px by scrolling
 horizontally; a text-size setting is deferred.
 
+### Moving between paintings (decided 2026-12-12)
+
+A change of location is not a redraw. Inside one place a room **dissolves** into the next: the
+new painting fades in over the one just left in 1.5 x `slow`. A journey to another place (over
+the map or by an exit that leaves the place) **comes up out of the dark** in 3 x `slow`. The
+clue marks follow the painting after `slow`. Coming back to the same painting from the map or
+the sheets changes nothing. Under reduced motion the painting is simply there.
+
 ### Reduced motion
 
 Under `prefers-reduced-motion` all transitions are cut to 0 ms; nothing is conveyed by motion

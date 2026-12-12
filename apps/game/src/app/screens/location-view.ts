@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
 import type { CheckPreview, ClueView } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
@@ -22,6 +22,29 @@ import { TipDirective } from '../tip/tip.directive';
  * the selected clue (or the pending dialogue or event) with numbered options, and the log.
  */import { CheckRoll } from './check-roll';
 
+export interface SceneChange {
+  turn: 'a' | 'b' | undefined;
+  from: string | undefined;
+  far: boolean;
+}
+
+/** What the painting does when the party moves from `was` to `now`; the same painting changes nothing. */
+export function sceneChange(
+  last: SceneChange,
+  was: { url: string | undefined; place: string | undefined },
+  now: { url: string | undefined; place: string | undefined },
+): SceneChange {
+  if (was.url === now.url) return last;
+  const far = was.place !== now.place;
+  return { turn: last.turn === 'a' ? 'b' : 'a', far, from: far || was.url === undefined ? undefined : `url("${was.url}")` };
+}
+
+/**
+ * The painting the screen showed last. It outlives the screen: a journey goes over the map,
+ * which replaces this screen, and the arrival must still know where the party came from.
+ */
+let lastShown: { url: string | undefined; place: string | undefined } | undefined;
+
 /** How much a clue's photograph magnifies the 3:2 painting, across and down a square print. */
 const PHOTO_ZOOM = { x: 3.2, y: (3.2 * 2) / 3 };
 
@@ -43,7 +66,7 @@ export function cropPosition(x: number, y: number): string {
       <div class="play-cols" appDigitKeys>
         <section class="play-main">
           <div class="scene-box">
-          <app-asset-image class="image-frame scene-frame" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
+          <app-asset-image class="image-frame scene-frame" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
             @for (c of view.clues; track c.clue.id) {
               <button
                 type="button"
@@ -271,7 +294,22 @@ export class LocationView {
     return log.slice(0, log.length - held).slice(-40).reverse();
   });
 
+  /**
+   * The last change of painting (design bible 09): `turn` flips between a and b so the fade
+   * starts again on every change; `from` is the painting left, shown under the new one while it
+   * fades in; `far` is a journey to another place, which comes up out of the dark instead.
+   */
+  protected readonly change = signal<SceneChange>({ turn: undefined, from: undefined, far: false });
+
   constructor() {
+    effect(() => {
+      const next = { url: this.imageUrl(), place: this.session.place()?.id };
+      untracked(() => {
+        const was = lastShown;
+        if (was) this.change.update((c) => sceneChange(c, was, next));
+        lastShown = next;
+      });
+    });
     // A new location means a new set of clues: drop the previous selection.
     effect(() => {
       this.session.state()?.locationId;
