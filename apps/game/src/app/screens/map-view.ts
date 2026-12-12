@@ -60,6 +60,7 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
             >
               <span class="node-pin" aria-hidden="true"></span>
               <span class="node-tag">
+                @if (placeImage(p.location.image); as img) { <app-asset-image class="node-thumb" [src]="img" /> }
                 <strong>{{ p.location.name | t }}</strong>
                 <span class="muted small">
                   @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
@@ -105,6 +106,11 @@ export class MapView {
   private readonly content = inject(ContentService);
   /** The act's map painting; without one the nodes sit on the plain surface. */
   protected readonly mapUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.act()?.map));
+
+  /** The place's own painting, shown small on its tag. */
+  protected placeImage(image: string | undefined): string | undefined {
+    return assetUrl(this.content.scenarioDir(), image);
+  }
 
   /** The ways open from where the party stands: a line from its pin to every place it can travel to now. */
   protected readonly routes = computed(() => {

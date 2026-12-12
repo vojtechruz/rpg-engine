@@ -608,12 +608,20 @@ html[data-hotspot-mark="scan"] .hotspot {
   &:not(.visited):not(.current) .node-pin { background: var(--color-surface); }
   .node-tag { display: flex; flex-direction: column; gap: 1px; max-width: 100%; padding: 0.25rem 0.625rem; border: var(--map-node-border) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.5); }
   &:hover:not(:disabled) .node-tag, &:focus-visible .node-tag { border-color: var(--color-primary); }
-  &.current .node-pin { border-color: var(--color-accent); background: var(--color-accent); }
-  &.current .node-tag { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-background); .muted { color: inherit; opacity: 0.9; } }
+  /* Where the party stands: the same tag with a primary edge and a larger pin in a ring; no fill of its own. */
+  &.current .node-pin { width: 1.2rem; height: 1.2rem; box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-primary) 35%, transparent), 0 0.15rem 0.3rem rgb(0 0 0 / 0.7), inset 0 0.1rem 0.15rem rgb(255 255 255 / 0.35); }
+  &.current .node-tag { border-color: var(--color-primary); }
   &:disabled:not(.current) { cursor: var(--cursor-arrow); .node-tag { color: var(--color-text-muted); } }
+  /* The place's painting on its tag; an unvisited or closed place is grey and dim, as on the exits. */
+  .node-tag:has(.node-thumb) { display: grid; grid-template-columns: 3.6rem 1fr; column-gap: 0.5rem; align-content: center; width: 100%; padding: 0.25rem 0.5rem 0.25rem 0.25rem; text-align: left;
+    > strong { align-self: end; line-height: 1.2; } > .muted { align-self: start; }
+  }
+  .node-thumb { grid-row: 1 / span 2; display: block; align-self: stretch; min-height: 2.9rem; overflow: hidden; background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  &:not(.visited):not(.current) .node-thumb img, &:disabled:not(.current) .node-thumb img { filter: grayscale(1) brightness(0.7); }
 }
-html[data-log-surface="paper"] .node:not(.current) .node-tag { border-color: transparent; background: var(--log-paper); color: var(--log-ink); .muted { color: var(--log-ink-muted); } }
+html[data-log-surface="paper"] .node .node-tag { border-color: transparent; background: var(--log-paper); color: var(--log-ink); .muted { color: var(--log-ink-muted); } }
 html[data-log-surface="paper"] .node:not(.current):hover:not(:disabled) .node-tag { border-color: var(--log-mark); }
+html[data-log-surface="paper"] .node.current .node-tag { border-color: var(--color-primary); }
 html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: var(--log-ink-muted); }
 .map-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   /* A light dash on a dark one, so the way reads on a pale chart and on a dark one alike. */
