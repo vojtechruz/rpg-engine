@@ -134,7 +134,7 @@ controls:
   toggle_indicator: lamp    # 6 px square: primary on, secondary off, accent alarm
   resource_bar: { style: segmented, segment_px: 8, gap_px: 2, ends: square }
   tag: { radius: 0, border: 1, size: xs, transform: uppercase }
-  hotspot: { diameter: 44, stroke: 2, core: surface, available: clue.available, active: primary, resolved: clue.resolved, glimpsed: hidden }
+  hotspot: { diameter: 44, stroke: 2, core: surface, available: clue.available, active: primary, resolved: clue.resolved, glimpsed: hidden, mark: scan }
   clock_ladder: { normal: text, low_under_min: 60, low: health.low, critical_under_min: 30, critical: health.critical }
   decoration: { ornament: none, hazard_band: { height: 4, where: destructive_or_blocking_dialog_top, max_per_screen: 1 } }
 

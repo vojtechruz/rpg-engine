@@ -19,7 +19,7 @@ const engine: EngineTokens = {
     controls: 'optional',
   },
   controls_defaults: {
-    hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed' },
+    hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed', mark: 'glyph' },
     map_node: { width: 180, border: 2 },
     resource_bar: { style: 'continuous', height: 8, segment_px: 8, gap_px: 2 },
     clock: { thresholds_min: { low: 60, critical: 30 }, low: 'warning', critical: 'error', face: 'text' },
@@ -217,6 +217,7 @@ describe('themeVariables', () => {
       'data-bar-style': 'continuous',
       'data-hotspot-shape': 'ring',
       'data-hotspot-glimpsed': 'dashed',
+      'data-hotspot-mark': 'glyph',
       'data-placeholder-frame': 'dashed',
       'data-placeholder-name': 'true',
       'data-portrait-frame': 'none',

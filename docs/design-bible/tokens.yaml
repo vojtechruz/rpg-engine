@@ -34,7 +34,7 @@ theme_contract:
 
 # Engine defaults for the optional controls block (05). A universe overrides single keys.
 controls_defaults:
-  hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }
+  hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed, mark: glyph }   # mark: glyph | lens | scan
   map_node: { width: 180, border: 2 }
   resource_bar: { style: continuous, height: 8 }
   clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error, face: text }   # face: text | dial | ring

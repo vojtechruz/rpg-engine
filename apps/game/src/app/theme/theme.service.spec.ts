@@ -29,7 +29,7 @@ const SAMPLE: Theme = {
   spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48], panel_padding: 12, screen_padding: 16, column_gap: 16 },
   motion: { durations_ms: { fast: 120, normal: 200, slow: 320 }, easing: 'ease-out' },
   controls: {
-    hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed' },
+    hotspot: { shape: 'ring', diameter: 44, stroke: 2, glimpsed: 'dashed', mark: 'glyph' },
     map_node: { width: 180, border: 2 },
     resource_bar: { style: 'segmented', height: 8, segment_px: 8, gap_px: 2 },
     clock: { thresholds_min: { low: 45, critical: 15 }, low: 'health.low', critical: 'health.critical', face: 'text' },

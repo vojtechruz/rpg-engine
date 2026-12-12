@@ -81,7 +81,7 @@ export function cropPosition(x: number, y: number): string {
                 [attr.aria-disabled]="c.display === 'glimpsed' || c.display === 'resolved' ? 'true' : null"
                 (click)="c.display === 'glimpsed' || c.display === 'resolved' ? null : selectedId.set(c.clue.id)"
               >
-                {{ c.display === 'resolved' ? '✓' : '?' }}
+                <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
               </button>
             }
           </app-asset-image>

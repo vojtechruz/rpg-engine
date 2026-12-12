@@ -30,6 +30,8 @@ export interface ThemeControls {
     diameter: number;
     stroke: number;
     glimpsed: 'dashed' | 'faded';
+    /** What marks a clue on the painting (05): a ring with a glyph, a magnifying glass, a scanner's reticle. */
+    mark: 'glyph' | 'lens' | 'scan';
   };
   map_node: { width: number; border: number };
   resource_bar: {
@@ -153,6 +155,7 @@ const BASE_ROLES: BaseRole[] = [
 const CONTROL_ENUMS: Record<string, readonly string[]> = {
   'hotspot.shape': ['ring', 'pin', 'label'],
   'hotspot.glimpsed': ['dashed', 'faded'],
+  'hotspot.mark': ['glyph', 'lens', 'scan'],
   'resource_bar.style': ['continuous', 'segmented'],
   'button.danger': ['outline', 'filled'],
   'placeholder.frame': ['dashed', 'solid'],
@@ -513,6 +516,7 @@ export function themeAttributes(theme: Theme): Record<string, string> {
     'data-bar-style': c.resource_bar.style,
     'data-hotspot-shape': c.hotspot.shape,
     'data-hotspot-glimpsed': c.hotspot.glimpsed,
+    'data-hotspot-mark': c.hotspot.mark ?? 'glyph',
     'data-placeholder-frame': c.placeholder.frame,
     'data-placeholder-name': String(c.placeholder.show_file_name),
     'data-portrait-frame': c.portrait_frame,
