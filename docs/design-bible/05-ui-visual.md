@@ -163,6 +163,22 @@ The initial bundle's error budget went from 1 MB to 1.2 MB with this change: the
 at 999.5 kB before it and these styles added 8 kB. The main chunk (958 kB) is the thing to
 look at, not the budget.
 
+### Browser manners (decided 2026-12-12)
+
+The game should not behave like a web page where the browser shows through:
+
+- **Pointer.** The game draws its own: an arrow in a bone tone, the same arrow in the warm
+  accent over anything that can be pressed, and a magnifying glass over a clue mark that can be
+  examined. Silent Orbit has the three in its instrument green. Text fields keep the text
+  cursor. Each falls back to the system pointer; the neutral theme and the developer console
+  use the system's.
+- **Selection and dragging.** A drag picks up no text and drags no picture out of the window.
+  The story log and every text field can still be selected and copied.
+- **Scrolling.** The page never bounces or scrolls as a whole; scrollbars inside panes are thin
+  and in the skin's muted colour, not hidden (a pane that scrolls must show that it does).
+- **The bar's icons** are marks on the bar, not round buttons: no ring and no fill, muted until
+  the pointer is on them, the open view in the primary colour with a rule under it.
+
 ### Developer console (outside the skin, 2026-12-11)
 
 The developer console (docs/engine.md, "Developer console") is a tool laid over the game, not a

@@ -1,3 +1,4 @@
+@use 'sass:string';
 /*
  * Structural stylesheet of the engine (design bible 05): every class is a slot a universe
  * themes through the custom properties below. The values in `:root` are the grey wireframe,
@@ -98,8 +99,36 @@
   --clock-critical-color: var(--color-error);
 }
 
-* { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+/*
+ * A game, not a page (05 "Browser manners"): its own pointer, no text picked up by a drag, no
+ * picture dragged out of the window, no page bounce, and scrollbars thin in the skin's colours.
+ */
+@function cursor-svg($body) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E#{$body}%3C/svg%3E"); }
+@function hex($color) { @return '%23' + string.slice('#{$color}', 2); }
+@function cursor-arrow($fill, $line) {
+  @return cursor-svg("%3Cpath d='M3 2v17l5-4.5 3.2 7 2.8-1.3-3.1-6.8h6.6z' fill='#{hex($fill)}' stroke='#{hex($line)}' stroke-width='1.5' stroke-linejoin='round'/%3E");
+}
+@function cursor-look($fill, $line) {
+  @return cursor-svg("%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M15 15l6 6' stroke='#{hex($line)}' stroke-width='5.5'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($line)}' stroke-width='4.5'/%3E%3Cpath d='M15 15l6 6' stroke='#{hex($fill)}' stroke-width='2.6'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($fill)}' stroke-width='2'/%3E%3C/g%3E");
+}
+@mixin cursors($plain, $live, $line) {
+  --cursor-arrow: #{cursor-arrow($plain, $line)} 3 2, default;
+  --cursor-hand: #{cursor-arrow($live, $line)} 3 2, pointer;
+  --cursor-look: #{cursor-look($live, $line)} 10 10, zoom-in;
+}
+:root { @include cursors(#ede6d6, #e3b55a, #14110d); }
+html[data-theme="drift"] { @include cursors(#cfe9e0, #6fcba8, #06100d); }
+html[data-neutral] { --cursor-arrow: default; --cursor-hand: pointer; --cursor-look: zoom-in; }
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent; }
+html, body { margin: 0; height: 100%; overscroll-behavior: none; }
+html { cursor: var(--cursor-arrow); }
+body { user-select: none; -webkit-user-select: none; }
+input, textarea, [contenteditable="true"], .story-log, app-dev-console, app-dev-console * { user-select: text; -webkit-user-select: text; }
+input, textarea, [contenteditable="true"] { cursor: text; }
+app-dev-console { cursor: auto; }
+img, a, svg { -webkit-user-drag: none; }
+label, select, summary { cursor: var(--cursor-hand); }
 /* UI scale (proof of concept, 2026-12-07): every size is in rem, so the root font size scales the
    whole UI like a game's resolution scaling. Designed at 1920 px wide = 16 px; never smaller than
    the browser's default, at most 1.75x (4K). */
@@ -133,7 +162,7 @@ strong { font-weight: var(--weight-strong); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--button-height); padding: 0.375rem 0.875rem;
   border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text);
-  font: inherit; text-decoration: none; cursor: pointer;
+  font: inherit; text-decoration: none; cursor: var(--cursor-hand);
   transition: background-color var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing), color var(--motion-fast) var(--motion-easing);
   &.left { justify-content: flex-start; text-align: left; flex-direction: column; align-items: flex-start; gap: 2px; }
   &.between { flex-direction: row; justify-content: space-between; align-items: center; width: 100%; }
@@ -147,7 +176,7 @@ strong { font-weight: var(--weight-strong); }
   &.primary { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); .muted { color: inherit; opacity: 0.9; } &:hover:not(:disabled) { background: var(--color-primary); border-color: var(--color-text); } }
   &.active { background: var(--color-surface-raised); border-color: var(--color-primary); box-shadow: inset 0 -2px 0 var(--color-primary); }
   &.danger { border-color: var(--color-error); color: var(--color-error); background: transparent; &:hover:not(:disabled) { background: var(--color-surface-raised); } }
-  &:disabled { border-color: var(--color-border); color: var(--color-text-muted); cursor: default; background: var(--color-surface); box-shadow: none; }
+  &:disabled { border-color: var(--color-border); color: var(--color-text-muted); cursor: var(--cursor-arrow); background: var(--color-surface); box-shadow: none; }
   &.subtle:disabled { border-color: transparent; background: transparent; }
 }
 
@@ -180,10 +209,12 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 .play-stage { overflow: auto; min-height: 0; }
 .topbar-place { flex: 0 1 18rem; min-width: 0; strong, span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 .corner-nav { gap: var(--space-2); flex-shrink: 0;
-  .icon-btn { width: 2.25rem; height: 2.25rem; padding: 0; font: inherit; cursor: pointer;
+  /* The bar's icons are marks on the bar, not round web buttons: no ring, the open one underlined. */
+  .icon-btn { width: 2.25rem; height: 2.25rem; padding: 0; font: inherit; cursor: var(--cursor-hand); border-color: transparent; border-radius: var(--radius-sm); background: none; color: var(--color-text-muted);
+    &:hover:not(:disabled) { border-color: transparent; color: var(--color-text); }
     svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    &.active { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-surface-raised); }
-    &:disabled { cursor: default; color: var(--color-text-muted); border-color: var(--color-border); opacity: 0.5; }
+    &.active { border-color: transparent; color: var(--color-primary); background: none; box-shadow: inset 0 -2px 0 var(--color-primary); }
+    &:disabled { cursor: var(--cursor-arrow); color: var(--color-text-muted); border-color: transparent; opacity: 0.4; }
   }
 }
 /* Location and combat: the painting side and the reading side. */
@@ -242,7 +273,7 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 }
 .create-title { display: flex; flex-direction: column; gap: 2px; }
 .create-steps { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.step-tab { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.875rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-muted); font: inherit; cursor: pointer;
+.step-tab { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0.375rem 0.875rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text-muted); font: inherit; cursor: var(--cursor-hand);
   &:hover { color: var(--color-text); border-color: var(--color-primary); }
   &.active { color: var(--color-text); border-color: var(--color-primary); background: var(--color-surface-raised); box-shadow: 0 0 0 1px var(--color-primary); }
 }
@@ -269,18 +300,18 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 .card.origin-card { flex-direction: row; align-items: flex-start; gap: var(--space-3); text-align: left;
   .portrait { width: 5.5rem; height: 5.5rem; border-radius: var(--radius-sm); flex-shrink: 0; }
   .stack { min-width: 0; }
-  &:disabled { opacity: 0.55; cursor: default; }
+  &:disabled { opacity: 0.55; cursor: var(--cursor-arrow); }
 }
 .card.origin-card.custom { border-style: dashed; &.selected { border-style: solid; }
   .custom-mark { display: grid; place-items: center; border: 1px dashed var(--color-border); color: var(--color-text-muted); svg { width: 62%; height: 62%; } }
 }
 .name-field { flex-wrap: nowrap; input { flex: 1 1 auto; min-width: 0; } .icon-btn { flex-shrink: 0; display: grid; place-items: center; padding: 0.375rem; } }
 .portrait-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-2); }
-.portrait-pick { padding: 0; border: 2px solid var(--color-border); border-radius: var(--radius-md); background: none; cursor: pointer; overflow: hidden;
+.portrait-pick { padding: 0; border: 2px solid var(--color-border); border-radius: var(--radius-md); background: none; cursor: var(--cursor-hand); overflow: hidden;
   .portrait { width: 100%; height: auto; aspect-ratio: 1; display: block; }
   &:hover { border-color: var(--color-primary); }
   &.selected { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); }
-  &:disabled { opacity: 0.4; cursor: default; }
+  &:disabled { opacity: 0.4; cursor: var(--cursor-arrow); }
 }
 .shop { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: var(--space-2); }
 .ware { display: flex; align-items: center; gap: var(--space-3); min-height: 3.5rem; padding: 0.375rem 0.625rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface-raised);
@@ -313,7 +344,7 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 .kit-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--space-3); .card { text-align: left; align-items: stretch; } }
 .kit-items { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; font-size: var(--text-sm); }
 .create-foot { align-items: center;
-  button.strip-card { font: inherit; text-align: left; cursor: pointer; }
+  button.strip-card { font: inherit; text-align: left; cursor: var(--cursor-hand); }
   .strip-card.flawed { border-color: var(--color-error); }
   .strip-hint { margin-left: auto; }
 }
@@ -494,18 +525,18 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
 .hotspot {
   position: absolute; width: var(--hotspot-diameter); height: var(--hotspot-diameter); margin: calc(var(--hotspot-diameter) / -2) 0 0 calc(var(--hotspot-diameter) / -2);
   border-radius: 50%; border: var(--hotspot-stroke) solid var(--color-clue-available); background: var(--color-surface); color: var(--color-text);
-  font: inherit; font-weight: var(--weight-strong); font-size: 1.125rem; cursor: pointer;
+  font: inherit; font-weight: var(--weight-strong); font-size: 1.125rem; cursor: var(--cursor-hand);
   transition: background-color var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
   &.active { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-background); }
-  &.glimpsed { border-style: dashed; border-color: var(--color-clue-glimpsed); color: var(--color-text-muted); cursor: default; }
-  &.resolved { border-color: var(--color-clue-resolved); color: var(--color-clue-resolved); background: var(--color-surface); cursor: default; }
+  &.glimpsed { border-style: dashed; border-color: var(--color-clue-glimpsed); color: var(--color-text-muted); cursor: var(--cursor-arrow); }
+  &.resolved { border-color: var(--color-clue-resolved); color: var(--color-clue-resolved); background: var(--color-surface); cursor: var(--cursor-arrow); }
 }
 /* Map node: a card on the map image; default, current (accent), visited, unreachable (disabled). */
 .node {
   position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: var(--map-node-width); margin: -26px 0 0 calc(var(--map-node-width) / -2); padding: 0.5rem 0.625rem;
-  border: var(--map-node-border) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: pointer;
+  border: var(--map-node-border) solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); font: inherit; text-align: left; cursor: var(--cursor-hand);
   &.current { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-background); .muted { color: inherit; opacity: 0.9; } }
-  &:disabled:not(.current) { color: var(--color-text-muted); cursor: default; }
+  &:disabled:not(.current) { color: var(--color-text-muted); cursor: var(--cursor-arrow); }
 }
 
 .menu { display: flex; min-height: 100vh; }
@@ -519,11 +550,11 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
   .portrait { width: 120px; height: 120px; border-radius: var(--radius-sm); }
 }
 .card.selectable {
-  font: inherit; text-align: left; cursor: pointer; color: var(--color-text);
+  font: inherit; text-align: left; cursor: var(--cursor-hand); color: var(--color-text);
   transition: background-color var(--motion-normal) var(--motion-easing), border-color var(--motion-normal) var(--motion-easing);
   &:hover:not(:disabled) { background: var(--color-surface-raised); }
   &.selected { border-color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-primary); background: var(--color-surface-raised); }
-  &:disabled { cursor: default; }
+  &:disabled { cursor: var(--cursor-arrow); }
 }
 .card.down { opacity: 0.6; }
 
@@ -794,25 +825,26 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
 .tip-term { cursor: help; border-radius: var(--radius-sm); }
 .tip-term:hover, .tag[tabindex]:hover { text-decoration: underline dotted; text-underline-offset: 0.1875rem; }
 .tip-term:focus-visible, .tag[tabindex]:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-.hotspot[aria-disabled='true'] { cursor: default; }
+.hotspot { cursor: var(--cursor-look); }
+.hotspot[aria-disabled='true'] { cursor: var(--cursor-arrow); }
 /* Tooltip, phase 2: links inside a description, the pinned state with its close button. */
 .tip[popover] {
   .tip-link {
-    padding: 0; border: 0; background: none; font: inherit; color: var(--color-primary); cursor: pointer;
+    padding: 0; border: 0; background: none; font: inherit; color: var(--color-primary); cursor: var(--cursor-hand);
     text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 0.1875rem;
     &:hover { text-decoration-style: solid; }
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: 1px; border-radius: var(--radius-sm); }
   }
   .tip-close {
     margin-left: auto; align-self: flex-start; width: 28px; height: 28px; padding: 0; border: 1px solid transparent; border-radius: var(--radius-sm);
-    background: none; color: var(--color-text-muted); font: inherit; font-size: 1.125rem; line-height: 1; cursor: pointer;
+    background: none; color: var(--color-text-muted); font: inherit; font-size: 1.125rem; line-height: 1; cursor: var(--cursor-hand);
     &:hover { border-color: var(--color-border); color: var(--color-text); }
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
   }
   /* The pin (07): a click pins; its ring fills from the top while the pointer rests and is full once locked. */
   .tip-pin {
     margin-left: auto; align-self: flex-start; flex: none; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%;
-    background: none; color: var(--color-text-muted); cursor: pointer;
+    background: none; color: var(--color-text-muted); cursor: var(--cursor-hand);
     &:hover { color: var(--color-primary); }
     svg { display: block; width: 100%; height: 100%; }
     .pin { fill: currentColor; }
@@ -851,7 +883,7 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
 .glossary-screen .field { display: flex; flex-direction: column; gap: var(--space-1); max-width: 22.5rem; input { width: 100%; } }
 .settings-gear svg { width: 1.5rem; height: 1.5rem; }
 /* The back arrow (06/07 "Back and Escape"): the gear's twin in the top left corner of every screen outside play. */
-.screen-back { position: fixed; top: var(--space-5); left: var(--space-5); z-index: 2; cursor: pointer; font: inherit; padding: 0; }
+.screen-back { position: fixed; top: var(--space-5); left: var(--space-5); z-index: 2; cursor: var(--cursor-hand); font: inherit; padding: 0; }
 .screen-back svg { width: 1.5rem; height: 1.5rem; }
 /* Cover cards (title screen: campaigns, saved games): a painting on top, the text under it, like the world picker's cards. */
 /*
@@ -871,10 +903,10 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
   .cover-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
   .cover-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-display); line-height: 1.2; text-transform: var(--display-transform); letter-spacing: var(--display-tracking); }
   .cover-actions { margin-top: var(--space-2); }
-  &.selectable { cursor: pointer; transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
+  &.selectable { cursor: var(--cursor-hand); transition: border-color var(--motion-fast) var(--motion-easing), background-color var(--motion-fast) var(--motion-easing);
     &:hover:not(:disabled) { border-color: var(--color-primary); background: var(--color-surface-raised); }
     &:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-    &:disabled { cursor: default; opacity: 0.7; }
+    &:disabled { cursor: var(--cursor-arrow); opacity: 0.7; }
   }
   /*
    * The chosen card: a primary frame drawn by `::after` above the picture, so it is the same
