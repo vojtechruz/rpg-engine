@@ -568,7 +568,7 @@ html[data-hotspot-mark="lens"] .hotspot {
   -webkit-backdrop-filter: brightness(1.3) saturate(1.1); backdrop-filter: brightness(1.3) saturate(1.1);
   box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.65), inset 0 0 0 1px rgb(0 0 0 / 0.45);
   transition: transform var(--motion-fast) var(--motion-easing), border-color var(--motion-fast) var(--motion-easing);
-  &::after { content: ''; position: absolute; left: 84%; top: 84%; width: 48%; height: 0.34rem; border-radius: 0.17rem; background: var(--mark); transform-origin: left center; transform: rotate(45deg); box-shadow: 0 0.1rem 0.25rem rgb(0 0 0 / 0.6); }
+  &::after { content: ''; position: absolute; left: 84%; top: 84%; width: 85%; height: 0.38rem; border-radius: 0.19rem; background: var(--mark); transform-origin: left center; transform: rotate(45deg); box-shadow: 0 0.1rem 0.25rem rgb(0 0 0 / 0.6); }
   .mark-glyph { display: none; }
   &.resolved .mark-glyph { display: inline; text-shadow: 0 1px 2px #000; }
   &:hover:not([aria-disabled='true']), &.active { transform: scale(1.14); }
