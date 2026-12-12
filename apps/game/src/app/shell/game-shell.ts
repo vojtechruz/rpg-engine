@@ -40,6 +40,13 @@ export function deadlineArc(nowMinutes: number, left: number): { start: number; 
   return { start: (nowMinutes * 0.5) % 360, dash: `${((round * sweep) / 360).toFixed(2)} ${round.toFixed(2)}` };
 }
 
+/** The dash pattern that fills `percent` of a ring of radius 15, starting at the top. */
+export function ringDash(percent: number): string {
+  const round = 2 * Math.PI * 15;
+  const part = Math.min(Math.max(percent, 0), 100) / 100;
+  return `${(round * part).toFixed(2)} ${round.toFixed(2)}`;
+}
+
 /** Game minutes in words a watch owner would use: "6 h 40 min", "2 h", "35 min". */
 export function durationText(minutes: number): string {
   const h = Math.floor(minutes / 60);
@@ -96,6 +103,12 @@ export function durationText(minutes: number): string {
               @if (session.clock()?.untilDeadline; as left) { <span class="muted">{{ 'shell.left' | ui: { t: duration(left) } }}</span> }
               @else if (session.clock()?.untilDeadline === 0) { <span class="muted">{{ 'shell.left' | ui: { t: duration(0) } }}</span> }
             </div>
+          } @else if (theme.clockRing()) {
+            <svg class="clock-ring" viewBox="0 0 40 40" aria-hidden="true">
+              <circle class="ring-track" cx="20" cy="20" r="15" />
+              <circle class="ring-fill" cx="20" cy="20" r="15" [attr.stroke-dasharray]="ringDash(progress())" transform="rotate(-90 20 20)" />
+            </svg>
+            <span class="muted clock-text">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
           } @else {
             <div class="stack clock-text">
               <span class="muted">{{ session.clockText() }}@if (session.clock()?.untilDeadline !== undefined) { · {{ 'shell.minLeft' | ui: { n: session.clock()?.untilDeadline } }} }</span>
@@ -220,6 +233,9 @@ export class GameShell {
     const c = this.session.clock();
     return c?.untilDeadline === undefined ? undefined : deadlineArc(c.hour * 60 + c.minute, c.untilDeadline);
   });
+  protected ringDash(percent: number): string {
+    return ringDash(percent);
+  }
   protected duration(minutes: number): string {
     return durationText(minutes);
   }

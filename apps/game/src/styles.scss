@@ -194,6 +194,15 @@ strong { font-weight: var(--weight-strong); }
     .dial-hand.minute { stroke-width: 1.4; }
     .dial-pin { fill: var(--color-accent, var(--color-text)); }
   }
+  /* The deadline as a ring that fills (05 controls.clock.face: ring): quiet beside the readout, full at the deadline. */
+  .clock:has(.clock-ring) { min-width: 0; }
+  .clock-ring { flex: none; width: 1.75rem; height: 1.75rem;
+    circle { fill: none; stroke-width: 5; }
+    .ring-track { stroke: var(--color-surface-raised); }
+    .ring-fill { stroke: var(--color-primary); transition: stroke-dasharray var(--motion-slow, 320ms) var(--motion-easing, ease-out); }
+  }
+  .clock.low .ring-fill { stroke: var(--clock-low-color); }
+  .clock.critical .ring-fill { stroke: var(--clock-critical-color); }
   /* The time left: a stretch of the ring from the hour hand to the deadline. */
   .clock-dial .dial-left { fill: none; stroke: var(--color-accent); stroke-width: 2.6; stroke-opacity: 0.9; transition: stroke-dasharray var(--motion-slow, 320ms) var(--motion-easing, ease-out); }
   .clock.low .dial-left { stroke: var(--clock-low-color); }

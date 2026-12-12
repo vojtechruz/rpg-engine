@@ -35,6 +35,8 @@ export class ThemeService {
 
   /** True when the universe shows the time on a watch dial beside the text (05 `controls.clock.face`). */
   readonly clockDial = computed(() => this.theme()?.controls.clock.face === 'dial');
+  /** True when the deadline is a ring that fills beside the readout, with no bar (05 `controls.clock.face: ring`). */
+  readonly clockRing = computed(() => this.theme()?.controls.clock.face === 'ring');
 
   constructor() {
     effect(() => {

@@ -37,7 +37,7 @@ controls_defaults:
   hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }
   map_node: { width: 180, border: 2 }
   resource_bar: { style: continuous, height: 8 }
-  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error, face: text }   # face: text | dial
+  clock: { thresholds_min: { low: 60, critical: 30 }, low: warning, critical: error, face: text }   # face: text | dial | ring
   button: { height: 36, big: 48, small: 26, danger: outline }
   focus_ring: { width: 2, offset: 2, color: primary }
   placeholder: { frame: dashed, show_file_name: true }

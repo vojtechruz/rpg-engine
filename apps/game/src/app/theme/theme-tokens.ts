@@ -39,7 +39,7 @@ export interface ThemeControls {
     gap_px: number;
   };
   /** `face`: the time as text only, or with a watch dial whose hands move with game time. */
-  clock: { thresholds_min: { low: number; critical: number }; low: string; critical: string; face: 'text' | 'dial' };
+  clock: { thresholds_min: { low: number; critical: number }; low: string; critical: string; face: 'text' | 'dial' | 'ring' };
   button: { height: number; big: number; small: number; danger: 'outline' | 'filled' };
   focus_ring: { width: number; offset: number; color: string };
   placeholder: { frame: 'dashed' | 'solid'; show_file_name: boolean };
@@ -158,7 +158,7 @@ const CONTROL_ENUMS: Record<string, readonly string[]> = {
   'placeholder.frame': ['dashed', 'solid'],
   portrait_frame: ['none', 'line', 'double', 'ornament'],
   location_frame: ['none', 'line', 'inset'],
-  'clock.face': ['text', 'dial'],
+  'clock.face': ['text', 'dial', 'ring'],
   'clue.frame': ['plain', 'print', 'card', 'screen'],
   'clue.fastener': ['none', 'pin', 'tape', 'clip'],
   'log.surface': ['panel', 'paper'],
