@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:43:06+00:00",
+  "generated_at": "2026-12-12T20:49:04+00:00",
   "tool": "openai-images-api",
   "endpoint": "generations",
   "model": "gpt-image-2.5-sunburst",
@@ -10,25 +10,25 @@
   },
   "style_file": null,
   "style": null,
-  "subject": "A single icon of two people as head-and-shoulders silhouettes side by side, the nearer one a gentleman in a tall top hat, the farther one a lady in a small Victorian hat, slightly behind and smaller. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
-  "prompt": "A single icon of two people as head-and-shoulders silhouettes side by side, the nearer one a gentleman in a tall top hat, the farther one a lady in a small Victorian hat, slightly behind and smaller. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "subject": "A single icon of a tall Victorian silk top hat with a band and a curled brim, seen from the side and slightly from above. Only the hat: no head, no face, no person. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "prompt": "A single icon of a tall Victorian silk top hat with a band and a curled brim, seen from the side and slightly from above. Only the hat: no head, no face, no person. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
   "refs": [],
   "usage": {
-    "input_tokens": 160,
+    "input_tokens": 156,
     "input_tokens_details": {
       "image_tokens": 0,
-      "text_tokens": 160
+      "text_tokens": 156
     },
     "output_tokens": 439,
     "output_tokens_details": {
       "image_tokens": 439,
       "text_tokens": 0
     },
-    "total_tokens": 599
+    "total_tokens": 595
   },
-  "notes": "Accepted at the first generation.",
-  "output": "bar-party.png",
-  "sha256": "d06811af5cb8b2ae0c4700c10ff615121af7b2a5eaed3f3c54934002eb63f738",
+  "notes": "Replaces the two-figure drawing (2026-12-12): the faces were lost at bar size, a hat alone reads. Accepted at the first generation.",
+  "output": "bar-hat.png",
+  "sha256": "c60c2f9354216beda40db630ec01db45b94e9b6c16f732ef99fcba09fd682096",
   "shipped": "webp lossless with alpha, 128x128",
   "asset_type": "bar_icon",
   "post_processing": [

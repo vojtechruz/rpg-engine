@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:32:43+00:00",
+  "generated_at": "2026-12-12T20:49:02+00:00",
   "tool": "openai-images-api",
   "endpoint": "generations",
   "model": "gpt-image-2.5-sunburst",
@@ -10,25 +10,25 @@
   },
   "style_file": null,
   "style": null,
-  "subject": "A single icon of two people as head-and-shoulders silhouettes side by side, the nearer one wearing a brimmed 1920s hat, the farther one slightly behind and smaller. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
-  "prompt": "A single icon of two people as head-and-shoulders silhouettes side by side, the nearer one wearing a brimmed 1920s hat, the farther one slightly behind and smaller. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "subject": "A single icon of a 1920s felt fedora hat with a pinched crown, a wide band and a brim, seen from the side and slightly from above. Only the hat: no head, no face, no person. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "prompt": "A single icon of a 1920s felt fedora hat with a pinched crown, a wide band and a brim, seen from the side and slightly from above. Only the hat: no head, no face, no person. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
   "refs": [],
   "usage": {
-    "input_tokens": 154,
+    "input_tokens": 164,
     "input_tokens_details": {
       "image_tokens": 0,
-      "text_tokens": 154
+      "text_tokens": 164
     },
     "output_tokens": 439,
     "output_tokens_details": {
       "image_tokens": 439,
       "text_tokens": 0
     },
-    "total_tokens": 593
+    "total_tokens": 603
   },
-  "notes": "Accepted at the first generation.",
-  "output": "bar-party.png",
-  "sha256": "cd09629d41a7a03a6ae73c1e71ee0d47944c581019762f75e8856f27ba27bd93",
+  "notes": "Replaces the two-figure drawing (2026-12-12): the faces were lost at bar size, a hat alone reads. Accepted at the first generation.",
+  "output": "bar-hat.png",
+  "sha256": "4ab1eabde5b80fea8dbcc72577689923b01e3bbb0b39a88768b24523fd3d98f8",
   "shipped": "webp lossless with alpha, 128x128",
   "asset_type": "bar_icon",
   "post_processing": [

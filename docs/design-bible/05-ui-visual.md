@@ -153,7 +153,7 @@ universe fills:
   picture whose alpha is the drawing; the UI fills it with the button's colour, so muted, hover,
   the active primary with its underline and the disabled state stay the theme's. A button left
   out keeps the engine's line icon, and a universe may keep them all (a station's screen does).
-  The narrator has one drawing: switched off it is dimmed and struck through. The drawing must
+  The narrator has one drawing: switched off it is dimmed and struck through. The party is a hat alone, the one its people wear (a fedora in Kingsport, a top hat in London): two figures lost their faces at bar size. The drawing must
   read at 27 px: one object, a strong silhouette, no hairlines. Kingsport: dip pen and dry
   brush. London: a wood engraving in solid black with white cut lines. Shots:
   `mocks/ui-game-screen/shot-game-bar-icons.png`, `shot-game-bar-icons-gaslight.png`.
