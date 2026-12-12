@@ -155,7 +155,8 @@ universe fills:
   out keeps the engine's line icon, and a universe may keep them all (a station's screen does).
   The narrator has one drawing: switched off it is dimmed and struck through. The drawing must
   read at 27 px: one object, a strong silhouette, no hairlines. Kingsport: dip pen and dry
-  brush. Shot: `mocks/ui-game-screen/shot-game-bar-icons.png`.
+  brush. London: a wood engraving in solid black with white cut lines. Shots:
+  `mocks/ui-game-screen/shot-game-bar-icons.png`, `shot-game-bar-icons-gaslight.png`.
 - **The picture of a clue** (`controls.clue`, 2026-12-12). How the world keeps what was found is
   the universe's call, frame and fastening both: `frame` (`plain`: a hairline; `print`: a
   photograph with a paper edge, wider at the foot; `card`: a mounted card with a line inside

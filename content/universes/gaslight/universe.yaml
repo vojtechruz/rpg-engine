@@ -82,6 +82,13 @@ narrator:
     azure: { voice: cs-CZ-AntoninNeural, rate: "-5%", pitch: "0st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }
 # Paintings behind the title and the settings panel (design bible 03 `scene`, 06); one is drawn at random each time the game opens.
+barIcons:
+  map: images/ui/bar-map.webp
+  party: images/ui/bar-party.webp
+  glossary: images/ui/bar-glossary.webp
+  narrator: images/ui/bar-narrator.webp
+  settings: images/ui/bar-settings.webp
+  menu: images/ui/bar-menu.webp
 scenes:
   watch:
     id: watch

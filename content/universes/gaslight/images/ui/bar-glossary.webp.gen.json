@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-12T20:43:06+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A single icon of a thick closed leather-bound ledger seen at a slight angle, with raised bands on the spine and a ribbon bookmark hanging from its lower edge. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "prompt": "A single icon of a thick closed leather-bound ledger seen at a slight angle, with raised bands on the spine and a ribbon bookmark hanging from its lower edge. In the manner of a Victorian wood engraving printed in black: heavy solid black shapes with a few clean white cut lines for form, crisp even edges, bold enough to stay readable at a very small size, no fine hatching, no stipple. Pure black only: no grey, no shading wash, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 148,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 148
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 587
+  },
+  "notes": "Accepted at the first generation.",
+  "output": "bar-glossary.png",
+  "sha256": "86cad2be4a7f572dc877275758fa076017eead36ef513ffee895117954a06cfc",
+  "shipped": "webp lossless with alpha, 128x128",
+  "asset_type": "bar_icon",
+  "post_processing": [
+    "Pillow: darkness to alpha, trimmed to the drawing, squared with a small margin, resized to 128, black with alpha, lossless WebP, PNG deleted"
+  ]
+}
