@@ -165,7 +165,7 @@ export function cropPosition(x: number, y: number): string {
                     @if (noteText(c); as text) { <p>{{ text | t }}</p> }
                   </div>
                 </div>
-                <span class="muted small clue-odds">{{ oddsHint() | ui }}</span>
+                @if (rollsAhead()) { <span class="muted small clue-odds">{{ oddsHint() | ui }}</span> }
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
                     @if (session.options({ clue: c.clue.id }); as opts) {
@@ -201,7 +201,7 @@ export function cropPosition(x: number, y: number): string {
                   }
                 }
               } @else {
-                <div class="row between"><strong>{{ 'loc.selectedClue' | ui }}</strong><span class="muted small">{{ oddsHint() | ui }}</span></div>
+                <strong>{{ 'loc.selectedClue' | ui }}</strong>
                 <p class="muted">{{ 'loc.clickHint' | ui }}</p>
               }
               @if (found().length > 0) {
@@ -341,6 +341,15 @@ export class LocationView {
   /** How this universe shows investigation odds. */
   protected readonly oddsMode = computed(() => this.session.universe()?.settings.oddsDisplay.investigation ?? 'bands');
   protected readonly oddsHint = computed(() => oddsHint(this.oddsMode()));
+
+  /** The odds hint belongs only next to odds: the selected clue is a check, or a choice with a roll in it. */
+  protected readonly rollsAhead = computed(() => {
+    const c = this.selected();
+    if (!c) return false;
+    if (c.clue.interaction.type === 'check') return true;
+    if (c.clue.interaction.type !== 'choice') return false;
+    return this.session.options({ clue: c.clue.id })?.options.some((o) => o.check !== undefined) ?? false;
+  });
 
   protected oddsText(pv: CheckPreview): string {
     return oddsText(pv, this.oddsMode(), this.language.current());
