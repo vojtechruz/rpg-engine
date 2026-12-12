@@ -613,10 +613,10 @@ html[data-hotspot-mark="scan"] .hotspot {
   &.current .node-tag { border-color: var(--color-primary); }
   &:disabled:not(.current) { cursor: var(--cursor-arrow); .node-tag { color: var(--color-text-muted); } }
   /* The place's painting on its tag; an unvisited or closed place is grey and dim, as on the exits. */
-  .node-tag:has(.node-thumb) { display: grid; grid-template-columns: 3.6rem 1fr; column-gap: 0.5rem; align-content: center; width: 100%; padding: 0.25rem 0.5rem 0.25rem 0.25rem; text-align: left;
+  .node-tag:has(.node-thumb) { display: grid; grid-template-columns: 4.2rem 1fr; column-gap: 0.5rem; align-content: center; width: 100%; padding: 0.25rem 0.5rem 0.25rem 0.25rem; text-align: left;
     > strong { align-self: end; line-height: 1.2; } > .muted { align-self: start; }
   }
-  .node-thumb { grid-row: 1 / span 2; display: block; align-self: stretch; min-height: 2.9rem; overflow: hidden; background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  .node-thumb { grid-row: 1 / span 2; display: block; align-self: center; width: 4.2rem; height: 2.8rem; overflow: hidden; background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
   &:not(.visited):not(.current) .node-thumb img, &:disabled:not(.current) .node-thumb img { filter: grayscale(1) brightness(0.7); }
 }
 html[data-log-surface="paper"] .node .node-tag { border-color: transparent; background: var(--log-paper); color: var(--log-ink); .muted { color: var(--log-ink-muted); } }
