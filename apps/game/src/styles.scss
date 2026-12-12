@@ -592,10 +592,10 @@ html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: v
 .result:has(.check-roll.rolling) { .check { border-left-color: var(--color-border); } .after-roll { opacity: 0; transition: none; } }
 .check-ahead.compact { align-items: center; .check-scene { width: 3rem; height: 3rem; } &:empty { display: none; } }
 /* A clue is a photograph and a note (06): the print is a crop of the location painting around
-   the clue's mark, the note a slip of the world's paper (controls.log); found clues are pinned. */
+   the clue's mark, the note a slip of the world's paper (controls.log); found clues are fastened as the universe says (controls.clue). */
 .clue-head { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-1) 0 0 var(--space-1); }
 .clue-photo, .clue-pin { flex: none; aspect-ratio: 1; background-color: var(--color-surface-raised); background-repeat: no-repeat; background-size: 320% 213.33%; box-shadow: 0 0.3rem 0.8rem rgb(0 0 0 / 0.5); }
-.clue-photo { width: 6.5rem; border: 0.3rem solid var(--log-paper); border-bottom-width: 0.9rem; transform: rotate(-2deg); }
+.clue-photo { width: 6.5rem; }
 .clue-note { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); p { margin: 0; } }
 .clue-title { font-family: var(--font-display); font-size: var(--text-lg); }
 .clue-odds { align-self: flex-end; }
@@ -605,13 +605,49 @@ html[data-log-surface="paper"] .clue-note {
   p { font-family: var(--log-face); font-style: var(--log-slant); }
   .tag { border-color: var(--log-mark); color: var(--log-mark); }
 }
-html[data-log-lines="scan"] .clue-note, html[data-log-lines="scan"] .clue-photo { transform: none; outline: 1px solid color-mix(in srgb, var(--log-ink-muted) 60%, transparent); }
+html[data-log-lines="scan"] .clue-note { transform: none; outline: 1px solid color-mix(in srgb, var(--log-ink-muted) 60%, transparent); }
 .clue-board { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--color-border); }
-.clue-pin { position: relative; width: 3rem; border: 0.15rem solid var(--log-paper); filter: saturate(0.6);
-  &::before { content: ''; position: absolute; top: -0.3rem; left: 50%; width: 0.5rem; height: 0.5rem; margin-left: -0.25rem; border-radius: 50%; background: var(--log-mark); box-shadow: 0 1px 2px rgb(0 0 0 / 0.6); }
-  &:nth-child(odd) { transform: rotate(-3deg); } &:nth-child(even) { transform: rotate(2deg); }
-  &:hover, &:focus-visible { filter: none; }
+.clue-pin { position: relative; width: 3rem; filter: saturate(0.6); &:hover, &:focus-visible { filter: none; } }
+/* The picture of a clue as the world keeps it (controls.clue, 05): the frame on both sizes, the
+   fastener on the found ones. */
+.clue-photo, .clue-pin { border: 1px solid var(--clue-edge); border-radius: var(--radius-sm); }
+html[data-clue-frame="print"] {
+  .clue-photo, .clue-pin { border-radius: 0; }
+  .clue-photo { border: 0.3rem solid var(--clue-edge); border-bottom-width: 0.9rem; transform: rotate(calc(var(--clue-tilt) * -0.7)); }
+  .clue-pin { border: 0.15rem solid var(--clue-edge); }
 }
+html[data-clue-frame="card"] {
+  .clue-photo, .clue-pin { border-radius: 0.15rem; outline: 1px solid color-mix(in srgb, var(--clue-edge) 55%, #000); }
+  .clue-photo { border: 0.45rem solid var(--clue-edge); outline-offset: -0.3rem; transform: rotate(calc(var(--clue-tilt) * -0.7)); }
+  .clue-pin { border: 0.25rem solid var(--clue-edge); outline-offset: -0.17rem; }
+}
+html[data-clue-frame="print"], html[data-clue-frame="card"] {
+  .clue-pin:nth-child(odd) { transform: rotate(calc(var(--clue-tilt) * -1)); }
+  .clue-pin:nth-child(even) { transform: rotate(calc(var(--clue-tilt) * 0.7)); }
+}
+html[data-clue-frame="screen"] {
+  .clue-photo, .clue-pin { border-radius: 0; box-shadow: none;
+    /* corner marks over the hairline, scan lines over the picture */
+    outline: 2px solid var(--clue-edge); outline-offset: 2px;
+  }
+  .clue-photo, .clue-pin { position: relative; }
+  .clue-photo::after, .clue-pin::after { content: ''; position: absolute; inset: -5px; pointer-events: none;
+    /* hide the middle of each outline side, leaving four corners */
+    background:
+      linear-gradient(var(--color-surface), var(--color-surface)) center top / calc(100% - 1rem) 4px no-repeat,
+      linear-gradient(var(--color-surface), var(--color-surface)) center bottom / calc(100% - 1rem) 4px no-repeat,
+      linear-gradient(var(--color-surface), var(--color-surface)) left center / 4px calc(100% - 1rem) no-repeat,
+      linear-gradient(var(--color-surface), var(--color-surface)) right center / 4px calc(100% - 1rem) no-repeat,
+      repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.28) 2px 3px) 5px 5px / calc(100% - 10px) calc(100% - 10px) no-repeat;
+  }
+}
+html[data-clue-fastener="pin"] .clue-pin::before { content: ''; position: absolute; z-index: 1; top: -0.3rem; left: 50%; width: 0.6rem; height: 0.6rem; margin-left: -0.3rem; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--clue-fastener) 35%, #fff) 0 12%, var(--clue-fastener) 40%, color-mix(in srgb, var(--clue-fastener) 50%, #000) 85%);
+  box-shadow: 0.1rem 0.15rem 0.2rem rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(0 0 0 / 0.35); }
+html[data-clue-fastener="tape"] .clue-pin::before { content: ''; position: absolute; z-index: 1; top: -0.35rem; left: 50%; width: 1.5rem; height: 0.6rem; margin-left: -0.75rem; transform: rotate(-4deg);
+  background: color-mix(in srgb, var(--clue-fastener) 55%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / 0.4); }
+html[data-clue-fastener="clip"] .clue-pin::before { content: ''; position: absolute; z-index: 1; top: -0.45rem; left: 22%; width: 0.45rem; height: 1.15rem; border: 0.1rem solid var(--clue-fastener); border-radius: 0.3rem;
+  box-shadow: 0.05rem 0.1rem 0.15rem rgb(0 0 0 / 0.6), inset 0 0 0 0.08rem transparent; }
 .check-ahead { display: flex; gap: var(--space-3); align-items: flex-start; p { margin: 0; } }
 .check-scene { width: 6rem; height: 6rem; object-fit: cover; border-radius: var(--radius-sm); flex: none; }
 .check.with-scene { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--space-3); .check-scene { grid-row: 1 / span 5; width: 4.5rem; height: 4.5rem; } }

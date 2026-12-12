@@ -28,6 +28,7 @@ const engine: EngineTokens = {
     placeholder: { frame: 'dashed', show_file_name: true },
     portrait_frame: 'none',
     location_frame: 'none',
+    clue: { frame: 'plain', fastener: 'none', edge: 'border', fastener_color: 'primary', tilt_deg: 0 },
     log: { surface: 'panel', lines: 'none', face: 'mono', slant: 'upright', tilt_deg: 0, paper: 'surface', ink: 'text', ink_muted: 'text_muted', mark: 'negative' },
   },
   spacing: { unit: 4, scale: [4, 8, 12, 16, 24, 32, 48], panel_padding: 12, screen_padding: 16, column_gap: 16 },
@@ -160,6 +161,21 @@ describe('themeVariables', () => {
     expect(theme?.controls.clock.thresholds_min).toEqual({ low: 60, critical: 30 });
   });
 
+  it('frames a clue plainly by default and as the universe says', () => {
+    const plain = buildTheme('sample', engine, universe()).theme!;
+    expect(themeAttributes(plain)['data-clue-frame']).toBe('plain');
+    expect(themeVariables(plain)['--clue-edge']).toBe('var(--color-border)');
+
+    const u = universe();
+    u['controls'] = { clue: { frame: 'print', fastener: 'pin', edge: '#D6CDB9', fastener_color: '#C9A24A', tilt_deg: 3 } };
+    const theme = buildTheme('sample', engine, u).theme!;
+    expect(themeAttributes(theme)['data-clue-frame']).toBe('print');
+    expect(themeAttributes(theme)['data-clue-fastener']).toBe('pin');
+    expect(themeVariables(theme)['--clue-edge']).toBe('#D6CDB9');
+    expect(themeVariables(theme)['--clue-fastener']).toBe('#C9A24A');
+    expect(themeVariables(theme)['--clue-tilt']).toBe('3deg');
+  });
+
   it('refuses a log look the contract does not know', () => {
     const u = universe();
     u['controls'] = { log: { surface: 'parchment' } };
@@ -207,6 +223,8 @@ describe('themeVariables', () => {
       'data-location-frame': 'none',
       'data-log-surface': 'panel',
       'data-log-lines': 'none',
+      'data-clue-frame': 'plain',
+      'data-clue-fastener': 'none',
     });
     expect(roleVar('surface_raised')).toBe('var(--color-surface-raised)');
   });

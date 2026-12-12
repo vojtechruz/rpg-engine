@@ -148,6 +148,14 @@ universe fills:
   the location painting casts a shadow. Text never sits on the table itself. Without a table
   play stands on the plain background as before. Kingsport: the investigator's desk; Silent
   Orbit: a maintenance bench; Gaslight: a leather-topped writing desk.
+- **The picture of a clue** (`controls.clue`, 2026-12-12). How the world keeps what was found is
+  the universe's call, frame and fastening both: `frame` (`plain`: a hairline; `print`: a
+  photograph with a paper edge, wider at the foot; `card`: a mounted card with a line inside
+  the mount; `screen`: a capture with corner marks and scan lines, no shadow), `fastener` on
+  the found ones (`none`, `pin`, `tape`, `clip`), `edge` and `fastener_color` (a hex or a
+  colour role) and `tilt_deg`. The fastener is an object, never a signal: it carries no state
+  and must not read as a notification dot. Kingsport: print, brass pin. London: card, brass
+  clip. The station: screen, nothing holds it. Shot: `mocks/ui-game-screen/shot-game-clue-frames.png`.
 - **The log as an object** (`controls.log`). `surface: panel` is the plain list. `paper` lays the
   story log of the location screen on its own sheet with its own ink: `paper`, `ink`,
   `ink_muted`, `mark` (a hex or a colour role), `face` (mono, body, display), `slant`, `lines`

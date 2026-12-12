@@ -123,6 +123,7 @@ elevation: { levels: 3, shadow: none, step: surface }   # background → surface
 
 controls:                       # engine contract keys (docs/design-bible/tokens.yaml → controls_defaults); other looks in control_looks
   # the log is the department's case ledger: a cream ruled page, upright book face, sealing-wax red marks (05)
+  clue: { frame: card, fastener: clip, edge: "#DDD2B8", fastener_color: "#B08D57", tilt_deg: 1.5 }   # a mounted card, a brass paper clip
   log: { surface: paper, lines: ruled, face: body, slant: upright, tilt_deg: 0.4, paper: "#DDD2B8", ink: "#2A211A", ink_muted: "#6E6252", mark: "#8A2F2A" }
   hotspot: { shape: ring, diameter: 44, stroke: 2, glimpsed: dashed }   # a brass ring on the painting, as in the UI mock
   map_node: { width: 180, border: 2 }

@@ -122,6 +122,7 @@ elevation: { levels: 3, shadow: none, step: surface }   # background → surface
 controls:
   # the log is the investigator's notebook: a ruled page in a hand, lying a little askew (05)
   clock: { face: dial }           # a pocket watch beside the time
+  clue: { frame: print, fastener: pin, edge: "#D6CDB9", fastener_color: "#C9A24A", tilt_deg: 3 }   # a print with a paper edge, a brass pin
   log: { surface: paper, lines: ruled, face: display, slant: italic, tilt_deg: -0.5, paper: "#D6CDB9", ink: "#2B2620", ink_muted: "#6A6052", mark: "#8E3B33" }
   height: 36
   height_rail: 44

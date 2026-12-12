@@ -45,6 +45,7 @@ controls_defaults:
   location_frame: none
   # The log as an object of the world (05): panel = the plain list; paper = its own sheet and ink.
   # lines: none | ruled | scan; face: mono | body | display; colours are a hex or a colour role.
+  clue: { frame: plain, fastener: none, edge: border, fastener_color: primary, tilt_deg: 0 }
   log: { surface: panel, lines: none, face: mono, slant: upright, tilt_deg: 0, paper: surface, ink: text, ink_muted: text_muted, mark: negative }
 
 # State keys the engine fires for audio (11); a universe maps each to a cue or null.

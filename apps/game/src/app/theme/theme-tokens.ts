@@ -46,6 +46,17 @@ export interface ThemeControls {
   portrait_frame: 'none' | 'line' | 'double' | 'ornament';
   location_frame: 'none' | 'line' | 'inset';
   /**
+   * The picture of a clue as an object of the world (05): its frame and how a found one is
+   * fastened. Colours are a hex value or a colour role.
+   */
+  clue: {
+    frame: 'plain' | 'print' | 'card' | 'screen';
+    fastener: 'none' | 'pin' | 'tape' | 'clip';
+    edge: string;
+    fastener_color: string;
+    tilt_deg: number;
+  };
+  /**
    * The log as an object of the world (05): `panel` is the plain list; `paper` lays it on its own
    * sheet with its own ink. Colours are a hex value or a colour role (`surface`, `text_muted`).
    */
@@ -148,6 +159,8 @@ const CONTROL_ENUMS: Record<string, readonly string[]> = {
   portrait_frame: ['none', 'line', 'double', 'ornament'],
   location_frame: ['none', 'line', 'inset'],
   'clock.face': ['text', 'dial'],
+  'clue.frame': ['plain', 'print', 'card', 'screen'],
+  'clue.fastener': ['none', 'pin', 'tape', 'clip'],
   'log.surface': ['panel', 'paper'],
   'log.lines': ['none', 'ruled', 'scan'],
   'log.face': ['mono', 'body', 'display'],
@@ -483,6 +496,11 @@ export function themeVariables(theme: Theme): Record<string, string> {
     v['--log-slant'] = c.log.slant === 'italic' ? 'italic' : 'normal';
     v['--log-tilt'] = `${c.log.tilt_deg}deg`;
   }
+  if (c.clue) {
+    v['--clue-edge'] = colorValue(c.clue.edge);
+    v['--clue-fastener'] = colorValue(c.clue.fastener_color);
+    v['--clue-tilt'] = `${c.clue.tilt_deg}deg`;
+  }
   return v;
 }
 
@@ -501,5 +519,7 @@ export function themeAttributes(theme: Theme): Record<string, string> {
     'data-location-frame': c.location_frame,
     'data-log-surface': c.log?.surface ?? 'panel',
     'data-log-lines': c.log?.lines ?? 'none',
+    'data-clue-frame': c.clue?.frame ?? 'plain',
+    'data-clue-fastener': c.clue?.fastener ?? 'none',
   };
 }

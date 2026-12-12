@@ -38,6 +38,7 @@ const SAMPLE: Theme = {
     placeholder: { frame: 'dashed', show_file_name: true },
     portrait_frame: 'none',
     location_frame: 'none',
+    clue: { frame: 'plain', fastener: 'none', edge: 'border', fastener_color: 'primary', tilt_deg: 0 },
     log: { surface: 'panel', lines: 'none', face: 'mono', slant: 'upright', tilt_deg: 0, paper: 'surface', ink: 'text', ink_muted: 'text_muted', mark: 'negative' },
   },
   fonts: ['themes/fonts/ibm-plex-sans/400.css', 'themes/fonts/ibm-plex-sans/600.css'],
