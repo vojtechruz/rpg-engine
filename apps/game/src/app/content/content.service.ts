@@ -16,6 +16,7 @@ import {
   type GameScenes,
   type Universe,
   UniverseManifest,
+  type UniverseBarIcons,
   type UniverseScenes,
 } from '@rpg-engine/content-schema';
 
@@ -40,6 +41,7 @@ export interface UniverseChoice {
   name: LocalizedText;
   description?: LocalizedText;
   scenes?: UniverseScenes;
+  barIcons?: UniverseBarIcons;
 }
 
 const CAMPAIGN_KEY = 'rpg-engine.campaign';
@@ -198,7 +200,7 @@ export class ContentService {
       const text = await firstValueFrom(this.http.get(`${this.base}${entry.dir}/universe.yaml`, { responseType: 'text' }));
       const parsed = UniverseManifest.safeParse(parseYamlText(text, 'universe.yaml', []));
       if (!parsed.success) return fallback;
-      return { ...fallback, name: parsed.data.name, description: parsed.data.description, scenes: parsed.data.scenes };
+      return { ...fallback, name: parsed.data.name, description: parsed.data.description, scenes: parsed.data.scenes, barIcons: parsed.data.barIcons };
     } catch {
       return fallback;
     }

@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
+import { BAR_ICONS, type BarIcon } from '@rpg-engine/content-schema';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import type { UiKey } from '../i18n/ui-strings';
@@ -119,27 +120,39 @@ export function durationText(minutes: number): string {
         <nav class="row corner-nav" [attr.aria-label]="'shell.menu' | ui">
           <button type="button" class="icon-btn" [class.active]="view() === 'map'" [disabled]="locked()" [attr.aria-label]="'shell.map' | ui" [attr.aria-pressed]="view() === 'map'" aria-keyshortcuts="M"
             [appTip]="{ kind: 'text', title: ('shell.map' | ui) + ' · M' }" [appTipNamesOnly]="true" (click)="toggle('map')">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" /></svg>
+            @if (icons().map; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14" /></svg>
+            }
           </button>
           <button type="button" class="icon-btn" [class.active]="view() === 'party'" [disabled]="locked()" [attr.aria-label]="'shell.sheet' | ui" [attr.aria-pressed]="view() === 'party'" aria-keyshortcuts="D"
             [appTip]="{ kind: 'text', title: ('shell.sheet' | ui) + ' · D' }" [appTipNamesOnly]="true" (click)="toggle('party')">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.100.9 3.500 3 3.500 5.7" /></svg>
+            @if (icons().party; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.100.9 3.500 3 3.500 5.7" /></svg>
+            }
           </button>
           <a routerLink="/glossary" class="icon-btn" [attr.aria-label]="'glossary.title' | ui" aria-keyshortcuts="G"
             [appTip]="{ kind: 'text', title: ('glossary.title' | ui) + ' · G' }" [appTipNamesOnly]="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6" /></svg>
+            @if (icons().glossary; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6" /></svg>
+            }
           </a>
           <button type="button" class="icon-btn" [class.active]="narrator.enabled()" [attr.aria-label]="(narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui" [attr.aria-pressed]="narrator.enabled()" aria-keyshortcuts="N"
             [appTip]="{ kind: 'text', title: ((narrator.enabled() ? 'shell.narratorOn' : 'shell.narratorOff') | ui) + ' · N' }" [appTipNamesOnly]="true" (click)="toggleNarrator()">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" />@if (narrator.enabled()) { <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> } @else { <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /> }</svg>
+            @if (icons().narrator; as drawn) { <span class="bar-icon" [class.off]="!narrator.enabled()" [style.--icon]="drawn"></span>@if (!narrator.enabled()) { <span class="bar-icon-strike"></span> } } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z" />@if (narrator.enabled()) { <path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /> } @else { <path d="M16.5 9.5l5 5M21.5 9.5l-5 5" /> }</svg>
+            }
           </button>
           <a routerLink="/settings" class="icon-btn" [attr.aria-label]="'menu.settings' | ui"
             [appTip]="{ kind: 'text', title: ('menu.settings' | ui) }" [appTipNamesOnly]="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.100 2.100M16.6 16.6l2.100 2.100M5.3 18.7l2.100-2.100M16.6 7.400l2.100-2.100" /></svg>
+            @if (icons().settings; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.100 2.100M16.6 16.6l2.100 2.100M5.3 18.7l2.100-2.100M16.6 7.400l2.100-2.100" /></svg>
+            }
           </a>
           <a routerLink="/menu" class="icon-btn" [attr.aria-label]="'shell.menu' | ui" aria-keyshortcuts="Escape"
             [appTip]="{ kind: 'text', title: ('shell.menu' | ui) + ' · Esc' }" [appTipNamesOnly]="true">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            @if (icons().menu; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            }
           </a>
         </nav>
       </header>
@@ -206,6 +219,17 @@ export class GameShell {
     const world = this.content.universeChoice();
     const scene = world?.scenes?.watch;
     return world && scene ? sceneUrl(world.dir, scene) : undefined;
+  });
+
+  /** The universe's own drawings for the bar buttons (05 "Bar icons"), as CSS images; a missing one keeps the line icon. */
+  protected readonly icons = computed(() => {
+    const world = this.content.universeChoice();
+    const out: Partial<Record<BarIcon, string>> = {};
+    for (const key of BAR_ICONS) {
+      const path = world?.barIcons?.[key];
+      if (world && path) out[key] = `url("content/${world.dir}/${path}")`;
+    }
+    return out;
   });
 
   protected readonly continuing = signal(false);

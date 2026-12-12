@@ -148,6 +148,14 @@ universe fills:
   the location painting casts a shadow. Text never sits on the table itself. Without a table
   play stands on the plain background as before. Kingsport: the investigator's desk; Silent
   Orbit: a maintenance bench; Gaslight: a leather-topped writing desk.
+- **Bar icons** (`universe.yaml -> barIcons`, 2026-12-12). The six buttons of the title bar
+  (map, party, glossary, narrator, settings, menu) are the universe's to draw: per button a
+  picture whose alpha is the drawing; the UI fills it with the button's colour, so muted, hover,
+  the active primary with its underline and the disabled state stay the theme's. A button left
+  out keeps the engine's line icon, and a universe may keep them all (a station's screen does).
+  The narrator has one drawing: switched off it is dimmed and struck through. The drawing must
+  read at 27 px: one object, a strong silhouette, no hairlines. Kingsport: dip pen and dry
+  brush. Shot: `mocks/ui-game-screen/shot-game-bar-icons.png`.
 - **The picture of a clue** (`controls.clue`, 2026-12-12). How the world keeps what was found is
   the universe's call, frame and fastening both: `frame` (`plain`: a hairline; `print`: a
   photograph with a paper edge, wider at the foot; `card`: a mounted card with a line inside

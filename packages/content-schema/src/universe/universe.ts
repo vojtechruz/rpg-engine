@@ -169,6 +169,25 @@ export const Scene = z.strictObject({
 });
 export type Scene = z.infer<typeof Scene>;
 
+/** The buttons of the title bar of play a universe may draw itself (design bible 05 "Bar icons"). */
+export const BAR_ICONS = ['map', 'party', 'glossary', 'narrator', 'settings', 'menu'] as const;
+export type BarIcon = (typeof BAR_ICONS)[number];
+
+/**
+ * The universe's own drawings for the bar icons: per button a path relative to the universe
+ * folder to a picture whose alpha is the drawing (the UI colours it). A button left out keeps
+ * the engine's line icon.
+ */
+export const UniverseBarIcons = z.strictObject({
+  map: z.string().min(1).optional(),
+  party: z.string().min(1).optional(),
+  glossary: z.string().min(1).optional(),
+  narrator: z.string().min(1).optional(),
+  settings: z.string().min(1).optional(),
+  menu: z.string().min(1).optional(),
+});
+export type UniverseBarIcons = z.infer<typeof UniverseBarIcons>;
+
 /** The pools of scene paintings a universe draws from, one at random each time the game opens (design bible 06). */
 export const UniverseScenes = z.strictObject({
   /** Behind the title panel. */
@@ -207,6 +226,7 @@ export const UniverseManifest = z.strictObject({
   narrator: Narrator.optional(),
   /** Paintings for the title and settings screens; without them those screens show the plain surface. */
   scenes: UniverseScenes.optional(),
+  barIcons: UniverseBarIcons.optional(),
 });
 export type UniverseManifest = z.infer<typeof UniverseManifest>;
 

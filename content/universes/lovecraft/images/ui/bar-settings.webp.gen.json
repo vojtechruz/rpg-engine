@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-12T20:32:40+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A single icon of a plain cogwheel with eight square teeth and a round hole in the middle, seen exactly from the front. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "prompt": "A single icon of a plain cogwheel with eight square teeth and a round hole in the middle, seen exactly from the front. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 142,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 142
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 581
+  },
+  "notes": "Accepted at the first generation.",
+  "output": "bar-settings.png",
+  "sha256": "83d796cc41bce101d9578bac01aff14963f019d32754839c273d04d78e288b3d",
+  "shipped": "webp lossless with alpha, 128x128",
+  "asset_type": "bar_icon",
+  "post_processing": [
+    "Pillow: darkness to alpha, trimmed to the drawing, squared with a small margin, resized to 128, black with alpha, lossless WebP, PNG deleted"
+  ]
+}

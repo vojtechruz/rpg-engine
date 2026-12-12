@@ -1,0 +1,37 @@
+{
+  "generated_at": "2026-12-12T20:32:42+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A single icon of three thick horizontal brush strokes stacked one above the other, equally long, evenly spaced. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "prompt": "A single icon of three thick horizontal brush strokes stacked one above the other, equally long, evenly spaced. Drawn by hand in bold black ink with a dip pen and a dry brush: thick confident strokes, slightly uneven line, a little dry-brush texture at the stroke ends, a strong simple silhouette that stays readable at a very small size. Pure black ink only: no grey wash, no shading, no colour, no paper texture, no frame, no border, no ground line, no other objects. One object only, centered, with a wide empty margin on every side, on a plain pure white background. No writing of any kind.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 137,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 137
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 576
+  },
+  "notes": "Accepted at the first generation.",
+  "output": "bar-menu.png",
+  "sha256": "c354778e585fb7233b6d4fa910650cbb1fc77153e81cea62c1f39fe21b56c130",
+  "shipped": "webp lossless with alpha, 128x128",
+  "asset_type": "bar_icon",
+  "post_processing": [
+    "Pillow: darkness to alpha, trimmed to the drawing, squared with a small margin, resized to 128, black with alpha, lossless WebP, PNG deleted"
+  ]
+}
