@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import type { MapPlace } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
@@ -53,6 +53,11 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
               class="node"
               [class.current]="p.current"
               [class.visited]="p.visited"
+              [class.shown]="shownId() === p.location.id"
+              (mouseenter)="shownId.set(p.location.id)"
+              (mouseleave)="shownId.set(undefined)"
+              (focus)="shownId.set(p.location.id)"
+              (blur)="shownId.set(undefined)"
               [style.left.%]="(p.location.mapPosition?.x ?? 0.5) * 100"
               [style.top.%]="(p.location.mapPosition?.y ?? 0.5) * 100"
               (click)="travelTo(p)"
@@ -60,7 +65,6 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
             >
               <span class="node-pin" aria-hidden="true"></span>
               <span class="node-tag">
-                @if (placeImage(p.location.image); as img) { <app-asset-image class="node-thumb" [src]="img" /> }
                 <strong>{{ p.location.name | t }}</strong>
                 <span class="muted small">
                   @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
@@ -72,17 +76,26 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
         </div>
       </section>
       <aside class="play-side">
-        <div class="panel">
-          <strong>{{ session.place()?.name | t }}</strong>
-          <p class="muted small">{{ session.place()?.description | t }}</p>
-          @if (session.location()?.kind === 'room') {
-            <span class="muted small">{{ 'map.leavesFirst' | ui }}</span>
-          }
-        </div>
+        @if (shown(); as p) {
+          <div class="panel place-card" [class.unvisited]="!p.visited && !p.current">
+            @if (placeImage(p.location.image); as img) { <app-asset-image class="place-picture" [src]="img" [alt]="p.location.name | t" /> }
+            <div class="row between">
+              <strong class="place-name">{{ p.location.name | t }}</strong>
+              <span class="muted small">
+                @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
+              </span>
+            </div>
+            <p class="muted small">{{ p.location.description | t }}</p>
+            @if (p.current && session.location()?.kind === 'room') {
+              <span class="muted small">{{ 'map.leavesFirst' | ui }}</span>
+            }
+          </div>
+        }
         <div class="panel">
           <strong>{{ 'map.places' | ui }}</strong>
           @for (p of session.map(); track p.location.id) {
-            <button type="button" class="btn opt" [class.current]="p.current" (click)="travelTo(p)" [disabled]="blocked(p)">
+            <button type="button" class="btn opt" [class.current]="p.current" (click)="travelTo(p)" [disabled]="blocked(p)"
+              (mouseenter)="shownId.set(p.location.id)" (mouseleave)="shownId.set(undefined)" (focus)="shownId.set(p.location.id)" (blur)="shownId.set(undefined)">
               <span>{{ p.location.name | t }}</span>
               <span class="muted small">
                 @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
@@ -107,7 +120,16 @@ export class MapView {
   /** The act's map painting; without one the nodes sit on the plain surface. */
   protected readonly mapUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.act()?.map));
 
-  /** The place's own painting, shown small on its tag. */
+  /** The place under the pointer or the focus, on the map or in the list. */
+  protected readonly shownId = signal<string | undefined>(undefined);
+  /** The place the side card shows: the one pointed at, else the one the party stands in. */
+  protected readonly shown = computed(() => {
+    const places = this.session.map();
+    const id = this.shownId();
+    return places.find((p) => p.location.id === id) ?? places.find((p) => p.current);
+  });
+
+  /** The place's own painting, shown large on the side card. */
   protected placeImage(image: string | undefined): string | undefined {
     return assetUrl(this.content.scenarioDir(), image);
   }

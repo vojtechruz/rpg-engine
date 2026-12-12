@@ -612,17 +612,19 @@ html[data-hotspot-mark="scan"] .hotspot {
   &.current .node-pin { width: 1.2rem; height: 1.2rem; box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--color-primary) 35%, transparent), 0 0.15rem 0.3rem rgb(0 0 0 / 0.7), inset 0 0.1rem 0.15rem rgb(255 255 255 / 0.35); }
   &.current .node-tag { border-color: var(--color-primary); }
   &:disabled:not(.current) { cursor: var(--cursor-arrow); .node-tag { color: var(--color-text-muted); } }
-  /* The place's painting on its tag; an unvisited or closed place is grey and dim, as on the exits. */
-  .node-tag:has(.node-thumb) { display: grid; grid-template-columns: 4.2rem 1fr; column-gap: 0.5rem; align-content: center; width: 100%; padding: 0.25rem 0.5rem 0.25rem 0.25rem; text-align: left;
-    > strong { align-self: end; line-height: 1.2; } > .muted { align-self: start; }
-  }
-  .node-thumb { grid-row: 1 / span 2; display: block; align-self: center; width: 4.2rem; height: 2.8rem; overflow: hidden; background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
-  &:not(.visited):not(.current) .node-thumb img, &:disabled:not(.current) .node-thumb img { filter: grayscale(1) brightness(0.7); }
+  &.shown:not(.current) .node-tag { border-color: var(--color-primary); }
 }
 html[data-log-surface="paper"] .node .node-tag { border-color: transparent; background: var(--log-paper); color: var(--log-ink); .muted { color: var(--log-ink-muted); } }
 html[data-log-surface="paper"] .node:not(.current):hover:not(:disabled) .node-tag { border-color: var(--log-mark); }
 html[data-log-surface="paper"] .node.current .node-tag { border-color: var(--color-primary); }
 html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: var(--log-ink-muted); }
+/* The side card of the map (06): the place pointed at, or the party's, with its painting large. */
+.place-card { gap: var(--space-2);
+  .place-picture { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  &.unvisited .place-picture img { filter: grayscale(0.85) brightness(0.85); }
+  .place-name { font-family: var(--font-display); font-size: var(--text-lg); }
+  p { margin: 0; }
+}
 .map-routes { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
   /* A light dash on a dark one, so the way reads on a pale chart and on a dark one alike. */
   line { stroke: var(--color-text); stroke-opacity: 0.9; stroke-width: 2; stroke-dasharray: 2 8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
