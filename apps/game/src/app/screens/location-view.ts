@@ -5,7 +5,7 @@ import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
-import { oddsHint, oddsText } from '../content/odds';
+import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
@@ -165,7 +165,6 @@ export function cropPosition(x: number, y: number): string {
                     @if (noteText(c); as text) { <p>{{ text | t }}</p> }
                   </div>
                 </div>
-                @if (rollsAhead()) { <span class="muted small clue-odds">{{ oddsHint() | ui }}</span> }
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
                     @if (session.options({ clue: c.clue.id }); as opts) {
@@ -340,16 +339,6 @@ export class LocationView {
   private readonly language = inject(LanguageService);
   /** How this universe shows investigation odds. */
   protected readonly oddsMode = computed(() => this.session.universe()?.settings.oddsDisplay.investigation ?? 'bands');
-  protected readonly oddsHint = computed(() => oddsHint(this.oddsMode()));
-
-  /** The odds hint belongs only next to odds: the selected clue is a check, or a choice with a roll in it. */
-  protected readonly rollsAhead = computed(() => {
-    const c = this.selected();
-    if (!c) return false;
-    if (c.clue.interaction.type === 'check') return true;
-    if (c.clue.interaction.type !== 'choice') return false;
-    return this.session.options({ clue: c.clue.id })?.options.some((o) => o.check !== undefined) ?? false;
-  });
 
   protected oddsText(pv: CheckPreview): string {
     return oddsText(pv, this.oddsMode(), this.language.current());
