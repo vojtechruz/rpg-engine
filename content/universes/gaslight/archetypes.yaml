@@ -1,6 +1,10 @@
 - id: investigator
   name: { cs: "Vyšetřovatelka", en: "Investigator" }
   description: { cs: "Katedra ji najala, protože čte rychle a nelekne se. Druhé se ještě uvidí.", en: "The department hired her because she reads fast and does not startle. The second part remains to be seen." }
+  looks:
+    - portrait: images/portraits/portrait-investigator-2.png
+      name: { cs: "Vyšetřovatel", en: "Investigator" }
+      description: { cs: "Katedra ho najala, protože čte rychle a nelekne se. Druhé se ještě uvidí.", en: "The department hired him because he reads fast and does not startle. The second part remains to be seen." }
   attributes: { vigour: 40, dexterity: 55, learning: 65, nerve: 60, observation: 70, bearing: 55 }
   skills: { search: 65, occult-lore: 45, archive: 60, medicine: 25, persuasion: 50, intimidation: 20, firearms: 35, melee: 20, evasion: 40, locks: 35, stealth: 40, athletics: 30 }
   perks: [department-reader]
@@ -13,6 +17,10 @@
 - id: porter
   name: { cs: "Vrátný", en: "Porter" }
   description: { cs: "Bývalý seržant koloniálního pluku. Hlídá dveře katedry a to, co jimi chodí.", en: "A former sergeant of a colonial regiment. Keeps the department's door and whatever comes through it." }
+  looks:
+    - portrait: images/portraits/portrait-porter-2.png
+      name: { cs: "Vrátná", en: "Porter" }
+      description: { cs: "Bývalá vrchní sestra polní nemocnice koloniálního pluku. Hlídá dveře katedry a to, co jimi chodí.", en: "A former matron of a colonial regiment's field hospital. Keeps the department's door and whatever comes through it." }
   attributes: { vigour: 70, dexterity: 55, learning: 35, nerve: 70, observation: 50, bearing: 45 }
   skills: { search: 35, occult-lore: 10, archive: 15, medicine: 30, persuasion: 25, intimidation: 60, firearms: 60, melee: 65, evasion: 45, locks: 20, stealth: 30, athletics: 60 }
   abilities: [steady-aim]
@@ -35,6 +43,10 @@
 - id: alienist
   name: { cs: "Alienista", en: "Alienist" }
   description: { cs: "Lékař duše z útulku na okraji města. Ví, kde končí nemoc a začíná to druhé.", en: "A doctor of the mind from an asylum at the edge of town. Knows where illness ends and the other thing begins." }
+  looks:
+    - portrait: images/portraits/portrait-alienist-2.png
+      name: { cs: "Alienistka", en: "Alienist" }
+      description: { cs: "Lékařka duše z útulku na okraji města. Ví, kde končí nemoc a začíná to druhé.", en: "A doctor of the mind from an asylum at the edge of town. Knows where illness ends and the other thing begins." }
   attributes: { vigour: 45, dexterity: 50, learning: 75, nerve: 55, observation: 60, bearing: 60 }
   skills: { search: 45, occult-lore: 60, archive: 50, medicine: 70, persuasion: 60, intimidation: 30, firearms: 25, melee: 20, evasion: 35, locks: 15, stealth: 30, athletics: 25 }
   items:

@@ -183,7 +183,7 @@ max deltas, `icon`), abilities, perks (`requirement` condition, modifiers, grant
 abilities), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
 while equipped or carried; script hooks; `image`), enemies (attacks, armor, flee
 modifier, counters they feed, loot; `image`), archetypes (starting values, perks,
-items and alternative equipment `kits`; `portrait`), random events (weighted deck with
+items and alternative equipment `kits`; `portrait`, and `looks`: other faces of the same build the player may pick at creation, each a `portrait` with the `name` and `description` that go with it, e.g. the other grammatical gender), random events (weighted deck with
 triggers and conditions) and settings. Image paths are relative to the universe folder
 (design bible 03 and 10 for sizes and names):
 

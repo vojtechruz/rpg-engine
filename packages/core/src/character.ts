@@ -2,7 +2,7 @@ import type { Archetype, LocalizedText, PassiveModifier } from '@rpg-engine/cont
 import { carryState } from './carry.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
-import { sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
+import { archetypeLook, sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
 import { EngineError } from './effects.js';
 import type { CharacterState, CheckBreakdownLine, GameState } from './state.js';
 
@@ -89,7 +89,7 @@ export function createCharacter(
   }
   const c: CharacterState = {
     id: opts.id,
-    name: sheet.name ?? opts.name ?? archetype.name,
+    name: sheet.name ?? opts.name ?? archetypeLook(archetype, sheet.portrait).name,
     archetype: archetype.id,
     controlled: opts.controlled ?? 'player',
     main: opts.main ?? false,

@@ -40,8 +40,11 @@ settings:
       family: [Abbott, Bishop, Crane, Dunham, Fenner, Gardner, Holt, Peabody, Sawyer, Tillinghast, Whitlock, Pickman, Marsh, Coffin, Hale, Prescott]
       portraits:
         images/portraits/portrait-investigator.png: feminine
+        images/portraits/portrait-investigator-2.png: masculine
         images/portraits/portrait-fighter.png: masculine
+        images/portraits/portrait-fighter-2.png: feminine
         images/portraits/portrait-mystic.png: feminine
+        images/portraits/portrait-mystic-2.png: masculine
         images/portraits/portrait-custom-1.png: masculine
         images/portraits/portrait-custom-2.png: masculine
         images/portraits/portrait-custom-3.png: feminine

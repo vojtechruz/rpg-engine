@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
+import { archetypeLook, carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -208,7 +208,8 @@ export class PartyView {
   }
 
   protected archetypeName(c: CharacterState) {
-    return c.archetype !== undefined ? (this.session.ctx()?.archetypes.get(c.archetype)?.name ?? c.archetype) : '';
+    const archetype = c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype) : undefined;
+    return archetype ? archetypeLook(archetype, c.portrait).name : (c.archetype ?? '');
   }
 
   protected conditionName(id: string) {

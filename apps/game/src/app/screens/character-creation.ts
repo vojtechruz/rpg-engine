@@ -3,7 +3,7 @@ import { creationKey } from './creation-keys';
 import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
 import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
-import { CUSTOM_ARCHETYPE, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
+import { CUSTOM_ARCHETYPE, archetypeLook, archetypePortraits, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -196,16 +196,17 @@ type Step = (typeof STEPS)[number];
                     </span>
                   </label>
                 }
-                @if (m.custom) {
-                  <div class="row between"><span>{{ 'create.portrait' | ui }}</span>@if (!m.sheet.portrait) { <span class="small todo">{{ 'create.notPicked' | ui }}</span> }</div>
+                @if (!m.custom && m.archetype.description) { <p>{{ m.archetype.description | t }}</p> }
+                @if (portraitChoices(m); as faces) {
+                  <div class="row between"><span>{{ 'create.portrait' | ui }}</span>@if (m.custom && !m.sheet.portrait) { <span class="small todo">{{ 'create.notPicked' | ui }}</span> }</div>
                   <div class="portrait-grid">
-                    @for (p of customTemplate()?.portraits ?? []; track p) {
-                      <button type="button" class="portrait-pick" [class.selected]="m.sheet.portrait === p" [attr.aria-pressed]="m.sheet.portrait === p" [attr.aria-label]="('create.portrait' | ui) + ' ' + ($index + 1)" [disabled]="portraitTaken(m, p)" (click)="setPortrait(m.index, p)">
+                    @for (p of faces; track p) {
+                      <button type="button" class="portrait-pick" [class.selected]="worn(m) === p" [attr.aria-pressed]="worn(m) === p" [attr.aria-label]="('create.portrait' | ui) + ' ' + ($index + 1)" [disabled]="portraitTaken(m, p)" (click)="setPortrait(m.index, p)">
                         <app-asset-image class="portrait" [src]="universeAsset(p)" alt="" />
                       </button>
                     }
                   </div>
-                } @else if (m.archetype.description) { <p>{{ m.archetype.description | t }}</p> }
+                }
                 @for (id of m.custom ? [] : m.perks; track id) {
                   <div class="card">
                     <strong><span class="tag perk">{{ perkName(id) | t }}</span></strong>
@@ -481,7 +482,10 @@ export class CharacterCreation {
         const locked = isLocked(this.party(), index);
         const editable = !locked && this.party().mode === 'custom';
         const perks = [...archetype.perks, ...(sheet.perks ?? [])];
-        return { index, archetype, sheet, budget, carry, custom, perks, locked, editable, tunable: editable && (custom || universe.settings.creation.enabled), typedName: this.typedName(sheet) };
+        // The name and description follow the face picked for the archetype (its looks).
+        const look = archetypeLook(archetype, sheet.portrait);
+        const worn: Archetype = { ...archetype, name: look.name, ...(look.description !== undefined ? { description: look.description } : {}) };
+        return { index, archetype: worn, sheet, budget, carry, custom, perks, locked, editable, tunable: editable && (custom || universe.settings.creation.enabled), typedName: this.typedName(sheet) };
       })
       .filter((m): m is MemberView => m !== undefined);
   });
@@ -568,7 +572,22 @@ export class CharacterCreation {
     return this.universeAsset(m.sheet.portrait ?? m.archetype.portrait);
   }
 
-  /** A portrait another custom character of the party wears. */
+  /**
+   * The faces the member may pick from: the custom template's portraits, or an archetype's own
+   * portrait with its looks when it has any and the campaign did not fix the member.
+   */
+  protected portraitChoices(m: MemberView): string[] | undefined {
+    if (m.custom) return this.customTemplate()?.portraits ?? [];
+    const faces = archetypePortraits(m.archetype);
+    return !m.locked && faces.length > 1 ? faces : undefined;
+  }
+
+  /** The face the member wears now; a custom character has none until one is picked. */
+  protected worn(m: MemberView): string | undefined {
+    return m.sheet.portrait ?? (m.custom ? undefined : m.archetype.portrait);
+  }
+
+  /** A portrait another member of the party wears. */
   protected portraitTaken(m: MemberView, portrait: string): boolean {
     return this.members().some((o) => o.index !== m.index && (o.sheet.portrait ?? o.archetype.portrait) === portrait);
   }

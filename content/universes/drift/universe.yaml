@@ -24,8 +24,11 @@ settings:
       family: [Adeyemi, Brandt, Castillo, Dvorak, Eriksen, Haddad, Ishikawa, Kowal, Lindqvist, Moreau, Nakata, Okafor, Petrov, Rao, Sandoval, Vasquez]
       portraits:
         images/portraits/portrait-engineer.png: feminine
+        images/portraits/portrait-engineer-2.png: masculine
         images/portraits/portrait-marine.png: masculine
+        images/portraits/portrait-marine-2.png: feminine
         images/portraits/portrait-medic.png: masculine
+        images/portraits/portrait-medic-2.png: feminine
         images/portraits/portrait-custom-1.png: feminine
         images/portraits/portrait-custom-2.png: masculine
         images/portraits/portrait-custom-3.png: feminine

@@ -43,8 +43,11 @@ settings:
       family: [Ashdown, Blackwood, Carrow, Dyer, Fairchild, Grimshaw, Hawtrey, Lockhart, Mayhew, Pennington, Quill, Redfern, Stroud, Thackeray, Wainwright, Yardley]
       portraits:
         images/portraits/portrait-investigator.png: feminine
+        images/portraits/portrait-investigator-2.png: masculine
         images/portraits/portrait-porter.png: masculine
+        images/portraits/portrait-porter-2.png: feminine
         images/portraits/portrait-alienist.png: masculine
+        images/portraits/portrait-alienist-2.png: feminine
         images/portraits/portrait-custom-1.png: masculine
         images/portraits/portrait-custom-2.png: feminine
         images/portraits/portrait-custom-3.png: masculine

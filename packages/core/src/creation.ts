@@ -13,7 +13,7 @@ export interface CharacterSheet {
   skills?: Record<string, number> | undefined;
   /** Id of one of the archetype's `kits`; none means the archetype's `items`. */
   kit?: string | undefined;
-  /** Custom character only: one of the template's `portraits`. */
+  /** One of the custom template's `portraits`, or of the archetype's own faces (`portrait`, `looks`). */
   portrait?: string | undefined;
   /** Custom character only: the perks picked from the template's `perks`. */
   perks?: string[] | undefined;
@@ -37,6 +37,7 @@ export function customArchetype(universe: Universe): Archetype | undefined {
     name: t.name,
     ...(t.image !== undefined ? { portrait: t.image } : {}),
     description: t.description,
+    looks: [],
     attributes: Object.fromEntries(universe.attributes.map((a) => [a.id, t.attributes])),
     skills: { ...t.skills },
     perks: [],
@@ -197,7 +198,10 @@ export function sheetBudget(universe: Universe, archetype: Archetype, sheet: Cha
     moneyLeft = money - spent;
     if (moneyLeft < 0) issues.push({ kind: 'money', message: `${-moneyLeft} over the starting money of ${money}` });
   } else {
-    for (const key of ['portrait', 'perks', 'items'] as const) {
+    if (sheet.portrait !== undefined && !archetypePortraits(archetype).includes(sheet.portrait)) {
+      issues.push({ kind: 'portrait', id: sheet.portrait, message: `${sheet.portrait} is not a portrait of archetype ${archetype.id}` });
+    }
+    for (const key of ['perks', 'items'] as const) {
       if (sheet[key] !== undefined) issues.push({ kind: 'disabled', id: key, message: `only a custom character picks its ${key}` });
     }
   }
@@ -218,4 +222,18 @@ export function sheetItems(archetype: Archetype, sheet: CharacterSheet = {}, uni
   }
   const kit = sheet.kit !== undefined ? archetype.kits.find((k) => k.id === sheet.kit) : undefined;
   return kit ? kit.items : archetype.items;
+}
+
+/** The faces an archetype may wear: its own portrait first, then its `looks`. */
+export function archetypePortraits(archetype: Archetype): string[] {
+  return [...(archetype.portrait !== undefined ? [archetype.portrait] : []), ...archetype.looks.map((l) => l.portrait)];
+}
+
+/**
+ * The archetype's name and description as they go with a portrait: a look may carry its own
+ * (the other grammatical gender), anything else is the archetype's.
+ */
+export function archetypeLook(archetype: Archetype, portrait: string | undefined): Pick<Archetype, 'name' | 'description'> {
+  const look = portrait === undefined ? undefined : archetype.looks.find((l) => l.portrait === portrait);
+  return { name: look?.name ?? archetype.name, description: look?.description ?? archetype.description };
 }

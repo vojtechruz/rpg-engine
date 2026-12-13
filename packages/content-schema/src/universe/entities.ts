@@ -158,10 +158,24 @@ export const ArchetypeKit = z.strictObject({
 });
 export type ArchetypeKit = z.infer<typeof ArchetypeKit>;
 
+/**
+ * Another face of an archetype the player may pick at creation: its own portrait and, where the
+ * language marks it (Czech "Vyšetřovatelka" / "Vyšetřovatel"), the name and description that go
+ * with it. What is left out stays the archetype's.
+ */
+export const ArchetypeLook = z.strictObject({
+  portrait: AssetPath,
+  name: LocalizedText.optional(),
+  description: LocalizedText.optional(),
+});
+export type ArchetypeLook = z.infer<typeof ArchetypeLook>;
+
 /** Predefined character build: the starting point of character creation. */
 export const Archetype = z.strictObject({
   ...Named,
   portrait: AssetPath.optional(),
+  /** Other faces of the same build beside `portrait`; the numbers do not change. */
+  looks: z.array(ArchetypeLook).default([]),
   attributes: z.record(Id, Percent),
   skills: z.record(Id, Percent),
   perks: z.array(Id).default([]),
