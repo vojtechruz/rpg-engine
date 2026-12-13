@@ -245,10 +245,11 @@ type Step = (typeof STEPS)[number];
                         @if (m.tunable) {
                           <button type="button" class="btn small" [attr.aria-label]="('create.lower' | ui) + ' ' + (a.name | t)" (click)="moveAttribute(m, a.id, -1)" [disabled]="!canMoveAttribute(m, a.id, -1)">−</button>
                         }
-                        <span class="value" [class.changed]="m.budget.attributes[a.id] !== m.budget.baseAttributes[a.id]">{{ m.budget.attributes[a.id] }}</span>
+                        <span class="value" [class.raised]="delta(m.budget.attributes[a.id], m.budget.baseAttributes[a.id]) > 0" [class.lowered]="delta(m.budget.attributes[a.id], m.budget.baseAttributes[a.id]) < 0">{{ m.budget.attributes[a.id] }}</span>
                         @if (m.tunable) {
                           <button type="button" class="btn small" [attr.aria-label]="('create.raise' | ui) + ' ' + (a.name | t)" (click)="moveAttribute(m, a.id, 1)" [disabled]="!canMoveAttribute(m, a.id, 1)">+</button>
                         }
+                        <span class="delta small" [class.raised]="delta(m.budget.attributes[a.id], m.budget.baseAttributes[a.id]) > 0" [class.lowered]="delta(m.budget.attributes[a.id], m.budget.baseAttributes[a.id]) < 0">{{ deltaText(delta(m.budget.attributes[a.id], m.budget.baseAttributes[a.id])) }}</span>
                       </span>
                     </div>
                   }
@@ -270,10 +271,11 @@ type Step = (typeof STEPS)[number];
                             @if (m.tunable) {
                               <button type="button" class="btn small" [attr.aria-label]="('create.lower' | ui) + ' ' + (s.name | t)" (click)="moveSkill(m, s.id, -1)" [disabled]="!canMoveSkill(m, s.id, -1)">−</button>
                             }
-                            <span class="value" [class.changed]="m.budget.skills[s.id] !== m.budget.baseSkills[s.id]">{{ m.budget.skills[s.id] }}</span>
+                            <span class="value" [class.raised]="delta(m.budget.skills[s.id], m.budget.baseSkills[s.id]) > 0" [class.lowered]="delta(m.budget.skills[s.id], m.budget.baseSkills[s.id]) < 0">{{ m.budget.skills[s.id] }}</span>
                             @if (m.tunable) {
                               <button type="button" class="btn small" [attr.aria-label]="('create.raise' | ui) + ' ' + (s.name | t)" (click)="moveSkill(m, s.id, 1)" [disabled]="!canMoveSkill(m, s.id, 1)">+</button>
                             }
+                            <span class="delta small" [class.raised]="delta(m.budget.skills[s.id], m.budget.baseSkills[s.id]) > 0" [class.lowered]="delta(m.budget.skills[s.id], m.budget.baseSkills[s.id]) < 0">{{ deltaText(delta(m.budget.skills[s.id], m.budget.baseSkills[s.id])) }}</span>
                           </span>
                         </div>
                       }
@@ -802,6 +804,16 @@ export class CharacterCreation {
     if (!r || !this.canMoveSkill(m, id, direction)) return;
     const next = (m.budget.skills[id] ?? 0) + direction * r.step;
     this.draft.update(m.index, (s) => ({ ...s, skills: { ...s.skills, [id]: next } }));
+  }
+
+  /** How far a value stands from what the archetype gives. */
+  protected delta(now: number | undefined, base: number | undefined): number {
+    return (now ?? 0) - (base ?? 0);
+  }
+
+  /** The change as text beside the value ("+5", "−10"), so the colour is not the only sign. */
+  protected deltaText(d: number): string {
+    return d === 0 ? '' : d > 0 ? `+${d}` : `−${-d}`;
   }
 
   protected async begin(): Promise<void> {
