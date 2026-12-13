@@ -125,7 +125,7 @@ type Step = (typeof STEPS)[number];
             }
             @if (!m.locked) {
               <div class="row gap wrap showcase-actions">
-                @if (m.editable) { <button type="button" class="btn small subtle" (click)="draft.reset(m.index)" [disabled]="untouched(m)">{{ 'create.reset' | ui }}</button> }
+                @if (m.editable) { <button type="button" class="btn small subtle" [title]="'create.resetHint' | ui" (click)="reset(m)" [disabled]="untouched(m)">{{ 'create.reset' | ui }}</button> }
                 @if (m.index > 0 && party().locked.length === 0) { <button type="button" class="btn small subtle" (click)="lead(m.index)">{{ 'create.makeLead' | ui }}</button> }
                 <button type="button" class="btn small danger" (click)="remove(m.index)">{{ 'create.remove' | ui }}</button>
               </div>
@@ -804,6 +804,11 @@ export class CharacterCreation {
     if (!r || !this.canMoveSkill(m, id, direction)) return;
     const next = (m.budget.skills[id] ?? 0) + direction * r.step;
     this.draft.update(m.index, (s) => ({ ...s, skills: { ...s.skills, [id]: next } }));
+  }
+
+  /** Throws away what the player changed on a member, after asking: the points are gone with it. */
+  protected async reset(m: MemberView): Promise<void> {
+    if (await this.confirm.ask({ title: 'confirm.resetTitle', text: 'confirm.resetText', confirm: 'confirm.reset', danger: true })) this.draft.reset(m.index);
   }
 
   /** How far a value stands from what the archetype gives. */

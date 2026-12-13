@@ -102,6 +102,8 @@ only dialogs, limited to one at a time.
 Confirming (2026-12-13): before an action that cannot be undone the game asks once, in a native
 modal dialog over the dimmed screen: deleting a save, saving over a slot that holds one, loading a
 save while a game runs, and Begin in character creation when an automatic save would be replaced.
+"Discard changes" in character creation (was "Reset", which read as one step back) asks too:
+it puts the member back as the archetype gives it and the spent points go with it.
 The box has the question as its heading (with the save's name), one line on what is lost, Cancel
 and the action's own verb (Delete, Overwrite, Load, Start); a destructive verb is drawn as danger.
 Focus starts on Cancel, Escape and a click beside the box mean no, and the game's shortcuts stay
