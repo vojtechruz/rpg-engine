@@ -90,6 +90,10 @@ barIcons:
   settings: images/ui/bar-settings.webp
   menu: images/ui/bar-menu.webp
 scenes:
+  newMember:
+    id: new-member
+    image: images/scenes/scene-new-member.webp
+    alt: { cs: "Neznámá postava v kabátě a klobouku ve dveřích proti plynovému světlu, tvář ve stínu.", en: "An unknown figure in a coat and hat in a doorway against gaslight, the face in shadow." }
   watch:
     id: watch
     image: images/ui/watch-face.webp

@@ -131,7 +131,11 @@ type Step = (typeof STEPS)[number];
           </section>
         } @else {
           <section class="panel showcase empty">
-            <div class="portrait empty-portrait" aria-hidden="true">+</div>
+            @if (newMemberImage(); as img) {
+              <div class="portrait empty-portrait pictured" aria-hidden="true"><img [src]="img" alt="" /></div>
+            } @else {
+              <div class="portrait empty-portrait" aria-hidden="true">+</div>
+            }
             <strong class="title">{{ 'create.newMember' | ui }}</strong>
             <p class="muted small showcase-text">{{ 'create.newMemberHint' | ui }}</p>
           </section>
@@ -439,6 +443,13 @@ export class CharacterCreation {
   /** Index of the slot on the stage; one past the last member is the free slot being filled. */
   protected readonly who = signal(0);
   protected readonly archetypes = computed<Archetype[]>(() => this.content.universe()?.archetypes ?? []);
+  /** The picture of the New character card (06): the universe's `scenes.newMember`, or nothing and a plus stands in. */
+  protected readonly newMemberImage = computed(() => {
+    const u = this.content.universe();
+    const dir = this.content.universeDir();
+    const picture = u?.scenes?.newMember;
+    return picture && dir ? sceneUrl(dir, picture) : undefined;
+  });
   /** The same painting the title stood on, dimmed behind the stage. */
   protected readonly scene = computed(() => {
     const u = this.content.universe();

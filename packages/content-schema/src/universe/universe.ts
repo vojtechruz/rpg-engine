@@ -212,6 +212,11 @@ export const UniverseScenes = z.strictObject({
    * the hands and the time left over it. Without it the dial is a drawn rim.
    */
   watch: Scene.optional(),
+  /**
+   * The picture of the New character card in party creation (design bible 06): someone not yet
+   * known, the face unseen. Without it the card shows a plain plus.
+   */
+  newMember: Scene.optional(),
 });
 export type UniverseScenes = z.infer<typeof UniverseScenes>;
 
