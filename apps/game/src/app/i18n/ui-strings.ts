@@ -220,6 +220,7 @@ export const EN = {
   'map.places': 'Places',
   'map.timedEvents': 'Timed events',
   'map.passed': 'passed',
+  'map.in': 'in {t}',
 
   'party.skills': 'Skills',
   'party.inventory': 'Inventory',
@@ -540,6 +541,7 @@ export const CS: Record<UiKey, string> = {
   'map.places': 'Místa',
   'map.timedEvents': 'Časované události',
   'map.passed': 'proběhlo',
+  'map.in': 'za {t}',
 
   'party.skills': 'Dovednosti',
   'party.inventory': 'Inventář',

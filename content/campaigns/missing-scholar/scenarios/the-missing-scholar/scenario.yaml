@@ -43,6 +43,7 @@ acts:
 timedEvents:
   - id: library-closes
     atMinute: 600    # 18:00
+    name: { cs: Knihovna zavírá, en: The library closes }
     effects: [{ type: setFlag, flag: library-closed }]
   - id: ritual-begins
     atMinute: 780    # 21:00

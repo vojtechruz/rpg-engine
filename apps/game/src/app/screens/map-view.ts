@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import type { LocalizedText, TimedEvent } from '@rpg-engine/content-schema';
 import type { MapPlace } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -8,6 +9,34 @@ import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
 import { DigitKeys } from '../shell/digit-keys';
+import { durationText } from '../shell/game-shell';
+import { ThemeService } from '../theme/theme.service';
+
+export interface EventRow {
+  id: string;
+  name: LocalizedText;
+  atMinute: number;
+  /** Game minutes until it happens; 0 once it has. */
+  left: number;
+  /** `soon` and `near` follow the clock's low and critical thresholds (05 `controls.clock`). */
+  state: 'ahead' | 'soon' | 'near' | 'passed';
+}
+
+/**
+ * The events the party knows about (those with a name), the coming ones first in the order they
+ * happen, the passed ones after them.
+ */
+export function eventRows(events: readonly TimedEvent[], nowMinutes: number, thresholds: { low: number; critical: number }): EventRow[] {
+  const rows = events
+    .filter((e) => e.name !== undefined)
+    .map((e): EventRow => {
+      const left = Math.max(0, e.atMinute - nowMinutes);
+      const state = left === 0 ? 'passed' : left < thresholds.critical ? 'near' : left < thresholds.low ? 'soon' : 'ahead';
+      return { id: e.id, name: e.name!, atMinute: e.atMinute, left, state };
+    });
+  const order = (r: EventRow) => (r.state === 'passed' ? 1 : 0);
+  return rows.sort((a, b) => order(a) - order(b) || a.atMinute - b.atMinute);
+}
 
 export interface RouteLine {
   to: string;
@@ -76,6 +105,17 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
         </div>
       </section>
       <aside class="play-side">
+        @if (events().length > 0) {
+          <div class="panel map-events">
+            <strong>{{ 'map.timedEvents' | ui }}</strong>
+            @for (e of events(); track e.id) {
+              <div class="row between small map-event" [class.soon]="e.state === 'soon'" [class.near]="e.state === 'near'" [class.muted]="e.state === 'passed'">
+                <span><span class="event-hour">{{ clockAt(e.atMinute) }}</span> {{ e.name | t }}</span>
+                <span class="event-left">@if (e.state === 'passed') { {{ 'map.passed' | ui }} } @else { {{ 'map.in' | ui: { t: duration(e.left) } }} }</span>
+              </div>
+            }
+          </div>
+        }
         @if (shown(); as p) {
           <div class="panel place-card" [class.unvisited]="!p.visited && !p.current">
             @if (placeImage(p.location.image); as img) { <app-asset-image class="place-picture" [src]="img" [alt]="p.location.name | t" /> }
@@ -103,18 +143,13 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
             </button>
           }
         </div>
-        <div class="panel">
-          <strong>{{ 'map.timedEvents' | ui }}</strong>
-          @for (event of session.scenario()?.timedEvents ?? []; track event.id) {
-            <span class="small" [class.muted]="fired(event.id)">{{ clockAt(event.atMinute) }} · {{ event.id }} @if (fired(event.id)) { · {{ 'map.passed' | ui }} }</span>
-          }
-        </div>
       </aside>
     </div>
   `,
 })
 export class MapView {
   protected readonly session = inject(GameSessionService);
+  private readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
   private readonly content = inject(ContentService);
   /** The act's map painting; without one the nodes sit on the plain surface. */
@@ -154,8 +189,13 @@ export class MapView {
     if (this.session.travelToPlace(p.location.id)) void this.router.navigateByUrl('/play');
   }
 
-  protected fired(id: string): boolean {
-    return this.session.state()?.firedEvents.includes(id) ?? false;
+  /** The named timed events of the scenario with the time left to each. */
+  protected readonly events = computed(() =>
+    eventRows(this.session.scenario()?.timedEvents ?? [], this.session.state()?.minutes ?? 0, this.theme.clockThresholds()),
+  );
+
+  protected duration(minutes: number): string {
+    return durationText(minutes);
   }
 
   protected clockAt(minute: number): string {

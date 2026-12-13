@@ -43,6 +43,7 @@ acts:
 timedEvents:
   - id: porter-goes-home
     atMinute: 240    # midnight
+    name: { cs: Vrátný jde domů, en: The porter goes home }
     text:
       cs: "Půlnoc. Lampa ve vrátnici zhasne. Pan Tully jde domů a klíče nechává za sklem."
       en: "Midnight. The lamp in the porter's lodge goes out. Mr. Tully goes home and leaves the keys behind glass."

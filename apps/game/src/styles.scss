@@ -619,9 +619,17 @@ html[data-log-surface="paper"] .node .node-tag { border-color: transparent; back
 html[data-log-surface="paper"] .node:not(.current):hover:not(:disabled) .node-tag { border-color: var(--log-mark); }
 html[data-log-surface="paper"] .node.current .node-tag { border-color: var(--color-primary); }
 html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: var(--log-ink-muted); }
+/* What the party knows will happen and when (06): the hour, the name, the time left; the time left
+   takes the clock's low and critical colours as it comes near. */
+.map-events { gap: var(--space-1);
+  .event-hour { font-variant-numeric: tabular-nums; color: var(--color-text-muted); margin-right: var(--space-1); }
+  .event-left { flex: none; font-variant-numeric: tabular-nums; color: var(--color-text-muted); }
+  .map-event.soon .event-left { color: var(--clock-low-color); }
+  .map-event.near { .event-left, .event-hour { color: var(--clock-critical-color); } font-weight: 600; }
+}
 /* The side card of the map (06): the place pointed at, or the party's, with its painting large. */
 .place-card { gap: var(--space-2);
-  .place-picture { display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
+  .place-picture { display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-surface-raised); img { width: 100%; height: 100%; object-fit: cover; display: block; } }
   &.unvisited .place-picture img { filter: grayscale(0.85) brightness(0.85); }
   .place-name { font-family: var(--font-display); font-size: var(--text-lg); }
   p { margin: 0; }

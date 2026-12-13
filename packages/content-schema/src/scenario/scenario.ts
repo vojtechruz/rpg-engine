@@ -39,6 +39,11 @@ export type Act = z.infer<typeof Act>;
 export const TimedEvent = z.strictObject({
   id: Id,
   atMinute: Minutes,
+  /**
+   * What the party knows the event as ("The library closes"). A named event is listed on the
+   * map with its hour and the time left; one without a name stays a surprise and is not listed.
+   */
+  name: LocalizedText.optional(),
   condition: Condition.optional(),
   text: LocalizedText.optional(),
   narration: LocalizedAsset.optional(),

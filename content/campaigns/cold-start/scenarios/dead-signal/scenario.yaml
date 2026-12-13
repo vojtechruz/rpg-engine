@@ -27,6 +27,7 @@ acts:
 timedEvents:
   - id: air-warning
     atMinute: 120
+    name: { cs: Hlášení o vzduchu v obleku, en: Suit air report }
     text: { cs: "Hlášení obleku: zbývá 60 minut vzduchu.", en: "Suit report: 60 minutes of air remaining." }
     narration: { cs: audio/cs/event-air-warning.mp3, en: audio/en/event-air-warning.mp3 }
 
