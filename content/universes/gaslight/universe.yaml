@@ -93,7 +93,7 @@ scenes:
   newMember:
     id: new-member
     image: images/scenes/scene-new-member.webp
-    alt: { cs: "Neznámá postava v kabátě a klobouku ve dveřích proti plynovému světlu, tvář ve stínu.", en: "An unknown figure in a coat and hat in a doorway against gaslight, the face in shadow." }
+    alt: { cs: "Neznámá postava v kabátě a klobouku zezadu, hledí do mlhy v ulici s plynovými lampami.", en: "An unknown figure in a coat and hat seen from behind, looking into the fog of a gaslit street." }
   watch:
     id: watch
     image: images/ui/watch-face.webp
