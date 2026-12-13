@@ -90,7 +90,7 @@ scenes:
   newMember:
     id: new-member
     image: images/scenes/scene-new-member.webp
-    alt: { cs: "Neznámá postava v kabátě a klobouku v mlze pod lampou, tvář ve stínu.", en: "An unknown figure in a coat and hat in the fog under a lamp, the face in shadow." }
+    alt: { cs: "Neznámá postava v baloňáku a klobouku zezadu, hledí přes přístav do mlhy.", en: "An unknown figure in a trench coat and hat seen from behind, looking across the harbour into the fog." }
   watch:
     id: watch
     image: images/ui/watch-face.webp
