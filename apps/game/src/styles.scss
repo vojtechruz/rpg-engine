@@ -370,6 +370,9 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   .raised { color: var(--color-positive); }
   .lowered { color: var(--color-negative); }
   .delta { min-width: 2.4rem; text-align: left; font-variant-numeric: tabular-nums; }
+  /* A step that cannot be taken (at the limit, no points left) steps back: no box, a faint sign. The live one keeps its box and full ink. */
+  .btn { border-color: var(--color-text-muted); color: var(--color-text); font-weight: 600; }
+  .btn:disabled { border-color: transparent; background: transparent; color: var(--color-text-muted); opacity: 0.3; font-weight: 400; }
   .btn.small { min-width: 2rem; }
 }
 .skill-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--space-4) var(--space-6); }
