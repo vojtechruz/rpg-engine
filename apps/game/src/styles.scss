@@ -326,8 +326,9 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
 }
 .origin-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: var(--space-3); }
 .card.origin-card { flex-direction: row; align-items: flex-start; gap: var(--space-3); text-align: left;
-  .portrait { width: 5.5rem; height: 5.5rem; border-radius: var(--radius-sm); flex-shrink: 0; }
+  .portrait { width: 7rem; height: 7rem; border-radius: var(--radius-sm); flex-shrink: 0; }
   .stack { min-width: 0; }
+  .origin-face { margin: 0 0.5rem 0.5rem 0; }
   &:disabled { opacity: 0.55; cursor: var(--cursor-arrow); }
 }
 .card.origin-card.custom { border-style: dashed; &.selected { border-style: solid; }
@@ -1072,3 +1073,8 @@ dialog.confirm::backdrop { background: rgb(0 0 0 / 0.6); }
 /* A choice that is closed (06): the reason sits under the label, in the warning colour, and stays readable on the greyed button. */
 .why-not { display: block; color: var(--color-warning); }
 .opt-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+
+/* Origin (06): an archetype's other face as a medallion on the corner of its portrait. */
+.origin-face { position: relative; flex: none; display: block; }
+.origin-face .other-face { position: absolute; right: -0.75rem; bottom: -0.75rem; width: 52%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 2px solid var(--color-surface); box-shadow: 0 0 0 1px var(--color-border), 0 0.2rem 0.5rem rgb(0 0 0 / 0.5); }
+.origin-face .other-face img { display: block; width: 180%; height: 180%; max-width: none; margin: -22% 0 0 -40%; object-fit: cover; }

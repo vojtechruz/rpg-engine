@@ -152,7 +152,10 @@ type Step = (typeof STEPS)[number];
             <div class="origin-cards">
               @for (a of archetypes(); track a.id) {
                 <button type="button" class="card selectable origin-card" [class.selected]="shown()?.archetype?.id === a.id" [attr.aria-pressed]="shown()?.archetype?.id === a.id" [disabled]="originBlocked(a.id)" (click)="pickOrigin(a.id)">
-                  <app-asset-image class="portrait" [src]="universeAsset(a.portrait)" alt="" />
+                  <span class="origin-face">
+                    <app-asset-image class="portrait" [src]="universeAsset(a.portrait)" alt="" />
+                    @for (look of a.looks; track look.portrait) { <app-asset-image class="other-face" [src]="universeAsset(look.portrait)" alt="" /> }
+                  </span>
                   <span class="stack">
                     <strong>{{ a.name | t }} @if (inParty(a.id) && shown()?.archetype?.id !== a.id) { <span class="tag">{{ 'create.inParty' | ui }}</span> }</strong>
                     @if (a.description) { <span class="small">{{ a.description | t }}</span> }
