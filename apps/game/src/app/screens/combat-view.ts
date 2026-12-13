@@ -8,6 +8,7 @@ import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
+import { WhyNot } from '../shell/why-not';
 import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
@@ -22,7 +23,7 @@ import { TipDirective } from '../tip/tip.directive';
  */
 @Component({
   selector: 'app-combat-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, WhyNot],
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     @if (session.combatView(); as cv) {
@@ -101,7 +102,8 @@ import { TipDirective } from '../tip/tip.directive';
                 }
                 @for (a of cv.abilities; track a.id) {
                   <button type="button" class="btn opt" [disabled]="!a.affordable" (click)="session.combatAbility(a.id)">
-                    <span>{{ a.name | t }}</span><span class="muted small">{{ 'combat.abilityCostsTurn' | ui }}</span>
+                    <span class="opt-text"><span>{{ a.name | t }}</span>@if (a.missing; as miss) { <app-why-not [shortfall]="{ kind: 'resource', id: miss.resource, need: miss.need, have: miss.have }" /> }</span>
+                    <span class="muted small">{{ 'combat.abilityCostsTurn' | ui }}</span>
                   </button>
                 }
                 <button type="button" class="btn opt" [disabled]="!cv.flee.allowed" (click)="session.combatFlee()">

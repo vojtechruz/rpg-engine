@@ -170,6 +170,9 @@ revealed clues.
   `costMinutes`, and its interaction.
 - **Dialogue**: an NPC (`name`, optional `portrait`) and nodes with options;
   an option may carry a check with `next` and `nextOnFailure`.
+  An option whose `condition` fails stays listed, greyed, with a reason under it: its
+  `unavailableText` when written, else what the party is short of (money, an item, a skill,
+  attribute or resource below its `gte`), else a general line.
 - **Combat**: enemies with counts, `mandatory`, environment modifiers,
   minutes per round, `onVictory`, `onDefeat`, `onFlee`.
 - **Ending**: outcome (`success`, `partial`, `failure`), texts and

@@ -8,6 +8,7 @@ import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
+import { WhyNot } from '../shell/why-not';
 import { UiTextService } from '../i18n/ui-text.service';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
@@ -59,7 +60,7 @@ export function cropPosition(x: number, y: number): string {
 
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot],
   host: { '(document:keydown.escape)': 'leaveClue($event)' },
   template: `
     @if (session.view(); as view) {
@@ -93,9 +94,7 @@ export function cropPosition(x: number, y: number): string {
                 <span class="exit-body">
                   <span class="exit-name">{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }}</span>
                   <span class="muted small">{{ 'common.min' | ui: { n: e.exit.costMinutes } }}</span>
-                  @if (!e.open && e.lockedText) {
-                    <span class="muted small">{{ e.lockedText | t }}</span>
-                  }
+                  @if (!e.open) { <app-why-not [text]="e.lockedText" /> }
                 </span>
               </button>
             }
@@ -129,7 +128,7 @@ export function cropPosition(x: number, y: number): string {
                     <p>{{ dlg.text | t }}</p>
                     @for (o of dlg.options; track o.index) {
                       <button type="button" class="btn opt" [disabled]="!o.available" (click)="session.dialogueChoose(o.index)">
-                        <span>{{ o.label | t }}</span>
+                        <span class="opt-text"><span>{{ o.label | t }}</span>@if (!o.available) { <app-why-not [text]="o.unavailableText" [shortfall]="o.shortfall" /> }</span>
                         @if (o.check; as ch) { <span class="muted small">{{ oddsText(ch) }}</span> }
                       </button>
                     }
@@ -146,7 +145,10 @@ export function cropPosition(x: number, y: number): string {
                     <p>{{ opts.text | t }}</p>
                     @for (o of opts.options; track o.option.id) {
                       <button type="button" class="btn opt" [disabled]="!o.available" (click)="session.choose({ event: pending.event }, o.option.id)">
-                        <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
+                        <span class="opt-text">
+                          <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
+                          @if (!o.available) { <app-why-not [text]="o.unavailableText" [shortfall]="o.shortfall" /> }
+                        </span>
                         <span class="muted small">{{ o.check ? oddsText(o.check) : ('loc.noRoll' | ui) }} · {{ 'common.min' | ui: { n: o.costMinutes } }}</span>
                       </button>
                     }
@@ -170,10 +172,9 @@ export function cropPosition(x: number, y: number): string {
                     @if (session.options({ clue: c.clue.id }); as opts) {
                       @for (o of opts.options; track o.option.id) {
                         <button type="button" class="btn opt" [disabled]="!o.available || busy()" (click)="session.choose({ clue: c.clue.id }, o.option.id)">
-                          <span>
-                            {{ o.option.label | t }}
-                            @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }
-                            @if (!o.available && o.unavailableText) { <span class="muted small">· {{ o.unavailableText | t }}</span> }
+                          <span class="opt-text">
+                            <span>{{ o.option.label | t }} @if (o.option.hint) { <span class="muted small">· {{ o.option.hint | t }}</span> }</span>
+                            @if (!o.available) { <app-why-not [text]="o.unavailableText" [shortfall]="o.shortfall" /> }
                           </span>
                           <span class="muted small">{{ o.check ? oddsText(o.check) : ('loc.noRoll' | ui) }} · {{ 'common.min' | ui: { n: o.costMinutes } }}</span>
                         </button>

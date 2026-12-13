@@ -1060,3 +1060,15 @@ app-universe-select .worlds .cover-card { background: color-mix(in srgb, var(--c
   &.focus { border-color: var(--color-primary); }
   &.empty { border-style: dashed; background: transparent; .cover { border-bottom-style: dashed; background: transparent; } }
 }
+
+/* Confirming (06): one question in a modal box over the dimmed screen. */
+dialog.confirm { padding: 0; border: 0; background: none; color: inherit; max-width: min(30rem, calc(100vw - 2rem)); }
+dialog.confirm::backdrop { background: rgb(0 0 0 / 0.6); }
+.confirm-box { padding: 1.25rem 1.5rem; background: var(--color-surface-raised); color: var(--color-text); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-family: var(--font-body); box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.6); }
+.confirm-box h2 { margin: 0; font-size: 1.15rem; }
+.confirm-box p { margin: 0; }
+.confirm-actions { justify-content: flex-end; margin-top: 0.5rem; }
+
+/* A choice that is closed (06): the reason sits under the label, in the warning colour, and stays readable on the greyed button. */
+.why-not { display: block; color: var(--color-warning); }
+.opt-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }

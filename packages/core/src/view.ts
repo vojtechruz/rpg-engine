@@ -1,7 +1,7 @@
 import type { Clue, Exit, Location, LocalizedAsset, LocalizedText, Option } from '@rpg-engine/content-schema';
 import { actLocations, clueAvailable } from './actions.js';
 import { previewCheck, type CheckPreview } from './check.js';
-import { evaluate } from './condition.js';
+import { evaluate, shortfall, type Shortfall } from './condition.js';
 import type { EngineContext } from './context.js';
 import { pickRoller } from './effects.js';
 import type { ClueState, GameState } from './state.js';
@@ -69,6 +69,8 @@ export interface OptionView {
   option: Option;
   available: boolean;
   unavailableText?: LocalizedText | undefined;
+  /** What the party is short of, when the failed condition comes down to one nameable thing. */
+  shortfall?: Shortfall | undefined;
   /** Present when the option has a check: who would roll and with what odds. */
   check?: CheckPreview | undefined;
   costMinutes: number;
@@ -103,7 +105,10 @@ export function optionsView(
     const available = evaluate(ctx, state, option.condition, { actorId });
     if (!available && option.unavailableText === undefined) continue;
     const view: OptionView = { option, available, costMinutes: clueCost + option.costMinutes };
-    if (!available) view.unavailableText = option.unavailableText;
+    if (!available) {
+      view.unavailableText = option.unavailableText;
+      view.shortfall = shortfall(ctx, state, option.condition, { actorId });
+    }
     if (option.check) {
       const roller = pickRoller(ctx, state, option.check, actorId);
       view.check = previewCheck(ctx, state, roller, option.check.skill, option.check.modifiers);
@@ -126,6 +131,10 @@ export interface DialogueOptionView {
   index: number;
   label: LocalizedText;
   available: boolean;
+  /** The author's reason for a greyed option, when there is one. */
+  unavailableText?: LocalizedText | undefined;
+  /** What the party is short of, when the failed condition comes down to one nameable thing. */
+  shortfall?: Shortfall | undefined;
   check?: CheckPreview | undefined;
 }
 
@@ -146,6 +155,10 @@ export function dialogueView(ctx: EngineContext, state: GameState, actorId?: str
   const options: DialogueOptionView[] = node.options.map((o, index) => {
     const available = evaluate(ctx, state, o.condition, { actorId });
     const view: DialogueOptionView = { index, label: o.label, available };
+    if (!available) {
+      view.unavailableText = o.unavailableText;
+      view.shortfall = shortfall(ctx, state, o.condition, { actorId });
+    }
     if (o.check) {
       const roller = pickRoller(ctx, state, o.check, actorId);
       view.check = previewCheck(ctx, state, roller, o.check.skill, o.check.modifiers);

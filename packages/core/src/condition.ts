@@ -120,3 +120,51 @@ export function evaluate(ctx: EngineContext, state: GameState, cond: Condition |
   }
   return false;
 }
+
+/** What a failed condition is short of, when that is one plain thing the screen can name. */
+export type Shortfall =
+  | { kind: 'money'; need: number; have: number }
+  | { kind: 'item'; item: string }
+  | { kind: 'skill' | 'attribute' | 'resource'; id: string; need: number; have: number };
+
+/** The value a `who` atom compares: the actor's, the party's best, or with `party-all` its weakest. */
+function numericHave(state: GameState, scope: Scope, who: Who, read: (c: CharacterState) => number): number {
+  const party = activeParty(state);
+  if (who === 'actor') {
+    const actor = findCharacter(state, scope.actorId) ?? party[0];
+    return actor ? read(actor) : 0;
+  }
+  if (party.length === 0) return 0;
+  return who === 'party-all' ? Math.min(...party.map(read)) : Math.max(...party.map(read));
+}
+
+/**
+ * Why a condition fails, for the reason line under a greyed option: not enough money, a missing
+ * item, a skill, attribute or resource below its `gte`. Looks through `all` for the first part
+ * that fails with such a reason. Undefined when the condition holds or fails for something a
+ * number cannot say (a flag, a clue, a script); the screen then shows its general line.
+ */
+export function shortfall(ctx: EngineContext, state: GameState, cond: Condition | undefined, scope: Scope = {}): Shortfall | undefined {
+  if (cond === undefined || evaluate(ctx, state, cond, scope)) return undefined;
+  if ('all' in cond) {
+    for (const part of cond.all) {
+      const found = shortfall(ctx, state, part, scope);
+      if (found) return found;
+    }
+    return undefined;
+  }
+  if ('money' in cond && cond.gte !== undefined && ctx.universe.settings.money.enabled) {
+    const have = cond.money === 'actor' ? numericHave(state, scope, 'actor', (c) => c.money ?? 0) : state.party.reduce((sum, c) => sum + (c.money ?? 0), 0);
+    return have < cond.gte ? { kind: 'money', need: cond.gte, have } : undefined;
+  }
+  if ('item' in cond) return cond.present ? { kind: 'item', item: cond.item } : undefined;
+  const numeric = (kind: 'skill' | 'attribute' | 'resource', id: string, who: Who, gte: number | undefined, read: (c: CharacterState) => number): Shortfall | undefined => {
+    if (gte === undefined) return undefined;
+    const have = numericHave(state, scope, who, read);
+    return have < gte ? { kind, id, need: gte, have } : undefined;
+  };
+  if ('skill' in cond) return numeric('skill', cond.skill, cond.who, cond.gte, (c) => c.skills[cond.skill] ?? 0);
+  if ('attribute' in cond) return numeric('attribute', cond.attribute, cond.who, cond.gte, (c) => c.attributes[cond.attribute] ?? 0);
+  if ('resource' in cond) return numeric('resource', cond.resource, cond.who, cond.gte, (c) => c.resources[cond.resource]?.current ?? 0);
+  return undefined;
+}

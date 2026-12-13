@@ -12,7 +12,9 @@ import { skillGroups } from '../content/skill-groups';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { UiTextService } from '../i18n/ui-text.service';
+import { ConfirmService } from '../confirm/confirm.service';
 import { GameSessionService } from '../session/game-session.service';
+import { AUTOSAVE_ID, SaveService } from '../session/save.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { addMember, canAdd, fillRecommended, isLocked, makeLead, partyRules, removeMember, replaceMember, sizeFits, taken, type PartyRules } from '../session/party-rules';
 import { pickScene, scenePool, sceneUrl } from '../content/scenes';
@@ -397,6 +399,8 @@ export class CharacterCreation {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   protected readonly content = inject(ContentService);
   protected readonly session = inject(GameSessionService);
+  private readonly saves = inject(SaveService);
+  private readonly confirm = inject(ConfirmService);
   protected readonly draft = inject(PartyDraftService);
   private readonly language = inject(LanguageService);
   private readonly ui = inject(UiTextService);
@@ -798,6 +802,7 @@ export class CharacterCreation {
   }
 
   protected async begin(): Promise<void> {
+    if (this.saves.get(AUTOSAVE_ID) && !(await this.confirm.ask({ title: 'confirm.newGameTitle', text: 'confirm.newGameText', confirm: 'confirm.newGame' }))) return;
     await this.start(this.draft.sheets());
   }
 

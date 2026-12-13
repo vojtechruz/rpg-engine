@@ -13,6 +13,7 @@ import { GameSessionService } from '../session/game-session.service';
 import { PartyDraftService } from '../session/party-draft.service';
 import { partyRules } from '../session/party-rules';
 import { AUTOSAVE_ID, DEV_AUTOSAVE_ID, MANUAL_SLOTS, SaveService, type SaveRecord } from '../session/save.service';
+import { ConfirmService } from '../confirm/confirm.service';
 import { ScreenNav } from '../shell/screen-nav';
 import { CardNav } from './card-nav';
 import { SceneScreen } from './scene-screen';
@@ -165,6 +166,7 @@ export class TitleScreen {
   protected readonly session = inject(GameSessionService);
   protected readonly saves = inject(SaveService);
   private readonly draft = inject(PartyDraftService);
+  private readonly confirm = inject(ConfirmService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly ui = inject(UiTextService);
@@ -275,15 +277,20 @@ export class TitleScreen {
   }
 
   protected async load(record: SaveRecord): Promise<void> {
+    if (this.session.running() && !(await this.confirm.ask({ title: 'confirm.loadTitle', text: 'confirm.loadText', params: { name: record.label }, confirm: 'menu.load' }))) return;
     await this.content.loadForSave(record.summary.universeId, record.summary.scenarioId);
     if (this.session.load(record)) await this.router.navigateByUrl('/play');
   }
 
   protected async save(id: string): Promise<void> {
+    const old = this.saves.get(id);
+    if (old && !(await this.confirm.ask({ title: 'confirm.overwriteTitle', text: 'confirm.cannotUndo', params: { name: old.label }, confirm: 'confirm.overwrite', danger: true }))) return;
     await this.session.save(id, `Slot ${id.slice(-1)}`);
   }
 
   protected async remove(id: string): Promise<void> {
+    const name = this.saves.get(id)?.label ?? id;
+    if (!(await this.confirm.ask({ title: 'confirm.deleteTitle', text: 'confirm.cannotUndo', params: { name }, confirm: 'menu.delete', danger: true }))) return;
     await this.saves.delete(id);
   }
 

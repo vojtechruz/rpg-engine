@@ -99,6 +99,22 @@ Nothing is modal in v1. A pending dialogue or event takes the focus panel and di
 exits and clues until resolved; combat takes the whole main area. Confirmations (07) are the
 only dialogs, limited to one at a time.
 
+Confirming (2026-12-13): before an action that cannot be undone the game asks once, in a native
+modal dialog over the dimmed screen: deleting a save, saving over a slot that holds one, loading a
+save while a game runs, and Begin in character creation when an automatic save would be replaced.
+The box has the question as its heading (with the save's name), one line on what is lost, Cancel
+and the action's own verb (Delete, Overwrite, Load, Start); a destructive verb is drawn as danger.
+Focus starts on Cancel, Escape and a click beside the box mean no, and the game's shortcuts stay
+quiet while it is open. Settings keeps its inline "delete all" question.
+
+A choice that is closed (2026-12-13): a greyed option never stands without a reason. Under its
+label, in the warning colour, is the author's `unavailableText` when the content has one, else what
+the party is short of when the condition comes down to one thing (money with both amounts, a
+missing item by name, a skill, attribute or resource with the value needed and the value held),
+else "not possible now". The same line is on a locked exit, on a combat ability the actor cannot
+pay for, and on the map: one line over the places while a dialogue or event waits for an answer,
+"no way there from here" on a place without a route.
+
 ### Responsiveness
 
 | Breakpoint | Width | Layout |

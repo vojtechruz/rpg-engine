@@ -66,6 +66,8 @@ export type Ending = z.infer<typeof Ending>;
 export const DialogueOption = z.strictObject({
   label: LocalizedText,
   condition: Condition.optional(),
+  /** Shown under the greyed option when the condition fails. Without it the game names what is missing if it can. */
+  unavailableText: LocalizedText.optional(),
   check: Check.optional(),
   effects: Effects,
   /** Next node; `end` closes the dialogue. On a check, success goes to `next`, failure to `nextOnFailure`. */

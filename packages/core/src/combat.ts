@@ -409,7 +409,8 @@ export interface CombatView {
   order: { id: string; name: LocalizedText; party: boolean; down: boolean; acting: boolean; guarding: boolean }[];
   enemies: EnemyView[];
   items: { item: Item; quantity: number }[];
-  abilities: { id: string; name: LocalizedText; affordable: boolean }[];
+  /** `missing` names the first resource the actor is short of for an ability they cannot afford. */
+  abilities: { id: string; name: LocalizedText; affordable: boolean; missing?: { resource: string; need: number; have: number } | undefined }[];
   flee: { allowed: boolean; preview?: CheckPreview | undefined };
   canAttack: boolean;
 }
@@ -457,8 +458,9 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
     ? actor.abilities.flatMap((id) => {
         const a = ctx.abilities.get(id);
         if (!a || (a.usableIn !== 'both' && a.usableIn !== 'combat')) return [];
-        const affordable = a.cost.every((c) => (actor.resources[c.resource]?.current ?? 0) >= c.amount);
-        return [{ id, name: a.name, affordable }];
+        const short = a.cost.find((c) => (actor.resources[c.resource]?.current ?? 0) < c.amount);
+        const missing = short ? { resource: short.resource, need: short.amount, have: actor.resources[short.resource]?.current ?? 0 } : undefined;
+        return [{ id, name: a.name, affordable: short === undefined, missing }];
       })
     : [];
   const fleeSkill = ctx.universe.settings.combat.fleeSkill;

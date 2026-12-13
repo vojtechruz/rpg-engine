@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ConfirmHost } from './confirm/confirm-host';
 import { DevConsole } from './dev/dev-console';
 import { DevService } from './dev/dev.service';
 import { ThemeService } from './theme/theme.service';
@@ -8,9 +9,9 @@ import { TipHost } from './tip/tip-host';
 @Component({
   selector: 'app-root',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, TipHost, DevConsole],
+  imports: [RouterOutlet, TipHost, ConfirmHost, DevConsole],
   template: `
-    <router-outlet /><app-tip-host />
+    <router-outlet /><app-tip-host /><app-confirm-host />
     @if (dev.enabled()) {
       @if (dev.open()) {
         @defer {

@@ -133,12 +133,13 @@ export function routeLines(places: MapPlace[], open: (p: MapPlace) => boolean): 
         }
         <div class="panel">
           <strong>{{ 'map.places' | ui }}</strong>
+          @if (session.pending() !== undefined) { <span class="why-not small">{{ 'map.answerFirst' | ui }}</span> }
           @for (p of session.map(); track p.location.id) {
             <button type="button" class="btn opt" [class.current]="p.current" (click)="travelTo(p)" [disabled]="blocked(p)"
               (mouseenter)="shownId.set(p.location.id)" (mouseleave)="shownId.set(undefined)" (focus)="shownId.set(p.location.id)" (blur)="shownId.set(undefined)">
               <span>{{ p.location.name | t }}</span>
               <span class="muted small">
-                @if (p.current) { {{ 'map.here' | ui }} } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
+                @if (p.current) { {{ 'map.here' | ui }} } @else if (noRoute(p)) { <span class="why-not">{{ 'map.noRoute' | ui }}</span> } @else { {{ 'common.min' | ui: { n: costTo(p) } }} @if (!p.visited) { · {{ 'map.unvisited' | ui }} } }
               </span>
             </button>
           }
@@ -179,6 +180,11 @@ export class MapView {
   /** No travel to where the party is, while something waits for an answer, or without a route. */
   protected blocked(p: MapPlace): boolean {
     return p.current || this.session.pending() !== undefined || this.session.routeCost(p.location.id) === undefined;
+  }
+
+  /** The act's map has the place, but no open way leads there from here. */
+  protected noRoute(p: MapPlace): boolean {
+    return !p.current && this.session.routeCost(p.location.id) === undefined;
   }
 
   protected costTo(p: MapPlace): number | string {
