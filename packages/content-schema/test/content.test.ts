@@ -114,4 +114,15 @@ describe('lint', () => {
     const messages = lintScenario(u, s).map((i) => i.message);
     expect(messages).toContain('location "island" is not reachable from the start');
   });
+
+  it('accepts audio tags and warns about brackets that are not', () => {
+    const u = loadUniverse(universeDir).data!;
+    const s = structuredClone(loadScenario(scenarioDir, u).data!);
+    expect(lintScenario(u, s).some((i) => i.message.includes('audio tag'))).toBe(false);
+    s.endings[0]!.text = { cs: '[tired] Je po všem. [high-pitched] Skoro. [pacing] Jdeme.' };
+    const tagIssues = lintScenario(u, s).filter((i) => i.path.startsWith('endings[0].text'));
+    expect(tagIssues.map((i) => i.path)).toEqual(['endings[0].text.cs', 'endings[0].text.cs']);
+    expect(tagIssues[0]!.message).toContain('"[high-pitched]" is not an audio tag');
+    expect(tagIssues[1]!.message).toContain('"[pacing]" says what the speaker does');
+  });
 });

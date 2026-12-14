@@ -143,6 +143,8 @@ export const Narrator = z.strictObject({
    * Per-provider settings for the narrator audio generator (`tools/narrator-tts`),
    * keyed by provider id (`elevenlabs`, `google`, `azure`, `piper`). `voice` and
    * `model` are common; other keys are passed to the provider as they are.
+   * `direction` holds audio tags put before every line (`[dramatically] [deep voice]`);
+   * only models that perform tags use it.
    */
   tts: z.record(z.string(), z.looseObject({ voice: z.string().optional(), model: z.string().optional() })).default({}),
 });

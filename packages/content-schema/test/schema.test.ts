@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CampaignParty, Check, Condition, Effect, Location, LocalizedAsset, Option, resolveAsset, resolveText } from '../src/index.js';
+import { CampaignParty, Check, Condition, Effect, Location, LocalizedAsset, Option, bracketGroups, isTagsOnly, resolveAsset, resolveSpokenText, resolveText, stripTags } from '../src/index.js';
 
 describe('Condition', () => {
   it('parses nested boolean expressions and applies atom defaults', () => {
@@ -63,6 +63,37 @@ describe('resolveText', () => {
     expect(resolveText({ cs: 'Ahoj', en: 'Hi' }, 'en', 'cs')).toBe('Hi');
     expect(resolveText({ cs: 'Ahoj' }, 'en', 'cs')).toBe('Ahoj');
     expect(resolveText({ de: 'Hallo' }, 'en', 'cs')).toBe('Hallo');
+  });
+
+  it('hides audio tags from the shown text and keeps them in the spoken one', () => {
+    const line = { cs: '[sarcastic] Vy že jste vyšetřovatelé? [snorts] To určitě.' };
+    expect(resolveText(line, 'cs', 'cs')).toBe('Vy že jste vyšetřovatelé? To určitě.');
+    expect(resolveSpokenText(line, 'cs', 'cs')).toBe(line.cs);
+  });
+});
+
+describe('audio tags', () => {
+  it('strips tags anywhere in a line and tidies the spaces', () => {
+    expect(stripTags('[nervous] [trembling voice] Já... já jsem nic neviděl. [gasps] Prosím.')).toBe('Já... já jsem nic neviděl. Prosím.');
+    expect(stripTags('Dům dýchá [pause], pomalu [laughs softly]')).toBe('Dům dýchá, pomalu');
+    expect(stripTags('První řádek [sighs]\n[softly] druhý')).toBe('První řádek\ndruhý');
+    expect(stripTags('bez tagů')).toBe('bez tagů');
+  });
+
+  it('leaves brackets that are not tags', () => {
+    expect(stripTags('Na dveřích stálo [ZAVŘENO] a číslo [12].')).toBe('Na dveřích stálo [ZAVŘENO] a číslo [12].');
+    expect(stripTags('[high-pitched] Ne!')).toBe('[high-pitched] Ne!');
+  });
+
+  it('tells tags, stage directions and other brackets apart', () => {
+    expect(bracketGroups('[laughs] a [grinning] b [Poznámka] c')).toEqual([
+      { body: 'laughs', tag: true, stageDirection: false },
+      { body: 'grinning', tag: true, stageDirection: true },
+      { body: 'Poznámka', tag: false, stageDirection: false },
+    ]);
+    expect(isTagsOnly('[dramatically] [deep voice]')).toBe(true);
+    expect(isTagsOnly('[dramatically] hluboce')).toBe(false);
+    expect(isTagsOnly('[Dramaticky]')).toBe(false);
   });
 });
 

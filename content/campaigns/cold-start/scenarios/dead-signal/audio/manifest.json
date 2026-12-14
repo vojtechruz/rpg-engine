@@ -4,10 +4,10 @@
     "audio/cs/act-act-1-intro.mp3": {
       "key": "act/act-1/intro",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "4f4bacf70852e2cf",
+      "provider": "elevenlabs",
+      "hash": "481fcd4a2b017143",
       "text": "Přechodová komora se za vámi zavřela. Stanice je studená, tmavá a tichá. Zásoba vzduchu v oblecích je 180 minut.",
-      "generatedAt": "2026-12-05T22:47:42.824Z"
+      "generatedAt": "2026-12-14T21:48:38.499Z"
     },
     "audio/cs/clue-breaker-repair-failure.mp3": {
       "key": "clue/breaker/repair/failure",
@@ -124,18 +124,18 @@
     "audio/cs/location-airlock.mp3": {
       "key": "location/airlock",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "177fc2925afdf066",
+      "provider": "elevenlabs",
+      "hash": "126abe6b41437a27",
       "text": "Tlak vyrovnán. Vítejte na Kessleru-4. Posádka neodpovídá.",
-      "generatedAt": "2026-12-05T22:47:37.403Z"
+      "generatedAt": "2026-12-14T21:48:43.323Z"
     },
     "audio/cs/location-reactor-room.mp3": {
       "key": "location/reactor-room",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "ae172b3d7956f722",
+      "provider": "elevenlabs",
+      "hash": "7afd6df873d4f575",
       "text": "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.",
-      "generatedAt": "2026-12-05T22:47:32.247Z"
+      "generatedAt": "2026-12-14T21:48:41.491Z"
     },
     "audio/en/act-act-1-intro.mp3": {
       "key": "act/act-1/intro",

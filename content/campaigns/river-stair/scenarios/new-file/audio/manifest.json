@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "lines": {
+    "audio/cs/act-act-1-intro.mp3": {
+      "key": "act/act-1/intro",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "7529defc987b6446",
+      "text": "Vrátný zapálil jedinou plynovou lampu v čítárně a odešel. Na zeleném sukně leží otevřená složka a hodinky, které ukazují devět.",
+      "generatedAt": "2026-12-14T21:48:25.117Z"
+    },
+    "audio/cs/clue-case-index-success.mp3": {
+      "key": "clue/case-index/success",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "98a86b57367da112",
+      "text": "Stejný fialový terčík se objevuje ve třech starších složkách. Všechny tři končí na schodech k řece pod nábřežím.",
+      "generatedAt": "2026-12-14T21:48:33.850Z"
+    },
+    "audio/cs/ending-lodge-named.mp3": {
+      "key": "ending/lodge-named",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "0ed170990939b982",
+      "text": "Ráno přijde telegram a vy na něj máte odpověď. Čtenář případů ji zapíše do rejstříku a složku nezavře. Takové se nezavírají.",
+      "generatedAt": "2026-12-14T21:48:29.662Z"
+    }
+  }
+}

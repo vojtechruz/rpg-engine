@@ -1,9 +1,14 @@
+import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { generate } from './generate.js';
 import { PROVIDERS, providerById } from './providers/index.js';
 
-const HELP = `Generate narrator audio for every narration line in the content.
+// Provider keys may live in the repository's .env (gitignored); variables already set in the environment win.
+const envFile = resolve(import.meta.dirname, '../../../.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
+
+const HELP =`Generate narrator audio for every narration line in the content.
 
 Usage: npm run narrator:generate -- --provider <id> [options]
 
@@ -24,7 +29,7 @@ Options:
   --dry-run           only report what would be generated and how many characters it costs
   --help
 
-Keys: ELEVENLABS_API_KEY; GOOGLE_TTS_API_KEY or GOOGLE_ACCESS_TOKEN + GOOGLE_CLOUD_PROJECT;
+Keys (from the environment or the repository's .env): ELEVENLABS_API_KEY; GOOGLE_TTS_API_KEY or GOOGLE_ACCESS_TOKEN + GOOGLE_CLOUD_PROJECT;
 AZURE_SPEECH_KEY + AZURE_SPEECH_REGION; piper needs "pip install piper-tts" (PIPER_PYTHON picks the interpreter).
 Voice settings per provider live in universe.yaml under narrator.tts.`;
 

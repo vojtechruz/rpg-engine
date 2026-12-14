@@ -139,4 +139,34 @@ describe('generate', () => {
     expect(dry.characters).toBeGreaterThan(0);
     expect(existsSync(join(root, SCENARIO, 'audio/en/event-ritual-begins.wav'))).toBe(false);
   });
+
+  it('sends audio tags and the voice direction only to a model that performs them', () => {
+    // Its own copy of the content: the tests above leave theirs half generated.
+    const own = mkdtempSync(join(tmpdir(), 'narrator-tts-tags-'));
+    cpSync(SOURCE, own, { recursive: true });
+    const file = join(own, SCENARIO, 'scenario.yaml');
+    const before = readFileSync(file, 'utf8');
+    const scenario = loadContentRoot(own).scenarios.get('the-missing-scholar')!;
+    const intro = scenario.acts[0]!.intro!.text;
+    const cs = typeof intro === 'string' ? intro : intro['cs']!;
+    expect(before).toContain(cs);
+    const base = { contentRoot: own, scenario: 'the-missing-scholar', only: 'act/act-1/intro' };
+    const untouched = plan({ ...base, provider: mock }).items[0]!;
+    try {
+      // The tag goes inside the line: a YAML value that starts with `[` would need quotes.
+      writeFileSync(file, before.replace(cs, `${cs} [sighs]`));
+      const voice = { direction: '[dramatically] [deep voice]' };
+      const plain = plan({ ...base, provider: mock, voice }).items[0]!;
+      expect(plain.text).toBe(cs);
+      expect(plain.hash).toBe(untouched.hash);
+      const performed = plan({ ...base, provider: { ...mock, tags: () => true }, voice }).items[0]!;
+      expect(performed.text).toBe(`[dramatically] [deep voice] ${cs} [sighs]`);
+      expect(performed.hash).not.toBe(untouched.hash);
+      const wrong = plan({ ...base, provider: { ...mock, tags: () => true }, voice: { direction: 'dramaticky' } });
+      expect(wrong.items[0]!.text).toBe(`${cs} [sighs]`);
+      expect(wrong.warnings.some((w) => w.includes('not audio tags only'))).toBe(true);
+    } finally {
+      rmSync(own, { recursive: true, force: true });
+    }
+  });
 });

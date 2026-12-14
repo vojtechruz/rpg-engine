@@ -75,9 +75,9 @@ narrator:
   name: { cs: "Vypravěč", en: "Narrator" }
   voice: human, male, low register, slightly weary; dry and unhurried, literary without theatre; the gravity comes from restraint, not volume
   style: short sentences, dry irony, never explains the rules
-  # Settings for tools/narrator-tts. The ElevenLabs voice id is still to be picked after the listening test (docs/tts-research.md).
+  # Settings for tools/narrator-tts. ElevenLabs voice: Radan - Deep (Voice Library).
   tts:
-    elevenlabs: { voice: "", model: eleven_v3, stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: 0.9 }
+    elevenlabs: { voice: "Ds83HLxlalYdwK8IwqTu", model: eleven_v3, stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: 0.9 }
     google: { voice: Charon, model: chirp3-hd, speakingRate: 0.9 }
     azure: { voice: cs-CZ-AntoninNeural, rate: "-10%", pitch: "-2st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.15 }

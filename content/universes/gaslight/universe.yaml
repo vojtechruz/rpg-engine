@@ -78,9 +78,9 @@ narrator:
   name: { cs: "Čtenář případů", en: "Reader of cases" }
   voice: human, low-mid register, dry, precise and faintly amused; clipped sentences with exact pauses; never theatrical, never a whisper
   style: reads the case file aloud before the party goes out; short sentences, exact times and places, the amusement is in the timing
-  # Settings for tools/narrator-tts. The ElevenLabs voice id is still to be picked (design bible 11).
+  # Settings for tools/narrator-tts. ElevenLabs voice: Radan - Deep (Voice Library), shared with lovecraft on purpose.
   tts:
-    elevenlabs: { voice: "", model: eleven_v3, stability: 0.7, similarity_boost: 0.75, style: 0.15, speed: 0.95 }
+    elevenlabs: { voice: "Ds83HLxlalYdwK8IwqTu", model: eleven_v3, stability: 0.7, similarity_boost: 0.75, style: 0.15, speed: 0.95 }
     google: { voice: Charon, model: chirp3-hd, speakingRate: 0.95 }
     azure: { voice: cs-CZ-AntoninNeural, rate: "-5%", pitch: "0st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.05, sentenceSilence: 0.6 }

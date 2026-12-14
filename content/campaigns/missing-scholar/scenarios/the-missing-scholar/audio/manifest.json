@@ -12,18 +12,18 @@
     "audio/cs/act-act-1-intro.mp3": {
       "key": "act/act-1/intro",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "2e352d71a5868466",
+      "provider": "elevenlabs",
+      "hash": "ca381ee16cb5eb71",
       "text": "Hospodyně vás pustila dovnitř a odešla. Profesor se nevrátil tři dny. Policie nemá čas.",
-      "generatedAt": "2026-12-05T19:02:58.636Z"
+      "generatedAt": "2026-12-14T21:48:15.870Z"
     },
     "audio/cs/act-act-2-intro.mp3": {
       "key": "act/act-2/intro",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "e09aa148bc020564",
+      "provider": "elevenlabs",
+      "hash": "8c645115e84ac5c9",
       "text": "Všechno vede zpátky do domu. Pod ním.",
-      "generatedAt": "2026-12-05T19:02:59.672Z"
+      "generatedAt": "2026-12-14T21:48:17.102Z"
     },
     "audio/cs/clue-cellar-door-force-failure.mp3": {
       "key": "clue/cellar-door/force/failure",
@@ -188,10 +188,10 @@
     "audio/cs/ending-ritual-interrupted.mp3": {
       "key": "ending/ritual-interrupted",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "ee0a87abd7fec930",
+      "provider": "elevenlabs",
+      "hash": "c51f88ad2f316689",
       "text": "Zpěv utichl. Profesor je naživu, i když ne celý. Řád teď zná vaše jména.",
-      "generatedAt": "2026-12-05T19:03:01.617Z"
+      "generatedAt": "2026-12-14T21:48:20.289Z"
     },
     "audio/cs/ending-too-late.mp3": {
       "key": "ending/too-late",

@@ -13,6 +13,7 @@ generated JSON Schema files under `schemas/`.
 | Logic in content | Declarative only: `Condition` and `Effect` data, no code | Generatable, validatable, replayable; the engine owns the rules |
 | Script hook | `{ script: id }` condition atom and `{ type: script }` effect, resolved against a registry of TypeScript functions in the universe package | Escape hatch without code in data; scripts return effects, never mutate state |
 | Localization | Inline: a text is a string (default language) or `{ cs: ..., en: ... }`; the same for per-language assets such as narrator audio (`audio`, `narration` fields) | Text stays next to the data it describes |
+| Voice direction | Inline audio tags in a spoken text: `[nervous] …  [gasps] …`; shown text has them removed (see [narrator-tts.md](narrator-tts.md), "Audio tags") | The direction sits at the exact word it applies to, once per language |
 | Identifiers | `lower-case-with-dashes`, unique per entity type, referenced by id | Stable, readable, checkable |
 | Time | Whole minutes from scenario start; `startsAt` gives the clock | One number to compare and add |
 | Strictness | Every object is strict: unknown keys are errors | Catches typos in hand-written and generated content alike |

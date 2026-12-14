@@ -1,3 +1,4 @@
+import { bracketGroups } from '../common/text.js';
 import type { Scenario } from '../scenario/scenario.js';
 import type { Universe } from '../universe/universe.js';
 import type { Issue } from './issues.js';
@@ -95,5 +96,19 @@ export function lintScenario(u: Universe, s: Scenario, file = 'scenario'): Issue
   if (u.settings.oddsBands && (u.settings.oddsBands.length < 3 || u.settings.oddsBands.length > 5)) {
     warn('settings.oddsBands', 'odds bands should have 3 to 5 labels');
   }
+  // Square brackets in a text are audio tags; anything else in them is shown and read as written.
+  const texts = (value: unknown, path: string): void => {
+    if (typeof value === 'string') {
+      for (const g of bracketGroups(value)) {
+        if (!g.tag) warn(path, `"[${g.body}]" is not an audio tag (lowercase English words and spaces only, e.g. [laughs softly]); it will be shown and read as written`);
+        else if (g.stageDirection) warn(path, `"[${g.body}]" says what the speaker does, not how the line sounds; voices do not perform it`);
+      }
+    } else if (Array.isArray(value)) {
+      value.forEach((v, i) => texts(v, `${path}[${i}]`));
+    } else if (value !== null && typeof value === 'object') {
+      for (const [k, v] of Object.entries(value)) texts(v, path === '' ? k : `${path}.${k}`);
+    }
+  };
+  texts(s, '');
   return issues;
 }

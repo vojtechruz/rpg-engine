@@ -2,6 +2,8 @@
 export interface VoiceConfig {
   voice?: string;
   model?: string;
+  /** Audio tags put before every line of this voice (`[dramatically] [deep voice]`); used only by models that perform tags. */
+  direction?: string;
   [key: string]: unknown;
 }
 
@@ -18,6 +20,11 @@ export interface Provider {
   check(config: VoiceConfig, locale: string): void;
   /** A stable description of the voice and its settings; part of each line's cache hash. */
   signature(config: VoiceConfig, locale: string): string;
+  /**
+   * Whether the configured model performs audio tags (`[nervous]`, `[laughs]`) written in the text.
+   * When it does not (or this is absent) the generator removes the tags before the text is sent.
+   */
+  tags?(config: VoiceConfig): boolean;
   synthesize(text: string, locale: string, config: VoiceConfig): Promise<SynthResult>;
 }
 
@@ -42,10 +49,13 @@ export function env(name: string): string | undefined {
   return v !== undefined && v !== '' ? v : undefined;
 }
 
-/** Settings worth hashing: everything except the voice and model, which are hashed separately, in key order. */
+/**
+ * Settings worth hashing, in key order: everything except the voice and model, which are hashed
+ * separately, and `direction`, which is part of the text a line is generated from.
+ */
 export function settingsSignature(config: VoiceConfig): string {
   const rest = Object.entries(config)
-    .filter(([k]) => k !== 'voice' && k !== 'model')
+    .filter(([k]) => k !== 'voice' && k !== 'model' && k !== 'direction')
     .sort(([a], [b]) => a.localeCompare(b));
   return JSON.stringify(rest);
 }

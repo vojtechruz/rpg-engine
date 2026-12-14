@@ -83,6 +83,9 @@ so editing one sentence re-bills one sentence. `--force` regenerates all,
 | `piper` | `npm run piper:install` (a `.venv` with `piper-tts` under the tool) and `npm run piper:voices -- <voice>` (models in `.piper`); `PIPER_PYTHON` / `PIPER_DATA_DIR` override both; keyless | WAV, converted to MP3 when ffmpeg is on PATH |
 | `mock` | nothing | silent WAV, for tests and for trying the pipeline |
 
+Keys are read from the environment or from `.env` in the repository root
+(gitignored); a variable already set in the environment wins.
+
 Voice settings are a property of the universe: `narrator.tts.<provider>` in
 `universe.yaml` holds `voice`, `model` and provider-specific keys (ElevenLabs
 `stability`, `similarity_boost`, `style`, `speed`; Google `speakingRate`,
@@ -90,6 +93,35 @@ Voice settings are a property of the universe: `narrator.tts.<provider>` in
 override them for one run. When ffmpeg is available every file is
 loudness-normalised (`loudnorm`, mono MP3 at 96 kbps) so lines match;
 `--no-normalize` skips that.
+
+## Audio tags
+
+A spoken text may carry audio tags: lowercase English words in square
+brackets, written where the delivery changes.
+
+```yaml
+text: "[sarcastic] Vy že jste vyšetřovatelé? [snorts] To určitě."
+```
+
+- The player never sees them: the game shows every text through
+  `resolveText`, which removes tags; the generator reads the text as written.
+- A tag says how the line sounds (`[nervous]`, `[whispers]`,
+  `[trembling voice]`) or is a sound the voice makes (`[laughs]`, `[sighs]`,
+  `[snorts]`, `[pause]`). Stage directions (`[grinning]`, `[pacing]`) are not
+  performed. Tags are free-form, so `[laughs softly]` works; no hyphens.
+- A tag holds until the next one. Short lines give tags little room, so
+  generate a few takes of a one-line reply.
+- Only ElevenLabs `eleven_v3` and `eleven_v4` perform tags. For every other
+  provider and model, and for the browser's speech synthesis, the tags are
+  removed before the text is spoken.
+- A voice may set `direction`, tags put before every one of its lines:
+  `elevenlabs: { voice: "…", direction: "[dramatically] [deep voice]" }`. It
+  is part of the generated text, so changing it regenerates the voice's lines
+  on a model that performs tags and nothing elsewhere.
+- In YAML a value that starts with `[` must be quoted, otherwise it is read
+  as a list and the validator reports "expected a text".
+- `npm run content:validate` warns about brackets that are not tags (they
+  would be shown and read aloud) and about stage directions.
 
 ## Runtime
 

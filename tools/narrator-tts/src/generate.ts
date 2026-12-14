@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { resolveAsset, resolveText } from '@rpg-engine/content-schema';
+import { isTagsOnly, resolveAsset, resolveSpokenText, stripTags } from '@rpg-engine/content-schema';
 import { loadContentRoot } from '@rpg-engine/content-schema/node';
 import { finish, hasFfmpeg, outputExtension } from './audio.js';
 import { shortHash } from './hash.js';
@@ -39,6 +39,7 @@ export interface PlanItem {
   lang: string;
   locale: string;
   site: NarrationSite;
+  /** The text sent to the provider: with audio tags and the voice's direction when the model performs them, without otherwise. */
   text: string;
   /** Audio path relative to the scenario folder, forward slashes. */
   file: string;
@@ -89,13 +90,20 @@ export function plan(opts: GenerateOptions): Plan {
       const isDefault = lang === universe.defaultLanguage;
       const locale = localeFor(lang);
       const config = stripUndefined({ ...(universe.narrator?.tts[opts.provider.id] ?? {}), ...(opts.voice ?? {}) });
+      const performsTags = opts.provider.tags?.(config) ?? false;
+      let direction = typeof config.direction === 'string' ? config.direction.trim() : '';
+      if (direction !== '' && !isTagsOnly(direction)) {
+        warnings.push(`${entry.id}: direction "${direction}" of ${opts.provider.id} is not audio tags only (e.g. "[dramatically] [deep voice]"); ignored`);
+        direction = '';
+      }
       const scenarioDir = join(opts.contentRoot, entry.dir);
       const manifest = readManifest(scenarioDir);
       const planned = new Set<string>();
       for (const site of collectNarration(scenario)) {
         if (opts.only !== undefined && !site.key.includes(opts.only)) continue;
-        const text = resolveText(site.text, lang, universe.defaultLanguage).trim();
-        if (text === '') continue;
+        const written = resolveSpokenText(site.text, lang, universe.defaultLanguage).trim();
+        if (stripTags(written) === '') continue;
+        const text = performsTags ? (direction !== '' ? `${direction} ${written}` : written) : stripTags(written);
         // A plain path in the content is the default language's recording; other languages need a map entry.
         const named = typeof site.audio === 'string' ? (isDefault ? site.audio : undefined) : resolveAsset(site.audio, lang);
         let file: string;

@@ -70,7 +70,7 @@ narrator:
   voice: calm, synthetic, androgynous voice; precise diction; polite like a flight computer, never menacing
   style: status reports, numbers and units, no metaphors
   tts:
-    elevenlabs: { voice: "", model: eleven_v3, stability: 0.8, similarity_boost: 0.7, style: 0.1, speed: 1.0 }
+    elevenlabs: { voice: "c5wGNSgf2u7tCzp10h9T", model: eleven_v3, stability: 0.8, similarity_boost: 0.7, style: 0.1, speed: 1.0 }
     google: { voice: Kore, model: chirp3-hd, speakingRate: 1.0 }
     azure: { voice: cs-CZ-VlastaNeural, rate: "0%", pitch: "0st" }
     piper: { voice: cs_CZ-jirka-medium, lengthScale: 1.0, sentenceSilence: 0.5 }
