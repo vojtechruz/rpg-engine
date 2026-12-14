@@ -12,114 +12,114 @@
     "audio/cs/clue-breaker-repair-failure.mp3": {
       "key": "clue/breaker/repair/failure",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "c5381eed1994431c",
+      "provider": "elevenlabs",
+      "hash": "19d8e6215a6d12a1",
       "text": "Výboj vás odhodí přes halu.",
-      "generatedAt": "2026-12-05T22:47:34.273Z"
+      "generatedAt": "2026-12-14T22:10:12.123Z"
     },
     "audio/cs/clue-breaker-repair-success.mp3": {
       "key": "clue/breaker/repair/success",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "197c5415adb4b127",
+      "provider": "elevenlabs",
+      "hash": "986d0a6b620c6c0b",
       "text": "Zacvakne. Někde nad vámi se rozběhne ventilace.",
-      "generatedAt": "2026-12-05T22:47:33.304Z"
+      "generatedAt": "2026-12-14T22:10:11.132Z"
     },
     "audio/cs/clue-breaker-reroute-failure.mp3": {
       "key": "clue/breaker/reroute/failure",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "97d968f25aa1aa87",
+      "provider": "elevenlabs",
+      "hash": "82b8c5d62bfa2acf",
       "text": "Obvod se přetíží a oblek odmítne spolupracovat.",
-      "generatedAt": "2026-12-05T22:47:36.305Z"
+      "generatedAt": "2026-12-14T22:10:14.760Z"
     },
     "audio/cs/clue-breaker-reroute-success.mp3": {
       "key": "clue/breaker/reroute/success",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "6c73ff6f1988fd01",
+      "provider": "elevenlabs",
+      "hash": "94d0a0af536b56ba",
       "text": "Oblek zhasne na polovinu, reaktor se probudí.",
-      "generatedAt": "2026-12-05T22:47:35.286Z"
+      "generatedAt": "2026-12-14T22:10:13.452Z"
     },
     "audio/cs/clue-door-panel-force-failure.mp3": {
       "key": "clue/door-panel/force/failure",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "85d8649db07b7aa0",
+      "provider": "elevenlabs",
+      "hash": "27cc5228fb49f7b1",
       "text": "Páka uklouzne a vrátí se vám do žeber.",
-      "generatedAt": "2026-12-05T22:47:41.595Z"
+      "generatedAt": "2026-12-14T22:10:21.104Z"
     },
     "audio/cs/clue-door-panel-force-success.mp3": {
       "key": "clue/door-panel/force/success",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "63ac3f53ba83b9fc",
+      "provider": "elevenlabs",
+      "hash": "91a88f3ec37f052d",
       "text": "Ruční odjištění povolí. Dveře se otevřou s odporem a skřípotem.",
-      "generatedAt": "2026-12-05T22:47:40.614Z"
+      "generatedAt": "2026-12-14T22:10:19.897Z"
     },
     "audio/cs/clue-door-panel-hack-failure.mp3": {
       "key": "clue/door-panel/hack/failure",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "100f8a9c1344b7b8",
+      "provider": "elevenlabs",
+      "hash": "0e34cac2bef91014",
       "text": "Systém vás vyhodí a zamkne se na deset minut.",
-      "generatedAt": "2026-12-05T22:47:39.535Z"
+      "generatedAt": "2026-12-14T22:10:18.174Z"
     },
     "audio/cs/clue-door-panel-hack-success.mp3": {
       "key": "clue/door-panel/hack/success",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "6b1fcd4ccb997cf7",
+      "provider": "elevenlabs",
+      "hash": "1547118567ee45a6",
       "text": "Panel zezelená. Dveře se odsunou o půl metru a zaseknou. Stačí to.",
-      "generatedAt": "2026-12-05T22:47:38.522Z"
+      "generatedAt": "2026-12-14T22:10:16.687Z"
     },
     "audio/cs/clue-log-terminal-failure.mp3": {
       "key": "clue/log-terminal/failure",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "6da90cdc22e1fb7c",
+      "provider": "elevenlabs",
+      "hash": "f4dcaa1550ca752a",
       "text": "Deník je zašifrovaný klíčem, který odletěl s posádkou.",
-      "generatedAt": "2026-12-05T22:47:31.127Z"
+      "generatedAt": "2026-12-14T22:10:09.496Z"
     },
     "audio/cs/clue-log-terminal-success.mp3": {
       "key": "clue/log-terminal/success",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "4cd02d7664a1811c",
+      "provider": "elevenlabs",
+      "hash": "8fdcb31e6243a164",
       "text": "Poslední záznam je evakuační rozkaz. Před ním hlášení, že údržbové drony přestaly přijímat příkazy.",
-      "generatedAt": "2026-12-05T22:47:30.071Z"
+      "generatedAt": "2026-12-14T22:10:08.011Z"
     },
     "audio/cs/ending-out-of-air.mp3": {
       "key": "ending/out-of-air",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "bef07bd1a6d69766",
+      "provider": "elevenlabs",
+      "hash": "73cf36823f037e27",
       "text": "Obleky přepnuly na rezervu a pak na ticho. Záchranná loď našla stanici přesně tak tichou, jak ji opustila.",
-      "generatedAt": "2026-12-05T22:47:46.214Z"
+      "generatedAt": "2026-12-14T22:10:27.285Z"
     },
     "audio/cs/ending-overwhelmed.mp3": {
       "key": "ending/overwhelmed",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "6772b3505b1350bb",
+      "provider": "elevenlabs",
+      "hash": "6b28302f4a01d45e",
       "text": "Drony vás odtáhly do ošetřovny a zavařily dveře. Zachránili vás po dvou dnech. Jizvy zůstaly.",
-      "generatedAt": "2026-12-05T22:47:47.397Z"
+      "generatedAt": "2026-12-14T22:10:29.575Z"
     },
     "audio/cs/ending-signal-sent.mp3": {
       "key": "ending/signal-sent",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "48cc30a880b67556",
+      "provider": "elevenlabs",
+      "hash": "31fffff6ddf5b310",
       "text": "Světla naskočí jedno po druhém. Vysílač najde domov za čtyři sekundy. Odpověď přijde za šest hodin.",
-      "generatedAt": "2026-12-05T22:47:45.055Z"
+      "generatedAt": "2026-12-14T22:10:24.847Z"
     },
     "audio/cs/event-air-warning.mp3": {
       "key": "event/air-warning",
       "lang": "cs",
-      "provider": "piper",
-      "hash": "cebdba3988e5ea34",
+      "provider": "elevenlabs",
+      "hash": "3cf5e75ac476974b",
       "text": "Hlášení obleku: zbývá 60 minut vzduchu.",
-      "generatedAt": "2026-12-05T22:47:43.841Z"
+      "generatedAt": "2026-12-14T22:10:22.569Z"
     },
     "audio/cs/location-airlock.mp3": {
       "key": "location/airlock",

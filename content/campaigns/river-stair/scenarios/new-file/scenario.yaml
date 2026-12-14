@@ -15,6 +15,7 @@ acts:
       text:
         cs: Vrátný zapálil jedinou plynovou lampu v čítárně a odešel. Na zeleném sukně leží otevřená složka a hodinky, které ukazují devět.
         en: The porter lit the one gas bracket in the reading room and left. On the green baize lies an open file and a watch that says nine.
+      audio: audio/cs/act-act-1-intro.mp3
     locations: [reading-room, river-stair]
     map: images/map-act-1.webp
     goals:
@@ -31,12 +32,14 @@ endings:
       cs: Ráno přijde telegram a vy na něj máte odpověď. Čtenář případů ji zapíše do rejstříku a složku nezavře. Takové se nezavírají.
       en: In the morning the telegram comes and you have an answer for it. The reader of cases enters it in the index and does not close the file. Such files are not closed.
     effects: [{ type: setFlag, flag: river-stair-named }]
+    narration: audio/cs/ending-lodge-named.mp3
   - id: telegram-unanswered
     outcome: failure
     title: { cs: "Telegram bez odpovědi", en: "A telegram unanswered" }
     text:
       cs: Telegram leží na sukně a nikdo na něj neodpověděl. Složka zůstane otevřená pro někoho jiného.
       en: The telegram lies on the baize and nobody answered it. The file stays open for somebody else.
+    narration: audio/cs/ending-telegram-unanswered.mp3
   - id: overwhelmed
     outcome: failure
     title: { cs: "Odnesla vás řeka", en: "The river took you" }
@@ -44,3 +47,4 @@ endings:
       cs: Našli vás ráno na nižším schodu, než na kterém jste stáli. Katedra zaplatila lékaře. Jizvy zůstaly.
       en: They found you in the morning one step lower than you had stood. The department paid the doctor. The scars stayed.
     effects: [{ type: addCondition, condition: old-wound, who: party }]
+    narration: audio/cs/ending-overwhelmed.mp3

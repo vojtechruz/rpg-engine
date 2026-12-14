@@ -23,8 +23,10 @@
                 cs: Stejný fialový terčík se objevuje ve třech starších složkách. Všechny tři končí na schodech k řece pod nábřežím.
                 en: The same violet disc appears in three older files. All three end on the river stair below the Embankment.
               effects: [{ type: setFlag, flag: index-read }]
+              narration: audio/cs/clue-case-index-success.mp3
             failure:
               text: { cs: "Rejstřík má tři systémy řazení a všechny tři jsou od různých lidí.", en: "The index has three filing systems and all three are by different people." }
+              narration: audio/cs/clue-case-index-failure.mp3
     - id: the-token
       label: { cs: "Známka na sukně", en: "The token on the baize" }
       position: { x: 0.55, y: 0.6 }
@@ -39,5 +41,7 @@
                 cs: Smalt bez nápisu, stuha ustřižená nožem. Nosí se pod vestou, ne na ní. Lóže, ne spolek.
                 en: Enamel without inscription, the ribbon cut with a knife. Worn under the waistcoat, not on it. A lodge, not a club.
               effects: [{ type: addItem, item: lodge-token, who: party }]
+              narration: audio/cs/clue-the-token-success.mp3
             failure:
               text: { cs: "Hezký smalt. Víc vám neřekne.", en: "Nice enamel. It tells you nothing more." }
+              narration: audio/cs/clue-the-token-failure.mp3

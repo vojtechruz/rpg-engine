@@ -36,9 +36,11 @@
                 success:
                   text: { cs: "Stejná geometrie jako smalt. Lóže má dům na nábřeží a dveře v řece.", en: "The same geometry as the enamel. The lodge has a house on the Embankment and a door in the river." }
                   effects: [{ type: setFlag, flag: lodge-named }]
+                  narration: audio/cs/clue-the-lower-step-read-the-sign-success.mp3
                 failure:
                   text: { cs: "Znak se vám rozmaže před očima dřív, než ho opíšete.", en: "The sign blurs before your eyes before you can copy it." }
                   effects: [{ type: changeResource, resource: composure, delta: -2 }]
+                  narration: audio/cs/clue-the-lower-step-read-the-sign-failure.mp3
           - id: photograph
             label: { cs: "Vyfotografovat s bleskem", en: "Photograph it with the flash" }
             costMinutes: 10
@@ -51,6 +53,8 @@
                   effects:
                     - { type: setFlag, flag: lodge-named }
                     - { type: changeResource, resource: composure, delta: -1 }
+                  narration: audio/cs/clue-the-lower-step-photograph-success.mp3
                 failure:
                   text: { cs: "Hořčík zasyčí a zhasne. Tma potom je horší než předtím.", en: "The magnesium hisses and dies. The dark after it is worse than before." }
                   effects: [{ type: changeResource, resource: composure, delta: -1 }]
+                  narration: audio/cs/clue-the-lower-step-photograph-failure.mp3

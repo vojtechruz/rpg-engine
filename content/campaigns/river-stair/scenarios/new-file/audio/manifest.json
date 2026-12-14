@@ -9,6 +9,14 @@
       "text": "Vrátný zapálil jedinou plynovou lampu v čítárně a odešel. Na zeleném sukně leží otevřená složka a hodinky, které ukazují devět.",
       "generatedAt": "2026-12-14T21:48:25.117Z"
     },
+    "audio/cs/clue-case-index-failure.mp3": {
+      "key": "clue/case-index/failure",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "052e2c9834ff8fbe",
+      "text": "Rejstřík má tři systémy řazení a všechny tři jsou od různých lidí.",
+      "generatedAt": "2026-12-14T22:10:32.072Z"
+    },
     "audio/cs/clue-case-index-success.mp3": {
       "key": "clue/case-index/success",
       "lang": "cs",
@@ -17,6 +25,54 @@
       "text": "Stejný fialový terčík se objevuje ve třech starších složkách. Všechny tři končí na schodech k řece pod nábřežím.",
       "generatedAt": "2026-12-14T21:48:33.850Z"
     },
+    "audio/cs/clue-the-lower-step-photograph-failure.mp3": {
+      "key": "clue/the-lower-step/photograph/failure",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "bd81170f8e8e2e6a",
+      "text": "Hořčík zasyčí a zhasne. Tma potom je horší než předtím.",
+      "generatedAt": "2026-12-14T22:10:43.632Z"
+    },
+    "audio/cs/clue-the-lower-step-photograph-success.mp3": {
+      "key": "clue/the-lower-step/photograph/success",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "a7011c165e999f52",
+      "text": "Blesk ozáří celou šachtu. Na desce bude znak i to, co stojí o tři stupně níž.",
+      "generatedAt": "2026-12-14T22:10:41.769Z"
+    },
+    "audio/cs/clue-the-lower-step-read-the-sign-failure.mp3": {
+      "key": "clue/the-lower-step/read-the-sign/failure",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "9236f2e574748cf0",
+      "text": "Znak se vám rozmaže před očima dřív, než ho opíšete.",
+      "generatedAt": "2026-12-14T22:10:39.183Z"
+    },
+    "audio/cs/clue-the-lower-step-read-the-sign-success.mp3": {
+      "key": "clue/the-lower-step/read-the-sign/success",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "00558e9c3f1c5afe",
+      "text": "Stejná geometrie jako smalt. Lóže má dům na nábřeží a dveře v řece.",
+      "generatedAt": "2026-12-14T22:10:37.757Z"
+    },
+    "audio/cs/clue-the-token-failure.mp3": {
+      "key": "clue/the-token/failure",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "8fa4be16e6c75d34",
+      "text": "Hezký smalt. Víc vám neřekne.",
+      "generatedAt": "2026-12-14T22:10:35.599Z"
+    },
+    "audio/cs/clue-the-token-success.mp3": {
+      "key": "clue/the-token/success",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "acf2aa754b99ee94",
+      "text": "Smalt bez nápisu, stuha ustřižená nožem. Nosí se pod vestou, ne na ní. Lóže, ne spolek.",
+      "generatedAt": "2026-12-14T22:10:34.584Z"
+    },
     "audio/cs/ending-lodge-named.mp3": {
       "key": "ending/lodge-named",
       "lang": "cs",
@@ -24,6 +80,22 @@
       "hash": "0ed170990939b982",
       "text": "Ráno přijde telegram a vy na něj máte odpověď. Čtenář případů ji zapíše do rejstříku a složku nezavře. Takové se nezavírají.",
       "generatedAt": "2026-12-14T21:48:29.662Z"
+    },
+    "audio/cs/ending-overwhelmed.mp3": {
+      "key": "ending/overwhelmed",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "f5c64f96e11d4e21",
+      "text": "Našli vás ráno na nižším schodu, než na kterém jste stáli. Katedra zaplatila lékaře. Jizvy zůstaly.",
+      "generatedAt": "2026-12-14T22:10:48.439Z"
+    },
+    "audio/cs/ending-telegram-unanswered.mp3": {
+      "key": "ending/telegram-unanswered",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "26f52a4d6712baed",
+      "text": "Telegram leží na sukně a nikdo na něj neodpověděl. Složka zůstane otevřená pro někoho jiného.",
+      "generatedAt": "2026-12-14T22:10:46.097Z"
     }
   }
 }
