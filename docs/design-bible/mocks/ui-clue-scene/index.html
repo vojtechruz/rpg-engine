@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>Study: a clue as a state of the scene (Kingsport)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  Live study, 2026-12-14. A clue is not a line in a side panel but a state of the scene, the way
+  drd-game treats a conversation: the room's painting gives way to the clue's close view, the
+  right pane becomes the clue (what it is, what can be done, then the roll and what came of it),
+  and Back returns the room. A clue already examined opens the same view as a record.
+  The room state is a hand-made approximation of the shipped screen, not the app itself.
+  Serve the repository root (launch config rpg-mocks) and open
+  /docs/design-bible/mocks/ui-clue-scene/index.html
+-->
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/400.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/700.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/libre-caslon-text/400-italic.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/source-serif-4/400.css">
+<link rel="stylesheet" href="../../../../apps/game/public/themes/fonts/source-serif-4/600.css">
+<style>
+  :root {
+    --background: #15181B; --surface: #1E2327; --raised: #293036; --text: #D9D2C3;
+    --muted: #948D80; --primary: #D8B36A; --border: #3A4249; --health: #8CA882; --negative: #E57F72;
+    --display: 'Libre Caslon Text', Georgia, serif; --body: 'Source Serif 4', Georgia, serif;
+    --paper: #D6CDB9; --ink: #2B2620; --ink-soft: #6A6052; --ink-red: #8E3B33;
+    --room: url(../../../../content/campaigns/missing-scholar/scenarios/the-missing-scholar/images/library.webp);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: #0c0d0f; color: var(--text); font: 15px/1.45 var(--body); display: flex; flex-direction: column; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .switches { flex: none; display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding: 8px 14px; border-bottom: 1px solid #2a2d31; font: 13px/1.2 system-ui, sans-serif; color: #b9bcc0; }
+  .switches b { color: #fff; font-weight: 600; margin-right: 4px; }
+  .switches .group { display: flex; align-items: center; gap: 4px; }
+  .switches button { color: #b9bcc0; background: #1a1c1f; border: 1px solid #34383d; padding: 4px 10px; border-radius: 3px; }
+  .switches button[aria-pressed="true"] { background: #e9e2d0; color: #111; border-color: #e9e2d0; }
+
+  .game { flex: 1; min-height: 0; position: relative; display: grid; grid-template-rows: auto 1fr; background: var(--background); overflow: hidden; }
+  .game::before { content: ''; position: absolute; inset: 0; background: url(backdrop-desk.webp) center / cover no-repeat; }
+  .game::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 45% 50%, transparent 45%, rgb(12 14 16 / .6) 100%); pointer-events: none; }
+  .game > * { position: relative; z-index: 1; }
+  .pane { background: rgb(21 24 27 / .72); backdrop-filter: blur(6px); border: 1px solid rgb(217 210 195 / .14); border-radius: 2px; }
+  .caps { font: 600 11.5px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+  .top { display: flex; align-items: center; gap: 36px; padding: 10px 22px; background: rgb(14 16 18 / .72); border-bottom: 1px solid rgb(217 210 195 / .14); }
+  .top b { display: block; font: 700 16px/1.2 var(--display); }
+  .top span { font-size: 12.5px; color: var(--muted); }
+  .top .goal b { font-weight: 400; font-size: 15px; }
+  .top .time { margin-left: auto; text-align: right; }
+
+  .stage { min-height: 0; display: grid; grid-template-columns: minmax(0, 1.95fr) minmax(330px, 1fr); gap: 26px; padding: 24px 32px; }
+  .left { min-height: 0; display: grid; grid-template-rows: 1fr auto; gap: 16px; }
+  .picture { min-height: 0; position: relative; overflow: hidden; border: 1px solid rgb(0 0 0 / .6); box-shadow: 0 14px 40px rgb(0 0 0 / .55); background: #000; }
+  .layer { position: absolute; inset: 0; background: center / cover no-repeat; transition: opacity .45s, transform .6s; }
+  .layer.room { background-image: var(--room); }
+  .layer.near { background-image: url(clue-restricted.webp); opacity: 0; }
+  /* The room painting pushed in on the clue: what a clue without its own picture shows. */
+  .layer.crop { background-image: var(--room); transform-origin: 30% 50%; transform: scale(2.5); opacity: 0; filter: saturate(.9); }
+  [data-view="clue"] .layer.room, [data-view="roll"] .layer.room, [data-view="record"] .layer.room { opacity: 0; transform: scale(1.25); transform-origin: 30% 50%; }
+  [data-view="clue"][data-pic="near"] .near, [data-view="roll"][data-pic="near"] .near, [data-view="record"][data-pic="near"] .near { opacity: 1; }
+  [data-view="clue"][data-pic="crop"] .crop, [data-view="roll"][data-pic="crop"] .crop, [data-view="record"][data-pic="crop"] .crop { opacity: 1; }
+
+  .mark { position: absolute; width: 46px; height: 46px; margin: -23px; border-radius: 50%; border: 3px solid #b9b3a4; background: rgb(255 255 255 / .14); box-shadow: 0 2px 8px rgb(0 0 0 / .6); display: grid; place-items: center; font: 700 17px var(--display); color: #e8e1d0; }
+  .mark::after { content: ''; position: absolute; left: 36px; top: 36px; width: 22px; height: 6px; background: #b9b3a4; border-radius: 3px; transform: rotate(45deg); transform-origin: 0 50%; }
+  .mark.done { border-color: #8f8a7e; color: #c9c3b4; }
+  .mark:hover { transform: scale(1.12); border-color: var(--primary); }
+  [data-view="room"] .only-clue, :not([data-view="room"]) > .only-room { }
+  .game:not([data-view="room"]) .only-room { display: none; }
+  .game[data-view="room"] .only-clue { display: none; }
+  .game:not([data-view="clue"]) .only-open { display: none; }
+  .game:not([data-view="roll"]):not([data-view="record"]) .only-result { display: none; }
+  .game:not([data-view="roll"]) .only-roll { display: none; }
+  .game:not([data-view="record"]) .only-record { display: none; }
+
+  .back { position: absolute; left: 14px; top: 14px; background: rgb(14 16 18 / .78); border: 1px solid rgb(217 210 195 / .22); padding: 7px 14px; border-radius: 2px; }
+  .back kbd { font: 600 11px var(--body); color: var(--muted); border: 1px solid rgb(217 210 195 / .25); padding: 1px 5px; margin-left: 8px; border-radius: 2px; }
+  .plate { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 22px 16px; background: linear-gradient(transparent, rgb(10 12 14 / .88)); }
+  .plate h2 { margin: 2px 0 0; font: 700 26px/1.15 var(--display); }
+  /* Where in the room this is: the room's painting small, the clue ringed. */
+  .inset { position: absolute; right: 14px; top: 14px; width: 168px; aspect-ratio: 3 / 2; background: var(--room) center / cover; border: 1px solid rgb(217 210 195 / .35); box-shadow: 0 6px 18px rgb(0 0 0 / .6); }
+  .inset i { position: absolute; left: 30%; top: 50%; width: 22px; height: 22px; margin: -11px; border: 2px solid var(--primary); border-radius: 50%; }
+
+  .exits { display: flex; gap: 12px; align-items: center; transition: opacity .3s; }
+  .game:not([data-view="room"]) .exits { opacity: .35; pointer-events: none; }
+  .exits button { text-align: left; padding: 9px 16px; background: rgb(14 16 18 / .66); border: 1px solid rgb(0 0 0 / .7); border-radius: 1px; }
+  .exits button b { display: block; font: 700 15px var(--display); }
+  .exits button span, .exits .note { font-size: 12.5px; color: var(--muted); }
+
+  .right { min-height: 0; display: flex; flex-direction: column; gap: 18px; }
+  .card { padding: 16px 18px; }
+  .card h2 { margin: 0 0 6px; font: 700 21px/1.2 var(--display); }
+  .card p { margin: 0; }
+  .muted { color: var(--muted); }
+  .pins { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgb(217 210 195 / .18); }
+  .pin { width: 52px; height: 52px; border: 3px solid #e7e0cf; background: var(--room); background-size: 520px; box-shadow: 0 3px 8px rgb(0 0 0 / .6); padding: 0; }
+  .pin:hover { border-color: var(--primary); transform: rotate(-2deg) scale(1.06); }
+
+  .said { font: 400 italic 17px/1.5 var(--display); margin: 8px 0 16px !important; }
+  .acts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .act { width: 100%; display: grid; grid-template-columns: 26px 44px 1fr auto; gap: 12px; align-items: center; text-align: left; padding: 10px 12px; background: rgb(0 0 0 / .3); border: 1px solid rgb(217 210 195 / .16); border-radius: 2px; }
+  .act:hover { border-color: var(--primary); background: rgb(216 179 106 / .1); }
+  .act .key { font: 700 15px var(--display); color: var(--muted); text-align: center; }
+  .act img { width: 44px; height: 44px; object-fit: cover; border-radius: 50%; display: block; }
+  .act b { display: block; font: 700 16px/1.25 var(--display); }
+  .act small { color: var(--muted); font-size: 12.5px; }
+  .act .odds { text-align: right; font: 700 20px var(--display); color: var(--primary); }
+  .act .odds small { display: block; font: 400 12px var(--body); }
+  .act.plain { grid-template-columns: 26px 1fr; }
+
+  .roll { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; margin: 4px 0 14px; }
+  .roll .num { grid-row: span 2; font: 700 64px/1 var(--display); color: var(--text); }
+  .roll .who { font-size: 13px; color: var(--muted); }
+  .roll .who b { color: var(--text); font-weight: 600; }
+  .gauge { position: relative; height: 12px; background: linear-gradient(90deg, rgb(140 168 130 / .55) 0 60%, rgb(229 127 114 / .35) 60% 100%); border: 1px solid rgb(0 0 0 / .6); }
+  .gauge u { position: absolute; left: 48%; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px #000; }
+  .gauge s { position: absolute; left: 60%; top: 16px; transform: translateX(-50%); font-size: 11.5px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .stamp { display: inline-block; font: 700 13px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--health); border: 2px solid var(--health); padding: 5px 9px; border-radius: 2px; transform: rotate(-3deg); margin: 18px 0 4px; }
+  .gains { list-style: none; margin: 14px 0 16px; padding: 12px 0 0; border-top: 1px dashed rgb(217 210 195 / .18); display: grid; gap: 6px; font-size: 14px; }
+  .gains li::before { content: '+'; color: var(--health); font-weight: 700; margin-right: 8px; }
+  .gains li.cost::before { content: '−'; color: var(--muted); }
+  .wide { width: 100%; padding: 10px; background: rgb(216 179 106 / .14); border: 1px solid var(--primary); border-radius: 2px; font: 700 15px var(--display); }
+
+  .log { flex: 1; min-height: 0; overflow: auto; color: var(--ink); padding: 16px 18px; transform: rotate(-.5deg); margin: 0 4px 8px 0;
+    background: linear-gradient(90deg, transparent 3.1em, rgb(142 59 51 / .35) 3.1em, rgb(142 59 51 / .35) calc(3.1em + 1px), transparent calc(3.1em + 1px)), repeating-linear-gradient(180deg, transparent 0 27px, rgb(43 38 32 / .16) 27px 28px), radial-gradient(ellipse at 20% 0%, #e2dac7, var(--paper) 60%, #c4baa3);
+    background-position: 16px 0, 0 46px, 0 0; box-shadow: 0 10px 26px rgb(0 0 0 / .55), 3px 3px 0 #b7ad96, 5px 6px 0 #a79d87; }
+  .log h3 { font: 400 italic 15px/1 var(--display); color: var(--ink-soft); margin: 0 0 13px 3.6em; }
+  .log ol { list-style: none; margin: 0; padding: 0; font: 400 italic 15.5px/28px var(--display); }
+  .log li { display: grid; grid-template-columns: 3.1em 1fr; gap: 12px; }
+  .log time { font: 600 10.5px/28px var(--body); font-style: normal; letter-spacing: .08em; color: var(--ink-soft); text-align: right; }
+  .game[data-view="room"] .log .new, .game[data-view="clue"] .log .new { display: none; }
+</style>
+</head>
+<body>
+<div class="switches">
+  <b>Stav</b>
+  <div class="group" id="views">
+    <button data-v="room">1 místnost</button>
+    <button data-v="clue">2 stopa otevřená</button>
+    <button data-v="roll">3 po hodu</button>
+    <button data-v="record">4 vyřešená stopa znovu otevřená</button>
+  </div>
+  <b>Obraz stopy</b>
+  <div class="group" id="pics">
+    <button data-p="near">vlastní malba detailu</button>
+    <button data-p="crop">jen přiblížená malba místnosti</button>
+  </div>
+</div>
+
+<div class="game" id="game" data-view="room" data-pic="near">
+  <header class="top">
+    <div><b>Univerzitní knihovna</b><span>Pohřešovaný učenec · Stopa</span></div>
+    <div class="goal"><span>Cíle aktu</span><b>Najděte profesorovu stopu <span id="goal">0/3</span></b></div>
+    <div class="time"><b id="clock">Den 1 · 08:21</b><span id="left">zbývá 15 h 39 min</span></div>
+  </header>
+
+  <div class="stage">
+    <div class="left">
+      <div class="picture">
+        <div class="layer room"></div>
+        <div class="layer crop"></div>
+        <div class="layer near"></div>
+
+        <button class="mark only-room" id="m1" style="left:30%;top:50%" title="Zavřená sekce">?</button>
+        <button class="mark only-room" style="left:70%;top:55%" title="Knihovnice">?</button>
+
+        <button class="back only-clue" data-go="room">← Zpět do knihovny <kbd>Esc</kbd></button>
+        <div class="inset only-clue" title="Kde v místnosti to je"><i></i></div>
+        <div class="plate only-clue"><span class="caps">Stopa · Univerzitní knihovna</span><h2>Zavřená sekce</h2></div>
+      </div>
+      <nav class="exits">
+        <button><b>Profesorův dům</b><span>20 min</span></button>
+        <button><b>Policejní stanice</b><span>25 min</span></button>
+        <button><b>Obchod se smíšeným zbožím</b><span>15 min</span></button>
+        <span class="note only-clue">východy čekají, dokud se nevrátíš do místnosti</span>
+      </nav>
+    </div>
+
+    <div class="right">
+      <section class="pane card only-room">
+        <h2>Univerzitní knihovna</h2>
+        <p>Zavřená sekce drží profesorův seznam četby. Zavírá v šest.</p>
+        <p class="muted" style="margin-top:10px">Klikni na lupu v obraze.</p>
+        <div class="pins" id="pins" hidden>
+          <span class="caps">Nalezeno zde</span>
+          <button class="pin" data-go="record" style="background-position:-130px -150px" title="Zavřená sekce: otevřít záznam"></button>
+        </div>
+      </section>
+
+      <section class="pane card only-open">
+        <span class="caps">Co s tím</span>
+        <p class="said">Mříž s visacím zámkem a za ní police, které v katalogu nejsou. Knihovnice vám klíč půjčí, ale dívat se nebude.</p>
+        <ul class="acts">
+          <li><button class="act" data-go="roll">
+            <span class="key">1</span>
+            <img src="../../../../content/universes/lovecraft/images/portraits/portrait-mystic-2.png" alt="">
+            <span><b>Projít profesorovy výpůjčky</b><small>Mystička · Práce s knihovnou · zabere 2 h</small></span>
+            <span class="odds">60 %<small>šance</small></span>
+          </button></li>
+          <li><button class="act plain" data-go="room"><span class="key">Esc</span><span><b>Nechat to být</b><small>stopa zůstane, čas neubíhá</small></span></button></li>
+        </ul>
+      </section>
+
+      <section class="pane card only-result">
+        <span class="caps only-roll">Hod</span>
+        <span class="caps only-record">Prozkoumáno v 10:21 · záznam</span>
+        <div class="roll">
+          <span class="num">48</span>
+          <span class="who"><b>Mystička</b> · Práce s knihovnou · padlo 48, stačilo nejvýš 60</span>
+          <div class="gauge"><u></u><s>60</s></div>
+        </div>
+        <span class="stamp">Úspěch</span>
+        <p class="said">Profesor si půjčoval totéž, co před ním tři lidé. Všichni tři zmizeli.</p>
+        <ul class="gains">
+          <li>Cíl „Najděte profesorovu stopu“: 1 ze 3</li>
+          <li>Zjištění: profesorův seznam četby</li>
+          <li class="cost">2 hodiny, je 10:21</li>
+        </ul>
+        <button class="wide" data-go="room">Zpět do knihovny</button>
+      </section>
+
+      <section class="log">
+        <h3>Záznam</h3>
+        <ol>
+          <li class="new"><time>10:21</time><span>„Profesor si půjčoval totéž, co před ním tři lidé.“</span></li>
+          <li class="new"><time>10:21</time><span>Dvě hodiny mezi knihami, které by neměly existovat.</span></li>
+          <li><time>08:21</time><span>→ Univerzitní knihovna</span></li>
+          <li><time>08:01</time><span>→ Profesorův dům</span></li>
+          <li><time>08:00</time><span>„Dům dýchá pomalu. Jako něco, co spí.“</span></li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+  const game = document.getElementById('game');
+  let solved = false;
+  function show(view) {
+    if (view === 'roll' || view === 'record') solved = true;
+    if (view === 'clue' && solved) view = 'record';
+    game.dataset.view = view;
+    document.getElementById('pins').hidden = !solved;
+    const m = document.getElementById('m1'); m.textContent = solved ? '✓' : '?'; m.classList.toggle('done', solved);
+    document.getElementById('goal').textContent = solved ? '1/3' : '0/3';
+    document.getElementById('clock').textContent = solved ? 'Den 1 · 10:21' : 'Den 1 · 08:21';
+    document.getElementById('left').textContent = solved ? 'zbývá 13 h 39 min' : 'zbývá 15 h 39 min';
+    for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', b.dataset.v === view);
+  }
+  for (const b of document.querySelectorAll('#views button')) b.onclick = () => { if (b.dataset.v === 'room' || b.dataset.v === 'clue') solved = b.dataset.v === 'room' ? solved : false; show(b.dataset.v); };
+  for (const b of document.querySelectorAll('#pics button')) b.onclick = () => { game.dataset.pic = b.dataset.p; for (const o of document.querySelectorAll('#pics button')) o.setAttribute('aria-pressed', o === b); };
+  for (const b of document.querySelectorAll('[data-go]')) b.onclick = () => show(b.dataset.go);
+  document.getElementById('m1').onclick = () => show('clue');
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') show('room'); if (e.key === '1' && game.dataset.view === 'clue') show('roll'); });
+  const q = new URLSearchParams(location.search);
+  if (q.get('pic')) game.dataset.pic = q.get('pic');
+  document.querySelector(`#pics [data-p="${game.dataset.pic}"]`).setAttribute('aria-pressed', true);
+  show(q.get('view') || 'room');
+</script>
+</body>
+</html>
