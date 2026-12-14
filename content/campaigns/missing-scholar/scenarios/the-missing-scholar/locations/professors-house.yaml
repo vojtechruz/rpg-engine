@@ -97,10 +97,28 @@
     audio: { cs: audio/study-enter.mp3, en: audio/en/location-professors-study.mp3 }
   exits:
     - { to: hallway, costMinutes: 1 }
+  areas:
+    - id: study-desk
+      label: { cs: "Psací stůl", en: "Writing desk" }
+      position: { x: 0.3, y: 0.5 }
+      image: images/area-study-desk.webp
+      description:
+        cs: Těžký ořechový stůl. Lampa hoří nízko, listy na desce jsou zvlněné vlhkem a sextant leží tam, kde ho někdo odložil uprostřed práce.
+        en: A heavy walnut desk. The lamp burns low, the sheets on its top are buckled with damp, and the sextant lies where someone put it down in the middle of work.
   clues:
+    - id: desk-papers
+      label: { cs: "Listy na stole", en: "Sheets on the desk" }
+      area: study-desk
+      position: { x: 0.62, y: 0.43 }
+      interaction:
+        type: describe
+        text:
+          cs: Tabulky přílivu, opsané rukou a pak znovu přepočítané. Časy nesedí na žádný přístav na tomhle pobřeží. Inkoust se rozpil slanou vodou.
+          en: Tide tables, copied by hand and then worked out again. The times fit no harbour on this coast. The ink has run with salt water.
     - id: desk-drawer
       label: { cs: "Zásuvka stolu", en: "Desk drawer" }
-      position: { x: 0.22, y: 0.57 }
+      area: study-desk
+      position: { x: 0.59, y: 0.68 }
       notice:
         skill: spot
         difficulty: 10

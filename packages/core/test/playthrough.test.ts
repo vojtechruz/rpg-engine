@@ -47,6 +47,7 @@ describe('the missing scholar', () => {
     expect(state.clues['wall-symbol']).toBe('noticed');
     view = locationView(ctx, state);
     expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
+      ['desk-papers', 'available'],
       ['desk-drawer', 'available'],
       ['wall-symbol', 'available'],
       ['bookshelf', 'available'],
@@ -83,6 +84,7 @@ describe('the missing scholar', () => {
     expect(state.party[1]!.perks).toContain('seen-the-sign');
     view = locationView(ctx, state);
     expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
+      ['desk-papers', 'available'],
       ['desk-drawer', 'resolved'],
       ['wall-symbol', 'resolved'],
       ['bookshelf', 'available'],
@@ -184,10 +186,11 @@ describe('the missing scholar', () => {
     expect(s.clues['wall-symbol']).toBeUndefined();
     const view = locationView(ctx, s);
     expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
+      ['desk-papers', 'available'],
       ['desk-drawer', 'glimpsed'],
       ['bookshelf', 'available'],
     ]);
-    expect(view.clues[0]!.glimpsedText).toBeDefined();
+    expect(view.clues[1]!.glimpsedText).toBeDefined();
     expect(() => interact(ctx, s, 'desk-drawer')).toThrow(/not available/);
     // Leaving and coming back gives the missed clue another chance.
     const back = travel(ctx, travel(ctx, s, 'hallway').state, 'professors-study');

@@ -184,7 +184,15 @@ export function validateScenarioRefs(u: Universe, s: Scenario, file = 'scenario'
   s.locations.forEach((l, i) => {
     ck.ref(`locations[${i}].parent`, 'locations', l.parent);
     l.exits.forEach((e, ei) => ck.ref(`locations[${i}].exits[${ei}].to`, 'locations', e.to));
+    const areas = new Set<string>();
+    l.areas.forEach((a, ai) => {
+      if (areas.has(a.id)) ck.issues.push({ level: 'error', file, path: `locations[${i}].areas[${ai}].id`, message: `duplicate area "${a.id}"` });
+      areas.add(a.id);
+    });
     l.clues.forEach((c, ci) => {
+      if (c.area !== undefined && !areas.has(c.area)) {
+        ck.issues.push({ level: 'error', file, path: `locations[${i}].clues[${ci}].area`, message: `unknown area "${c.area}" in location "${l.id}"` });
+      }
       ck.ref(`locations[${i}].clues[${ci}].notice.skill`, 'skills', c.notice?.skill);
       if (c.interaction.type === 'dialogue') ck.ref(`locations[${i}].clues[${ci}].interaction.dialogue`, 'dialogues', c.interaction.dialogue);
       if (c.interaction.type === 'combat') ck.ref(`locations[${i}].clues[${ci}].interaction.combat`, 'combats', c.interaction.combat);

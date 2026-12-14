@@ -1,4 +1,4 @@
-import type { Clue, Exit, Location, LocalizedAsset, LocalizedText, Option } from '@rpg-engine/content-schema';
+import type { Area, Clue, Exit, Location, LocalizedAsset, LocalizedText, Option } from '@rpg-engine/content-schema';
 import { actLocations, clueAvailable } from './actions.js';
 import { previewCheck, type CheckPreview } from './check.js';
 import { evaluate, shortfall, type Shortfall } from './condition.js';
@@ -29,8 +29,17 @@ export interface ExitView {
   lockedText?: LocalizedText | undefined;
 }
 
+/** An area of the location the party can step up to, with how its clues stand. */
+export interface AreaView {
+  area: Area;
+  /** Every clue the party knows of there is dealt with (and there is at least one). */
+  done: boolean;
+}
+
 export interface LocationView {
   location: Location;
+  /** The areas that are there now; a clue of an area that is not is left out of `clues`. */
+  areas: AreaView[];
   clues: ClueView[];
   exits: ExitView[];
 }
@@ -42,8 +51,10 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
   const places = actLocations(ctx, state);
 
   const clues: ClueView[] = [];
+  const there = location.areas.filter((a) => evaluate(ctx, state, a.visibleIf));
   for (const clue of location.clues) {
     const s = state.clues[clue.id];
+    if (clue.area !== undefined && !there.some((a) => a.id === clue.area)) continue;
     if (!evaluate(ctx, state, clue.visibleIf)) continue;
     if (s === 'resolved' && !clue.repeatable) {
       clues.push({ clue, display: 'resolved', state: s, record: state.clueRecords?.[clue.id] });
@@ -64,7 +75,11 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
     const visited = state.visited.includes(exit.to);
     exits.push(open ? { exit, target, open, visited } : { exit, target, open, visited, lockedText: exit.lockedText });
   }
-  return { location, clues, exits };
+  const areas = there.map((area) => {
+    const known = clues.filter((c) => c.clue.area === area.id && c.display !== 'glimpsed');
+    return { area, done: known.length > 0 && known.every((c) => c.display === 'resolved') };
+  });
+  return { location, areas, clues, exits };
 }
 
 export interface OptionView {

@@ -76,6 +76,7 @@ export function collectScenarioNodes(s: Scenario): ContentNodes {
     addEffects(out, `${lp}.onEnter`, loc.onEnter);
     addCheck(out, `${lp}.entryCheck`, loc.entryCheck);
     loc.exits.forEach((e, ei) => addCondition(out, `${lp}.exits[${ei}].condition`, e.condition));
+    loc.areas.forEach((a, ai) => addCondition(out, `${lp}.areas[${ai}].visibleIf`, a.visibleIf));
     loc.clues.forEach((c, ci) => {
       const cp = `${lp}.clues[${ci}]`;
       addCondition(out, `${cp}.visibleIf`, c.visibleIf);

@@ -174,6 +174,11 @@ revealed clues.
   engine keeps the party's last work on every clue (`clueRecords` in the state:
   the stretch of the log it wrote and the clock around it), which the clue's
   view and the casebook read.
+- **Area**: a part of a location to step up to (`areas` on the location:
+  `id`, `label`, `position` of its mark, optional `image`, `description` and
+  `visibleIf`). A clue lies in an area by naming it in `area`; its `position`
+  is then a point of the area's view. One level deep; stepping up costs no
+  time and is not kept in the game state.
 - **Dialogue**: an NPC (`name`, optional `portrait`) and nodes with options;
   an option may carry a check with `next` and `nextOnFailure`.
   An option whose `condition` fails stays listed, greyed, with a reason under it: its

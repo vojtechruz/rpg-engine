@@ -134,6 +134,17 @@ keeps the clue's view under the focus panel. A clue already examined opens the s
 its ticked mark and from its print under "Found here", and shows the record only; a roll read
 back does not swing. "What just happened" stays for what no clue tells: an arrival, an event.
 
+An area of a place (2026-12-15): a part of the room the party can step up to, a desk or a
+bookcase, one level deep. Its mark on the painting is the clue's disc with square corners and a
+frame for a glyph; stepping up costs no time and decides nothing. A click swaps the painting for the area's view (its own picture, else
+the painting pushed in on the mark) with the same way back, the room in small and a plate with
+the area's name; the marks on it are the area's own clues, placed on the area's view, and the
+side column says what the party sees there and pins what it found there. A clue opened in an
+area goes back to the area, and from the area back goes to the room; Escape takes the same two
+steps. The exits wait while the party stands at an area, as they do at a clue. The mark turns
+to the resolved colour once every clue the party knows of in the area is dealt with. The
+casebook lists an area's clues under the room and names the area in the clue's detail.
+
 The casebook (2026-12-14): what the party has solved and what still waits is a screen of its
 own on the skeleton of play, `/play/case`, opened and closed like the map by an icon in the bar
 and the key C. The main column holds the places the party has been to, in the order it first

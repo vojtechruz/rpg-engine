@@ -61,7 +61,7 @@ interface Chosen {
         <aside class="play-side">
           @if (chosen(); as s) {
             <div class="panel result case-detail">
-              <span class="small-caps">{{ 'clue.kicker' | ui }} · {{ s.place.location.name | t }}</span>
+              <span class="small-caps">{{ 'clue.kicker' | ui }} · {{ s.place.location.name | t }}@if (areaOf(s); as a) { · {{ a.label | t }} }</span>
               <div class="clue-head">
                 <span class="clue-photo" aria-hidden="true" [class.own]="!!s.entry.clue.image" [style.background-image]="clueImage(s)" [style.background-position]="cluePosition(s)"></span>
                 <div class="stack">
@@ -125,10 +125,17 @@ export class CasebookView {
   }
   /** The clue's own close painting, else the print cut from the place's painting around its mark. */
   protected clueImage(s: Chosen): string | undefined {
-    return this.url(s.entry.clue.image ?? s.place.location.image);
+    return this.url(s.entry.clue.image ?? this.areaOf(s)?.image ?? s.place.location.image);
   }
   protected cluePosition(s: Chosen): string | undefined {
-    return s.entry.clue.image ? undefined : cropPosition(s.entry.clue.position?.x ?? 0.5, s.entry.clue.position?.y ?? 0.5);
+    if (s.entry.clue.image) return undefined;
+    const area = this.areaOf(s);
+    // A clue of an area lies on the area's painting; without one, the area's mark on the room says where.
+    const at = area && !area.image ? area.position : s.entry.clue.position;
+    return cropPosition(at?.x ?? 0.5, at?.y ?? 0.5);
+  }
+  protected areaOf(s: Chosen) {
+    return s.entry.clue.area === undefined ? undefined : s.place.location.areas.find((a) => a.id === s.entry.clue.area);
   }
 
   protected statusKey(c: CaseClue): UiKey {

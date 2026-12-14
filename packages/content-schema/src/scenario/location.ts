@@ -28,6 +28,11 @@ export const Clue = z.strictObject({
    * open. Without it the location's painting is pushed in on `position`.
    */
   image: AssetPath.optional(),
+  /**
+   * The area of the location the clue lies in: it shows only after the party has stepped up to
+   * that area, and its `position` is then a point of the area's view, not of the location's.
+   */
+  area: Id.optional(),
   /** When absent the clue is visible whenever the location is. */
   visibleIf: Condition.optional(),
   /** When absent the clue is always noticed. */
@@ -39,6 +44,24 @@ export const Clue = z.strictObject({
   interaction: Interaction,
 });
 export type Clue = z.infer<typeof Clue>;
+
+/**
+ * A part of a location the party can step up to (a desk, a bookcase): a view of its own with
+ * its own clues, one level deep. Stepping up costs no time and leaves the location as it is.
+ */
+export const Area = z.strictObject({
+  id: Id,
+  label: LocalizedText,
+  /** Where its mark lies on the location image. */
+  position: ImagePosition.optional(),
+  /** The area seen close. Without it the location's painting is pushed in on `position`. */
+  image: AssetPath.optional(),
+  /** What the party sees there, in place of the location's description. */
+  description: LocalizedText.optional(),
+  /** When absent the area is there whenever the location is. */
+  visibleIf: Condition.optional(),
+});
+export type Area = z.infer<typeof Area>;
 
 export const Exit = z.strictObject({
   to: Id,
@@ -75,6 +98,8 @@ export const Location = z.strictObject({
   /** Passive check on entry, e.g. ambush or sanity loss. */
   entryCheck: Check.optional(),
   exits: z.array(Exit).default([]),
+  /** Parts of the location to step up to; a clue names the one it lies in by `area`. */
+  areas: z.array(Area).default([]),
   clues: z.array(Clue).default([]),
 });
 export type Location = z.infer<typeof Location>;

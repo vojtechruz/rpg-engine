@@ -711,6 +711,8 @@ html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: v
 .check.big { .roll-number { font-size: 2.75rem; min-width: 2.2ch; } .roll-scale { height: 0.75rem; } .degree { font-size: var(--text-lg); letter-spacing: 0.08em; text-transform: uppercase; } }
 .btn.opt.leave { color: var(--color-text-muted); }
 button.clue-pin { padding: 0; cursor: var(--cursor-hand); }
+/* An area of the place to step up to (06): the same disc as a clue, a frame for its glyph, a square corner to tell it without colour. */
+.hotspot.area { border-radius: 22%; cursor: var(--cursor-hand); .mark-glyph { display: grid; place-items: center; } svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } &.resolved { cursor: var(--cursor-hand); } }
 /* The casebook (06): places as cards with their clues, beside them what the party has established. */
 .case-places { overflow-y: auto; padding-right: var(--space-2); }
 .case-head { align-items: baseline; }

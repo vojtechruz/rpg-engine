@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
-import type { CheckPreview, ClueView } from '@rpg-engine/core';
+import type { Area } from '@rpg-engine/content-schema';
+import type { AreaView, CheckPreview, ClueView, LocationView as LocationViewModel } from '@rpg-engine/core';
 import { ActivatedRoute } from '@angular/router';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -60,6 +61,13 @@ export function cropPosition(x: number, y: number): string {
   return `${at(x, PHOTO_ZOOM.x)}% ${at(y, PHOTO_ZOOM.y)}%`;
 }
 
+/** A view as a CSS background: the image, where it is pushed in (when it is), and whether it is a crop. */
+interface Ground {
+  image: string | undefined;
+  position: string | undefined;
+  crop: boolean;
+}
+
 /** How much an open clue without its own painting pushes the location's painting in. */
 const NEAR_ZOOM = 2.5;
 
@@ -78,14 +86,35 @@ export function nearPosition(x: number, y: number): string {
       <div class="play-cols" appDigitKeys>
         <section class="play-main">
           <div class="scene-box">
-          <app-asset-image class="image-frame scene-frame" [class.clue-open]="!!open()" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
+          <app-asset-image class="image-frame scene-frame" [class.clue-open]="!!open() || !!area()" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
             @if (open(); as o) {
-              <span class="clue-near" [class.crop]="!o.clue.image" aria-hidden="true" [style.background-image]="nearImage(o)" [style.background-position]="nearPosition(o)"></span>
-              <button type="button" class="btn clue-back" (click)="closeClue()">← {{ 'clue.back' | ui: { place: (view.location.name | t) } }} <kbd>Esc</kbd></button>
-              <span class="clue-inset" aria-hidden="true" [style.background-image]="photoImage()"><i [style.left.%]="(o.clue.position?.x ?? 0.5) * 100" [style.top.%]="(o.clue.position?.y ?? 0.5) * 100"></i></span>
-              <span class="clue-plate"><span class="small-caps">{{ 'clue.kicker' | ui }} · {{ view.location.name | t }}</span><strong>{{ o.clue.label | t }}</strong></span>
+              <span class="clue-near" [class.crop]="nearGround(o).crop" aria-hidden="true" [style.background-image]="nearGround(o).image" [style.background-position]="nearGround(o).position"></span>
+              <button type="button" class="btn clue-back" (click)="closeClue()">← {{ 'clue.back' | ui: { place: (backName(view) | t) } }} <kbd>Esc</kbd></button>
+              <span class="clue-inset" aria-hidden="true" [style.background-image]="inset(o).image"><i [style.left.%]="inset(o).x * 100" [style.top.%]="inset(o).y * 100"></i></span>
+              <span class="clue-plate"><span class="small-caps">{{ 'clue.kicker' | ui }} · {{ backName(view) | t }}</span><strong>{{ o.clue.label | t }}</strong></span>
             } @else {
-              @for (c of view.clues; track c.clue.id) {
+              @if (area(); as a) {
+                <span class="clue-near" [class.crop]="areaGround(a.area).crop" aria-hidden="true" [style.background-image]="areaGround(a.area).image" [style.background-position]="areaGround(a.area).position"></span>
+                <button type="button" class="btn clue-back" (click)="areaId.set(undefined)">← {{ 'clue.back' | ui: { place: (view.location.name | t) } }} <kbd>Esc</kbd></button>
+                <span class="clue-inset" aria-hidden="true" [style.background-image]="photoImage()"><i [style.left.%]="(a.area.position?.x ?? 0.5) * 100" [style.top.%]="(a.area.position?.y ?? 0.5) * 100"></i></span>
+                <span class="clue-plate"><span class="small-caps">{{ view.location.name | t }}</span><strong>{{ a.area.label | t }}</strong></span>
+              } @else {
+                @for (a of view.areas; track a.area.id) {
+                  <button
+                    type="button"
+                    class="hotspot area"
+                    [class.resolved]="a.done"
+                    [style.left.%]="(a.area.position?.x ?? 0.5) * 100"
+                    [style.top.%]="(a.area.position?.y ?? 0.5) * 100"
+                    [attr.aria-label]="a.area.label | t"
+                    [appTip]="areaTip(a.area.label | t)"
+                    (click)="areaId.set(a.area.id)"
+                  >
+                    <span class="mark-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></span>
+                  </button>
+                }
+              }
+              @for (c of marks(); track c.clue.id) {
                 <button
                   type="button"
                   class="hotspot"
@@ -104,9 +133,9 @@ export function nearPosition(x: number, y: number): string {
             }
           </app-asset-image>
           </div>
-          <nav class="exits-row" [class.waiting]="!!open()" [attr.aria-label]="'loc.exits' | ui">
+          <nav class="exits-row" [class.waiting]="!!open() || !!area()" [attr.aria-label]="'loc.exits' | ui">
             @for (e of view.exits; track e.exit.to) {
-              <button type="button" class="btn exit exit-card" [class.unvisited]="!e.visited" [disabled]="!e.open || busy() || !!open()" (click)="session.travel(e.exit.to)">
+              <button type="button" class="btn exit exit-card" [class.unvisited]="!e.visited" [disabled]="!e.open || busy() || !!open() || !!area()" (click)="session.travel(e.exit.to)">
                 <app-asset-image class="exit-thumb" [src]="exitImage(e.target.image)" />
                 <span class="exit-body">
                   <span class="exit-name">{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }}</span>
@@ -118,7 +147,16 @@ export function nearPosition(x: number, y: number): string {
           </nav>
         </section>
         <aside class="play-side">
-          @if (!open()) {
+          @if (!open() && area(); as a) {
+          <div class="panel">
+            <div class="row between">
+              <strong class="title">{{ a.area.label | t }}</strong>
+              <span class="muted small">{{ view.location.name | t }}</span>
+            </div>
+            @if (a.area.description; as d) { <p>{{ d | t }}</p> }
+            <button type="button" class="btn opt leave" (click)="areaId.set(undefined)">{{ 'clue.back' | ui: { place: (view.location.name | t) } }}</button>
+          </div>
+          } @else if (!open()) {
           <div class="panel">
             <div class="row between">
               <strong class="title">{{ view.location.name | t }}</strong>
@@ -222,7 +260,7 @@ export function nearPosition(x: number, y: number): string {
                   }
                 }
                 }
-                <button type="button" class="btn opt leave" (click)="closeClue()">{{ 'clue.back' | ui: { place: (view.location.name | t) } }}</button>
+                <button type="button" class="btn opt leave" (click)="closeClue()">{{ 'clue.back' | ui: { place: (backName(view) | t) } }}</button>
               } @else {
                 <strong>{{ 'loc.selectedClue' | ui }}</strong>
                 <p class="muted">{{ 'loc.clickHint' | ui }}</p>
@@ -231,7 +269,7 @@ export function nearPosition(x: number, y: number): string {
                 <div class="clue-board">
                   <span class="muted small">{{ 'loc.foundHere' | ui }}</span>
                   @for (f of found(); track f.clue.id) {
-                    <button type="button" class="clue-pin" [attr.aria-label]="f.clue.label | t" [appTip]="clueTip('resolved', (f.clue.label | t))" [style.background-image]="photoImage()" [style.background-position]="photoPosition(f.clue.position)" (click)="openId.set(f.clue.id)"></button>
+                    <button type="button" class="clue-pin" [attr.aria-label]="f.clue.label | t" [appTip]="clueTip('resolved', (f.clue.label | t))" [style.background-image]="pin(f).image" [style.background-position]="pin(f).position" (click)="openId.set(f.clue.id)"></button>
                   }
                 </div>
               }
@@ -309,16 +347,62 @@ export class LocationView {
     if (!state || count === 0) return false;
     return Object.values(state.clueRecords ?? {}).some((r) => r.to === state.log.length && r.from >= state.log.length - count);
   });
-  /** The clue's own close painting, or the location's pushed in on the clue's mark. */
-  protected nearImage(c: ClueView): string | undefined {
-    const own = assetUrl(this.content.scenarioDir(), c.clue.image);
-    return own !== undefined ? `url("${own}")` : this.photoImage();
+  /**
+   * The area the party has stepped up to (06 "An area of a place"): its view takes the painting's
+   * place and shows its own clues. A clue of an area keeps that area under it.
+   */
+  protected readonly areaId = signal<string | undefined>(undefined);
+  protected readonly area = computed<AreaView | undefined>(() => {
+    const id = this.open()?.clue.area ?? this.areaId();
+    return id === undefined ? undefined : this.session.view()?.areas.find((a) => a.area.id === id);
+  });
+  /** The clue marks of the view the party stands in: the area's, or those of the room itself. */
+  protected readonly marks = computed(() => {
+    const id = this.area()?.area.id;
+    return this.session.view()?.clues.filter((c) => c.clue.area === id) ?? [];
+  });
+  private areaOf(c: ClueView): Area | undefined {
+    return c.clue.area === undefined ? undefined : this.session.view()?.location.areas.find((a) => a.id === c.clue.area);
   }
-  protected nearPosition(c: ClueView): string | undefined {
-    return c.clue.image ? undefined : nearPosition(c.clue.position?.x ?? 0.5, c.clue.position?.y ?? 0.5);
+  private css(path: string | undefined): string | undefined {
+    const url = assetUrl(this.content.scenarioDir(), path);
+    return url === undefined ? undefined : `url("${url}")`;
+  }
+  /** An area seen close: its own painting, or the location's pushed in on the area's mark. */
+  protected areaGround(a: Area): Ground {
+    return a.image ? { image: this.css(a.image), position: undefined, crop: false } : { image: this.photoImage(), position: nearPosition(a.position?.x ?? 0.5, a.position?.y ?? 0.5), crop: true };
+  }
+  /** A clue seen close: its own painting, or the view it lies in (the area's, else the location's) pushed in on its mark. */
+  protected nearGround(c: ClueView): Ground {
+    if (c.clue.image) return { image: this.css(c.clue.image), position: undefined, crop: false };
+    const at = nearPosition(c.clue.position?.x ?? 0.5, c.clue.position?.y ?? 0.5);
+    const area = this.areaOf(c);
+    if (!area) return { image: this.photoImage(), position: at, crop: true };
+    return area.image ? { image: this.css(area.image), position: at, crop: true } : this.areaGround(area);
+  }
+  /** The small view an open clue is ringed in: the area it lies in when that has a painting, else the room. */
+  protected inset(c: ClueView): { image: string | undefined; x: number; y: number } {
+    const area = this.areaOf(c);
+    if (area?.image) return { image: this.css(area.image), x: c.clue.position?.x ?? 0.5, y: c.clue.position?.y ?? 0.5 };
+    const at = area ? area.position : c.clue.position;
+    return { image: this.photoImage(), x: at?.x ?? 0.5, y: at?.y ?? 0.5 };
+  }
+  /** A found clue's print: cut from the view it lies in. */
+  protected pin(c: ClueView): { image: string | undefined; position: string } {
+    const area = this.areaOf(c);
+    if (area?.image) return { image: this.css(area.image), position: this.photoPosition(c.clue.position) };
+    return { image: this.photoImage(), position: this.photoPosition(area ? area.position : c.clue.position) };
+  }
+  /** Where "back" from an open clue leads: the area it lies in, else the room. */
+  protected backName(view: LocationViewModel) {
+    return this.open() ? (this.area()?.area.label ?? view.location.name) : view.location.name;
   }
   protected closeClue(): void {
+    this.areaId.set(this.open()?.clue.area);
     this.openId.set(undefined);
+  }
+  protected areaTip(title: string): TipTopic {
+    return { kind: 'text', title, body: this.uiText.t('tip.area') };
   }
   /** The location painting as a CSS image: a clue's photograph is a crop of it around the mark. */
   protected readonly photoImage = computed(() => {
@@ -326,7 +410,7 @@ export class LocationView {
     return url === undefined ? undefined : `url("${url}")`;
   });
   /** The clues of this place already resolved: pinned as small prints under the selected clue. */
-  protected readonly found = computed(() => this.session.view()?.clues.filter((c) => c.display === 'resolved') ?? []);
+  protected readonly found = computed(() => this.marks().filter((c) => c.display === 'resolved'));
   protected photoPosition(position: { x: number; y: number } | undefined): string {
     return cropPosition(position?.x ?? 0.5, position?.y ?? 0.5);
   }
@@ -366,6 +450,7 @@ export class LocationView {
       const asked = this.first ? (this.route.snapshot.queryParamMap.get('clue') ?? undefined) : undefined;
       this.first = false;
       this.openId.set(asked);
+      this.areaId.set(undefined);
     });
     // A dialogue or a fight that came from a clue keeps that clue open, also after a reload.
     effect(() => {
@@ -376,9 +461,10 @@ export class LocationView {
 
   /** Escape leaves the selected clue before it does anything else (the shell's step back comes after). */
   protected leaveClue(event: Event): void {
-    if (event.defaultPrevented || this.open() === undefined || this.session.pending() !== undefined) return;
+    if (event.defaultPrevented || this.session.pending() !== undefined || (this.open() === undefined && this.area() === undefined)) return;
     event.preventDefault();
-    this.openId.set(undefined);
+    if (this.open()) this.closeClue();
+    else this.areaId.set(undefined);
   }
 
   /** The hotspot's tooltip: its label (or the glimpsed text) and what its state means. */

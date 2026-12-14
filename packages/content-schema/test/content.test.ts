@@ -107,10 +107,18 @@ describe('lint', () => {
     expect(messages.some((m) => m.includes('at least two options'))).toBe(true);
   });
 
+  it('rejects a clue in an area its location does not have', () => {
+    const u = loadUniverse(universeDir).data!;
+    const s = structuredClone(loadScenario(scenarioDir, u).data!);
+    const study = s.locations.find((l) => l.areas.length > 0)!;
+    study.clues.find((c) => c.area !== undefined)!.area = 'attic';
+    expect(validateScenarioRefs(u, s).map((i) => i.message)).toContain(`unknown area "attic" in location "${study.id}"`);
+  });
+
   it('warns about an unreachable location', () => {
     const u = loadUniverse(universeDir).data!;
     const s = structuredClone(loadScenario(scenarioDir, u).data!);
-    s.locations.push({ id: 'island', kind: 'place', name: 'Island', description: 'Far away', onFirstEnter: [], onEnter: [], exits: [], clues: [] });
+    s.locations.push({ id: 'island', kind: 'place', name: 'Island', description: 'Far away', onFirstEnter: [], onEnter: [], exits: [], areas: [], clues: [] });
     const messages = lintScenario(u, s).map((i) => i.message);
     expect(messages).toContain('location "island" is not reachable from the start');
   });

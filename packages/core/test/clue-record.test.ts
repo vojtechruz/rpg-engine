@@ -90,4 +90,16 @@ describe('casebook', () => {
     expect(study.clues['desk-drawer']).not.toBe('noticed');
     expect(listed.filter((c) => c.status === 'open').map((c) => c.clue.id)).not.toContain('desk-drawer');
   });
+
+  it('keeps the clues of an area with their area, and says when the area is done', () => {
+    const { state } = start(ctx, { party: [{ archetype: 'investigator', main: true }], seed: 'area' });
+    // Low rolls: both notice checks of the study pass.
+    const study = travel(ctx, force(state, low, low, low), 'professors-study').state;
+    const view = locationView(ctx, study);
+    expect(view.areas.map((a) => [a.area.id, a.done])).toEqual([['study-desk', false]]);
+    expect(view.clues.filter((c) => c.clue.area === 'study-desk').map((c) => c.clue.id)).toEqual(['desk-papers', 'desk-drawer']);
+    const read = interact(ctx, study, 'desk-papers').state;
+    expect(locationView(ctx, read).areas[0]!.done).toBe(false);
+    expect(casebook(ctx, read).findings.map((f) => f.clue.id)).toEqual(['desk-papers']);
+  });
 });

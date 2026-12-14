@@ -89,6 +89,38 @@
         "additionalProperties": false
       }
     },
+    "areas": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "label": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "position": {
+            "$ref": "#/$defs/__schema5"
+          },
+          "image": {
+            "$ref": "#/$defs/__schema3"
+          },
+          "description": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "visibleIf": {
+            "$ref": "#/$defs/__schema6"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ],
+        "additionalProperties": false
+      }
+    },
     "clues": {
       "default": [],
       "type": "array",
@@ -106,6 +138,9 @@
           },
           "image": {
             "$ref": "#/$defs/__schema3"
+          },
+          "area": {
+            "$ref": "#/$defs/__schema0"
           },
           "visibleIf": {
             "$ref": "#/$defs/__schema6"
