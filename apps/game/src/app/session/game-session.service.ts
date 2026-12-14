@@ -14,6 +14,7 @@ import {
   equip,
   goalsView,
   interact,
+  casebook,
   locationView,
   mapView,
   optionsView,
@@ -96,6 +97,8 @@ export class GameSessionService {
     return loc.kind === 'place' ? loc : loc.parent !== undefined ? ctx.locations.get(loc.parent) : undefined;
   });
   readonly view = computed(() => this.derive((ctx, state) => locationView(ctx, state)));
+  /** The places and clues the party knows of and what it has established (the casebook screen). */
+  readonly casebook = computed(() => this.derive((ctx, state) => casebook(ctx, state)));
   readonly map = computed(() => this.derive((ctx, state) => mapView(ctx, state)) ?? []);
   readonly goals = computed(() => this.derive((ctx, state) => goalsView(ctx, state)) ?? []);
   readonly clock = computed(() => this.derive((ctx, state) => clockView(ctx, state)));
@@ -433,6 +436,19 @@ export class GameSessionService {
   moneyText(amount: number): string {
     const currency = this.universe()?.settings.money.currency;
     return currency ? `${currency} ${amount}` : String(amount);
+  }
+
+  /** The time of day at a minute of the scenario's clock, as the log writes it. */
+  clockAt(minute: number): string {
+    const s = this.scenario();
+    if (!s) return '';
+    const total = s.startsAt.hour * 60 + s.startsAt.minute + minute;
+    return `${String(Math.floor((total % 1440) / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+  }
+  /** The day of the scenario a minute of its clock falls on, from 1. */
+  dayAt(minute: number): number {
+    const s = this.scenario();
+    return s ? Math.floor((s.startsAt.hour * 60 + s.startsAt.minute + minute) / 1440) + 1 : 1;
   }
 
   locationName(id: string) {

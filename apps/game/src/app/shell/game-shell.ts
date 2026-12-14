@@ -21,7 +21,7 @@ import { PartyStrip } from './party-strip';
  * The skeleton of play (design bible 06): a title bar with the place, the act goals, the clock
  * and the corner icons; the stage, the only part that scrolls; the party strip. The page itself
  * never scrolls. Keys: M the map, D the character sheets (both toggle back to the location),
- * G the glossary, N the narrator, Escape one step back and from the location to the menu.
+ * C the casebook, G the glossary, N the narrator, Escape one step back and from the location to the menu.
  */
 /** Degrees of the hour and the minute hand after `minutes` of game time counted from a midnight. */
 export function handAngles(minutes: number): { hour: number; minute: number } {
@@ -129,6 +129,10 @@ export function durationText(minutes: number): string {
             @if (icons().party; as drawn) { <span class="bar-icon" [style.--icon]="drawn"></span> } @else {
               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 14.3c2.100.9 3.500 3 3.500 5.7" /></svg>
             }
+          </button>
+          <button type="button" class="icon-btn" [class.active]="view() === 'case'" [disabled]="locked()" [attr.aria-label]="'case.title' | ui" [attr.aria-pressed]="view() === 'case'" aria-keyshortcuts="C"
+            [appTip]="{ kind: 'text', title: ('case.title' | ui) + ' · C' }" [appTipNamesOnly]="true" (click)="toggle('case')">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h6l2 2h8v10H4zM8 13h8M8 16h5" /></svg>
           </button>
           <a routerLink="/glossary" class="icon-btn" [attr.aria-label]="'glossary.title' | ui" aria-keyshortcuts="G"
             [appTip]="{ kind: 'text', title: ('glossary.title' | ui) + ' · G' }" [appTipNamesOnly]="true">
@@ -241,8 +245,8 @@ export class GameShell {
     { initialValue: this.router.url },
   );
   /** What the stage shows outside a fight. */
-  protected readonly view = computed<'location' | 'map' | 'party'>(() =>
-    this.url().startsWith('/play/map') ? 'map' : this.url().startsWith('/play/party') ? 'party' : 'location',
+  protected readonly view = computed<'location' | 'map' | 'party' | 'case'>(() =>
+    this.url().startsWith('/play/map') ? 'map' : this.url().startsWith('/play/party') ? 'party' : this.url().startsWith('/play/case') ? 'case' : 'location',
   );
   /** A fight or an ending holds the stage: the map and the sheets wait. */
   protected readonly locked = computed(() => this.session.inCombat() || this.session.ending() !== undefined);
@@ -291,7 +295,7 @@ export class GameShell {
   }
 
   /** The map and the sheets toggle: the same icon or key leads back to the location. */
-  protected toggle(view: 'map' | 'party'): void {
+  protected toggle(view: 'map' | 'party' | 'case'): void {
     if (this.locked()) return;
     void this.router.navigateByUrl(this.view() === view ? '/play' : `/play/${view}`);
   }
@@ -304,6 +308,9 @@ export class GameShell {
         break;
       case 'd':
         this.toggle('party');
+        break;
+      case 'c':
+        this.toggle('case');
         break;
       case 'g':
         void this.router.navigateByUrl('/glossary');

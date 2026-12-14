@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
-import { clueOutcome, type CheckPreview, type ClueRecord, type ClueView } from '@rpg-engine/core';
+import type { CheckPreview, ClueView } from '@rpg-engine/core';
+import { ActivatedRoute } from '@angular/router';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -22,6 +23,7 @@ import { TipDirective } from '../tip/tip.directive';
  * nothing over it but the clue marks, the exits in a row under it; beside it the description,
  * the selected clue (or the pending dialogue or event) with numbered options, and the log.
  */import { CheckRoll } from './check-roll';
+import { ClueRecordView } from './clue-record';
 
 export interface SceneChange {
   turn: 'a' | 'b' | undefined;
@@ -69,7 +71,7 @@ export function nearPosition(x: number, y: number): string {
 
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot, ClueRecordView],
   host: { '(document:keydown.escape)': 'leaveClue($event)' },
   template: `
     @if (session.view(); as view) {
@@ -181,31 +183,7 @@ export function nearPosition(x: number, y: number): string {
                   @if (c.clue.blocksProgress && c.display === 'available') { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
                 </div>
                 @if (c.record; as r) {
-                  <div class="clue-record">
-                    <span class="small-caps">{{ (c.display === 'resolved' ? 'clue.examinedAt' : 'clue.lastTryAt') | ui: { time: clockAt(r.ended) } }}@if (r.ended > r.started) { · {{ 'common.min' | ui: { n: r.ended - r.started } }} }</span>
-                    @for (e of outcome(); track $index) {
-                      @if (e.kind === 'check') {
-                        <div [class]="'check big ' + e.check.degree">
-                          <div class="row between">
-                            <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
-                            <strong class="after-roll degree">{{ degreeKey(e.check.degree) | ui }}</strong>
-                          </div>
-                          <app-check-roll [check]="e.check" [still]="!fresh(r)" />
-                          <span class="small after-roll">{{ 'loc.rolled' | ui: { roll: e.check.roll, target: e.check.target } }}</span>
-                          <span class="muted small">
-                            @for (line of e.check.breakdown; track $index) {
-                              {{ line.label | t }} {{ line.value > 0 && !$first ? '+' : '' }}{{ line.value }}@if (!$last) { · }
-                            }
-                          </span>
-                          @if (e.text) { <p class="clue-said after-roll">{{ e.text | t }}</p> }
-                        </div>
-                      } @else if (e.kind === 'text' || e.kind === 'narration') {
-                        <p class="clue-said" [class.after-roll]="afterCheck($index)">{{ e.text | t }}</p>
-                      } @else if (e.kind !== 'clue') {
-                        @if (e | logLine; as line) { <span class="small clue-gain after-roll">{{ line }}</span> }
-                      }
-                    }
-                  </div>
+                  <app-clue-record [clue]="c.clue.id" [record]="r" [resolved]="c.display === 'resolved'" />
                 } @else if (noteText(c); as text) {
                   <p class="clue-said">{{ text | t }}</p>
                 }
@@ -316,31 +294,14 @@ export class LocationView {
    * painting's place and the side pane becomes the clue, before it is worked on, while it is,
    * and afterwards as a record. A resolved clue opens the same way.
    */
+  private readonly route = inject(ActivatedRoute);
+  private first = true;
   private readonly locationId = computed(() => this.session.state()?.locationId);
   protected readonly openId = signal<string | undefined>(undefined);
   protected readonly open = computed<ClueView | undefined>(() => {
     const id = this.openId();
     return this.session.view()?.clues.find((c) => c.clue.id === id && c.display !== 'glimpsed' && c.display !== 'hidden');
   });
-  /** What the last work on the open clue wrote to the log. */
-  protected readonly outcome = computed(() => {
-    const state = this.session.state();
-    const id = this.open()?.clue.id;
-    const entries = state && id !== undefined ? clueOutcome(state, id) : [];
-    // The narrator repeats the words of a check's outcome: the record says them once.
-    return entries.filter((e, i) => {
-      const before = entries[i - 1];
-      return !(e.kind === 'narration' && before?.kind === 'check' && JSON.stringify(before.text) === JSON.stringify(e.text));
-    });
-  });
-  /** The record is the last thing that happened: its roll may still swing. */
-  protected fresh(record: ClueRecord): boolean {
-    return record.to === this.session.log().length;
-  }
-  /** A line that follows a check in the open clue's record waits for the needle like the check's own words. */
-  protected afterCheck(index: number): boolean {
-    return this.outcome().slice(0, index).some((e) => e.kind === 'check');
-  }
   /** The last action was work on a clue: the clue's own view tells it, so "what just happened" stays out. */
   protected readonly toldByClue = computed(() => {
     const state = this.session.state();
@@ -401,7 +362,10 @@ export class LocationView {
     // A new location means a new set of clues: drop the previous selection.
     effect(() => {
       this.locationId();
-      this.openId.set(undefined);
+      // The casebook sends the party to a clue of this place: /play?clue=<id>.
+      const asked = this.first ? (this.route.snapshot.queryParamMap.get('clue') ?? undefined) : undefined;
+      this.first = false;
+      this.openId.set(asked);
     });
     // A dialogue or a fight that came from a clue keeps that clue open, also after a reload.
     effect(() => {
@@ -447,9 +411,6 @@ export class LocationView {
   }
 
   protected clockAt(minute: number): string {
-    const s = this.session.scenario();
-    if (!s) return '';
-    const total = s.startsAt.hour * 60 + s.startsAt.minute + minute;
-    return `${String(Math.floor((total % 1440) / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    return this.session.clockAt(minute);
   }
 }

@@ -74,6 +74,7 @@ buttons, the picture was a 440 px frame in a 66 % column and the party had its o
 | Combat | replaces the hub while in combat | full skeleton, the same as the location (2026-12-09): `play_main` the turn order and the enemy cards on the dimmed painting of the place, the target framed; `play_side` the acting character's numbered actions and the fight log; the party is the strip |
 | Ending | replaces the hub when the scenario ends | centred column: outcome, title, text, next step |
 | Settings | `/settings` | `scene-screen` with the wide panel on one of the loaded universe's settings paintings (its title pool when it has none): a heading, Back to the game, Back to the menu, Reset, then the field groups Language, Narrator, Saves; reachable from the title, the world picker and the topbar; opened from the world picker (`?from=worlds`) it is universe-neutral like the picker (neutral palette, the picker painting, no universe name or narrator, Change world instead of Back to the menu; changed 2026-12-07, it used to wear the universe loaded last) |
+| Casebook | `/play/case` | on the skeleton of play (2026-12-14): the places visited as cards with the clues known there, beside them "What we know" or the chosen clue's record; icon in the bar, key C (see "The casebook" under Modality) |
 | Glossary | `/glossary` | one centred reading column (820 px): eyebrow with the universe, the title, Back to the game, Back to the menu, a search field, a sticky section nav, then the sections Attributes, Skills (grouped), Conditions, Perks, Items; an entry is a surface card with icon, name, a muted meta line and the description with glossary links; `?topic=kind:id` highlights the entry with the primary border; no enemies, no clue items (07) |
 
 ### Navigation model
@@ -132,6 +133,21 @@ are, the exits pale and off while the clue is open. A dialogue or a fight that a
 keeps the clue's view under the focus panel. A clue already examined opens the same way, from
 its ticked mark and from its print under "Found here", and shows the record only; a roll read
 back does not swing. "What just happened" stays for what no clue tells: an arrival, an event.
+
+The casebook (2026-12-14): what the party has solved and what still waits is a screen of its
+own on the skeleton of play, `/play/case`, opened and closed like the map by an icon in the bar
+and the key C. The main column holds the places the party has been to, in the order it first
+came to them, each a card with the place's painting in small, its name, a mark on the place the
+party stands in, and the clues it knows of there: a tick and the time for one examined, a
+question mark for one that waits, a dashed mark for one only glimpsed. The side column says
+"What we know": the words of every clue that gave something, oldest first, each under the day,
+the hour and the place. A clue or a finding opens the clue's record in the side column (the
+same record the clue shows at its place, the roll standing still); a clue of the room the party
+stands in can be gone to from there. Escape lets go of the chosen clue, then leads back to the
+room. The casebook never lists a clue the party has not noticed and counts nothing, so a place
+without clues says only that nothing is known there yet; a mark for "nothing left here" would
+be a setting of the universe and is not drawn. The bar icon is a line drawing until the
+universes have theirs painted like the other bar icons.
 
 ### Responsiveness
 

@@ -711,6 +711,28 @@ html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: v
 .check.big { .roll-number { font-size: 2.75rem; min-width: 2.2ch; } .roll-scale { height: 0.75rem; } .degree { font-size: var(--text-lg); letter-spacing: 0.08em; text-transform: uppercase; } }
 .btn.opt.leave { color: var(--color-text-muted); }
 button.clue-pin { padding: 0; cursor: var(--cursor-hand); }
+/* The casebook (06): places as cards with their clues, beside them what the party has established. */
+.case-places { overflow-y: auto; padding-right: var(--space-2); }
+.case-head { align-items: baseline; }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: var(--space-3); align-items: start; }
+.case-place { display: flex; flex-direction: column; gap: var(--space-2); &.current { border-color: var(--color-primary); } }
+.case-place-head { gap: var(--space-3); align-items: center; }
+.case-thumb { flex: none; width: 5.5rem; aspect-ratio: 3 / 2; background: var(--color-surface-raised) center / cover no-repeat; border: 1px solid var(--color-border); }
+.case-clue, .case-finding { display: flex; width: 100%; text-align: left; font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: var(--cursor-hand);
+  &:hover, &:focus-visible { background: var(--color-surface-raised); border-color: var(--color-border); }
+}
+.case-clue { align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2);
+  .case-mark { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--color-clue-available); font-weight: var(--weight-strong); font-size: 0.8rem; }
+  .case-clue-name { flex: 1 1 auto; min-width: 0; }
+  &.resolved .case-mark { border-color: var(--color-clue-resolved); color: var(--color-clue-resolved); }
+  &.glimpsed { color: var(--color-text-muted); .case-mark { border-style: dashed; border-color: var(--color-clue-glimpsed); } }
+  &.selected { border-color: var(--color-primary); background: var(--color-surface-raised); }
+}
+.case-none { margin: 0; }
+.case-findings, .case-detail { display: flex; flex-direction: column; gap: var(--space-2); }
+.case-finding { flex-direction: column; gap: 0.15rem; padding: var(--space-2); border-left: 2px solid var(--color-clue-resolved); border-radius: 0; }
+.case-detail .clue-photo.own { background-size: cover; background-position: center; }
+.case-hint { margin: 0; }
 /* A clue is a photograph and a note (06): the print is a crop of the location painting around
    the clue's mark, the note a slip of the world's paper (controls.log); found clues are fastened as the universe says (controls.clue). */
 .clue-head { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-1) 0 0 var(--space-1); }

@@ -13,6 +13,7 @@ export const routes: Routes = [
     children: [
       { path: '', loadComponent: () => import('./screens/location-view').then((m) => m.LocationView) },
       { path: 'map', loadComponent: () => import('./screens/map-view').then((m) => m.MapView) },
+      { path: 'case', loadComponent: () => import('./screens/casebook-view').then((m) => m.CasebookView) },
       { path: 'party', loadComponent: () => import('./screens/party-view').then((m) => m.PartyView) },
     ],
   },
