@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-14T20:29:39+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A mouse pointer icon: a single pointing hand seen from the back, index finger extended straight up, the other three fingers curled into the palm, thumb tucked at the side. Flat vector icon style: one flat fill colour warm amber yellow, a thick uniform very dark outline around the whole shape, a few thin dark interior lines only where needed (between the curled fingers, three short stitch lines on the back of the glove). No shading, no gradients, no texture, no highlights, no shadow. Bold simple well-proportioned silhouette that stays readable at 32 pixels. The hand wears a fitted Victorian leather glove with a short flared cuff, all in the same amber fill. Centered, the whole hand and wrist visible with margin, transparent background. No text, no letters, no symbols.",
+  "prompt": "A mouse pointer icon: a single pointing hand seen from the back, index finger extended straight up, the other three fingers curled into the palm, thumb tucked at the side. Flat vector icon style: one flat fill colour warm amber yellow, a thick uniform very dark outline around the whole shape, a few thin dark interior lines only where needed (between the curled fingers, three short stitch lines on the back of the glove). No shading, no gradients, no texture, no highlights, no shadow. Bold simple well-proportioned silhouette that stays readable at 32 pixels. The hand wears a fitted Victorian leather glove with a short flared cuff, all in the same amber fill. Centered, the whole hand and wrist visible with margin, transparent background. No text, no letters, no symbols.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 167,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 167
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 606
+  },
+  "notes": "Pointer hand over anything that can be pressed (05 'Browser manners'), chosen by the author on 2026-12-14 over a drawn vector hand and a painted hand. Generated as a flat icon without the universe style block, because a painted study does not survive 32 px; the colours are baked in from the pointer colours in styles.scss, so a change of the live colour means recolouring from the master. Master 1024 px PNG (sha256 196b67c278878660452ab0e3c9687f1dea0783432184caa4164dc09d2602dce2) kept out of the repo.",
+  "output": "hand-gaslight.png",
+  "sha256": "196b67c278878660452ab0e3c9687f1dea0783432184caa4164dc09d2602dce2",
+  "asset_type": "cursor",
+  "shipped": {
+    "file": "hand-gaslight.png",
+    "size": "32x32",
+    "hotspot": [
+      1,
+      0
+    ]
+  },
+  "post_processing": [
+    "recolour: saturated pixels to the pointer live colour #E3B55A, unsaturated to the plain tone, both scaled by brightness towards the outline colour #14110D (no second tone)",
+    "rotate 30 degrees counter-clockwise, so the finger points up and to the left like the arrow",
+    "crop to the shape, pad to a square with the shape in the top left corner",
+    "resize to 32 px (Lanczos)"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-14T20:29:40+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "generations",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": null,
+  "style": null,
+  "subject": "A mouse pointer icon: a single pointing hand seen from the back, index finger extended straight up, the other three fingers curled into the palm, thumb tucked at the side. Flat vector icon style: one flat fill colour warm amber yellow, a thick uniform very dark outline around the whole shape, a few thin dark interior lines only where needed (between the curled fingers and at the cuff). No shading, no gradients, no texture, no highlights, no shadow. Bold simple well-proportioned silhouette that stays readable at 32 pixels. The wrist ends in a plain shirt cuff with one button, drawn in pale bone white with the same dark outline; a 1920s gentleman's bare hand. Centered, the whole hand and wrist visible with margin, transparent background. No text, no letters, no symbols.",
+  "prompt": "A mouse pointer icon: a single pointing hand seen from the back, index finger extended straight up, the other three fingers curled into the palm, thumb tucked at the side. Flat vector icon style: one flat fill colour warm amber yellow, a thick uniform very dark outline around the whole shape, a few thin dark interior lines only where needed (between the curled fingers and at the cuff). No shading, no gradients, no texture, no highlights, no shadow. Bold simple well-proportioned silhouette that stays readable at 32 pixels. The wrist ends in a plain shirt cuff with one button, drawn in pale bone white with the same dark outline; a 1920s gentleman's bare hand. Centered, the whole hand and wrist visible with margin, transparent background. No text, no letters, no symbols.",
+  "refs": [],
+  "usage": {
+    "input_tokens": 171,
+    "input_tokens_details": {
+      "image_tokens": 0,
+      "text_tokens": 171
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 610
+  },
+  "notes": "Pointer hand over anything that can be pressed (05 'Browser manners'), chosen by the author on 2026-12-14 over a drawn vector hand and a painted hand. Generated as a flat icon without the universe style block, because a painted study does not survive 32 px; the colours are baked in from the pointer colours in styles.scss, so a change of the live colour means recolouring from the master. Master 1024 px PNG (sha256 5bc887032c6bad7f3a34cfc46894e92710d2892dbbb52b16f42a1eecdf7b6576) kept out of the repo.",
+  "output": "hand-lovecraft.png",
+  "sha256": "5bc887032c6bad7f3a34cfc46894e92710d2892dbbb52b16f42a1eecdf7b6576",
+  "asset_type": "cursor",
+  "shipped": {
+    "file": "hand-lovecraft.png",
+    "size": "32x32",
+    "hotspot": [
+      1,
+      0
+    ]
+  },
+  "post_processing": [
+    "recolour: saturated pixels to the pointer live colour #E3B55A, unsaturated to the plain tone, both scaled by brightness towards the outline colour #14110D (cuff in bone #EDE6D6)",
+    "mirror left to right, so the finger is on the left",
+    "rotate 30 degrees counter-clockwise, so the finger points up and to the left like the arrow",
+    "crop to the shape, pad to a square with the shape in the top left corner",
+    "resize to 32 px (Lanczos)"
+  ]
+}

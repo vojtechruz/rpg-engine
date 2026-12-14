@@ -111,13 +111,16 @@
 @function cursor-look($fill, $line) {
   @return cursor-svg("%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M15 15l6 6' stroke='#{hex($line)}' stroke-width='5.5'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($line)}' stroke-width='4.5'/%3E%3Cpath d='M15 15l6 6' stroke='#{hex($fill)}' stroke-width='2.6'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($fill)}' stroke-width='2'/%3E%3C/g%3E");
 }
+// The hand is a generated picture per universe (public/cursors, colours baked in from $live and
+// $line); its hot spot is the fingertip in the top left corner.
+@mixin cursor-hand($universe) { --cursor-hand: url('/cursors/hand-#{$universe}.png') 1 0, pointer; }
 @mixin cursors($plain, $live, $line) {
   --cursor-arrow: #{cursor-arrow($plain, $line)} 3 2, default;
-  --cursor-hand: #{cursor-arrow($live, $line)} 3 2, pointer;
   --cursor-look: #{cursor-look($live, $line)} 10 10, zoom-in;
 }
-:root { @include cursors(#ede6d6, #e3b55a, #14110d); }
-html[data-theme="drift"] { @include cursors(#cfe9e0, #6fcba8, #06100d); }
+:root { @include cursors(#ede6d6, #e3b55a, #14110d); @include cursor-hand(lovecraft); }
+html[data-theme="gaslight"] { @include cursor-hand(gaslight); }
+html[data-theme="drift"] { @include cursors(#cfe9e0, #6fcba8, #06100d); @include cursor-hand(drift); }
 html[data-neutral] { --cursor-arrow: default; --cursor-hand: pointer; --cursor-look: zoom-in; }
 
 * { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-text-muted) 45%, transparent) transparent; }

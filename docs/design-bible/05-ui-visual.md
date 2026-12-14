@@ -184,11 +184,26 @@ look at, not the budget.
 
 The game should not behave like a web page where the browser shows through:
 
-- **Pointer.** The game draws its own: an arrow in a bone tone, the same arrow in the warm
-  accent over anything that can be pressed, and a magnifying glass over a clue mark that can be
-  examined. Silent Orbit has the three in its instrument green. Text fields keep the text
-  cursor. Each falls back to the system pointer; the neutral theme and the developer console
-  use the system's.
+- **Pointer.** The game draws its own, three and no more: an arrow in a bone tone, a pointing
+  hand in the warm accent over anything that can be pressed, and a magnifying glass over a clue
+  mark that can be examined. Silent Orbit has the three in its instrument green. Text fields
+  keep the text cursor. Each falls back to the system pointer; the neutral theme and the
+  developer console use the system's.
+  - **The hand (2026-12-14)** is a generated picture per universe, 32 px, flat like the arrow:
+    one fill, a dark outline, a few inner lines. Kingsport has a bare hand with a shirt cuff,
+    London a stitched glove, the station a suit gauntlet. It leans like the arrow, finger up
+    and to the left, and the hot spot is the fingertip, so the pointer changes shape without
+    jumping and hides little of what it points at. A painted hand was tried and dropped: it
+    turns to a smudge at pointer size and loses the accent colour.
+  - **Colour and contrast.** The fill is the universe's pointer accent, the outline its darkest
+    tone. Measured on 2026-12-14: fill against background, surface and raised surface is 7:1 or
+    more in all three universes; over a button filled with the primary colour the fill has no
+    contrast, so the outline carries the shape there (9.5:1 or more). The colours are baked
+    into the pictures (`apps/game/public/cursors`, each with its generation record), so a
+    change of the accent means recolouring from the master.
+  - **What the pointer says.** The hand shows everywhere a press does something and nowhere
+    else; a closed choice keeps the arrow and gives its reason in words (06). No "forbidden"
+    pointer and no pointer per kind of action: at this size nobody tells them apart.
 - **Selection and dragging.** A drag picks up no text and drags no picture out of the window.
   The story log and every text field can still be selected and copied.
 - **Scrolling.** The page never bounces or scrolls as a whole; scrollbars inside panes are thin
