@@ -83,9 +83,6 @@ so editing one sentence re-bills one sentence. `--force` regenerates all,
 | `piper` | `npm run piper:install` (a `.venv` with `piper-tts` under the tool) and `npm run piper:voices -- <voice>` (models in `.piper`); `PIPER_PYTHON` / `PIPER_DATA_DIR` override both; keyless | WAV, converted to MP3 when ffmpeg is on PATH |
 | `mock` | nothing | silent WAV, for tests and for trying the pipeline |
 
-Keys are read from the environment or from `.env` in the repository root
-(gitignored); a variable already set in the environment wins.
-
 Voice settings are a property of the universe: `narrator.tts.<provider>` in
 `universe.yaml` holds `voice`, `model` and provider-specific keys (ElevenLabs
 `stability`, `similarity_boost`, `style`, `speed`; Google `speakingRate`,
