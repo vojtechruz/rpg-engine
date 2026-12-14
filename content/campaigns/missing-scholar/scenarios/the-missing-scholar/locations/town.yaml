@@ -14,6 +14,7 @@
     - id: restricted-section
       label: { cs: "Zavřená sekce", en: "Restricted section" }
       position: { x: 0.3, y: 0.5 }
+      image: images/clue-restricted-section.webp
       visibleIf: { not: { flag: library-closed } }
       costMinutes: 120
       interaction:

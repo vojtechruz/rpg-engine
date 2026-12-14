@@ -4,7 +4,7 @@ import { previewCheck, type CheckPreview } from './check.js';
 import { evaluate, shortfall, type Shortfall } from './condition.js';
 import type { EngineContext } from './context.js';
 import { pickRoller } from './effects.js';
-import type { ClueState, GameState } from './state.js';
+import type { CheckRecord, ClueRecord, ClueState, GameState, LogEntry } from './state.js';
 
 /** How a clue shows on the location image. */
 export type ClueDisplay = 'hidden' | 'glimpsed' | 'available' | 'resolved';
@@ -15,6 +15,8 @@ export interface ClueView {
   state: ClueState | undefined;
   /** Shown instead of the label for a glimpsed clue. */
   glimpsedText?: LocalizedText | undefined;
+  /** The party's last work on the clue, when it has engaged it. */
+  record?: ClueRecord | undefined;
 }
 
 export interface ExitView {
@@ -44,9 +46,9 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
     const s = state.clues[clue.id];
     if (!evaluate(ctx, state, clue.visibleIf)) continue;
     if (s === 'resolved' && !clue.repeatable) {
-      clues.push({ clue, display: 'resolved', state: s });
+      clues.push({ clue, display: 'resolved', state: s, record: state.clueRecords?.[clue.id] });
     } else if (clueAvailable(ctx, state, clue.id)) {
-      clues.push({ clue, display: 'available', state: s });
+      clues.push({ clue, display: 'available', state: s, record: state.clueRecords?.[clue.id] });
     } else if (s === 'glimpsed' && show) {
       clues.push({ clue, display: 'glimpsed', state: s, glimpsedText: clue.notice?.glimpsedText });
     }
@@ -238,4 +240,84 @@ export function clockView(ctx: EngineContext, state: GameState): ClockView {
   const view: ClockView = { day, hour: Math.floor(ofDay / 60), minute: ofDay % 60 };
   if (act?.deadlineMinute !== undefined) view.untilDeadline = Math.max(0, act.deadlineMinute - state.minutes);
   return view;
+}
+
+/** What the party's last work on a clue wrote to the log; empty for a clue never engaged. */
+export function clueOutcome(state: GameState, clueId: string): LogEntry[] {
+  const record = state.clueRecords?.[clueId];
+  return record ? state.log.slice(record.from, record.to) : [];
+}
+
+/** Where a clue stands in the casebook: dealt with, known and waiting, or only glimpsed. */
+export type CaseClueStatus = 'resolved' | 'open' | 'glimpsed';
+
+export interface CaseClue {
+  clue: Clue;
+  status: CaseClueStatus;
+  record?: ClueRecord | undefined;
+  glimpsedText?: LocalizedText | undefined;
+}
+
+export interface CasePlace {
+  location: Location;
+  current: boolean;
+  clues: CaseClue[];
+}
+
+/** A fact the party established: the words of a successful check or of a clue that only describes. */
+export interface CaseFinding {
+  clue: Clue;
+  location: Location;
+  /** Minutes on the clock when it was established. */
+  at: number;
+  text: LocalizedText;
+  check?: CheckRecord | undefined;
+}
+
+export interface Casebook {
+  places: CasePlace[];
+  findings: CaseFinding[];
+}
+
+function findingOf(clue: Clue, entries: LogEntry[]): { text: LocalizedText; check?: CheckRecord } | undefined {
+  for (let i = entries.length - 1; i >= 0; i--) {
+    const e = entries[i]!;
+    if (e.kind === 'check' && e.text !== undefined && (e.check.degree === 'success' || e.check.degree === 'critical')) return { text: e.text, check: e.check };
+  }
+  if (clue.interaction.type === 'describe') return { text: clue.interaction.text };
+  return undefined;
+}
+
+/**
+ * The casebook: every place the party has been to with the clues it knows of there, and what it
+ * has established. It never tells of a clue the party has not noticed, and counts nothing.
+ */
+export function casebook(ctx: EngineContext, state: GameState): Casebook {
+  const show = ctx.universe.settings.showGlimpsedClues;
+  const places: CasePlace[] = [];
+  const findings: CaseFinding[] = [];
+  for (const id of state.visited) {
+    const location = ctx.locations.get(id);
+    if (!location) continue;
+    const clues: CaseClue[] = [];
+    for (const clue of location.clues) {
+      const s = state.clues[clue.id];
+      const record = state.clueRecords?.[clue.id];
+      if (s === 'resolved' && !clue.repeatable) {
+        clues.push({ clue, status: 'resolved', record });
+        const found = record ? findingOf(clue, state.log.slice(record.from, record.to)) : undefined;
+        if (found && record) findings.push({ clue, location, at: record.ended, ...found });
+        continue;
+      }
+      if (!evaluate(ctx, state, clue.visibleIf)) continue;
+      if (clue.notice && s !== 'noticed' && s !== 'resolved') {
+        if (s === 'glimpsed' && show) clues.push({ clue, status: 'glimpsed', glimpsedText: clue.notice.glimpsedText });
+        continue;
+      }
+      clues.push({ clue, status: 'open', record });
+    }
+    places.push({ location, current: id === state.locationId, clues });
+  }
+  findings.sort((a, b) => a.at - b.at);
+  return { places, findings };
 }

@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
-import type { CheckPreview, ClueView } from '@rpg-engine/core';
+import { clueOutcome, type CheckPreview, type ClueRecord, type ClueView } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -58,6 +58,15 @@ export function cropPosition(x: number, y: number): string {
   return `${at(x, PHOTO_ZOOM.x)}% ${at(y, PHOTO_ZOOM.y)}%`;
 }
 
+/** How much an open clue without its own painting pushes the location's painting in. */
+const NEAR_ZOOM = 2.5;
+
+/** The background position that centres the point (x, y) of the painting, both 0-1, at NEAR_ZOOM. */
+export function nearPosition(x: number, y: number): string {
+  const at = (p: number) => Math.round(Math.min(1, Math.max(0, (p * NEAR_ZOOM - 0.5) / (NEAR_ZOOM - 1))) * 1000) / 10;
+  return `${at(x)}% ${at(y)}%`;
+}
+
 @Component({
   selector: 'app-location-view',
   imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot],
@@ -67,29 +76,35 @@ export function cropPosition(x: number, y: number): string {
       <div class="play-cols" appDigitKeys>
         <section class="play-main">
           <div class="scene-box">
-          <app-asset-image class="image-frame scene-frame" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
-            @for (c of view.clues; track c.clue.id) {
-              <button
-                type="button"
-                class="hotspot"
-                [class.active]="selectedId() === c.clue.id"
-                [class.glimpsed]="c.display === 'glimpsed'"
-                [class.resolved]="c.display === 'resolved'"
-                [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
-                [style.top.%]="(c.clue.position?.y ?? 0.5) * 100"
-                [attr.aria-label]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
-                [appTip]="clueTip(c.display, c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t))"
-                [attr.aria-disabled]="c.display === 'glimpsed' || c.display === 'resolved' ? 'true' : null"
-                (click)="c.display === 'glimpsed' || c.display === 'resolved' ? null : selectedId.set(c.clue.id)"
-              >
-                <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
-              </button>
+          <app-asset-image class="image-frame scene-frame" [class.clue-open]="!!open()" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
+            @if (open(); as o) {
+              <span class="clue-near" [class.crop]="!o.clue.image" aria-hidden="true" [style.background-image]="nearImage(o)" [style.background-position]="nearPosition(o)"></span>
+              <button type="button" class="btn clue-back" (click)="closeClue()">← {{ 'clue.back' | ui: { place: (view.location.name | t) } }} <kbd>Esc</kbd></button>
+              <span class="clue-inset" aria-hidden="true" [style.background-image]="photoImage()"><i [style.left.%]="(o.clue.position?.x ?? 0.5) * 100" [style.top.%]="(o.clue.position?.y ?? 0.5) * 100"></i></span>
+              <span class="clue-plate"><span class="small-caps">{{ 'clue.kicker' | ui }} · {{ view.location.name | t }}</span><strong>{{ o.clue.label | t }}</strong></span>
+            } @else {
+              @for (c of view.clues; track c.clue.id) {
+                <button
+                  type="button"
+                  class="hotspot"
+                  [class.glimpsed]="c.display === 'glimpsed'"
+                  [class.resolved]="c.display === 'resolved'"
+                  [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
+                  [style.top.%]="(c.clue.position?.y ?? 0.5) * 100"
+                  [attr.aria-label]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
+                  [appTip]="clueTip(c.display, c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t))"
+                  [attr.aria-disabled]="c.display === 'glimpsed' ? 'true' : null"
+                  (click)="c.display === 'glimpsed' ? null : openId.set(c.clue.id)"
+                >
+                  <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
+                </button>
+              }
             }
           </app-asset-image>
           </div>
-          <nav class="exits-row" [attr.aria-label]="'loc.exits' | ui">
+          <nav class="exits-row" [class.waiting]="!!open()" [attr.aria-label]="'loc.exits' | ui">
             @for (e of view.exits; track e.exit.to) {
-              <button type="button" class="btn exit exit-card" [class.unvisited]="!e.visited" [disabled]="!e.open || busy()" (click)="session.travel(e.exit.to)">
+              <button type="button" class="btn exit exit-card" [class.unvisited]="!e.visited" [disabled]="!e.open || busy() || !!open()" (click)="session.travel(e.exit.to)">
                 <app-asset-image class="exit-thumb" [src]="exitImage(e.target.image)" />
                 <span class="exit-body">
                   <span class="exit-name">{{ e.exit.label ? (e.exit.label | t) : (e.target.name | t) }}</span>
@@ -101,6 +116,7 @@ export function cropPosition(x: number, y: number): string {
           </nav>
         </section>
         <aside class="play-side">
+          @if (!open()) {
           <div class="panel">
             <div class="row between">
               <strong class="title">{{ view.location.name | t }}</strong>
@@ -111,6 +127,7 @@ export function cropPosition(x: number, y: number): string {
               <p class="narration"><em>{{ 'loc.narrator' | ui }}: “{{ n.text | t }}”</em></p>
             }
           </div>
+          }
           @if (session.pending(); as pending) {
             @switch (pending.type) {
               @case ('dialogue') {
@@ -157,16 +174,42 @@ export function cropPosition(x: number, y: number): string {
               }
             }
           } @else {
-            <div class="panel clue-pane">
-              @if (selected(); as c) {
-                <div class="clue-head">
-                  <span class="clue-photo" aria-hidden="true" [style.background-image]="photoImage()" [style.background-position]="photoPosition(c.clue.position)"></span>
-                  <div class="clue-note">
-                    <strong class="clue-title">{{ c.clue.label | t }}</strong>
-                    @if (c.clue.blocksProgress) { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
-                    @if (noteText(c); as text) { <p>{{ text | t }}</p> }
-                  </div>
+            <div class="panel clue-pane" [class.result]="!!open()">
+              @if (open(); as c) {
+                <div class="row between">
+                  <strong class="clue-title">{{ c.clue.label | t }}</strong>
+                  @if (c.clue.blocksProgress && c.display === 'available') { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
                 </div>
+                @if (c.record; as r) {
+                  <div class="clue-record">
+                    <span class="small-caps">{{ (c.display === 'resolved' ? 'clue.examinedAt' : 'clue.lastTryAt') | ui: { time: clockAt(r.ended) } }}@if (r.ended > r.started) { · {{ 'common.min' | ui: { n: r.ended - r.started } }} }</span>
+                    @for (e of outcome(); track $index) {
+                      @if (e.kind === 'check') {
+                        <div [class]="'check big ' + e.check.degree">
+                          <div class="row between">
+                            <strong>{{ session.characterName(e.check.rollerId) | t }} · {{ session.skillName(e.check.skill) | t }}</strong>
+                            <strong class="after-roll degree">{{ degreeKey(e.check.degree) | ui }}</strong>
+                          </div>
+                          <app-check-roll [check]="e.check" [still]="!fresh(r)" />
+                          <span class="small after-roll">{{ 'loc.rolled' | ui: { roll: e.check.roll, target: e.check.target } }}</span>
+                          <span class="muted small">
+                            @for (line of e.check.breakdown; track $index) {
+                              {{ line.label | t }} {{ line.value > 0 && !$first ? '+' : '' }}{{ line.value }}@if (!$last) { · }
+                            }
+                          </span>
+                          @if (e.text) { <p class="clue-said after-roll">{{ e.text | t }}</p> }
+                        </div>
+                      } @else if (e.kind === 'text' || e.kind === 'narration') {
+                        <p class="clue-said" [class.after-roll]="afterCheck($index)">{{ e.text | t }}</p>
+                      } @else if (e.kind !== 'clue') {
+                        @if (e | logLine; as line) { <span class="small clue-gain after-roll">{{ line }}</span> }
+                      }
+                    }
+                  </div>
+                } @else if (noteText(c); as text) {
+                  <p class="clue-said">{{ text | t }}</p>
+                }
+                @if (c.display === 'available') {
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
                     @if (session.options({ clue: c.clue.id }); as opts) {
@@ -200,21 +243,23 @@ export function cropPosition(x: number, y: number): string {
                     <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.engage' | ui }}</button>
                   }
                 }
+                }
+                <button type="button" class="btn opt leave" (click)="closeClue()">{{ 'clue.back' | ui: { place: (view.location.name | t) } }}</button>
               } @else {
                 <strong>{{ 'loc.selectedClue' | ui }}</strong>
                 <p class="muted">{{ 'loc.clickHint' | ui }}</p>
               }
-              @if (found().length > 0) {
+              @if (!open() && found().length > 0) {
                 <div class="clue-board">
                   <span class="muted small">{{ 'loc.foundHere' | ui }}</span>
                   @for (f of found(); track f.clue.id) {
-                    <span class="clue-pin" tabindex="0" role="img" [attr.aria-label]="f.clue.label | t" [appTip]="clueTip('resolved', (f.clue.label | t))" [style.background-image]="photoImage()" [style.background-position]="photoPosition(f.clue.position)"></span>
+                    <button type="button" class="clue-pin" [attr.aria-label]="f.clue.label | t" [appTip]="clueTip('resolved', (f.clue.label | t))" [style.background-image]="photoImage()" [style.background-position]="photoPosition(f.clue.position)" (click)="openId.set(f.clue.id)"></button>
                   }
                 </div>
               }
             </div>
           }
-          @if (session.lastEvents().length > 0) {
+          @if (session.lastEvents().length > 0 && !open() && !toldByClue()) {
             <div class="panel result">
               <strong>{{ 'loc.justHappened' | ui }}</strong>
               @for (e of session.lastEvents(); track $index) {
@@ -266,11 +311,54 @@ export class LocationView {
   protected exitImage(image: string | undefined): string | undefined {
     return assetUrl(this.content.scenarioDir(), image);
   }
-  protected readonly selectedId = signal<string | undefined>(undefined);
-  protected readonly selected = computed<ClueView | undefined>(() => {
-    const id = this.selectedId();
-    return this.session.view()?.clues.find((c) => c.clue.id === id && c.display === 'available');
+  /**
+   * The clue the party stands at (06 "A clue is a state of the scene"): its close view takes the
+   * painting's place and the side pane becomes the clue, before it is worked on, while it is,
+   * and afterwards as a record. A resolved clue opens the same way.
+   */
+  private readonly locationId = computed(() => this.session.state()?.locationId);
+  protected readonly openId = signal<string | undefined>(undefined);
+  protected readonly open = computed<ClueView | undefined>(() => {
+    const id = this.openId();
+    return this.session.view()?.clues.find((c) => c.clue.id === id && c.display !== 'glimpsed' && c.display !== 'hidden');
   });
+  /** What the last work on the open clue wrote to the log. */
+  protected readonly outcome = computed(() => {
+    const state = this.session.state();
+    const id = this.open()?.clue.id;
+    const entries = state && id !== undefined ? clueOutcome(state, id) : [];
+    // The narrator repeats the words of a check's outcome: the record says them once.
+    return entries.filter((e, i) => {
+      const before = entries[i - 1];
+      return !(e.kind === 'narration' && before?.kind === 'check' && JSON.stringify(before.text) === JSON.stringify(e.text));
+    });
+  });
+  /** The record is the last thing that happened: its roll may still swing. */
+  protected fresh(record: ClueRecord): boolean {
+    return record.to === this.session.log().length;
+  }
+  /** A line that follows a check in the open clue's record waits for the needle like the check's own words. */
+  protected afterCheck(index: number): boolean {
+    return this.outcome().slice(0, index).some((e) => e.kind === 'check');
+  }
+  /** The last action was work on a clue: the clue's own view tells it, so "what just happened" stays out. */
+  protected readonly toldByClue = computed(() => {
+    const state = this.session.state();
+    const count = this.session.lastEvents().length;
+    if (!state || count === 0) return false;
+    return Object.values(state.clueRecords ?? {}).some((r) => r.to === state.log.length && r.from >= state.log.length - count);
+  });
+  /** The clue's own close painting, or the location's pushed in on the clue's mark. */
+  protected nearImage(c: ClueView): string | undefined {
+    const own = assetUrl(this.content.scenarioDir(), c.clue.image);
+    return own !== undefined ? `url("${own}")` : this.photoImage();
+  }
+  protected nearPosition(c: ClueView): string | undefined {
+    return c.clue.image ? undefined : nearPosition(c.clue.position?.x ?? 0.5, c.clue.position?.y ?? 0.5);
+  }
+  protected closeClue(): void {
+    this.openId.set(undefined);
+  }
   /** The location painting as a CSS image: a clue's photograph is a crop of it around the mark. */
   protected readonly photoImage = computed(() => {
     const url = this.imageUrl();
@@ -312,16 +400,21 @@ export class LocationView {
     });
     // A new location means a new set of clues: drop the previous selection.
     effect(() => {
-      this.session.state()?.locationId;
-      this.selectedId.set(undefined);
+      this.locationId();
+      this.openId.set(undefined);
+    });
+    // A dialogue or a fight that came from a clue keeps that clue open, also after a reload.
+    effect(() => {
+      const pending = this.session.pending();
+      if (pending && pending.type !== 'event' && pending.clue !== undefined) this.openId.set(pending.clue);
     });
   }
 
   /** Escape leaves the selected clue before it does anything else (the shell's step back comes after). */
   protected leaveClue(event: Event): void {
-    if (event.defaultPrevented || this.selected() === undefined) return;
+    if (event.defaultPrevented || this.open() === undefined || this.session.pending() !== undefined) return;
     event.preventDefault();
-    this.selectedId.set(undefined);
+    this.openId.set(undefined);
   }
 
   /** The hotspot's tooltip: its label (or the glimpsed text) and what its state means. */

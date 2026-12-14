@@ -104,6 +104,9 @@
           "position": {
             "$ref": "#/$defs/__schema5"
           },
+          "image": {
+            "$ref": "#/$defs/__schema3"
+          },
           "visibleIf": {
             "$ref": "#/$defs/__schema6"
           },

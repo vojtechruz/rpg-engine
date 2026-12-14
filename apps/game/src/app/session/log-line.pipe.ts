@@ -12,6 +12,12 @@ export class LogLinePipe implements PipeTransform {
   private readonly language = inject(LanguageService);
   private readonly ui = inject(UiTextService);
 
+  /** A goal by the words the player knows it by; its id when the scenario does not have it. */
+  private goalName(id: string): string {
+    const goal = this.session.scenario()?.acts.flatMap((a) => a.goals).find((g) => g.id === id);
+    return goal ? resolveText(goal.label, this.language.current(), this.language.fallback()) : id;
+  }
+
   /** `bare` leaves the degree out of a check line, for a place that shows it as a mark of its own. */
   transform(e: LogEntry, bare = false): string {
     const t = (x: LocalizedText | undefined) => (x === undefined ? '' : resolveText(x, this.language.current(), this.language.fallback()));
@@ -42,7 +48,7 @@ export class LogLinePipe implements PipeTransform {
       case 'clue':
         return u('log.clue', { state: u(`clue.${e.state}`), clue: t(this.session.clueLabel(e.clue)) });
       case 'goal':
-        return u('log.goal', { goal: e.goal, progress: e.progress, required: e.required });
+        return u('log.goal', { goal: this.goalName(e.goal), progress: e.progress, required: e.required });
       case 'act':
         return `${u('log.act', { act: e.act })}${e.text !== undefined ? `: ${t(e.text)}` : ''}`;
       case 'event':

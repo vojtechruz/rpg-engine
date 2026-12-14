@@ -168,7 +168,12 @@ revealed clues.
   hiding it. `onFirstEnter`, `onEnter`, `entryCheck`, narrator line.
 - **Clue**: position on the image, `visibleIf`, `notice` (passive check that
   yields not noticed / glimpsed / noticed), `blocksProgress`, `repeatable`,
-  `costMinutes`, and its interaction.
+  `costMinutes`, and its interaction. An optional `image` is the clue seen
+  close: it takes the place of the location's painting while the clue is open;
+  without it the location's painting is pushed in on the clue's position. The
+  engine keeps the party's last work on every clue (`clueRecords` in the state:
+  the stretch of the log it wrote and the clock around it), which the clue's
+  view and the casebook read.
 - **Dialogue**: an NPC (`name`, optional `portrait`) and nodes with options;
   an option may carry a check with `next` and `nextOnFailure`.
   An option whose `condition` fails stays listed, greyed, with a reason under it: its

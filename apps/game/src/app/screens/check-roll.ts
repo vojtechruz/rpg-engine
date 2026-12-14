@@ -39,6 +39,8 @@ const played = new WeakSet<object>();
 })
 export class CheckRoll {
   readonly check = input.required<{ roll: number; target: number }>();
+  /** A roll read back from a record: the needle stands on it and never swings. */
+  readonly still = input(false);
   protected readonly shown = signal(0);
   protected readonly rolling = signal(false);
 
@@ -55,7 +57,7 @@ export class CheckRoll {
   }
 
   private play(check: { roll: number; target: number }): ReturnType<typeof setInterval> | undefined {
-    const still = played.has(check) || !rollPlays();
+    const still = this.still() || played.has(check) || !rollPlays();
     played.add(check);
     if (still) {
       this.shown.set(check.roll);

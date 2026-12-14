@@ -15,6 +15,8 @@ import {
   removeItem,
   runCheck,
   setClueState,
+  openClueRecord,
+  extendClueRecord,
   startCombat,
   startDialogue,
 } from './effects.js';
@@ -265,6 +267,7 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
   const inter = clue.interaction;
   if (inter.type === 'choice') return finish(state, from);
 
+  const started = state.minutes;
   advanceTime(ctx, state, clue.costMinutes);
   if (state.ending !== undefined) return finish(state, from);
 
@@ -288,6 +291,7 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
       startCombat(ctx, state, inter.combat, clueId);
       break;
   }
+  openClueRecord(state, clueId, from, started);
   return finish(state, from);
 }
 
@@ -328,6 +332,7 @@ export function choose(
 
   if (source.event !== undefined) delete state.pending;
   const clue = clueId !== undefined ? ctx.clues.get(clueId)?.clue : undefined;
+  const started = state.minutes;
   advanceTime(ctx, state, (clue?.costMinutes ?? 0) + option.costMinutes);
   if (state.ending !== undefined) return finish(state, from);
 
@@ -339,6 +344,7 @@ export function choose(
   }
   if (state.ending === undefined) applyEffects(ctx, state, option.effects, { actorId });
   if (clue && clueId !== undefined && resolved && !clue.repeatable) setClueState(state, clueId, 'resolved');
+  if (clueId !== undefined) openClueRecord(state, clueId, from, started);
   return finish(state, from);
 }
 
@@ -361,9 +367,11 @@ export function dialogueChoose(ctx: EngineContext, input: GameState, optionIndex
     if (!isSuccess(record.degree)) next = option.nextOnFailure ?? option.next;
   }
   if (state.ending === undefined) applyEffects(ctx, state, option.effects, { actorId });
-  if (state.ending !== undefined) return finish(state, from);
-  if (next === 'end') closeDialogue(state);
-  else enterDialogueNode(ctx, state, next);
+  if (state.ending === undefined) {
+    if (next === 'end') closeDialogue(state);
+    else enterDialogueNode(ctx, state, next);
+  }
+  extendClueRecord(state, pending.clue);
   return finish(state, from);
 }
 
@@ -372,7 +380,9 @@ export function endDialogue(_ctx: EngineContext, input: GameState): ActionResult
   const state = structuredClone(input);
   const from = state.log.length;
   if (state.pending?.type !== 'dialogue') throw new EngineError('no-dialogue', 'no dialogue is open');
+  const clue = state.pending.clue;
   closeDialogue(state);
+  extendClueRecord(state, clue);
   return finish(state, from);
 }
 

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-14T21:49:54+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A close view, as if the viewer has stepped right up to it, of the restricted section of the Miskatonic university library on a grey winter afternoon: a wrought-iron gate with fleur-de-lis finials standing half open, its heavy brass padlock hanging unlocked from the latch, and behind it a narrow alcove of dark oak shelves crammed with old leather-bound volumes, some chained to the shelf, their spines cracked and without any lettering. On a small reading stand just inside the gate lies an open borrowing ledger with ruled lines of illegible ink scrawl and a slip of paper tucked in it; a few books have been pulled halfway out of the shelf as if recently consulted. Grey fog light from a high leaded window off to the right, the alcove sinking into darkness at the back, a faint warm glow from a green-shaded lamp outside the frame on the left. No people. No readable text, no letters, no numbers, no symbols on the spines or the pages.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA close view, as if the viewer has stepped right up to it, of the restricted section of the Miskatonic university library on a grey winter afternoon: a wrought-iron gate with fleur-de-lis finials standing half open, its heavy brass padlock hanging unlocked from the latch, and behind it a narrow alcove of dark oak shelves crammed with old leather-bound volumes, some chained to the shelf, their spines cracked and without any lettering. On a small reading stand just inside the gate lies an open borrowing ledger with ruled lines of illegible ink scrawl and a slip of paper tucked in it; a few books have been pulled halfway out of the shelf as if recently consulted. Grey fog light from a high leaded window off to the right, the alcove sinking into darkness at the back, a faint warm glow from a green-shaded lamp outside the frame on the left. No people. No readable text, no letters, no numbers, no symbols on the spines or the pages.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\location.png",
+      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2339,
+    "input_tokens_details": {
+      "image_tokens": 1536,
+      "text_tokens": 803
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2682
+  },
+  "notes": "Close view of the restricted section: shown in place of the library painting while the clue is open (clue.image). First clue with its own close painting, 2026-12-14.",
+  "output": "clue-restricted-section.webp",
+  "sha256": "845cfd01a2a9dbd25bc6299b771f6a1103082f319a1b3be1f7bbe9a072866f9e",
+  "shipped": "webp q85, 1536x1024",
+  "asset_type": "clue"
+}

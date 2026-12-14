@@ -23,6 +23,11 @@ export const Clue = z.strictObject({
   id: Id,
   label: LocalizedText,
   position: ImagePosition.optional(),
+  /**
+   * The clue seen close: a painting that takes the place of the location's while the clue is
+   * open. Without it the location's painting is pushed in on `position`.
+   */
+  image: AssetPath.optional(),
   /** When absent the clue is visible whenever the location is. */
   visibleIf: Condition.optional(),
   /** When absent the clue is always noticed. */

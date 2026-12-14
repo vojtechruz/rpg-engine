@@ -51,6 +51,20 @@ export function setClueState(state: GameState, clue: string, next: ClueState): v
   log(state, { kind: 'clue', clue, state: next });
 }
 
+/** Opens the record of a clue the party starts to work on: the log from `from` on belongs to it. */
+export function openClueRecord(state: GameState, clue: string, from: number, started: number): void {
+  const records = (state.clueRecords ??= {});
+  records[clue] = { location: state.locationId, started, ended: state.minutes, from, to: state.log.length, times: (records[clue]?.times ?? 0) + 1 };
+}
+
+/** Stretches the clue's record to the end of the log: a dialogue or a fight goes on over several actions. */
+export function extendClueRecord(state: GameState, clue: string | undefined): void {
+  const record = clue === undefined ? undefined : state.clueRecords?.[clue];
+  if (!record) return;
+  record.to = state.log.length;
+  record.ended = state.minutes;
+}
+
 export function changeResource(ctx: EngineContext, state: GameState, c: CharacterState, resource: string, delta: number): void {
   const def = ctx.resources.get(resource);
   const r = c.resources[resource] ?? (c.resources[resource] = { current: def?.defaultMax ?? 0, max: def?.defaultMax ?? 0 });

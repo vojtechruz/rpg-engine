@@ -15,6 +15,7 @@ import {
   removeCondition,
   removeItem,
   setClueState,
+  extendClueRecord,
 } from './effects.js';
 import { rollDie } from './rng.js';
 import type { ActionResult } from './actions.js';
@@ -385,6 +386,7 @@ export function finishCombat(ctx: EngineContext, state: GameState, result: 'vict
   }
   const effects = result === 'victory' ? def.onVictory : result === 'defeat' ? def.onDefeat : def.onFlee;
   applyEffects(ctx, state, effects, {});
+  extendClueRecord(state, clue);
 }
 
 export interface EnemyView {

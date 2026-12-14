@@ -117,6 +117,22 @@ else "not possible now". The same line is on a locked exit, on a combat ability 
 pay for, and on the map: one line over the places while a dialogue or event waits for an answer,
 "no way there from here" on a place without a route.
 
+A clue is a state of the scene (2026-12-14, study `mocks/ui-clue-scene/`, after drd-game's
+conversation as a state of the room): a click on a clue's mark does not fill a small pane beside
+the painting, it takes the party to the clue. The clue's close view lies over the location's
+painting (the clue's own picture when it has one, else the painting pushed in on the mark),
+with the way back in the upper left, the room in small with the clue ringed in the upper right
+and the clue's name on a plate at the bottom; the marks are gone. The side pane becomes the
+clue in place of the location's description: what it is, then what can be done, and after the
+party has worked on it the record of that work, which is the roll at a larger size, the words
+of the outcome said once, and one line for each thing that came of it (a goal, an item, a
+loss). A try that failed leaves its record and the options under it. Back, the button under the
+options or Escape returns the room; the bar, the clock, the log and the exits stay where they
+are, the exits pale and off while the clue is open. A dialogue or a fight that a clue starts
+keeps the clue's view under the focus panel. A clue already examined opens the same way, from
+its ticked mark and from its print under "Found here", and shows the record only; a roll read
+back does not swing. "What just happened" stays for what no clue tells: an arrival, an event.
+
 ### Responsiveness
 
 | Breakpoint | Width | Layout |

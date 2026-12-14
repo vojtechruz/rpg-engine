@@ -688,6 +688,29 @@ html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: v
 .result .after-roll { transition: opacity var(--motion-normal, 200ms) var(--motion-easing, ease-out); }
 .result:has(.check-roll.rolling) { .check { border-left-color: var(--color-border); } .after-roll { opacity: 0; transition: none; } }
 .check-ahead.compact { align-items: center; .check-scene { width: 3rem; height: 3rem; } &:empty { display: none; } }
+/* A clue is a state of the scene (06): its close view lies over the location's painting, with the
+   way back, the place in the room and the clue's name on it; the side pane becomes the clue. */
+.clue-near { position: absolute; inset: 0; background: #000 center / cover no-repeat; animation: clue-near-in var(--motion-slow) var(--motion-easing) both; }
+.clue-near.crop { background-size: 250%; filter: saturate(0.9); }
+@keyframes clue-near-in { from { opacity: 0; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .clue-near { animation: none; } }
+.scene-frame.clue-open { overflow: hidden; }
+.btn.clue-back { position: absolute; left: var(--space-3); top: var(--space-3); background: color-mix(in srgb, var(--color-background) 80%, transparent); }
+.clue-back kbd { margin-left: var(--space-2); padding: 0 0.3rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); font: inherit; font-size: var(--text-xs, 0.75rem); color: var(--color-text-muted); }
+.clue-inset { position: absolute; right: var(--space-3); top: var(--space-3); width: 18%; min-width: 7rem; aspect-ratio: 3 / 2; background: center / cover no-repeat; border: 1px solid color-mix(in srgb, var(--color-text) 35%, transparent); box-shadow: 0 0.4rem 1.1rem rgb(0 0 0 / 0.6);
+  i { position: absolute; width: 1.25rem; height: 1.25rem; margin: -0.625rem 0 0 -0.625rem; border: 2px solid var(--color-primary); border-radius: 50%; }
+}
+.clue-plate { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; padding: 3.5rem var(--space-4) var(--space-3); background: linear-gradient(transparent, color-mix(in srgb, var(--color-background) 90%, transparent)); pointer-events: none;
+  strong { font-family: var(--font-display); font-size: var(--text-2xl, 1.6rem); line-height: 1.15; }
+}
+.small-caps { font-size: var(--text-xs, 0.75rem); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); }
+.exits-row.waiting { opacity: 0.4; }
+.clue-record { display: flex; flex-direction: column; gap: var(--space-2); }
+.clue-said { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.45; }
+.clue-gain { display: block; padding-left: var(--space-3); border-left: 2px solid var(--color-border); }
+.check.big { .roll-number { font-size: 2.75rem; min-width: 2.2ch; } .roll-scale { height: 0.75rem; } .degree { font-size: var(--text-lg); letter-spacing: 0.08em; text-transform: uppercase; } }
+.btn.opt.leave { color: var(--color-text-muted); }
+button.clue-pin { padding: 0; cursor: var(--cursor-hand); }
 /* A clue is a photograph and a note (06): the print is a crop of the location painting around
    the clue's mark, the note a slip of the world's paper (controls.log); found clues are fastened as the universe says (controls.clue). */
 .clue-head { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-1) 0 0 var(--space-1); }

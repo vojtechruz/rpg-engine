@@ -38,6 +38,23 @@ export interface CharacterState {
 
 export type ClueState = 'glimpsed' | 'noticed' | 'resolved';
 
+/**
+ * What the party's last work on a clue left behind: the stretch of the log it wrote and the
+ * minutes on the clock around it. The clue's own view and the casebook read the outcome from it.
+ */
+export interface ClueRecord {
+  /** The location the clue was worked on in. */
+  location: string;
+  /** Minutes on the clock before and after. */
+  started: number;
+  ended: number;
+  /** The log entries of that work: `log.slice(from, to)`. */
+  from: number;
+  to: number;
+  /** How many times the party has worked on the clue. */
+  times: number;
+}
+
 export interface CheckBreakdownLine {
   label: LocalizedText;
   value: number;
@@ -144,6 +161,8 @@ export interface GameState {
   flags: Record<string, boolean>;
   counters: Record<string, number>;
   clues: Record<string, ClueState>;
+  /** The last work on each clue the party engaged; absent in saves from before 2026-12-14. */
+  clueRecords?: Record<string, ClueRecord>;
   goals: Record<string, number>;
   visited: string[];
   /** Locations whose notice checks ran during the current visit. */
