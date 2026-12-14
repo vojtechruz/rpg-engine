@@ -103,7 +103,7 @@
  * A game, not a page (05 "Browser manners"): its own pointer, no text picked up by a drag, no
  * picture dragged out of the window, no page bounce, and scrollbars thin in the skin's colours.
  */
-@function cursor-svg($body) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E#{$body}%3C/svg%3E"); }
+@function cursor-svg($body) { @return url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E#{$body}%3C/svg%3E"); }
 @function hex($color) { @return '%23' + string.slice('#{$color}', 2); }
 @function cursor-arrow($fill, $line) {
   @return cursor-svg("%3Cpath d='M3 2v17l5-4.5 3.2 7 2.8-1.3-3.1-6.8h6.6z' fill='#{hex($fill)}' stroke='#{hex($line)}' stroke-width='1.5' stroke-linejoin='round'/%3E");
@@ -111,12 +111,14 @@
 @function cursor-look($fill, $line) {
   @return cursor-svg("%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M15 15l6 6' stroke='#{hex($line)}' stroke-width='5.5'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($line)}' stroke-width='4.5'/%3E%3Cpath d='M15 15l6 6' stroke='#{hex($fill)}' stroke-width='2.6'/%3E%3Ccircle cx='10' cy='10' r='6.5' stroke='#{hex($fill)}' stroke-width='2'/%3E%3C/g%3E");
 }
+// Arrow and glass are drawn on a 24 grid and shown at 30 px, so the arrow is as tall as the 28 px
+// hand and the pointer does not change size over a button.
 // The hand is a generated picture per universe (public/cursors, colours baked in from $live and
 // $line); its hot spot is the fingertip in the top left corner.
 @mixin cursor-hand($universe) { --cursor-hand: url('/cursors/hand-#{$universe}.png') 1 0, pointer; }
 @mixin cursors($plain, $live, $line) {
-  --cursor-arrow: #{cursor-arrow($plain, $line)} 3 2, default;
-  --cursor-look: #{cursor-look($live, $line)} 10 10, zoom-in;
+  --cursor-arrow: #{cursor-arrow($plain, $line)} 4 3, default;
+  --cursor-look: #{cursor-look($live, $line)} 13 13, zoom-in;
 }
 :root { @include cursors(#ede6d6, #e3b55a, #14110d); @include cursor-hand(lovecraft); }
 html[data-theme="gaslight"] { @include cursor-hand(gaslight); }

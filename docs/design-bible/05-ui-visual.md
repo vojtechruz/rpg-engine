@@ -189,12 +189,16 @@ The game should not behave like a web page where the browser shows through:
   mark that can be examined. Silent Orbit has the three in its instrument green. Text fields
   keep the text cursor. Each falls back to the system pointer; the neutral theme and the
   developer console use the system's.
-  - **The hand (2026-12-14)** is a generated picture per universe, 32 px, flat like the arrow:
+  - **The hand (2026-12-14)** is a generated picture per universe, 28 px, flat like the arrow:
     one fill, a dark outline, a few inner lines. Kingsport has a bare hand with a shirt cuff,
     London a stitched glove, the station a suit gauntlet. It leans like the arrow, finger up
     and to the left, and the hot spot is the fingertip, so the pointer changes shape without
     jumping and hides little of what it points at. A painted hand was tried and dropped: it
     turns to a smudge at pointer size and loses the accent colour.
+  - **One size.** The three pointers are the same height, about 26 to 28 px of drawing: the
+    arrow and the glass are shown at 30 px, the hand at 28. At 32 px next to a 24 px arrow the
+    hand read half as large again and the pointer jumped over every button; at 24 px the
+    cuff, stitches and segments run together.
   - **Colour and contrast.** The fill is the universe's pointer accent, the outline its darkest
     tone. Measured on 2026-12-14: fill against background, surface and raised surface is 7:1 or
     more in all three universes; over a button filled with the primary colour the fill has no

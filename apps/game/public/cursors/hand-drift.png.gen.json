@@ -33,7 +33,7 @@
   "asset_type": "cursor",
   "shipped": {
     "file": "hand-drift.png",
-    "size": "32x32",
+    "size": "28x28",
     "hotspot": [
       1,
       0
@@ -43,6 +43,6 @@
     "recolour: saturated pixels to the pointer live colour #6FCBA8, unsaturated to the plain tone, both scaled by brightness towards the outline colour #06100D (no second tone)",
     "rotate 30 degrees counter-clockwise, so the finger points up and to the left like the arrow",
     "crop to the shape, pad to a square with the shape in the top left corner",
-    "resize to 32 px (Lanczos)"
+    "resize to 28 px (Lanczos); 32 px at first, made smaller on 2026-12-14 so the hand and the arrow are the same height"
   ]
 }
