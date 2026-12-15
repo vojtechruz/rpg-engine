@@ -1,3 +1,4 @@
+import { ConfirmService } from '../confirm/confirm.service';
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { resolveText } from '@rpg-engine/content-schema';
@@ -133,15 +134,7 @@ const SAMPLE: Record<string, string> = {
         <div class="panel">
           <div class="row between"><strong>{{ 'set.saves' | ui }}</strong><span class="muted small">{{ 'set.savesHint' | ui }}</span></div>
           <p class="small">{{ 'set.savedCount' | ui: { n: saves.saves().length, names: saveNames() } }}</p>
-          @if (!confirmDelete()) {
-            <div class="row"><button type="button" class="btn subtle" [disabled]="saves.saves().length === 0" (click)="confirmDelete.set(true)">{{ 'set.deleteAll' | ui }}</button></div>
-          } @else {
-            <div class="row gap">
-              <span class="small">{{ 'set.confirmDelete' | ui: { n: saves.saves().length } }}</span>
-              <button type="button" class="btn danger" (click)="deleteAll()">{{ 'set.delete' | ui }}</button>
-              <button type="button" class="btn subtle" (click)="confirmDelete.set(false)">{{ 'set.cancel' | ui }}</button>
-            </div>
-          }
+          <div class="row"><button type="button" class="btn subtle" [disabled]="saves.saves().length === 0" (click)="deleteAll()">{{ 'set.deleteAll' | ui }}</button></div>
         </div>
     </app-scene-screen>
   `,
@@ -157,7 +150,7 @@ export class SettingsView {
   protected readonly s = this.settings.settings;
   /** Opened from the world picker: universe-neutral (see the class comment). */
   protected readonly fromWorlds = inject(ActivatedRoute).snapshot.queryParamMap.get('from') === 'worlds';
-  protected readonly confirmDelete = signal(false);
+  private readonly confirm = inject(ConfirmService);
   protected readonly languages = computed(() => this.content.universe()?.languages ?? [this.language.current()]);
   protected readonly voicesForLanguage = computed(() => this.narrator.voicesFor(this.language.current()));
   protected readonly otherVoices = computed(() => {
@@ -223,7 +216,8 @@ export class SettingsView {
   }
 
   protected async deleteAll(): Promise<void> {
+    const n = this.saves.saves().length;
+    if (n === 0 || !(await this.confirm.ask({ title: 'set.confirmDeleteTitle', text: 'confirm.cannotUndoAll', params: { n }, confirm: 'set.delete', danger: true }))) return;
     for (const r of this.saves.saves()) await this.saves.delete(r.id);
-    this.confirmDelete.set(false);
   }
 }
