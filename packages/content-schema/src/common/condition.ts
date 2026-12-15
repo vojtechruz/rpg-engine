@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Id, Minutes, ScriptArgs, ScriptId } from './ids.js';
 
 /** Whose value a character-bound atom reads. */

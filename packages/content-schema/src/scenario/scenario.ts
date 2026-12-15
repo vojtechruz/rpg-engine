@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Check } from '../common/check.js';
 import { Modifier } from '../common/check.js';
 import { Condition } from '../common/condition.js';

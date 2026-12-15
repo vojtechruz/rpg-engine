@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Delta, Id, LocalizedAsset, Minutes, ScriptArgs, ScriptId } from './ids.js';
 import { LocalizedText } from './text.js';
 

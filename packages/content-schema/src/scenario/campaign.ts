@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Condition } from '../common/condition.js';
 import { AssetPath, Id } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { LanguageCode } from './text.js';
 
 /** Stable identifier for any content entity: lower-case, digits and dashes. */

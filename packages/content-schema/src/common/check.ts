@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Effects } from './effect.js';
 import { Delta, Id, LocalizedAsset } from './ids.js';
 import { LocalizedText } from './text.js';

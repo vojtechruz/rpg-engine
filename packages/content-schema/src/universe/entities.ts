@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Condition } from '../common/condition.js';
 import { Effects } from '../common/effect.js';
 import { AssetPath, Delta, Id, Percent, ScriptId } from '../common/ids.js';

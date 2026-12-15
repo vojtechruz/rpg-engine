@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 
 /** BCP-47-ish language code: `cs`, `en`, `en-GB`. */
 export const LanguageCode = z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/);

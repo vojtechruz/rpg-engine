@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import * as z from 'zod';
 import { Scene } from '../universe/universe.js';
 
 /** The pools of scene paintings the screens outside any universe draw from (design bible 06). */

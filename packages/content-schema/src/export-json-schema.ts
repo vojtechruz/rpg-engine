@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { z } from 'zod';
+import * as z from 'zod';
 import { GameManifest } from './game/game.js';
 import { Campaign } from './scenario/campaign.js';
 import { Location } from './scenario/location.js';

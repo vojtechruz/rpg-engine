@@ -1,5 +1,5 @@
 import { parse } from 'yaml';
-import { z } from 'zod';
+import * as z from 'zod';
 import { validateUniverseLinks } from '../common/links.js';
 import { Location } from '../scenario/location.js';
 import { Combat, Dialogue, Scenario, ScenarioManifest } from '../scenario/scenario.js';
