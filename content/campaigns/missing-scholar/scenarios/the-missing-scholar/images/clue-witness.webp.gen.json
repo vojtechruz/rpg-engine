@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-15T01:11:27+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "C:\\projects\\rpg-engine\\docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs/design-bible/universes/lovecraft/canon/style/location.png",
+      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+    },
+    {
+      "path": "the painting of location police-station (as PNG)",
+      "sha256": "57b11357195743217cfe31f9be65cf2777848267e1e9b0c245e362190bda5d83"
+    },
+    {
+      "path": "content/campaigns/missing-scholar/scenarios/the-missing-scholar/images/fisherman.png",
+      "sha256": "a8eda77e0b6c0740c9c5e3cb5d3645e630ded290b856f18a031187ddc59414e4"
+    }
+  ],
+  "usage": {
+    "input_tokens": 4866,
+    "input_tokens_details": {
+      "image_tokens": 4096,
+      "text_tokens": 770
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5209
+  },
+  "notes": "Close view of the clue \"witness\" in location \"police-station\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), then the portraits or enemy drawings of who is in it.",
+  "output": "clue-witness.webp",
+  "sha256": "c24f8da8dd497a032717b54c76988ad53f1dba1568731c419928376d39ab020d",
+  "asset_type": "clue",
+  "shipped": "clue-witness.webp",
+  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+}

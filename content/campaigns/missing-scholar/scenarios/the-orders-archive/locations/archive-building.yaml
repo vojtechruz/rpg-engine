@@ -194,6 +194,7 @@
     - id: kerosene-crew
       label: { cs: "Muži s kanystry", en: "Men with cans" }
       position: { x: 0.4, y: 0.8 }
+      image: images/clue-kerosene-crew.webp
       visibleIf: { all: [{ flag: arsonists-inside }, { not: { flag: arsonists-stopped } }] }
       interaction:
         type: combat
@@ -362,6 +363,7 @@
     - id: stacks-hound
       label: { cs: "Něco mezi regály", en: "Something among the shelves" }
       position: { x: 0.5, y: 0.8 }
+      image: images/clue-stacks-hound.webp
       visibleIf: { all: [{ flag: hound-escaped }, { not: { flag: hound-dead } }] }
       interaction:
         type: combat
@@ -396,6 +398,7 @@
     - id: ledger-keeper
       label: { cs: "Účetní Řádu", en: "The Order's bookkeeper" }
       position: { x: 0.5, y: 0.45 }
+      image: images/clue-ledger-keeper.webp
       visibleIf: { not: { flag: keeper-down } }
       interaction:
         type: combat

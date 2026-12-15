@@ -35,6 +35,7 @@
     - id: librarian
       label: { cs: "Knihovnice", en: "The librarian" }
       position: { x: 0.7, y: 0.55 }
+      image: images/clue-librarian.webp
       visibleIf: { not: { flag: library-closed } }
       interaction: { type: dialogue, dialogue: librarian }
 
@@ -54,6 +55,7 @@
     - id: witness
       label: { cs: "Svědek v cele", en: "The witness in the cell" }
       position: { x: 0.6, y: 0.6 }
+      image: images/clue-witness.webp
       interaction: { type: dialogue, dialogue: witness }
 
 - id: general-store

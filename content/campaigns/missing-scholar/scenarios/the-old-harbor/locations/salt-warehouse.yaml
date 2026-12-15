@@ -32,6 +32,7 @@
     - id: the-guard
       label: { cs: "Muž s revolverem", en: "The man with the revolver" }
       position: { x: 0.7, y: 0.5 }
+      image: images/clue-the-guard.webp
       blocksProgress: true
       interaction:
         type: choice
@@ -93,6 +94,7 @@
     - id: the-professor
       label: { cs: "Profesor Wright", en: "Professor Wright" }
       position: { x: 0.3, y: 0.55 }
+      image: images/clue-the-professor.webp
       interaction:
         type: choice
         text:

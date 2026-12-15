@@ -250,6 +250,7 @@
     - id: the-ritual
       label: { cs: "Obřad", en: "The ritual" }
       position: { x: 0.5, y: 0.6 }
+      image: images/clue-the-ritual.webp
       interaction:
         type: combat
         text:

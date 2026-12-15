@@ -16,6 +16,7 @@
     - id: fishermen
       label: { cs: "Rybáři", en: "The fishermen" }
       position: { x: 0.6, y: 0.5 }
+      image: images/clue-fishermen.webp
       repeatable: true
       costMinutes: 15
       interaction:
@@ -89,6 +90,7 @@
     - id: the-hound
       label: { cs: "Něco v mlze", en: "Something in the fog" }
       position: { x: 0.5, y: 0.35 }
+      image: images/clue-the-hound.webp
       visibleIf: { all: [{ flag: hound-escaped }, { not: { flag: hound-dead } }] }
       interaction:
         type: combat

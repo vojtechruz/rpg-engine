@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-15T01:12:09+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "C:\\projects\\rpg-engine\\docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A basement vault with empty crates: a thin man in black oversleeves sitting at a desk writing in a grey leather book by a single candle, just looking up at the viewer; behind him stands a second man in a dark coat with one hand in his coat pocket. The seated man is the same kind of figure as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. The standing man is the same person as in the fourth reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA basement vault with empty crates: a thin man in black oversleeves sitting at a desk writing in a grey leather book by a single candle, just looking up at the viewer; behind him stands a second man in a dark coat with one hand in his coat pocket. The seated man is the same kind of figure as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. The standing man is the same person as in the fourth reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs/design-bible/universes/lovecraft/canon/style/location.png",
+      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+    },
+    {
+      "path": "the painting of location order-vault (as PNG)",
+      "sha256": "559495f48d485a22e6ea56d52f1a09410d43987a5ba90919674119c3759545d4"
+    },
+    {
+      "path": "content/universes/lovecraft/images/enemies/enemy-cultist.png",
+      "sha256": "01dfd6eb02d6a487ed686b4b77aebffe81a5cac264620ebeaa4a9d918910a477"
+    },
+    {
+      "path": "content/universes/lovecraft/images/enemies/enemy-armed-cultist.png",
+      "sha256": "523dd41748a5dc012853f535fc1802edd0115379dedb34e1787bee154ce01dbb"
+    }
+  ],
+  "usage": {
+    "input_tokens": 5943,
+    "input_tokens_details": {
+      "image_tokens": 5120,
+      "text_tokens": 823
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 6286
+  },
+  "notes": "Close view of the clue \"ledger-keeper\" in location \"order-vault\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), then the portraits or enemy drawings of who is in it.",
+  "output": "clue-ledger-keeper.webp",
+  "sha256": "1556db2d3322da2b62eed9f18d73299142ebfdd6dc8d080ceee2be418f51de3a",
+  "asset_type": "clue",
+  "shipped": "clue-ledger-keeper.webp",
+  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+}

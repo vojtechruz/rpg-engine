@@ -14,6 +14,7 @@
     - id: night-porter
       label: { cs: "Noční vrátný", en: "The night porter" }
       position: { x: 0.45, y: 0.5 }
+      image: images/clue-night-porter.webp
       visibleIf: { not: { flag: porter-gone } }
       interaction: { type: dialogue, dialogue: night-porter }
     - id: first-aid-box
