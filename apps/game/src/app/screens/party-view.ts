@@ -1,11 +1,15 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { archetypeLook, carryState, type CarryState, type CharacterState } from '@rpg-engine/core';
+import { resolveText, type Condition, type LocalizedText } from '@rpg-engine/content-schema';
+import { archetypeLook, carryState, shortfall, skillProgress, type CarryState, type CharacterState, type InventoryEntry } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
+import { LanguageService } from '../content/language.service';
+import { UiTextService } from '../i18n/ui-text.service';
+import { RichText } from '../tip/rich-text';
 import { skillGroups } from '../content/skill-groups';
 import { barState } from '../theme/bar-state';
 import { TextPipe } from '../content/text.pipe';
@@ -21,7 +25,7 @@ import { TipDirective } from '../tip/tip.directive';
  */
 @Component({
   selector: 'app-party-view',
-  imports: [TextPipe, UiPipe, AssetImage, TipDirective],
+  imports: [TextPipe, UiPipe, AssetImage, TipDirective, RichText],
   host: { '(document:keydown)': 'onKey($event)' },
   template: `
     @if (shown(); as c) {
@@ -51,14 +55,20 @@ import { TipDirective } from '../tip/tip.directive';
             }
           </div>
           @if (purse(c); as m) { <div class="row between small"><span>{{ 'party.money' | ui }}</span><span>{{ m }}</span></div> }
-          @if (c.conditions.length || c.perks.length) {
-            <div class="row gap wrap">
-              @for (id of c.conditions; track id) {
-                <span class="tag" [appTip]="{ kind: 'condition', id }">@if (conditionIcon(id); as i) { <img class="icon" [src]="i" alt="" /> }{{ conditionName(id) | t }}</span>
-              }
-              @for (id of c.perks; track id) { <span class="tag perk" [appTip]="{ kind: 'perk', id }">{{ perkName(id) | t }}</span> }
-            </div>
-          }
+          <div class="sheet-block">
+            <strong>{{ 'party.conditions' | ui }}</strong>
+            @for (k of conditionsOf(c); track k.id) {
+              <div class="sheet-entry">
+                <span class="row gap">
+                  @if (k.icon) { <img class="icon" [src]="k.icon" alt="" /> }
+                  <strong class="tip-term" [appTip]="{ kind: 'condition', id: k.id }">{{ k.name | t }}</strong>
+                  @if (k.trauma) { <span class="tag">{{ 'glossary.trauma' | ui }}</span> }
+                  <span class="muted small push">{{ k.duration | ui }}</span>
+                </span>
+                @if (k.description) { <span class="small"><app-rich-text [text]="k.description" /></span> }
+              </div>
+            } @empty { <span class="muted small">{{ 'party.noConditions' | ui }}</span> }
+          </div>
         </div>
         <div class="panel sheet-skills">
           <strong>{{ 'create.attributes' | ui }}</strong>
@@ -78,47 +88,78 @@ import { TipDirective } from '../tip/tip.directive';
                 @for (s of g.skills; track s.id) {
                   <div class="row between small skill-row" [class.focused]="focus() === 'skill:' + s.id" (mouseenter)="focus.set('skill:' + s.id)" (focusin)="focus.set('skill:' + s.id)">
                     <span class="tip-term" [appTip]="{ kind: 'skill', id: s.id, scene: false }">@if (universeAsset(s.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ s.name | t }}</span>
-                    <span>{{ c.skills[s.id] ?? 0 }}</span>
+                    @if (progress(c, s.id); as p) {
+                      <span class="skill-grow" [title]="'party.progressTip' | ui: { xp: p.xp, need: p.need }">
+                        @if (p.today) { <span class="today" [title]="'party.today' | ui: { n: p.today }">+{{ p.today }}</span> }
+                        <span class="grow-bar"><span class="fill" [style.width.%]="(p.xp / p.need) * 100"></span></span>
+                      </span>
+                    }
+                    <span class="skill-value">{{ c.skills[s.id] ?? 0 }}</span>
                   </div>
                 }
               </div>
             }
           </div>
+          <div class="sheet-block perks">
+            <div class="row between"><strong>{{ 'party.perks' | ui }}</strong><span class="muted small">{{ 'party.perksHint' | ui }}</span></div>
+            @for (k of perksOf(c); track k.id) {
+              <div class="sheet-entry" [class.locked]="k.locked">
+                <span class="row gap">
+                  <strong class="tip-term" [appTip]="{ kind: 'perk', id: k.id }">{{ k.name | t }}</strong>
+                  @if (k.locked) { <span class="muted small">{{ 'party.locked' | ui }}@if (k.need) { · {{ k.need }} }</span> }
+                </span>
+                @if (k.description) { <span class="small"><app-rich-text [text]="k.description" /></span> }
+              </div>
+            } @empty { <span class="muted small">{{ 'party.noPerks' | ui }}</span> }
+          </div>
         </div>
         <div class="panel sheet-inv">
-          <div class="stack">
-            <div class="row between">
-              <strong>{{ 'party.inventory' | ui }}</strong>
-              @if (carry(c); as w) {
-                @if (w.enabled) {
-                  <span class="small" [class.error]="w.overloaded">
-                    {{ 'carry.load' | ui: { load: w.load, capacity: w.capacity, unit: w.unit ?? '' } }}@if (w.overloaded) { · {{ 'carry.overloaded' | ui }} }
+          <div class="row between">
+            <strong>{{ 'party.inventory' | ui }}</strong>
+            @if (carry(c); as w) {
+              @if (w.enabled) {
+                <span class="small" [class.error]="w.overloaded">
+                  {{ 'carry.load' | ui: { load: w.load, capacity: w.capacity, unit: w.unit ?? '' } }}@if (w.overloaded) { · {{ 'carry.overloaded' | ui }} }
+                </span>
+              }
+            }
+          </div>
+          @for (group of inventoryGroups(c); track group.key) {
+            <span class="muted small">{{ group.key | ui }}</span>
+            <div class="item-tiles">
+              @for (t of group.tiles; track t.index) {
+                <button type="button" class="ware item-tile" [class.selected]="picked() === t.index" [attr.aria-pressed]="picked() === t.index" (click)="pick(t.index)">
+                  @if (t.icon) { <img class="ware-icon" [src]="t.icon" alt="" /> } @else { <span class="ware-icon"></span> }
+                  <span class="ware-body">
+                    <strong>{{ t.name }}@if (t.entry.quantity > 1) { ×{{ t.entry.quantity }} }</strong>
+                    <span class="muted small">{{ t.facts }}</span>
                   </span>
-                }
+                </button>
               }
             </div>
-            @for (e of c.inventory; track $index) {
-              <div class="row between small">
-                <span>
-                  <span class="tip-term" [appTip]="{ kind: 'item', id: e.item }">@if (itemIcon(e.item); as i) { <img class="icon" [src]="i" alt="" /> }{{ session.itemName(e.item) | t }}</span> @if (e.quantity > 1) { ×{{ e.quantity }} } @if (e.equipped) { <span class="muted">· {{ 'party.equipped' | ui }}</span> }
-                  @if (weightOf(e.item); as w) { <span class="muted"> · {{ w }} {{ unit() }}</span> }
-                </span>
-                <span class="row wrap">
-                  @if (isConsumable(e.item)) {
-                    <button type="button" class="btn small" (click)="session.useItem(c.id, e.item)">{{ 'party.use' | ui }}</button>
-                  }
-                  @if (isEquippable(e.item)) {
-                    <button type="button" class="btn small subtle" (click)="session.equip(c.id, e.item, !e.equipped)">{{ (e.equipped ? 'party.unequip' : 'party.equip') | ui }}</button>
-                  }
-                  @for (o of others(c); track o.id) {
-                    <button type="button" class="btn small subtle" (click)="session.giveItem(c.id, o.id, e.item)">{{ 'party.give' | ui: { name: o.name | t } }}</button>
-                  }
-                  <button type="button" class="btn small danger" (click)="session.dropItem(c.id, e.item)">{{ 'party.drop' | ui }}</button>
-                </span>
-              </div>
-            }
-            @if (c.inventory.length === 0) { <span class="muted small">{{ 'party.empty' | ui }}</span> }
-          </div>
+          }
+          @if (c.inventory.length === 0) { <span class="muted small">{{ 'party.empty' | ui }}</span> }
+          @if (pickedTile(c); as t) {
+            <div class="item-detail">
+              <strong>{{ t.name }}@if (t.entry.quantity > 1) { ×{{ t.entry.quantity }} }</strong>
+              @if (t.facts) { <span class="muted small">{{ t.facts }}</span> }
+              @if (t.description) { <span class="small"><app-rich-text [text]="t.description" /></span> }
+              <span class="row gap wrap">
+                @if (isConsumable(t.entry.item)) {
+                  <button type="button" class="btn small" (click)="session.useItem(c.id, t.entry.item)">{{ 'party.use' | ui }}</button>
+                }
+                @if (isEquippable(t.entry.item)) {
+                  <button type="button" class="btn small subtle" (click)="session.equip(c.id, t.entry.item, !t.entry.equipped)">{{ (t.entry.equipped ? 'party.unequip' : 'party.equip') | ui }}</button>
+                }
+                @for (o of others(c); track o.id) {
+                  <button type="button" class="btn small subtle" (click)="session.giveItem(c.id, o.id, t.entry.item)">{{ 'party.give' | ui: { name: o.name | t } }}</button>
+                }
+                <button type="button" class="btn small danger" (click)="session.dropItem(c.id, t.entry.item)">{{ 'party.drop' | ui }}</button>
+              </span>
+            </div>
+          } @else if (c.inventory.length > 0) {
+            <span class="item-detail muted small">{{ 'party.pickItem' | ui }}</span>
+          }
         </div>
       </div>
     }
@@ -127,6 +168,8 @@ import { TipDirective } from '../tip/tip.directive';
 export class PartyView {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
+  private readonly language = inject(LanguageService);
+  private readonly ui = inject(UiTextService);
   private readonly router = inject(Router);
   private readonly who = toSignal(inject(ActivatedRoute).queryParamMap.pipe(map((q) => q.get('who'))), { initialValue: null });
   /** The member on the sheet: the one the strip named, else the first. */
@@ -134,6 +177,21 @@ export class PartyView {
     const party = this.session.party();
     return party.find((c) => c.id === this.who()) ?? party[0];
   });
+
+  /** The inventory row picked for its detail and actions (index into the member's inventory). */
+  protected readonly picked = signal<number | undefined>(undefined);
+
+  constructor() {
+    // A new member on the sheet starts with nothing picked.
+    effect(() => {
+      this.shown()?.id;
+      this.picked.set(undefined);
+    });
+  }
+
+  protected pick(index: number): void {
+    this.picked.set(this.picked() === index ? undefined : index);
+  }
 
   /** Left and right turn to the previous and the next member. */
   protected onKey(event: KeyboardEvent): void {
@@ -218,6 +276,106 @@ export class PartyView {
 
   protected perkName(id: string) {
     return this.session.ctx()?.perks.get(id)?.name ?? id;
+  }
+
+  /** The member's conditions with what they do and how long they last. */
+  protected conditionsOf(c: CharacterState) {
+    return c.conditions.map((id) => {
+      const k = this.session.ctx()?.conditions.get(id);
+      return {
+        id,
+        name: k?.name ?? id,
+        description: k?.description,
+        icon: this.universeAsset(k?.icon),
+        trauma: k?.kind === 'trauma',
+        duration: `glossary.duration.${k?.duration ?? 'rest'}` as const,
+      };
+    });
+  }
+
+  /** The member's perks, then the ones still locked (hidden perks stay out until gained), with what a locked skill perk still needs. */
+  protected perksOf(c: CharacterState) {
+    const perks = this.session.universe()?.perks ?? [];
+    const owned = perks.filter((p) => c.perks.includes(p.id));
+    const locked = perks.filter((p) => !c.perks.includes(p.id) && !p.hidden);
+    return [
+      ...owned.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: false, need: '' })),
+      ...locked.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: true, need: this.need(c, p.requirement) })),
+    ];
+  }
+
+  /** What a locked perk still needs, when it is a skill or an attribute the member can reach ("Lockpicking 60, now 45"); other requirements are told by the perk's description. */
+  private need(c: CharacterState, requirement: Condition): string {
+    const ctx = this.session.ctx();
+    const state = this.session.state();
+    const short = ctx && state ? shortfall(ctx, state, requirement, { actorId: c.id }) : undefined;
+    if (!short || (short.kind !== 'skill' && short.kind !== 'attribute') || short.need > 100) return '';
+    const named = short.kind === 'skill' ? ctx?.skills.get(short.id)?.name : this.session.universe()?.attributes.find((a) => a.id === short.id)?.name;
+    return this.ui.t('party.needSkill', { skill: named ? this.text(named) : short.id, n: short.need, now: short.have });
+  }
+
+  /** A skill's way to its next point and the points it gained today; none where it cannot grow. */
+  protected progress(c: CharacterState, skill: string) {
+    const ctx = this.session.ctx();
+    const state = this.session.state();
+    const p = ctx ? skillProgress(ctx, c, skill) : undefined;
+    if (!p || !state) return undefined;
+    const day = this.session.dayAt(state.minutes);
+    let today = 0;
+    let before: number | undefined;
+    for (const e of state.log) {
+      if (e.kind !== 'skill' || e.who !== c.id || e.skill !== skill) continue;
+      if (this.session.dayAt(e.t) === day) today += before === undefined ? 1 : e.value - before;
+      before = e.value;
+    }
+    return { ...p, today };
+  }
+
+  /** The inventory as tiles, what is equipped first, then what is carried. */
+  protected inventoryGroups(c: CharacterState) {
+    const tiles = c.inventory.map((entry, index) => this.tile(entry, index));
+    return [
+      { key: 'party.equippedGroup' as const, tiles: tiles.filter((t) => t.entry.equipped) },
+      { key: 'party.carriedGroup' as const, tiles: tiles.filter((t) => !t.entry.equipped) },
+    ].filter((g) => g.tiles.length > 0);
+  }
+
+  protected pickedTile(c: CharacterState) {
+    const i = this.picked();
+    const entry = i === undefined ? undefined : c.inventory[i];
+    return entry && i !== undefined ? this.tile(entry, i) : undefined;
+  }
+
+  private tile(entry: InventoryEntry, index: number) {
+    const item = this.session.ctx()?.items.get(entry.item);
+    return {
+      index,
+      entry,
+      name: this.text(this.session.itemName(entry.item)),
+      icon: this.itemIcon(entry.item),
+      description: item?.description,
+      facts: this.facts(entry.item),
+    };
+  }
+
+  /** What an item does, in one line: the weapon's skill and damage, armour, modifiers, use, weight. */
+  private facts(id: string): string {
+    const ctx = this.session.ctx();
+    const item = ctx?.items.get(id);
+    if (!ctx || !item) return '';
+    const skillName = (s: string) => (s === 'all' ? this.ui.t('party.fact.allChecks') : this.text(ctx.skills.get(s)?.name ?? s));
+    const parts: string[] = [];
+    if (item.weapon) parts.push(skillName(item.weapon.skill), this.ui.t('party.fact.damage', { n: item.weapon.damage }));
+    if (item.armor) parts.push(this.ui.t('party.fact.armor', { n: item.armor.value }));
+    for (const m of item.modifiers) parts.push(`${skillName(m.skill)} ${m.value > 0 ? '+' : '−'}${Math.abs(m.value)}`);
+    if (item.consumable) parts.push(this.ui.t('glossary.item.consumable'));
+    const w = this.weightOf(id);
+    if (w) parts.push(`${w} ${this.unit()}`.trim());
+    return parts.join(' · ');
+  }
+
+  private text(t: LocalizedText): string {
+    return resolveText(t, this.language.current(), this.language.fallback());
   }
 
   protected isConsumable(id: string): boolean {

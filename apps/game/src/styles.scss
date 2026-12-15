@@ -290,6 +290,30 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
   > .panel { min-height: 0; overflow-y: auto; }
   &.down .sheet-id .portrait { opacity: 0.6; }
   .sheet-id .portrait { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radius-md); flex-shrink: 0; }
+  /* A titled block under a rule: conditions, perks. */
+  .sheet-block { display: flex; flex-direction: column; gap: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+  .sheet-entry { display: flex; flex-direction: column; gap: 0.125rem;
+    .push { margin-left: auto; }
+    &.locked { opacity: 0.6; }
+  }
+  .sheet-skills .perks { margin-top: auto; }
+  /* A skill row: name, the way to the next point, the value. */
+  .skills .skill-row { display: grid; grid-template-columns: minmax(0, 1fr) auto 2.25rem; align-items: center; column-gap: var(--space-2); }
+  .skill-value { text-align: right; font-variant-numeric: tabular-nums; }
+  .skill-grow { display: inline-flex; align-items: center; gap: var(--space-2);
+    .today { color: var(--color-positive); font-size: var(--text-xs, 0.75rem); white-space: nowrap; }
+    .grow-bar { width: 3rem; height: 0.375rem; border: 1px solid var(--color-border); border-radius: 999px; overflow: hidden;
+      .fill { display: block; height: 100%; background: var(--color-primary); }
+    }
+  }
+  /* The inventory as tiles, equipped and carried; the picked one's detail and actions at the foot. */
+  .sheet-inv { display: flex; flex-direction: column; gap: var(--space-2); }
+  .item-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--space-2); }
+  .item-tile { font: inherit; color: inherit; text-align: left; cursor: var(--cursor-hand);
+    &:hover { border-color: var(--color-primary); }
+    &.selected { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+  }
+  .item-detail { display: flex; flex-direction: column; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
 }
 /*
  * Character creation as a showcase (06): the window's height, never a page scroll. The title

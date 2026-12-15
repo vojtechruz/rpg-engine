@@ -12,6 +12,7 @@ import {
   performCheck,
   rollDie,
   seedFromString,
+  skillProgress,
   start,
 } from '../src/index.js';
 import { cond, force, fx, loadExample, low } from './helpers.js';
@@ -108,6 +109,19 @@ describe('characters', () => {
     growSkill(ctx, s, c, 'stealth', 'failure');
     expect(c.skills['stealth']).toBe(52);
     expect(s.log.filter((e) => e.kind === 'skill').length).toBe(2);
+  });
+
+  it('tells how far a skill is on its way to the next point', () => {
+    const s = structuredClone(state);
+    const c = s.party[0]!;
+    c.skills['stealth'] = 50;
+    c.skillXp['stealth'] = 0;
+    expect(skillProgress(ctx, c, 'stealth')).toEqual({ xp: 0, need: 5 });
+    growSkill(ctx, s, c, 'stealth', 'failure');
+    expect(skillProgress(ctx, c, 'stealth')).toEqual({ xp: 2, need: 5 });
+    c.skills['stealth'] = 100;
+    expect(skillProgress(ctx, c, 'stealth')).toBeUndefined();
+    expect(skillProgress({ ...ctx, universe: { ...ctx.universe, settings: { ...ctx.universe.settings, skillGrowth: false } } }, c, 'lockpicking')).toBeUndefined();
   });
 
   it('rolls with the forced rng and records the breakdown', () => {

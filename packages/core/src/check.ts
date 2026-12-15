@@ -100,6 +100,20 @@ export function performCheck(
   };
 }
 
+/** How far a skill is on its way to the next point: practice gathered and practice the point needs. */
+export interface SkillProgress {
+  xp: number;
+  need: number;
+}
+
+/** A skill's way to its next point, as `growSkill` counts it; none where the skill cannot grow (growth off, the skill does not grow by use, or it is at 100). */
+export function skillProgress(ctx: EngineContext, c: CharacterState, skill: string): SkillProgress | undefined {
+  if (!ctx.universe.settings.skillGrowth || !ctx.skills.get(skill)?.growsByUse) return undefined;
+  const value = c.skills[skill] ?? 0;
+  if (value >= 100) return undefined;
+  return { xp: c.skillXp[skill] ?? 0, need: Math.max(1, Math.floor(value / 10)) };
+}
+
 /** Learning by doing: failures teach more; higher skills need more practice per point. */
 export function growSkill(ctx: EngineContext, state: GameState, c: CharacterState, skill: string, degree: Degree): void {
   if (!ctx.universe.settings.skillGrowth) return;
