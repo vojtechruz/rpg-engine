@@ -19,6 +19,7 @@
     - id: first-aid-box
       label: { cs: "Lékárnička", en: "First-aid box" }
       position: { x: 0.8, y: 0.4 }
+      image: images/clue-first-aid-box.webp
       costMinutes: 2
       interaction:
         type: describe
@@ -29,6 +30,7 @@
     - id: key-cabinet
       label: { cs: "Skříňka s klíči", en: "Key cabinet" }
       position: { x: 0.6, y: 0.35 }
+      image: images/clue-key-cabinet.webp
       visibleIf: { all: [{ flag: porter-gone }, { not: { flag: has-archive-keys } }] }
       interaction:
         type: choice

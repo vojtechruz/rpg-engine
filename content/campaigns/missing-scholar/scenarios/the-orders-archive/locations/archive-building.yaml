@@ -19,6 +19,7 @@
     - id: archive-door
       label: { cs: "Hlavní dveře", en: "Main door" }
       position: { x: 0.5, y: 0.62 }
+      image: images/clue-archive-door.webp
       blocksProgress: true
       interaction:
         type: choice
@@ -104,6 +105,7 @@
     - id: card-catalogue
       label: { cs: "Lístkový katalog", en: "Card catalogue" }
       position: { x: 0.2, y: 0.45 }
+      image: images/clue-card-catalogue.webp
       visibleIf: { not: { flag: archive-burning } }
       costMinutes: 60
       interaction:
@@ -130,6 +132,7 @@
     - id: accession-register
       label: { cs: "Přírůstková kniha", en: "Accession register" }
       position: { x: 0.55, y: 0.6 }
+      image: images/clue-accession-register.webp
       visibleIf: { not: { flag: archive-burning } }
       notice:
         skill: occultism
@@ -169,6 +172,7 @@
     - id: crane-portrait
       label: { cs: "Portrét Obadiaha Cranea", en: "Portrait of Obadiah Crane" }
       position: { x: 0.8, y: 0.2 }
+      image: images/clue-crane-portrait.webp
       repeatable: true
       interaction:
         type: describe
@@ -178,6 +182,7 @@
     - id: kerosene-cans
       label: { cs: "Kanystry za věšákem", en: "Cans behind the coat rack" }
       position: { x: 0.1, y: 0.75 }
+      image: images/clue-kerosene-cans.webp
       visibleIf: { all: [{ flag: knows-the-fire }, { not: { flag: kerosene-spilled } }, { not: { flag: archive-burning } }] }
       costMinutes: 20
       interaction:
@@ -217,6 +222,7 @@
     - id: search-the-grilles
       label: { cs: "Mříže depozitářů", en: "The deposit grilles" }
       position: { x: 0.3, y: 0.5 }
+      image: images/clue-search-the-grilles.webp
       visibleIf: { act: act-1 }
       interaction:
         type: choice
@@ -265,6 +271,7 @@
     - id: vault-grille
       label: { cs: "Mříž čtrnáct", en: "Grille fourteen" }
       position: { x: 0.7, y: 0.5 }
+      image: images/clue-vault-grille.webp
       visibleIf: { act: act-2 }
       blocksProgress: true
       interaction:
@@ -365,6 +372,7 @@
     - id: damp-floor
       label: { cs: "Mokrá podlaha", en: "Wet floor" }
       position: { x: 0.15, y: 0.9 }
+      image: images/clue-damp-floor.webp
       interaction:
         type: describe
         text:
@@ -398,6 +406,7 @@
     - id: order-ledger
       label: { cs: "Účetní kniha Řádu", en: "The Order's ledger" }
       position: { x: 0.5, y: 0.6 }
+      image: images/clue-order-ledger.webp
       visibleIf: { flag: keeper-down }
       blocksProgress: true
       interaction:
@@ -463,6 +472,7 @@
     - id: keepers-desk
       label: { cs: "Zásuvka pultu", en: "Desk drawer" }
       position: { x: 0.65, y: 0.7 }
+      image: images/clue-keepers-desk.webp
       visibleIf: { flag: keeper-down }
       costMinutes: 2
       interaction:

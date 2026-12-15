@@ -33,6 +33,7 @@
     - id: cellar-door
       label: { cs: "Dveře do sklepa", en: "Cellar door" }
       position: { x: 0.78, y: 0.55 }
+      image: images/clue-cellar-door.webp
       visibleIf: { act: act-2 }
       blocksProgress: true
       interaction:
@@ -183,6 +184,7 @@
     - id: wall-symbol
       label: { cs: "Znak na stěně", en: "Symbol on the wall" }
       position: { x: 0.48, y: 0.14 }
+      image: images/clue-wall-symbol.webp
       notice:
         skill: occultism
         glimpsedText: { cs: "Za knihovnou je něco nakreslené. Čáry, které nedávají smysl.", en: "Something is drawn behind the bookcase. Lines that make no sense." }
@@ -212,6 +214,7 @@
     - id: bookshelf
       label: { cs: "Knihovna", en: "Bookshelf" }
       position: { x: 0.68, y: 0.3 }
+      image: images/clue-bookshelf.webp
       repeatable: true
       interaction:
         type: describe
@@ -221,6 +224,7 @@
     - id: window-view
       label: { cs: "Pohled z okna", en: "View from the window" }
       position: { x: 0.86, y: 0.42 }
+      image: images/clue-window-view.webp
       visibleIf: { flag: knows-the-order }
       interaction:
         type: describe

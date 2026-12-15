@@ -119,6 +119,7 @@
     - id: ledger
       label: { cs: "Účetní kniha", en: "The ledger" }
       position: { x: 0.7, y: 0.4 }
+      image: images/clue-ledger.webp
       costMinutes: 15
       interaction:
         type: check

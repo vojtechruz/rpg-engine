@@ -62,6 +62,7 @@
     - id: wet-footprints
       label: { cs: "Mokré stopy", en: "Wet footprints" }
       position: { x: 0.25, y: 0.8 }
+      image: images/clue-wet-footprints.webp
       notice: { skill: spot, difficulty: 0, glimpsedText: { cs: "Na kamenech je něco bílého.", en: "There is something white on the stones." } }
       interaction:
         type: describe
@@ -96,6 +97,7 @@
     - id: drowned-shrine
       label: { cs: "Utopená svatyně", en: "Drowned shrine" }
       position: { x: 0.75, y: 0.6 }
+      image: images/clue-drowned-shrine.webp
       costMinutes: 20
       interaction:
         type: check

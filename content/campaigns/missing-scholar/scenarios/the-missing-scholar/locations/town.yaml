@@ -72,6 +72,7 @@
     - id: counter
       label: { cs: "Pult", en: "Counter" }
       position: { x: 0.5, y: 0.5 }
+      image: images/clue-counter.webp
       repeatable: true
       costMinutes: 10
       interaction:

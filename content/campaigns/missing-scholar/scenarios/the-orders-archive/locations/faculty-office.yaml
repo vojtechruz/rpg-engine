@@ -17,6 +17,7 @@
     - id: filing-cabinet
       label: { cs: "Kartotéka", en: "Filing cabinet" }
       position: { x: 0.3, y: 0.55 }
+      image: images/clue-filing-cabinet.webp
       interaction:
         type: choice
         text:
@@ -95,6 +96,7 @@
     - id: wet-prints
       label: { cs: "Mokré stopy", en: "Wet footprints" }
       position: { x: 0.6, y: 0.85 }
+      image: images/clue-wet-prints.webp
       notice:
         skill: spot
         glimpsedText: { cs: "Na podlaze se něco leskne.", en: "Something glistens on the floor." }

@@ -17,6 +17,7 @@
     - id: reread-letters
       label: { cs: "Profesorovy dopisy", en: "The professor's letters" }
       position: { x: 0.3, y: 0.75 }
+      image: images/clue-reread-letters.webp
       visibleIf: { item: professors-letters }
       costMinutes: 10
       interaction:
@@ -30,6 +31,7 @@
     - id: wagon-ruts
       label: { cs: "Koleje ve štěrku", en: "Ruts in the gravel" }
       position: { x: 0.62, y: 0.6 }
+      image: images/clue-wagon-ruts.webp
       notice:
         skill: spot
         glimpsedText: { cs: "Ve štěrku je něco vyjeto. Ve tmě těžko říct co.", en: "Something has cut into the gravel. Hard to say what in the dark." }
@@ -56,6 +58,7 @@
     - id: archive-facade
       label: { cs: "Průčelí archivu", en: "The archive front" }
       position: { x: 0.5, y: 0.25 }
+      image: images/clue-archive-facade.webp
       repeatable: true
       interaction:
         type: describe
