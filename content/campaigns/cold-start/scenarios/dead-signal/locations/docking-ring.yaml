@@ -29,6 +29,7 @@
     - id: locker
       label: { cs: "Skříňka posádky", en: "Crew locker" }
       position: { x: 0.2, y: 0.6 }
+      image: images/clue-locker.webp
       interaction:
         type: describe
         text: { cs: "V kapse jednoho skafandru je náhradní energetický článek. Jmenovka říká Osei.", en: "A spare power cell in one suit's pocket. The name tag says Osei." }
@@ -36,6 +37,7 @@
     - id: door-panel
       label: { cs: "Panel vnitřních dveří", en: "Inner door panel" }
       position: { x: 0.75, y: 0.45 }
+      image: images/clue-door-panel.webp
       blocksProgress: true
       repeatable: true
       interaction:

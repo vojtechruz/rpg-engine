@@ -1,0 +1,48 @@
+{
+  "generated_at": "2026-12-15T20:26:02+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs/design-bible/universes/drift/style-block.md",
+  "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "Two maintenance drones letting go of the ceiling of a long reactor hall without gravity and turning towards the viewer, their welding arms lit with small hard blue-white points, the idle reactor dim behind them. The two drones is the same as in the third reference image: the same build, shape and dress, drawn here in the scene. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nTwo maintenance drones letting go of the ceiling of a long reactor hall without gravity and turning towards the viewer, their welding arms lit with small hard blue-white points, the idle reactor dim behind them. The two drones is the same as in the third reference image: the same build, shape and dress, drawn here in the scene. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs/design-bible/universes/drift/canon/style/location.png",
+      "sha256": "dd96eeaa438695973ae1b6448298e8f664276126e2cb5bdd82f6ace262d783a3"
+    },
+    {
+      "path": "the painting of location reactor-room (as PNG)",
+      "sha256": "f4aea7cd3bc4289b5ef101af02afc765abb048055bbe3de669883ae78cd6d125"
+    },
+    {
+      "path": "content/universes/drift/images/enemies/enemy-maintenance-drone.png",
+      "sha256": "ddaf41126e09fd4af0ae3136f2ec50e517036042d59bf90f8f8bbbd4c4911f21"
+    }
+  ],
+  "usage": {
+    "input_tokens": 4864,
+    "input_tokens_details": {
+      "image_tokens": 4096,
+      "text_tokens": 768
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 5207
+  },
+  "notes": "Close view of the clue \"drones\" in location \"reactor-room\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), and the enemy drawing where one is in it.",
+  "output": "clue-drones.webp",
+  "sha256": "14e51d4bc693dc1012fca74df5800939c93c12fbfb76038f68de1beb11197435",
+  "asset_type": "clue",
+  "shipped": "clue-drones.webp",
+  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+}

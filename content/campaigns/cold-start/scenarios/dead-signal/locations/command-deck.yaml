@@ -13,6 +13,7 @@
     - id: log-terminal
       label: { cs: "Palubní deník", en: "Ship log" }
       position: { x: 0.4, y: 0.35 }
+      image: images/clue-log-terminal.webp
       costMinutes: 5
       interaction:
         type: check
@@ -45,6 +46,7 @@
     - id: drones
       label: { cs: "Údržbové drony", en: "Maintenance drones" }
       position: { x: 0.3, y: 0.5 }
+      image: images/clue-drones.webp
       interaction:
         type: combat
         text: { cs: "Dva drony se odlepí od stropu. Svařovací ramena se rozsvítí.", en: "Two drones peel off the ceiling. The welding arms light up." }
@@ -52,6 +54,7 @@
     - id: breaker
       label: { cs: "Hlavní jistič", en: "Main breaker" }
       position: { x: 0.72, y: 0.6 }
+      image: images/clue-breaker.webp
       visibleIf: { flag: drones-down }
       blocksProgress: true
       repeatable: true

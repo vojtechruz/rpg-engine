@@ -12,6 +12,7 @@
     - id: case-index
       label: { cs: "Rejstřík případů", en: "Case index" }
       position: { x: 0.2, y: 0.7 }
+      image: images/clue-case-index.webp
       costMinutes: 20
       interaction:
         type: check
@@ -30,6 +31,7 @@
     - id: the-token
       label: { cs: "Známka na sukně", en: "The token on the baize" }
       position: { x: 0.55, y: 0.6 }
+      image: images/clue-the-token.webp
       costMinutes: 10
       interaction:
         type: check
