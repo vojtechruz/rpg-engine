@@ -124,6 +124,15 @@ describe('characters', () => {
     expect(skillProgress({ ...ctx, universe: { ...ctx.universe, settings: { ...ctx.universe.settings, skillGrowth: false } } }, c, 'lockpicking')).toBeUndefined();
   });
 
+  it('never earns a perk that has no requirement', () => {
+    const s = structuredClone(state);
+    const c = s.party[0]!;
+    c.perks = c.perks.filter((p) => p !== 'old-soldier');
+    c.skills['firearms'] = 150;
+    applyEffects(ctx, s, fx({ type: 'changeResource', resource: 'health', delta: 0, who: 'party' }));
+    expect(c.perks).not.toContain('old-soldier');
+  });
+
   it('rolls with the forced rng and records the breakdown', () => {
     const s = force(structuredClone(state), low);
     const r = performCheck(ctx, s, s.party[0]!, { skill: 'lockpicking', modifiers: [{ label: 'Good lock', value: -15 }] });

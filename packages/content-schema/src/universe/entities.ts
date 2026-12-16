@@ -88,7 +88,8 @@ export type Ability = z.infer<typeof Ability>;
 /** Permanent advantage gained when `requirement` becomes true. */
 export const Perk = z.strictObject({
   ...Named,
-  requirement: Condition,
+  /** What earns the perk in play; without one it comes only from an archetype or a pick at creation, and the sheet never lists it as locked. */
+  requirement: Condition.optional(),
   modifiers: z.array(PassiveModifier).default([]),
   grantsAbilities: z.array(Id).default([]),
   effects: Effects,

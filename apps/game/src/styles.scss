@@ -848,6 +848,9 @@ html[data-clue-fastener="clip"] .clue-pin::before { content: ''; position: absol
   &.deadline .fill { background: var(--color-accent); }
 }
 .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+/* The sheet's middle panel is narrow on a small window: one column of skill groups there, so names do not break over three lines. */
+.sheet-skills { container-type: inline-size; }
+@container (max-width: 26rem) { .sheet-skills .skills, .sheet-skills .sheet-attrs { grid-template-columns: minmax(0, 1fr); } }
 .ending { gap: var(--space-4); .ending-text { max-width: 40rem; text-align: center; font-size: var(--text-lg); } }
 
 /* Combat */

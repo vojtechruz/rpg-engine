@@ -448,7 +448,7 @@ function earnPerks(ctx: EngineContext, state: GameState): void {
   for (const c of state.party) {
     for (const perk of ctx.universe.perks) {
       if (c.perks.includes(perk.id)) continue;
-      if (!evaluate(ctx, state, perk.requirement, { actorId: c.id })) continue;
+      if (!perk.requirement || !evaluate(ctx, state, perk.requirement, { actorId: c.id })) continue;
       c.perks.push(perk.id);
       for (const a of perk.grantsAbilities) if (!c.abilities.includes(a)) c.abilities.push(a);
       log(state, { kind: 'perk', who: c.id, perk: perk.id });

@@ -1,7 +1,6 @@
 - id: bookworm
   name: { cs: "Knihomol", en: "Bookworm" }
   description: { cs: "{skill:library-use} +10.", en: "{skill:library-use} +10." }
-  requirement: { skill: library-use, gte: 101 }   # archetype-only perk, never earned
   modifiers: [{ skill: library-use, value: 10 }]
 - id: seen-the-sign
   name: { cs: "Viděl znamení", en: "Seen the Sign" }
@@ -21,10 +20,8 @@
 - id: old-soldier
   name: { cs: "Starý voják", en: "Old soldier" }
   description: { cs: "{skill:firearms} +5, {skill:dodge} +5.", en: "{skill:firearms} +5, {skill:dodge} +5." }
-  requirement: { skill: firearms, gte: 101 }   # picked at creation, never earned
   modifiers: [{ skill: firearms, value: 5 }, { skill: dodge, value: 5 }]
 - id: good-listener
   name: { cs: "Umí naslouchat", en: "Good listener" }
   description: { cs: "{skill:persuasion} +10.", en: "{skill:persuasion} +10." }
-  requirement: { skill: persuasion, gte: 101 }   # picked at creation, never earned
   modifiers: [{ skill: persuasion, value: 10 }]

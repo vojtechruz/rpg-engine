@@ -1,7 +1,6 @@
 - id: department-reader
   name: { cs: "Čte rejstřík", en: "Reads the index" }
   description: { cs: "{skill:archive} +10.", en: "{skill:archive} +10." }
-  requirement: { skill: archive, gte: 101 }   # archetype-only perk, never earned
   modifiers: [{ skill: archive, value: 10 }]
 - id: knows-the-lodges
   name: { cs: "Zná lóže", en: "Knows the lodges" }
@@ -11,10 +10,8 @@
 - id: sickroom-hands
   name: { cs: "Ruce od lůžka", en: "Sickroom hands" }
   description: { cs: "{skill:medicine} +10.", en: "{skill:medicine} +10." }
-  requirement: { skill: medicine, gte: 101 }   # picked at creation, never earned
   modifiers: [{ skill: medicine, value: 10 }]
 - id: street-bred
   name: { cs: "Dítě ulice", en: "Street-bred" }
   description: { cs: "{skill:stealth} +5, {skill:locks} +5.", en: "{skill:stealth} +5, {skill:locks} +5." }
-  requirement: { skill: stealth, gte: 101 }   # picked at creation, never earned
   modifiers: [{ skill: stealth, value: 5 }, { skill: locks, value: 5 }]

@@ -302,10 +302,11 @@ export class PartyView {
   protected perksOf(c: CharacterState) {
     const perks = this.session.universe()?.perks ?? [];
     const owned = perks.filter((p) => c.perks.includes(p.id));
-    const locked = perks.filter((p) => !c.perks.includes(p.id) && !p.hidden);
+    // A perk without a requirement is never earned in play (archetype or creation pick only).
+    const locked = perks.filter((p) => !c.perks.includes(p.id) && !p.hidden && p.requirement !== undefined);
     return [
       ...owned.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: false, need: '' })),
-      ...locked.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: true, need: this.need(c, p.requirement) })),
+      ...locked.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: true, need: p.requirement ? this.need(c, p.requirement) : '' })),
     ];
   }
 
