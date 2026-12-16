@@ -9,6 +9,7 @@
   weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
 - id: knife
   image: images/items/item-knife.png
+  scene: images/items/scene-item-knife.webp
   name: { cs: "Nůž", en: "Knife" }
   description: { cs: "Používá {skill:melee|boj na blízko}, zranění 2. Krátká čepel, snadno se schová.", en: "Uses {skill:melee}, 2 damage. A short blade, easy to hide." }
   kind: weapon
@@ -18,6 +19,7 @@
   weapon: { skill: melee, damage: 2 }
 - id: wool-coat
   image: images/items/item-wool-coat.png
+  scene: images/items/scene-item-wool-coat.webp
   name: { cs: "Vlněný kabát", en: "Wool coat" }
   description: { cs: "Zbroj 1, ale {skill:stealth} −5. Těžký kabát, který nikdy úplně neuschne.", en: "Armor 1, but {skill:stealth} −5. A heavy coat that never quite dries." }
   kind: armor
@@ -28,6 +30,7 @@
   modifiers: [{ skill: stealth, value: -5 }]
 - id: lantern
   image: images/items/item-lantern.png
+  scene: images/items/scene-item-lantern.webp
   name: { cs: "Lucerna", en: "Lantern" }
   kind: tool
   weight: 1.5
@@ -45,6 +48,7 @@
   modifiers: [{ skill: lockpicking, value: 15, carried: true }]
 - id: bandage
   image: images/items/item-bandage.png
+  scene: images/items/scene-item-bandage.webp
   name: { cs: "Obvaz", en: "Bandage" }
   description: { cs: "Obnoví 3 zdraví. Čisté plátno a trocha jódu.", en: "Restores 3 health. Clean linen and a little iodine." }
   kind: consumable
@@ -55,6 +59,7 @@
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: whisky
   image: images/items/item-whisky.png
+  scene: images/items/scene-item-whisky.webp
   name: { cs: "Whisky", en: "Whisky" }
   description: { cs: "Obnoví 2 rozumu, ale způsobí stav {condition:shaken|otřesený}. Pašovaná, ze zásob pod pultem.", en: "Restores 2 sanity, but leaves you {condition:shaken}. Bootleg, from under the counter." }
   kind: consumable
@@ -73,6 +78,7 @@
   weight: 0.2
 - id: study-key
   image: images/items/item-study-key.png
+  scene: images/items/scene-item-study-key.webp
   name: { cs: "Klíč od pracovny", en: "Study key" }
   description: { cs: "Malý mosazný klíč od pracovny.", en: "A small brass key to a study." }
   kind: misc
@@ -85,6 +91,7 @@
   weight: 0.1
 - id: cellar-key
   image: images/items/item-cellar-key.png
+  scene: images/items/scene-item-cellar-key.webp
   name: { cs: "Klíč od sklepa", en: "Cellar key" }
   description: { cs: "Velký železný klíč od sklepa, zrezivělý od vlhka.", en: "A large iron cellar key, rusted by the damp." }
   kind: misc

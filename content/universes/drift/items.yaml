@@ -1,5 +1,6 @@
 - id: pulse-pistol
   image: images/items/item-pulse-pistol.png
+  scene: images/items/scene-item-pulse-pistol.webp
   name: { cs: "Pulzní pistole", en: "Pulse pistol" }
   description: { cs: "Zbraň na dálku, zranění 3, zásobník na 8 ran. Používá {skill:firearms|střelné zbraně}.", en: "Ranged weapon, damage 3, holds 8 shots. Uses {skill:firearms}." }
   kind: weapon
@@ -9,6 +10,7 @@
   weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 8 }
 - id: wrench
   image: images/items/item-wrench.png
+  scene: images/items/scene-item-wrench.webp
   name: { cs: "Montážní klíč", en: "Wrench" }
   description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Vyrobený na šrouby trupu, ne na lidi.", en: "Damage 2 in melee, uses {skill:brawling}. Made for hull bolts, not people." }
   kind: weapon
@@ -21,12 +23,14 @@
   description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Standardní výbava ostrahy stanice.", en: "Damage 2 in melee, uses {skill:brawling}. Standard station security issue." }
   kind: weapon
   image: images/items/item-stun-baton.png
+  scene: images/items/scene-item-stun-baton.webp
   weight: 0.8
   price: 30
   buyableAtStart: true
   weapon: { skill: brawling, damage: 2 }
 - id: vac-suit
   image: images/items/item-vac-suit.png
+  scene: images/items/scene-item-vac-suit.webp
   name: { cs: "Skafandr", en: "Vac suit" }
   description: { cs: "Zbroj 1, {skill:stealth|plížení} −5. Drží vzduch i teplo, ale je těžký a neforemný.", en: "Armor 1, {skill:stealth} −5. Keeps the air and warmth in, but it is heavy and bulky." }
   kind: armor
@@ -37,6 +41,7 @@
   modifiers: [{ skill: stealth, value: -5 }]
 - id: toolkit
   image: images/items/item-toolkit.png
+  scene: images/items/scene-item-toolkit.webp
   name: { cs: "Sada nářadí", en: "Toolkit" }
   description: { cs: "{skill:repair|Opravy} +15, stačí ho mít u sebe.", en: "{skill:repair} +15 while carried." }
   kind: tool
@@ -46,6 +51,7 @@
   modifiers: [{ skill: repair, value: 15, carried: true }]
 - id: medkit
   image: images/items/item-medkit.png
+  scene: images/items/scene-item-medkit.webp
   name: { cs: "Lékárnička", en: "Medkit" }
   description: { cs: "Obnoví 3 zdraví. Na jedno použití.", en: "Restores 3 health. Single use." }
   kind: consumable
@@ -56,6 +62,7 @@
   consumable: { effects: [{ type: changeResource, resource: health, delta: 3 }] }
 - id: power-cell
   image: images/items/item-power-cell.png
+  scene: images/items/scene-item-power-cell.webp
   name: { cs: "Energetický článek", en: "Power cell" }
   description: { cs: "Doplní 3 energie obleku. Na jedno použití.", en: "Restores 3 suit power. Single use." }
   kind: consumable

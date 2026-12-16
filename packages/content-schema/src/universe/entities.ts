@@ -101,6 +101,8 @@ export const Item = z.strictObject({
   ...Named,
   kind: z.enum(['weapon', 'armor', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
   image: AssetPath.optional(),
+  /** The item in use, shown on the character sheet's stage while its tile is picked (design bible 03 `item_scene`). */
+  scene: AssetPath.optional(),
   stackable: z.boolean().default(false),
   /** Weight in the universe's `settings.carry.unit`; counts only when carrying is enabled. */
   weight: z.number().min(0).default(0),

@@ -22,6 +22,7 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   universe.settings.creation.custom?.portraits.forEach((p, i) => check('universe.yaml', `settings.creation.custom.portraits[${i}]`, p));
   universe.enemies.forEach((e, i) => check('enemies.yaml', `enemies[${i}].image`, e.image));
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].image`, it.image));
+  universe.items.forEach((it, i) => check('items.yaml', `items[${i}].scene`, it.scene));
   universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].icon`, a.icon));
   universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].scene`, a.scene));
   universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].icon`, s.icon));

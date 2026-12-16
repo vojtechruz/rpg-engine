@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-16T00:56:16+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "The whisky in use: a figure in a dim back room of a speakeasy pours amber whisky from a flat bootleg bottle into a small glass, the glass catching the lamp. The whisky is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe whisky in use: a figure in a dim back room of a speakeasy pours amber whisky from a flat bootleg bottle into a small glass, the glass catching the lamp. The whisky is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content/universes/lovecraft/images/items/item-whisky.png",
+      "sha256": "e1ee7935773357b44c6f2d16a4667ac3db0ca06cbf85a4ecfdeb9420c7ef9dba",
+      "role": "content: what the item looks like"
+    },
+    {
+      "path": "content/universes/lovecraft/images/skills/scene-skill-lockpicking.webp",
+      "sha256": "c17603b10bb00c62ad2ede3af03d205f9f2ed2a4f8ec0f8526a519722912acf9",
+      "role": "style and light only (converted to PNG for the request)"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2063,
+    "input_tokens_details": {
+      "image_tokens": 1280,
+      "text_tokens": 783
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2502
+  },
+  "notes": "Item scene for the character sheet's stage (item whisky in use); the icon as content reference, an ability scene as style reference; an anonymous figure with the face hidden.",
+  "output": "scene-item-whisky.webp",
+  "sha256_generated": "a244d87f416718e05e5420c71b9b98edf23d9a5144180ddbf0126bab41df8680",
+  "sha256": "307f9385c3c8e16c4a7526594f4f5ecb737c58e6409d9d03908da51ae9743567",
+  "post_processing": [
+    "converted PNG -> WebP quality 86 (Pillow), 1024 x 1024 kept"
+  ],
+  "asset_type": "item_scene",
+  "shipped": "webp q86, 1024 px"
+}

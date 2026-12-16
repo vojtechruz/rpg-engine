@@ -186,11 +186,16 @@ export class PartyView {
     effect(() => {
       this.shown()?.id;
       this.picked.set(undefined);
+      this.focus.set(undefined);
     });
   }
 
   protected pick(index: number): void {
-    this.picked.set(this.picked() === index ? undefined : index);
+    const next = this.picked() === index ? undefined : index;
+    this.picked.set(next);
+    // The picked item's scene takes the stage; putting it back returns the portrait.
+    const item = next === undefined ? undefined : this.shown()?.inventory[next]?.item;
+    this.focus.set(item === undefined ? undefined : `item:${item}`);
   }
 
   /** Left and right turn to the previous and the next member. */
@@ -235,12 +240,12 @@ export class PartyView {
 
   protected readonly attributes = computed(() => this.session.universe()?.attributes ?? []);
 
-  /** The attribute or skill row last pointed at (`kind:id`): its scene takes the portrait's place, as on character creation (06). */
+  /** The attribute or skill row last pointed at, or the item tile picked (`kind:id`): its scene takes the portrait's place, as on character creation (06). */
   protected readonly focus = signal<string | undefined>(undefined);
   protected readonly stage = computed(() => {
     const [kind, id] = (this.focus() ?? '').split(':');
     const u = this.session.universe();
-    const entity = kind === 'attribute' ? u?.attributes.find((a) => a.id === id) : u?.skills.find((s) => s.id === id);
+    const entity = kind === 'attribute' ? u?.attributes.find((a) => a.id === id) : kind === 'item' ? u?.items.find((it) => it.id === id) : u?.skills.find((s) => s.id === id);
     const image = this.universeAsset(entity?.scene);
     return entity && image ? { name: entity.name, image } : undefined;
   });
