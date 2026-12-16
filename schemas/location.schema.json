@@ -157,6 +157,9 @@
                 "minimum": -9007199254740991,
                 "maximum": 9007199254740991
               },
+              "missedText": {
+                "$ref": "#/$defs/__schema1"
+              },
               "glimpsedText": {
                 "$ref": "#/$defs/__schema1"
               }
@@ -165,6 +168,12 @@
               "skill"
             ],
             "additionalProperties": false
+          },
+          "retryIf": {
+            "$ref": "#/$defs/__schema6"
+          },
+          "retryHint": {
+            "$ref": "#/$defs/__schema1"
           },
           "blocksProgress": {
             "default": false,

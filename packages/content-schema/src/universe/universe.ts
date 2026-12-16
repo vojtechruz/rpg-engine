@@ -192,16 +192,13 @@ export type UniverseBarIcons = z.infer<typeof UniverseBarIcons>;
 
 /**
  * The universe's own pictures for the marks on a location painting (design bible 03 `hotspot_mark`,
- * 06): paths relative to the universe folder. `clue` is a clue that can be opened, `glimpsed` one
- * only half noticed, `resolved` one already done, `area` a part of the place to step up to. The
- * picture itself tells the state (an open, half-closed, closed eye), the UI only dims it. A mark
- * left out keeps the theme's drawn one (05 `controls.hotspot.mark`); a missing `glimpsed` or
- * `resolved` falls back to `clue`.
+ * 06): paths relative to the universe folder. `clue` is a thing in the place to look at, `area` a
+ * part of the place to step up to. One picture per kind: the UI greys a mark once it has nothing
+ * more to give, so a new kind of mark needs no extra state pictures. A mark left out keeps the
+ * theme's drawn one (05 `controls.hotspot.mark`).
  */
 export const UniverseHotspotMarks = z.strictObject({
   clue: z.string().min(1).optional(),
-  glimpsed: z.string().min(1).optional(),
-  resolved: z.string().min(1).optional(),
   area: z.string().min(1).optional(),
 });
 export type UniverseHotspotMarks = z.infer<typeof UniverseHotspotMarks>;

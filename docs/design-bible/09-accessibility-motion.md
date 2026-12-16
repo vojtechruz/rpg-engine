@@ -70,7 +70,7 @@ shows the still.
 ### Screen readers
 
 Scope: menus, settings, creation and all action buttons are labelled (hotspots carry
-`aria-label` with the clue label or the glimpsed text). Alt text source: the content name of
+`aria-label` with the clue label, followed by "examined" once the mark is greyed). Alt text source: the content name of
 the location, item, enemy or character in the current language. A live region for the log and
 the error bar is deferred (trigger: first screen-reader test session).
 

@@ -40,17 +40,19 @@ describe('the missing scholar', () => {
     expect(cellar?.lockedText).toBeDefined();
     expect(() => travel(ctx, state, 'cellar')).toThrow(EngineError);
 
-    // Study: both notice checks succeed.
-    state = travel(ctx, force(state, low, low), 'professors-study').state;
+    // Study: every mark shows alike until it is looked at; entering rolls nothing.
+    state = travel(ctx, state, 'professors-study').state;
     expect(state.minutes).toBe(1);
-    expect(state.clues['desk-drawer']).toBe('noticed');
-    expect(state.clues['wall-symbol']).toBe('noticed');
+    expect(state.clues).toEqual({});
     view = locationView(ctx, state);
-    expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
-      ['desk-papers', 'available'],
-      ['desk-drawer', 'available'],
-      ['wall-symbol', 'available'],
-      ['bookshelf', 'available'],
+    expect(view.clues.map((c) => [c.clue.id, c.display, c.phase])).toEqual([
+      ['desk-papers', 'available', 'act'],
+      ['desk-drawer', 'available', 'act'],
+      ['wall-symbol', 'available', 'act'],
+      ['bookshelf', 'available', 'act'],
+      ['coat-on-chair', 'available', 'look'],
+      ['wastebasket', 'available', 'look'],
+      ['globe', 'available', 'act'],
     ]);
 
     // Desk drawer is a choice; the lockpick option shows odds for the investigator.
@@ -83,18 +85,13 @@ describe('the missing scholar', () => {
     expect(state.party[0]!.perks).toContain('seen-the-sign');
     expect(state.party[1]!.perks).toContain('seen-the-sign');
     view = locationView(ctx, state);
-    expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
-      ['desk-papers', 'available'],
-      ['desk-drawer', 'resolved'],
-      ['wall-symbol', 'resolved'],
-      ['bookshelf', 'available'],
-      ['window-view', 'available'],
-    ]);
+    expect(view.clues.filter((c) => c.display === 'resolved').map((c) => c.clue.id)).toEqual(['desk-drawer', 'wall-symbol']);
+    expect(view.clues.find((c) => c.clue.id === 'window-view')?.display).toBe('available');
     state = interact(ctx, state, 'window-view').state;
     expect(state.flags['harbor-connection']).toBe(true);
+    // A thing that only describes greys once looked at.
     state = interact(ctx, state, 'bookshelf').state;
-    expect(state.clues['bookshelf']).toBeUndefined();
-    expect(locationView(ctx, state).clues.find((c) => c.clue.id === 'bookshelf')?.display).toBe('available');
+    expect(locationView(ctx, state).clues.find((c) => c.clue.id === 'bookshelf')?.display).toBe('resolved');
 
     // To the police station without a random event.
     state = travel(ctx, state, 'hallway').state;
@@ -165,10 +162,11 @@ describe('the missing scholar', () => {
 
   it('fails the lockpick, keeps the clue open and lets another approach through', () => {
     let { state } = start(ctx, { party: [{ archetype: 'investigator' }, { archetype: 'fighter' }], seed: 'fail' });
-    state = travel(ctx, force(state, low, low), 'professors-study').state;
+    state = travel(ctx, state, 'professors-study').state;
     state = choose(ctx, force(state, (r) => r >= 60 && r <= 90), { clue: 'desk-drawer' }, 'lockpick').state;
     expect(state.goals['find-trail']).toBeUndefined();
-    expect(state.clues['desk-drawer']).toBe('noticed');
+    expect(state.clues['desk-drawer']).toBeUndefined();
+    expect(locationView(ctx, state).clues.find((c) => c.clue.id === 'desk-drawer')?.display).toBe('available');
     // Fumble breaks the picks: lockpicking drops from 60 to 45.
     state = choose(ctx, force(state, (r) => r >= 96), { clue: 'desk-drawer' }, 'lockpick').state;
     expect(state.party[0]!.inventory.some((e) => e.item === 'lockpick-set')).toBe(false);
@@ -178,23 +176,64 @@ describe('the missing scholar', () => {
     expect(state.goals['find-trail']).toBe(1);
   });
 
-  it('shows a glimpsed clue after a near miss and hides a clear miss', () => {
+  it('rolls the notice when a thing is looked at: a miss tells the plain look, a success finds it', () => {
+    const { state } = start(ctx, { party: [{ archetype: 'fighter' }], seed: 'look' });
+    // fighter: spot 40. The coat has no difficulty; 90 misses, 15 finds.
+    const s = travel(ctx, state, 'professors-study').state;
+    const missed = interact(ctx, force(s, (r) => r === 90), 'coat-on-chair');
+    expect(missed.events.find((e) => e.kind === 'check')).toMatchObject({ text: { en: expect.stringContaining('wool coat') } });
+    const coat = locationView(ctx, missed.state).clues.find((c) => c.clue.id === 'coat-on-chair')!;
+    expect(coat.display).toBe('resolved');
+    expect(coat.record).toBeDefined();
+    // With no way back, a look that came up short is final.
+    expect(() => interact(ctx, missed.state, 'coat-on-chair')).toThrow(/not available/);
+
+    const found = interact(ctx, force(s, low), 'coat-on-chair');
+    expect(found.state.clues['coat-on-chair']).toBe('resolved');
+    expect(found.events.filter((e) => e.kind === 'text').at(-1)).toMatchObject({ text: { en: expect.stringContaining('salt') } });
+  });
+
+  it('keeps a glimpsed thing open while its way back is ahead, and greys the area once all is done', () => {
     const { state } = start(ctx, { party: [{ archetype: 'fighter' }], seed: 'glimpse' });
-    // fighter: spot 40 + 10 = 50, occultism 10. Rolls: 55 -> partial (glimpsed), 90 -> failure (hidden).
-    const s = travel(ctx, force(state, (r) => r === 55, (r) => r === 90), 'professors-study').state;
-    expect(s.clues['desk-drawer']).toBe('glimpsed');
-    expect(s.clues['wall-symbol']).toBeUndefined();
-    const view = locationView(ctx, s);
-    expect(view.clues.map((c) => [c.clue.id, c.display])).toEqual([
-      ['desk-papers', 'available'],
-      ['desk-drawer', 'glimpsed'],
-      ['bookshelf', 'available'],
-    ]);
-    expect(view.clues[1]!.glimpsedText).toBeDefined();
-    expect(() => interact(ctx, s, 'desk-drawer')).toThrow(/not available/);
-    // Leaving and coming back gives the missed clue another chance.
-    const back = travel(ctx, travel(ctx, s, 'hallway').state, 'professors-study');
-    expect(back.state.noticedIn).toEqual(['wall-symbol']);
+    // fighter: spot 40, the wastebasket -10: target 30, 35 is a partial roll.
+    let s = travel(ctx, state, 'professors-study').state;
+    s = interact(ctx, force(s, (r) => r === 35), 'wastebasket').state;
+    expect(s.clues['wastebasket']).toBe('glimpsed');
+    let basket = locationView(ctx, s).clues.find((c) => c.clue.id === 'wastebasket')!;
+    // The fighter has no lantern: the mark stays lit, the hint says what might help.
+    expect([basket.display, basket.ready, basket.phase]).toEqual(['available', false, 'look']);
+    expect(basket.retryHint).toBeDefined();
+    expect(() => interact(ctx, s, 'wastebasket')).toThrow(/not available/);
+
+    applyEffects(ctx, s, fx({ type: 'addItem', item: 'lantern' }));
+    basket = locationView(ctx, s).clues.find((c) => c.clue.id === 'wastebasket')!;
+    expect([basket.ready, basket.retryHint]).toEqual([true, undefined]);
+    // The one more go misses again: now it is done for good.
+    s = interact(ctx, force(s, (r) => r === 90), 'wastebasket').state;
+    basket = locationView(ctx, s).clues.find((c) => c.clue.id === 'wastebasket')!;
+    expect(basket.display).toBe('resolved');
+    expect(() => interact(ctx, s, 'wastebasket')).toThrow(/not available/);
+
+    // The desk area greys only when everything in it is done.
+    const desk = () => locationView(ctx, s).areas.find((a) => a.area.id === 'study-desk')!.done;
+    expect(desk()).toBe(false);
+    s = interact(ctx, s, 'desk-papers').state;
+    expect(desk()).toBe(false);
+    s = choose(ctx, force(s, low), { clue: 'desk-drawer' }, 'force').state;
+    expect(desk()).toBe(true);
+  });
+
+  it('closes a failed check that names a way back and opens it again once', () => {
+    const { state } = start(ctx, { party: [{ archetype: 'fighter' }], seed: 'symbol' });
+    let s = travel(ctx, state, 'professors-study').state;
+    s = interact(ctx, force(s, high), 'wall-symbol').state;
+    let symbol = locationView(ctx, s).clues.find((c) => c.clue.id === 'wall-symbol')!;
+    expect([symbol.display, symbol.ready]).toEqual(['available', false]);
+    applyEffects(ctx, s, fx({ type: 'addItem', item: 'professors-letters' }));
+    s = interact(ctx, force(s, (r) => r === 5), 'wall-symbol').state;
+    expect(s.flags['knows-the-order']).toBe(true);
+    symbol = locationView(ctx, s).clues.find((c) => c.clue.id === 'wall-symbol')!;
+    expect(symbol.display).toBe('resolved');
   });
 
   it('fires timed events and the deadline', () => {

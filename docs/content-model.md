@@ -27,7 +27,7 @@ content/
                          world picker (id, image relative to content/, alt), one drawn per opening
   images/scenes/         the picker paintings (WebP q85, with their .gen.json)
   universes/<universe-id>/
-    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures, `table`: the top-down desk or bench play lies on, `watch`: the painted face of the title bar's watch, `newMember`: the picture of the New character card in party creation), barIcons (the universe's own drawings for the title bar buttons), hotspotMarks (pictures for the marks on location paintings: `clue`, `glimpsed`, `resolved`, `area`; each optional, a missing one keeps the theme's drawn mark)
+    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures, `table`: the top-down desk or bench play lies on, `watch`: the painted face of the title bar's watch, `newMember`: the picture of the New character card in party creation), barIcons (the universe's own drawings for the title bar buttons), hotspotMarks (pictures for the marks on location paintings: `clue`, `area`; each optional, a missing one keeps the theme's drawn mark; a mark with nothing more to give is greyed by the UI)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml
@@ -166,8 +166,13 @@ revealed clues.
   `image` (the dashed placeholder frame stands in while it is missing). Exits
   carry time cost and conditions; a `lockedText` shows a locked exit instead of
   hiding it. `onFirstEnter`, `onEnter`, `entryCheck`, narrator line.
-- **Clue**: position on the image, `visibleIf`, `notice` (passive check that
-  yields not noticed / glimpsed / noticed), `blocksProgress`, `repeatable`,
+- **Clue**: position on the image, `visibleIf`, `notice` (the roll made when the
+  party first looks at it, not on entering the place: failure tells `missedText`,
+  the plain look; partial tells `glimpsedText`, more and that something is missed;
+  success finds the clue), `retryIf` and `retryHint` (what gives one more go at a
+  look or a failed check that came up short, and the hint shown until it holds;
+  without `retryIf` a short look is final and a failed check may be tried again),
+  `blocksProgress` (the linter warns when such a clue hides behind `notice`), `repeatable`,
   `costMinutes`, and its interaction. An optional `image` is the clue seen
   close: it takes the place of the location's painting while the clue is open;
   without it the location's painting is pushed in on the clue's position. The
@@ -202,7 +207,7 @@ triggers and conditions) and settings. Image paths are relative to the universe 
 (design bible 03 and 10 for sizes and names):
 
 - `oddsDisplay` per context (`bands`, `exact`, `hidden`) and the band labels,
-- `showGlimpsedClues`, `skillGrowth`,
+- `showGlimpsedClues` (no effect since 2026-12-16: every thing in sight shows until looked at), `skillGrowth`,
 - `degrees`: critical divisor, partial margin, fumble threshold,
 - `combat`: flee skill, unarmed skill and damage, guard modifier, travel
   event chance,

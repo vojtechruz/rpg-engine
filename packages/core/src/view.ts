@@ -1,5 +1,5 @@
 import type { Area, Clue, Exit, Location, LocalizedAsset, LocalizedText, Option } from '@rpg-engine/content-schema';
-import { actLocations, clueAvailable } from './actions.js';
+import { actLocations, clueAvailable, cluePhase, clueSpent } from './actions.js';
 import { previewCheck, type CheckPreview } from './check.js';
 import { evaluate, shortfall, type Shortfall } from './condition.js';
 import type { EngineContext } from './context.js';
@@ -13,6 +13,12 @@ export interface ClueView {
   clue: Clue;
   display: ClueDisplay;
   state: ClueState | undefined;
+  /** `look` until the clue's notice roll has found it; the look tells nothing of what may be there. */
+  phase: 'look' | 'act';
+  /** The party can work on the clue now; a clue waiting for its `retryIf` shows its hint instead. */
+  ready: boolean;
+  /** What might help, while the clue waits for its one more go. */
+  retryHint?: LocalizedText | undefined;
   /** Shown instead of the label for a glimpsed clue. */
   glimpsedText?: LocalizedText | undefined;
   /** The party's last work on the clue, when it has engaged it. */
@@ -32,7 +38,7 @@ export interface ExitView {
 /** An area of the location the party can step up to, with how its clues stand. */
 export interface AreaView {
   area: Area;
-  /** Every clue the party knows of there is dealt with (and there is at least one). */
+  /** Every clue there is looked at and has nothing more for the party (and there is at least one). */
   done: boolean;
 }
 
@@ -47,22 +53,24 @@ export interface LocationView {
 export function locationView(ctx: EngineContext, state: GameState): LocationView {
   const location = ctx.locations.get(state.locationId);
   if (!location) throw new Error(`unknown location ${state.locationId}`);
-  const show = ctx.universe.settings.showGlimpsedClues;
   const places = actLocations(ctx, state);
 
+  // Every clue in sight shows the same mark until it is looked at (06 "Searching a place"):
+  // the mark never tells whether something is there. Done, it greys.
   const clues: ClueView[] = [];
   const there = location.areas.filter((a) => evaluate(ctx, state, a.visibleIf));
   for (const clue of location.clues) {
     const s = state.clues[clue.id];
     if (clue.area !== undefined && !there.some((a) => a.id === clue.area)) continue;
     if (!evaluate(ctx, state, clue.visibleIf)) continue;
-    if (s === 'resolved' && !clue.repeatable) {
-      clues.push({ clue, display: 'resolved', state: s, record: state.clueRecords?.[clue.id] });
-    } else if (clueAvailable(ctx, state, clue.id)) {
-      clues.push({ clue, display: 'available', state: s, record: state.clueRecords?.[clue.id] });
-    } else if (s === 'glimpsed' && show) {
-      clues.push({ clue, display: 'glimpsed', state: s, glimpsedText: clue.notice?.glimpsedText });
+    const record = state.clueRecords?.[clue.id];
+    const phase = cluePhase(state, clue);
+    if ((s === 'resolved' && !clue.repeatable) || clueSpent(state, clue)) {
+      clues.push({ clue, display: 'resolved', state: s, phase, ready: false, record });
+      continue;
     }
+    const ready = clueAvailable(ctx, state, clue.id);
+    clues.push({ clue, display: 'available', state: s, phase, ready, retryHint: ready ? undefined : clue.retryHint, record });
   }
 
   const exits: ExitView[] = [];
@@ -76,8 +84,8 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
     exits.push(open ? { exit, target, open, visited } : { exit, target, open, visited, lockedText: exit.lockedText });
   }
   const areas = there.map((area) => {
-    const known = clues.filter((c) => c.clue.area === area.id && c.display !== 'glimpsed');
-    return { area, done: known.length > 0 && known.every((c) => c.display === 'resolved') };
+    const inside = clues.filter((c) => c.clue.area === area.id);
+    return { area, done: inside.length > 0 && inside.every((c) => c.display === 'resolved') };
   });
   return { location, areas, clues, exits };
 }
@@ -308,7 +316,6 @@ function findingOf(clue: Clue, entries: LogEntry[]): { text: LocalizedText; chec
  * has established. It never tells of a clue the party has not noticed, and counts nothing.
  */
 export function casebook(ctx: EngineContext, state: GameState): Casebook {
-  const show = ctx.universe.settings.showGlimpsedClues;
   const places: CasePlace[] = [];
   const findings: CaseFinding[] = [];
   for (const id of state.visited) {
@@ -325,8 +332,10 @@ export function casebook(ctx: EngineContext, state: GameState): Casebook {
         continue;
       }
       if (!evaluate(ctx, state, clue.visibleIf)) continue;
-      if (clue.notice && s !== 'noticed' && s !== 'resolved') {
-        if (s === 'glimpsed' && show) clues.push({ clue, status: 'glimpsed', glimpsedText: clue.notice.glimpsedText });
+      // A thing with a notice roll is not known until it is looked at.
+      if (!record && cluePhase(state, clue) === 'look') continue;
+      if (clueSpent(state, clue)) {
+        if (s === 'glimpsed') clues.push({ clue, status: 'glimpsed', record, glimpsedText: clue.notice?.glimpsedText });
         continue;
       }
       clues.push({ clue, status: 'open', record });

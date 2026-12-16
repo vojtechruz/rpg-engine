@@ -131,7 +131,7 @@ loss). A try that failed leaves its record and the options under it. Back, the b
 options or Escape returns the room; the bar, the clock, the log and the exits stay where they
 are, the exits pale and off while the clue is open. A dialogue or a fight that a clue starts
 keeps the clue's view under the focus panel. A clue already examined opens the same way, from
-its ticked mark and from its print under "Found here", and shows the record only; a roll read
+its greyed mark and from its print under "Found here", and shows the record only; a roll read
 back does not swing. "What just happened" stays for what no clue tells: an arrival, an event.
 
 An area of a place (2026-12-15): a part of the room the party can step up to, a desk or a
@@ -141,9 +141,26 @@ the painting pushed in on the mark) with the same way back, the room in small an
 the area's name; the marks on it are the area's own clues, placed on the area's view, and the
 side column says what the party sees there and pins what it found there. A clue opened in an
 area goes back to the area, and from the area back goes to the room; Escape takes the same two
-steps. The exits wait while the party stands at an area, as they do at a clue. The mark turns
-to the resolved colour once every clue the party knows of in the area is dealt with. The
-casebook lists an area's clues under the room and names the area in the clue's detail.
+steps. The exits wait while the party stands at an area, as they do at a clue. The mark greys
+once every thing in the area has been looked at and has nothing more to give; an area not yet
+gone through never greys, even if it holds only flavour. The casebook lists an area's clues
+under the room and names the area in the clue's detail.
+
+Searching a place (2026-12-16, prototype in the professor's study): the party searches a room
+by clicking the things in it, and only the clue's view tells what came of it. Every thing in
+sight carries the same mark from the start, so the mark never says whether anything is there:
+some things only add colour (a globe, a coat), some hold a clue. A thing with a notice roll
+rolls when it is first looked at, not when the party enters: a failure tells the plain look
+anyone would get, a partial roll tells more and that something is still missed or cannot be
+made out, a success finds what it hides (and a thing that only describes is told at once). The
+look button shows no odds, so a thing with a roll looks like one without. A thing that came up
+short may name what would give one more go (a lantern, a fact learnt elsewhere): its mark stays
+lit and the clue's view says what might help until the party has it, then offers the look
+again, once. A mark greys when its thing has nothing more for the party: solved, only flavour,
+or looked at with no way back; a greyed mark still opens and shows its record. Greying is one
+rule for every kind of mark, so a new kind needs one picture, not one per state. A clue that
+blocks progress never hides behind a notice roll (the linter warns): its core is found whatever
+the dice say, the rolls decide only what comes on top.
 
 The casebook (2026-12-14): what the party has solved and what still waits is a screen of its
 own on the skeleton of play, `/play/case`, opened and closed like the map by an icon in the bar
@@ -155,7 +172,7 @@ question mark for one that waits, a dashed mark for one only glimpsed. The side 
 the hour and the place. A clue or a finding opens the clue's record in the side column (the
 same record the clue shows at its place, the roll standing still); a clue of the room the party
 stands in can be gone to from there. Escape lets go of the chosen clue, then leads back to the
-room. The casebook never lists a clue the party has not noticed and counts nothing, so a place
+room. The casebook never lists a thing with a notice roll before the party has looked at it, and counts nothing, so a place
 without clues says only that nothing is known there yet; a mark for "nothing left here" would
 be a setting of the universe and is not drawn. The bar icon is a line drawing until the
 universes have theirs painted like the other bar icons.

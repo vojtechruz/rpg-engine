@@ -165,8 +165,12 @@ export interface GameState {
   clueRecords?: Record<string, ClueRecord>;
   goals: Record<string, number>;
   visited: string[];
-  /** Locations whose notice checks ran during the current visit. */
+  /** Unused since notice rolls moved from entering a place to looking at a clue (2026-12-16); kept for old saves. */
   noticedIn: string[];
+  /** Clues looked at or tried that came up short: they show as done unless `retryIf` still allows another go. */
+  exhausted?: string[];
+  /** Clues that have had their one more go after `retryIf` came true. */
+  retried?: string[];
   firedEvents: string[];
   completedActs: string[];
   deadlinesPassed: string[];

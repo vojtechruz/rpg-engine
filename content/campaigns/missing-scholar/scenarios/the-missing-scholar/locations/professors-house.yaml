@@ -120,10 +120,6 @@
       label: { cs: "Zásuvka stolu", en: "Desk drawer" }
       area: study-desk
       position: { x: 0.59, y: 0.68 }
-      notice:
-        skill: spot
-        difficulty: 10
-        glimpsedText: { cs: "Na stole je něco zvláštního, ale nevíte co.", en: "Something about the desk is odd, but you cannot say what." }
       blocksProgress: true
       interaction:
         type: choice
@@ -185,9 +181,10 @@
       label: { cs: "Znak na stěně", en: "Symbol on the wall" }
       position: { x: 0.48, y: 0.14 }
       image: images/clue-wall-symbol.webp
-      notice:
-        skill: occultism
-        glimpsedText: { cs: "Za knihovnou je něco nakreslené. Čáry, které nedávají smysl.", en: "Something is drawn behind the bookcase. Lines that make no sense." }
+      retryIf: { item: professors-letters }
+      retryHint:
+        cs: Kdybyste věděli, čím se profesor zabýval, možná byste ty čáry přečetli.
+        en: If you knew what the professor was working on, you might read those lines.
       interaction:
         type: check
         text: { cs: "Křídou, pečlivě, nedávno.", en: "In chalk, carefully, recently." }
@@ -215,12 +212,56 @@
       label: { cs: "Knihovna", en: "Bookshelf" }
       position: { x: 0.68, y: 0.3 }
       image: images/clue-bookshelf.webp
-      repeatable: true
       interaction:
         type: describe
         text:
           cs: Námořní mapy, slovníky mrtvých jazyků a tři police románů, které nikdo nečetl.
           en: Nautical charts, dictionaries of dead languages and three shelves of novels nobody has read.
+    - id: coat-on-chair
+      label: { cs: "Kabát na židli", en: "Coat on the chair" }
+      position: { x: 0.09, y: 0.6 }
+      notice:
+        skill: spot
+        missedText:
+          cs: Přes opěradlo je přehozený černý vlněný kabát. Dobře ušitý, na loktech trochu prodřený.
+          en: A black wool coat is thrown over the chair back. Well cut, a little worn at the elbows.
+        glimpsedText:
+          cs: Kabát je promáčený, ještě z lemu kape. Kdo ho nosil, přišel zvenku teprve před chvílí.
+          en: The coat is soaked through; the hem still drips. Whoever wore it came in from outside only a little while ago.
+      interaction:
+        type: describe
+        text:
+          cs: Kabát je promáčený, jenže venku neprší už čtyři dny. Olíznete prst. Voda je slaná. Profesor nepřišel z deště. Přišel od moře.
+          en: The coat is soaked, yet it has not rained for four days. You touch a finger to your tongue. The water is salt. The professor did not come in from the rain. He came from the sea.
+    - id: wastebasket
+      label: { cs: "Koš pod stolem", en: "Wastebasket under the desk" }
+      position: { x: 0.47, y: 0.7 }
+      notice:
+        skill: spot
+        difficulty: -10
+        missedText:
+          cs: Koš plný zmačkaných papírů. Výpočty, škrtance, nic, co by stálo za řeč.
+          en: A basket full of crumpled paper. Sums, crossings-out, nothing worth a word.
+        glimpsedText:
+          cs: Mezi zmačkanými papíry je jeden jiný, tužší a potištěný. Ve tmě pod stolem ale nerozeznáte, co na něm je.
+          en: Among the crumpled sheets is one that is different, stiffer and printed. In the dark under the desk you cannot make out what it says.
+      retryIf: { item: lantern }
+      retryHint:
+        cs: Pod stolem je tma. S lucernou byste viděli víc.
+        en: It is dark under the desk. With a lantern you would see more.
+      interaction:
+        type: describe
+        text:
+          cs: Útržek lodního lístku. Kingsport – Innsmouth, jen tam, bez zpáteční cesty. Datum je včerejší.
+          en: A torn steamer ticket. Kingsport to Innsmouth, one way, no return. Yesterday's date.
+    - id: globe
+      label: { cs: "Glóbus", en: "Globe" }
+      position: { x: 0.06, y: 0.36 }
+      interaction:
+        type: describe
+        text:
+          cs: Starý glóbus s vybledlými moři. Pobřeží Nové Anglie je ohmatané do lesku, jako by po něm někdo stokrát přejel prstem.
+          en: An old globe with faded seas. The New England coast is rubbed to a shine, as if someone had run a finger along it a hundred times.
     - id: window-view
       label: { cs: "Pohled z okna", en: "View from the window" }
       position: { x: 0.86, y: 0.42 }

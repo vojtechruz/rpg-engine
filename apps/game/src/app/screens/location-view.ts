@@ -107,8 +107,8 @@ export function nearPosition(x: number, y: number): string {
                     [class.resolved]="a.done"
                     [style.left.%]="(a.area.position?.x ?? 0.5) * 100"
                     [style.top.%]="(a.area.position?.y ?? 0.5) * 100"
-                    [attr.aria-label]="a.area.label | t"
-                    [appTip]="areaTip(a.area.label | t)"
+                    [attr.aria-label]="(a.area.label | t) + (a.done ? ' · ' + ('clue.examined' | ui) : '')"
+                    [appTip]="areaTip(a.area.label | t, a.done)"
                     (click)="areaId.set(a.area.id)"
                   >
                     @if (markImages().area; as src) {
@@ -124,17 +124,15 @@ export function nearPosition(x: number, y: number): string {
                   type="button"
                   class="hotspot"
                   [class.pictured]="!!markImages().clue"
-                  [class.glimpsed]="c.display === 'glimpsed'"
                   [class.resolved]="c.display === 'resolved'"
                   [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
                   [style.top.%]="(c.clue.position?.y ?? 0.5) * 100"
-                  [attr.aria-label]="c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t)"
-                  [appTip]="clueTip(c.display, c.display === 'glimpsed' ? (c.glimpsedText | t) : (c.clue.label | t))"
-                  [attr.aria-disabled]="c.display === 'glimpsed' ? 'true' : null"
-                  (click)="c.display === 'glimpsed' ? null : openId.set(c.clue.id)"
+                  [attr.aria-label]="(c.clue.label | t) + (c.display === 'resolved' ? ' · ' + ('clue.examined' | ui) : '')"
+                  [appTip]="clueTip(c.display, (c.clue.label | t))"
+                  (click)="openId.set(c.clue.id)"
                 >
-                  @if (markImages().clue) {
-                    <img class="mark-img" [src]="c.display === 'glimpsed' ? markImages().glimpsed : c.display === 'resolved' ? markImages().resolved : markImages().clue" alt="" />
+                  @if (markImages().clue; as src) {
+                    <img class="mark-img" [src]="src" alt="" />
                   } @else {
                     <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
                   }
@@ -228,14 +226,19 @@ export function nearPosition(x: number, y: number): string {
               @if (open(); as c) {
                 <div class="row between">
                   <strong class="clue-title">{{ c.clue.label | t }}</strong>
-                  @if (c.clue.blocksProgress && c.display === 'available') { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
+                  @if (c.clue.blocksProgress && c.display === 'available' && c.phase === 'act') { <span class="tag">{{ 'loc.blocks' | ui }}</span> }
                 </div>
                 @if (c.record; as r) {
                   <app-clue-record [clue]="c.clue.id" [record]="r" [resolved]="c.display === 'resolved'" />
-                } @else if (noteText(c); as text) {
+                } @else if (c.phase === 'act' && noteText(c); as text) {
                   <p class="clue-said">{{ text | t }}</p>
                 }
-                @if (c.display === 'available') {
+                @if (c.retryHint; as hint) {
+                  <p class="clue-hint muted">{{ hint | t }}</p>
+                }
+                @if (c.display === 'available' && c.ready && c.phase === 'look') {
+                  <button type="button" class="btn opt" [disabled]="busy()" (click)="investigate(c)">{{ 'loc.lookCloser' | ui }}</button>
+                } @else if (c.display === 'available' && c.ready) {
                 @switch (c.clue.interaction.type) {
                   @case ('choice') {
                     @if (session.options({ clue: c.clue.id }); as opts) {
@@ -335,8 +338,7 @@ export class LocationView {
   protected readonly markImages = computed(() => {
     const m = this.session.universe()?.hotspotMarks;
     const dir = this.content.universeDir();
-    const clue = assetUrl(dir, m?.clue);
-    return { clue, glimpsed: assetUrl(dir, m?.glimpsed) ?? clue, resolved: assetUrl(dir, m?.resolved) ?? clue, area: assetUrl(dir, m?.area) };
+    return { clue: assetUrl(dir, m?.clue), area: assetUrl(dir, m?.area) };
   });
   private readonly uiText = inject(UiTextService);
   /** The location image: paths in a scenario are relative to its folder. */
@@ -356,7 +358,7 @@ export class LocationView {
   protected readonly openId = signal<string | undefined>(undefined);
   protected readonly open = computed<ClueView | undefined>(() => {
     const id = this.openId();
-    return this.session.view()?.clues.find((c) => c.clue.id === id && c.display !== 'glimpsed' && c.display !== 'hidden');
+    return this.session.view()?.clues.find((c) => c.clue.id === id && c.display !== 'hidden');
   });
   /** The last action was work on a clue: the clue's own view tells it, so "what just happened" stays out. */
   protected readonly toldByClue = computed(() => {
@@ -419,8 +421,8 @@ export class LocationView {
     this.areaId.set(this.open()?.clue.area);
     this.openId.set(undefined);
   }
-  protected areaTip(title: string): TipTopic {
-    return { kind: 'text', title, body: this.uiText.t('tip.area') };
+  protected areaTip(title: string, done: boolean): TipTopic {
+    return { kind: 'text', title, body: this.uiText.t(done ? 'tip.area.done' : 'tip.area') };
   }
   /** The location painting as a CSS image: a clue's photograph is a crop of it around the mark. */
   protected readonly photoImage = computed(() => {

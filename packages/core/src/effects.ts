@@ -416,31 +416,10 @@ export function settle(ctx: EngineContext, state: GameState): void {
     }
     if (state.ending !== undefined) return;
 
-    noticeChecks(ctx, state);
     earnPerks(ctx, state);
     checkPartyDefeat(ctx, state);
 
     if (state.log.length === before) return;
-  }
-}
-
-/** Passive notice checks for visible clues in the current location, once per visit. */
-function noticeChecks(ctx: EngineContext, state: GameState): void {
-  const location = ctx.locations.get(state.locationId);
-  if (!location) return;
-  for (const clue of location.clues) {
-    if (!clue.notice || state.clues[clue.id] !== undefined || state.noticedIn.includes(clue.id)) continue;
-    if (!evaluate(ctx, state, clue.visibleIf)) continue;
-    state.noticedIn.push(clue.id);
-    const roller = bestRoller(ctx, state, clue.notice.skill);
-    if (!roller) continue;
-    const record = performCheck(ctx, state, roller, {
-      skill: clue.notice.skill,
-      modifiers: [{ label: { cs: 'Obtížnost', en: 'Difficulty' }, value: clue.notice.difficulty }],
-      passive: true,
-    });
-    if (isSuccess(record.degree) && record.degree !== 'partial') setClueState(state, clue.id, 'noticed');
-    else if (record.degree === 'partial') setClueState(state, clue.id, 'glimpsed');
   }
 }
 

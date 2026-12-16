@@ -89,7 +89,7 @@ triggers while one is open is immediate, the pointer may move onto the tooltip w
 closing it (120 ms grace), Escape, scroll and resize close it. A trigger that is not focusable
 by itself (a tag, a term) becomes focusable; while its tooltip shows, the trigger is described
 by it (`aria-describedby`), except where the tooltip only repeats the trigger's name (the
-settings gear). Where it shows: hotspots (label or glimpsed text plus what the state means),
+settings gear). Where it shows: hotspots (label plus what the state means),
 condition and perk tags, skills, attributes and inventory items on the party cards and in
 creation, enemy cards and the actor's conditions in combat, the settings gear.
 

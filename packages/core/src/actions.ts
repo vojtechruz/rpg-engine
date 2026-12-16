@@ -1,4 +1,4 @@
-import type { LocalizedText, Option } from '@rpg-engine/content-schema';
+import type { Clue, LocalizedText, Option } from '@rpg-engine/content-schema';
 import { createCharacter } from './character.js';
 import { CUSTOM_ARCHETYPE, type CharacterSheet } from './creation.js';
 import { evaluate } from './condition.js';
@@ -11,6 +11,7 @@ import {
   enterDialogueNode,
   enterLocation,
   drawEvent,
+  leader,
   log,
   removeItem,
   runCheck,
@@ -20,7 +21,8 @@ import {
   startCombat,
   startDialogue,
 } from './effects.js';
-import { isSuccess } from './check.js';
+import { isSuccess, performCheck } from './check.js';
+import { bestRoller } from './character.js';
 import { findCharacter } from './condition.js';
 import { seedFromString } from './rng.js';
 import { useAbilityNow } from './combat.js';
@@ -242,6 +244,25 @@ export function triggerEvent(ctx: EngineContext, state: GameState, eventId: stri
   }
 }
 
+/** The clue still has its one more go: it names what allows it and has not used it. */
+export function clueRetryLeft(state: GameState, clue: Clue): boolean {
+  return clue.retryIf !== undefined && !(state.retried ?? []).includes(clue.id);
+}
+
+/** The party has looked at the clue and found all there is for them: it shows as done. */
+export function clueSpent(state: GameState, clue: Clue): boolean {
+  return (state.exhausted ?? []).includes(clue.id) && !clueRetryLeft(state, clue);
+}
+
+/**
+ * Where the party stands with a clue (06 "Searching a place"): `look` until its notice roll has
+ * found it (a first look, or one more go after a glimpse or a miss), then `act` on its interaction.
+ */
+export function cluePhase(state: GameState, clue: Clue): 'look' | 'act' {
+  const s = state.clues[clue.id];
+  return clue.notice && (s === undefined || s === 'glimpsed') ? 'look' : 'act';
+}
+
 /** Whether a clue of the current location can be engaged right now. */
 export function clueAvailable(ctx: EngineContext, state: GameState, clueId: string): boolean {
   const found = ctx.clues.get(clueId);
@@ -250,8 +271,54 @@ export function clueAvailable(ctx: EngineContext, state: GameState, clueId: stri
   if (!evaluate(ctx, state, clue.visibleIf)) return false;
   const s = state.clues[clueId];
   if (s === 'resolved' && !clue.repeatable) return false;
-  if (clue.notice && s !== 'noticed' && s !== 'resolved') return false;
+  if ((state.exhausted ?? []).includes(clueId)) return clueRetryLeft(state, clue) && evaluate(ctx, state, clue.retryIf);
   return true;
+}
+
+const NOTHING_MORE: LocalizedText = { cs: 'Nic zvláštního.', en: 'Nothing out of the ordinary.' };
+
+/** Marks a clue as looked at and come up short; a second go uses up its retry. */
+function spend(state: GameState, clueId: string): void {
+  const list = (state.exhausted ??= []);
+  if (!list.includes(clueId)) list.push(clueId);
+}
+
+/** Opens one more go at a spent clue: it is no longer spent, and its retry is used. */
+function retry(state: GameState, clueId: string): void {
+  if (!(state.exhausted ?? []).includes(clueId)) return;
+  state.exhausted = state.exhausted!.filter((id) => id !== clueId);
+  (state.retried ??= []).push(clueId);
+}
+
+/**
+ * The look at a clue with a notice roll: a miss tells what anyone sees, a partial roll tells more
+ * and that something is still missed, a success finds the clue. A found clue that only describes
+ * is told at once; any other shows its note and waits for the party to act on it.
+ */
+function lookAt(ctx: EngineContext, state: GameState, clue: Clue, actorId?: string): boolean {
+  const notice = clue.notice!;
+  const roller = (actorId !== undefined ? findCharacter(state, actorId) : undefined) ?? bestRoller(ctx, state, notice.skill) ?? leader(state);
+  const record = performCheck(ctx, state, roller, {
+    skill: notice.skill,
+    modifiers: notice.difficulty !== 0 ? [{ label: { cs: 'Obtížnost', en: 'Difficulty' }, value: notice.difficulty }] : [],
+  });
+  if (record.degree === 'partial') {
+    log(state, { kind: 'check', check: record, text: notice.glimpsedText ?? notice.missedText ?? NOTHING_MORE });
+    setClueState(state, clue.id, 'glimpsed');
+    spend(state, clue.id);
+    return false;
+  }
+  if (!isSuccess(record.degree)) {
+    log(state, { kind: 'check', check: record, text: notice.missedText ?? NOTHING_MORE });
+    spend(state, clue.id);
+    return false;
+  }
+  log(state, { kind: 'check', check: record });
+  setClueState(state, clue.id, 'noticed');
+  const inter = clue.interaction;
+  if (inter.type === 'describe') return true;
+  if ((inter.type === 'choice' || inter.type === 'check' || inter.type === 'combat') && inter.text !== undefined) log(state, { kind: 'text', text: inter.text });
+  return false;
 }
 
 /**
@@ -265,9 +332,15 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
   if (!clueAvailable(ctx, state, clueId)) throw new EngineError('unavailable', `clue ${clueId} is not available`);
   const { clue } = ctx.clues.get(clueId)!;
   const inter = clue.interaction;
-  if (inter.type === 'choice') return finish(state, from);
+  const look = cluePhase(state, clue) === 'look';
+  if (inter.type === 'choice' && !look) return finish(state, from);
 
   const started = state.minutes;
+  retry(state, clueId);
+  if (look && !lookAt(ctx, state, clue, actorId)) {
+    openClueRecord(state, clueId, from, started);
+    return finish(state, from);
+  }
   advanceTime(ctx, state, clue.costMinutes);
   if (state.ending !== undefined) return finish(state, from);
 
@@ -281,6 +354,8 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
       if (inter.text !== undefined) log(state, { kind: 'text', text: inter.text });
       const record = runCheck(ctx, state, inter.check, actorId);
       if (isSuccess(record.degree) && !clue.repeatable) setClueState(state, clueId, 'resolved');
+      // A failed check closes the clue only when it names a way back; otherwise the party may try again.
+      else if (!isSuccess(record.degree) && clue.retryIf !== undefined) spend(state, clueId);
       break;
     }
     case 'dialogue':
@@ -298,6 +373,8 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
 function optionsOf(ctx: EngineContext, state: GameState, source: { clue?: string | undefined; event?: string | undefined }): { options: Option[]; clue?: string } {
   if (source.clue !== undefined) {
     if (!clueAvailable(ctx, state, source.clue)) throw new EngineError('unavailable', `clue ${source.clue} is not available`);
+    const looked = ctx.clues.get(source.clue)?.clue;
+    if (looked && cluePhase(state, looked) === 'look') throw new EngineError('unavailable', `clue ${source.clue} has not been looked at`);
     const inter = ctx.clues.get(source.clue)!.clue.interaction;
     if (inter.type !== 'choice') throw new EngineError('not-a-choice', `clue ${source.clue} is not a choice`);
     return { options: inter.options, clue: source.clue };

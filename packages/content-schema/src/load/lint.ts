@@ -19,6 +19,7 @@ export function lintScenario(u: Universe, s: Scenario, file = 'scenario'): Issue
     l.clues.forEach((c, ci) => {
       if (!c.blocksProgress) return;
       const path = `locations[${li}].clues[${ci}]`;
+      if (c.notice && c.retryIf === undefined) warn(path, 'a clue that blocks progress should not hide behind a notice roll: a missed look would close the case');
       if (c.interaction.type !== 'choice') {
         warn(path, 'a clue that blocks progress should be a choice with at least two options');
       } else if (c.interaction.options.length < 2) {

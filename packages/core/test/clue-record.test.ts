@@ -78,23 +78,22 @@ describe('casebook', () => {
     expect(book.places.find((p) => p.current)?.clues.map((c) => c.clue.id)).toEqual(['restricted-section']);
   });
 
-  it('does not tell of a clue the party has not noticed', () => {
+  it('does not tell of a thing with a notice roll before it is looked at', () => {
     const { state } = start(ctx, { party: [{ archetype: 'investigator', main: true }], seed: 'unseen' });
-    // High rolls fail both notice checks of the study.
-    const study = travel(ctx, force(state, high, high, high), 'professors-study').state;
-    const listed = casebook(ctx, study).places.find((p) => p.current)!.clues;
-    expect(listed.length).toBeGreaterThan(0);
-    for (const c of listed) {
-      if (c.clue.notice) expect(study.clues[c.clue.id]).toBe(c.status === 'glimpsed' ? 'glimpsed' : 'noticed');
-    }
-    expect(study.clues['desk-drawer']).not.toBe('noticed');
-    expect(listed.filter((c) => c.status === 'open').map((c) => c.clue.id)).not.toContain('desk-drawer');
+    const study = travel(ctx, state, 'professors-study').state;
+    const ids = () => casebook(ctx, s).places.find((p) => p.current)!.clues.map((c) => [c.clue.id, c.status]);
+    let s = study;
+    expect(ids().map(([id]) => id)).not.toContain('coat-on-chair');
+    // A glimpse with no way back is told as such; a miss with one ahead stays open.
+    s = interact(ctx, force(s, (r) => r === 60), 'coat-on-chair').state;
+    s = interact(ctx, force(s, high), 'wastebasket').state;
+    expect(ids()).toContainEqual(['coat-on-chair', 'glimpsed']);
+    expect(ids()).toContainEqual(['wastebasket', 'open']);
   });
 
   it('keeps the clues of an area with their area, and says when the area is done', () => {
     const { state } = start(ctx, { party: [{ archetype: 'investigator', main: true }], seed: 'area' });
-    // Low rolls: both notice checks of the study pass.
-    const study = travel(ctx, force(state, low, low, low), 'professors-study').state;
+    const study = travel(ctx, state, 'professors-study').state;
     const view = locationView(ctx, study);
     expect(view.areas.map((a) => [a.area.id, a.done])).toEqual([['study-desk', false]]);
     expect(view.clues.filter((c) => c.clue.area === 'study-desk').map((c) => c.clue.id)).toEqual(['desk-papers', 'desk-drawer']);

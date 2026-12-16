@@ -9,12 +9,17 @@ import { Interaction } from './interaction.js';
 /** Position on the location image, as fractions of width and height. */
 export const ImagePosition = z.strictObject({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) });
 
-/** Passive check deciding whether a clue is not noticed, glimpsed or noticed. */
+/**
+ * The roll made when the party first looks at a clue (06 "Searching a place"): it decides
+ * whether they see only what anyone would, glimpse more, or notice what the clue hides.
+ */
 export const Notice = z.strictObject({
   skill: Id,
   /** Modifier applied to the best skill; 0 means "anyone with the skill at 50 has even odds". */
   difficulty: z.number().int().default(0),
-  /** Shown when the check fails by a little. */
+  /** A failed roll: what anyone would see there, told as if there were nothing more. */
+  missedText: LocalizedText.optional(),
+  /** A partial roll: more than the plain look, and a sense that something is still missed. */
   glimpsedText: LocalizedText.optional(),
 });
 
@@ -35,8 +40,15 @@ export const Clue = z.strictObject({
   area: Id.optional(),
   /** When absent the clue is visible whenever the location is. */
   visibleIf: Condition.optional(),
-  /** When absent the clue is always noticed. */
+  /** When absent a look shows the clue at once; with it, the first look is a roll. */
   notice: Notice.optional(),
+  /**
+   * What lets the party have one more go at a clue that a look or a check left short (a lamp,
+   * a fact learnt elsewhere). Without it a look that came up short is final.
+   */
+  retryIf: Condition.optional(),
+  /** Told under the clue while `retryIf` does not hold yet: what might help. */
+  retryHint: LocalizedText.optional(),
   /** Marks an obstacle that must be passed to progress; the linter requires >= 2 options. */
   blocksProgress: z.boolean().default(false),
   repeatable: z.boolean().default(false),
