@@ -73,6 +73,7 @@
   consumable: { effects: [{ type: changeResource, resource: power, delta: 3 }] }
 - id: keycard
   image: images/items/item-keycard.png
+  scene: images/items/scene-item-keycard.webp
   name: { cs: "Přístupová karta", en: "Keycard" }
   description: { cs: "Plastová karta s čipem, jakou nosila posádka u pasu.", en: "A chipped plastic card of the kind the crew wore on their belts." }
   kind: misc
