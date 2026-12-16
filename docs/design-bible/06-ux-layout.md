@@ -146,7 +146,8 @@ once every thing in the area has been looked at and has nothing more to give; an
 gone through never greys, even if it holds only flavour. The casebook lists an area's clues
 under the room and names the area in the clue's detail.
 
-Searching a place (2026-12-16, prototype in the professor's study): the party searches a room
+Searching a place (2026-12-16; first in the professor's study, the same day in every Kingsport
+place of the example campaign): the party searches a room
 by clicking the things in it, and only the clue's view tells what came of it. Every thing in
 sight carries the same mark from the start, so the mark never says whether anything is there:
 some things only add colour (a globe, a coat), some hold a clue. A thing with a notice roll
@@ -160,7 +161,8 @@ again, once. A mark greys when its thing has nothing more for the party: solved,
 or looked at with no way back; a greyed mark still opens and shows its record. Greying is one
 rule for every kind of mark, so a new kind needs one picture, not one per state. A clue that
 blocks progress never hides behind a notice roll (the linter warns): its core is found whatever
-the dice say, the rolls decide only what comes on top.
+the dice say, the rolls decide only what comes on top. Every look with a roll writes its own
+`missedText`; a thing without one says only that nothing is out of the ordinary.
 
 The casebook (2026-12-14): what the party has solved and what still waits is a screen of its
 own on the skeleton of play, `/play/case`, opened and closed like the map by an icon in the bar

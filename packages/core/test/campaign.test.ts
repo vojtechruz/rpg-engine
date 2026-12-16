@@ -8,6 +8,7 @@ import {
   createContext,
   endScenario,
   interact,
+  locationView,
   nextScenario,
   parseGameState,
   serializeState,
@@ -124,6 +125,21 @@ describe('campaign flow', () => {
     endScenario(archive, state, 'ledger-secured');
     expect(state.flags['order-names-known']).toBe(true);
     expect(nextScenario(campaign, archive, state)).toBeUndefined();
+  });
+
+  it('the ruts in the dark quad want a lantern for a second look', () => {
+    const state = structuredClone(start(archive, { party: [{ archetype: 'fighter' }], seed: 'ruts' }).state);
+    for (const m of state.party) m.inventory = m.inventory.filter((i) => i.item !== 'lantern');
+    // fighter: spot 40; 45 is a partial: something cut the gravel, too dark to tell.
+    let s = interact(archive, force(state, (r) => r === 45), 'wagon-ruts').state;
+    expect(s.clues['wagon-ruts']).toBe('glimpsed');
+    let ruts = locationView(archive, s).clues.find((c) => c.clue.id === 'wagon-ruts')!;
+    expect([ruts.display, ruts.ready]).toEqual(['available', false]);
+    expect(ruts.retryHint).toMatchObject({ en: expect.stringContaining("lantern") });
+    s.party[0]!.inventory.push({ item: 'lantern', quantity: 1, equipped: false });
+    s = interact(archive, force(s, low), 'wagon-ruts').state; // the look
+    s = interact(archive, force(s, low), 'wagon-ruts').state; // the spot check itself
+    expect(s.flags['knows-the-fire']).toBe(true);
   });
 
   it('a save from before campaigns loads as a one-scenario history', () => {

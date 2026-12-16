@@ -14,6 +14,13 @@ export function lintScenario(u: Universe, s: Scenario, file = 'scenario'): Issue
   const nodes = collectScenarioNodes(s);
   const byId = new Map(s.locations.map((l) => [l.id, l]));
 
+  // A look that comes up short tells the plain view; without one the player reads a stock line.
+  s.locations.forEach((l, li) =>
+    l.clues.forEach((c, ci) => {
+      if (c.notice && !c.notice.missedText) warn(`locations[${li}].clues[${ci}].notice`, 'a notice roll should say what a failed look shows (missedText)');
+    }),
+  );
+
   // Blocking obstacles need at least two different ways through.
   s.locations.forEach((l, li) =>
     l.clues.forEach((c, ci) => {

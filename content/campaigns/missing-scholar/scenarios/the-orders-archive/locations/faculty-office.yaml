@@ -99,7 +99,8 @@
       image: images/clue-wet-prints.webp
       notice:
         skill: spot
-        glimpsedText: { cs: "Na podlaze se něco leskne.", en: "Something glistens on the floor." }
+        missedText: { cs: "Vyšlapaná prkna, šedá od bláta z nádvoří.", en: "Worn boards, grey with mud from the quad." }
+        glimpsedText: { cs: "Od dveří ke kartotéce se na podlaze něco leskne. Voda? Než si kleknete, vsákne se do prken.", en: "Something glistens on the floor between the door and the cabinet. Water? Before you can kneel, it soaks into the boards." }
       interaction:
         type: describe
         text:

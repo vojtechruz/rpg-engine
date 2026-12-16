@@ -64,7 +64,10 @@
       label: { cs: "Mokré stopy", en: "Wet footprints" }
       position: { x: 0.25, y: 0.8 }
       image: images/clue-wet-footprints.webp
-      notice: { skill: spot, difficulty: 0, glimpsedText: { cs: "Na kamenech je něco bílého.", en: "There is something white on the stones." } }
+      notice:
+        skill: spot
+        missedText: { cs: "Mokré kameny, jako všude v přístavu.", en: "Wet stones, like everywhere in the harbour." }
+        glimpsedText: { cs: "Na kamenech je něco bílého. Sůl? Než se sehnete, přejde přes to vozík.", en: "There is something white on the stones. Salt? Before you can bend down, a handcart rolls over it." }
       interaction:
         type: describe
         text:

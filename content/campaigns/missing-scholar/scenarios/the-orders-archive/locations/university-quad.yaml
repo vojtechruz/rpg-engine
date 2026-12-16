@@ -34,7 +34,10 @@
       image: images/clue-wagon-ruts.webp
       notice:
         skill: spot
-        glimpsedText: { cs: "Ve štěrku je něco vyjeto. Ve tmě těžko říct co.", en: "Something has cut into the gravel. Hard to say what in the dark." }
+        missedText: { cs: "Štěrk nádvoří, rozježděný od vozů s uhlím.", en: "The gravel of the quad, rutted by coal carts." }
+        glimpsedText: { cs: "Ve štěrku je něco vyjeto, hlouběji než od uhlí. Ve tmě těžko říct co.", en: "Something has cut into the gravel, deeper than the coal carts. Hard to say what in the dark." }
+      retryIf: { item: lantern }
+      retryHint: { cs: "Je tma. S lucernou byste viděli víc.", en: "It is dark. With a lantern you would see more." }
       costMinutes: 5
       interaction:
         type: check

@@ -167,7 +167,7 @@ revealed clues.
   carry time cost and conditions; a `lockedText` shows a locked exit instead of
   hiding it. `onFirstEnter`, `onEnter`, `entryCheck`, narrator line.
 - **Clue**: position on the image, `visibleIf`, `notice` (the roll made when the
-  party first looks at it, not on entering the place: failure tells `missedText`,
+  party first looks at it, not on entering the place: failure tells `missedText` (the linter warns without it),
   the plain look; partial tells `glimpsedText`, more and that something is missed;
   success finds the clue), `retryIf` and `retryHint` (what gives one more go at a
   look or a failed check that came up short, and the hint shown until it holds;

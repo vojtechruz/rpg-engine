@@ -136,7 +136,10 @@
       visibleIf: { not: { flag: archive-burning } }
       notice:
         skill: occultism
-        glimpsedText: { cs: "Na okraji otevřené knihy je čmáranice. Asi čmáranice.", en: "There is a doodle in the margin of the open register. Probably a doodle." }
+        missedText: { cs: "Přírůstková kniha, ročník 1889. Úhledné zápisy, dary, koupě, vyřazení. Nic, u čeho byste se zastavili.", en: "The accession register for 1889. Neat entries: gifts, purchases, withdrawals. Nothing to make you stop." }
+        glimpsedText: { cs: "Na okraji jednoho zápisu je čmáranice jiným inkoustem. Asi čmáranice. Kdybyste věděli, co hledat, možná byste ji poznali.", en: "In the margin of one entry there is a doodle in a different ink. Probably a doodle. If you knew what to look for, you might recognise it." }
+      retryIf: { flag: knows-the-order }
+      retryHint: { cs: "Kdybyste věděli, jak Řád své věci značí, podívali byste se znovu.", en: "If you knew how the Order marks its things, you would look again." }
       costMinutes: 15
       interaction:
         type: check
