@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-12-16T08:50:50+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "The roll of fine steel tools in use: a figure at a writing desk by lamplight has unrolled the leather roll of slender steel tools, like a watchmaker's or an engraver's, and holds one fine tool up to the light to look at its tip. The roll of tools is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe roll of fine steel tools in use: a figure at a writing desk by lamplight has unrolled the leather roll of slender steel tools, like a watchmaker's or an engraver's, and holds one fine tool up to the light to look at its tip. The roll of tools is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content/universes/lovecraft/images/items/item-lockpick-set.png",
+      "sha256": "2d4d39682ae177dce35cac71dfc30611ee9d76706ed1824a80a8e5b1a9de655d",
+      "role": "content: what the item looks like"
+    },
+    {
+      "path": "content/universes/lovecraft/images/skills/scene-skill-lockpicking.webp",
+      "sha256": "c17603b10bb00c62ad2ede3af03d205f9f2ed2a4f8ec0f8526a519722912acf9",
+      "role": "style and light only (converted to PNG for the request)"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2084,
+    "input_tokens_details": {
+      "image_tokens": 1280,
+      "text_tokens": 804
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2523
+  },
+  "notes": "Item scene for the character sheet's stage (item lockpick-set in use); the icon as content reference, an ability scene as style reference; an anonymous figure with the face hidden. Rephrased with the author's consent after two refusals (a keyhole, then a padlock studied): the prompt names only a roll of fine steel tools held up to the light, no lock and no lock words.",
+  "output": "scene-item-lockpick-set.webp",
+  "sha256_generated": "f6c794f32776c0fcd956027d007f3674f108c3513aff5cc0e314ad2b6ca5ff0b",
+  "sha256": "19f16d3ad8a8c677ca921335a082a874366cacea53506096f5c85aeab7b30e7e",
+  "post_processing": [
+    "converted PNG -> WebP quality 86 (Pillow), 1024 x 1024 kept"
+  ],
+  "asset_type": "item_scene",
+  "shipped": "webp q86, 1024 px"
+}

@@ -1,5 +1,6 @@
 - id: revolver
   image: images/items/item-revolver.png
+  scene: images/items/scene-item-revolver.webp
   name: { cs: "Revolver", en: "Revolver" }
   description: { cs: "Používá {skill:firearms|střelné zbraně}, zranění 4, v bubínku šest nábojů.", en: "Uses {skill:firearms}, 4 damage, six rounds in the cylinder." }
   kind: weapon
@@ -39,6 +40,7 @@
   description: { cs: "Ruší postih za tmu.", en: "Cancels the darkness penalty." }
 - id: lockpick-set
   image: images/items/item-lockpick-set.png
+  scene: images/items/scene-item-lockpick-set.webp
   name: { cs: "Sada paklíčů", en: "Lockpick set" }
   description: { cs: "{skill:lockpicking} +15, dokud ji neseš.", en: "{skill:lockpicking} +15 while carried." }
   kind: tool

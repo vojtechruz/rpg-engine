@@ -27,6 +27,7 @@
   buyableAtStart: true
   weapon: { skill: melee, damage: 2 }
   image: images/items/item-sword-cane.png
+  scene: images/items/scene-item-sword-cane.webp
 - id: ulster-coat
   name: { cs: "Ulster", en: "Ulster coat" }
   description: { cs: "Těžký vlněný plášť s pelerínou. Drží déšť i ránu holí.", en: "A heavy wool coat with a cape. Keeps out rain and a cane blow alike." }
@@ -98,6 +99,7 @@
   buyableAtStart: true
   modifiers: [{ skill: locks, value: 15, carried: true }]
   image: images/items/item-lock-picks.png
+  scene: images/items/scene-item-lock-picks.webp
 - id: chloral
   name: { cs: "Chloralhydrát", en: "Chloral" }
   description: { cs: "Lahvička na spaní. Vrátí rozvahu a vezme ostrost: kdo ji vypije, je {condition:sedated|pod chloralem}.", en: "A bottle for sleep. Gives composure back and takes the edge: whoever drinks it is {condition:sedated|under chloral}." }
