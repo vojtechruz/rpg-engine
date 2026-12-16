@@ -19,7 +19,9 @@
       costMinutes: 120
       interaction:
         type: check
-        text: { cs: "Dvě hodiny mezi knihami, které by neměly existovat.", en: "Two hours among books that should not exist." }
+        text:
+          cs: "Knihovnice vám beze slova odemkne mříž a zámek nechá viset na závoře. Dvě hodiny mezi knihami, které by neměly existovat."
+          en: "The librarian unlocks the gate without a word and leaves the padlock hanging on the latch. Two hours among books that should not exist."
         check:
           skill: library-use
           outcomes:
