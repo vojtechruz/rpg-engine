@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-16T09:22:14+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A small round engraved brass plaque like a 1920s door escutcheon or a large old coat button, seen straight on and centred, filling about 90 percent of the frame: a raised double rim, dark aged patina in the recesses, the raised parts worn bright, and in its middle an engraved open human eye seen from the front, almond lids, round iris and pupil, a few fine lash lines, drawn as a plain engraving, calm, not a mystical symbol, no rays, no triangle. A single small object, no hand holding it, no surface under it, on a fully transparent background with nothing around it. Absolutely no letters, numbers or writing on it.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA small round engraved brass plaque like a 1920s door escutcheon or a large old coat button, seen straight on and centred, filling about 90 percent of the frame: a raised double rim, dark aged patina in the recesses, the raised parts worn bright, and in its middle an engraved open human eye seen from the front, almond lids, round iris and pupil, a few fine lash lines, drawn as a plain engraving, calm, not a mystical symbol, no rays, no triangle. A single small object, no hand holding it, no surface under it, on a fully transparent background with nothing around it. Absolutely no letters, numbers or writing on it.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\item.png",
+      "sha256": "f096141349063ed779168fe2b7edafef6443595e0454fa00c89d95213e27ac96"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1761,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 737
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2200
+  },
+  "notes": "Mark on a location painting: a clue that can be opened (open eye). An engraved brass plaque; the eye's three states and the lens were made as edits of the first plaque so the set matches. Generated in Kingsport's style and shared with Gaslight, where brass fits too.",
+  "output": "mark-clue.webp",
+  "sha256_generated": "22f54b8e9d03a011733118193e13f0c0575ff9999ca24107b0c3f5d6a6a86006",
+  "sha256": "d4f23cef6e3036ed14daf0d5b1686873b61f7e5ada2bc96817d9eeffbff8364c",
+  "post_processing": [
+    "cropped to the plaque, centred on a square, resized to 192 x 192 (Lanczos), WebP quality 90 with alpha (Pillow)"
+  ],
+  "asset_type": "hotspot_mark",
+  "shipped": "webp q90, 192 px, alpha"
+}

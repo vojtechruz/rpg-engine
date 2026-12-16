@@ -190,6 +190,22 @@ export const UniverseBarIcons = z.strictObject({
 });
 export type UniverseBarIcons = z.infer<typeof UniverseBarIcons>;
 
+/**
+ * The universe's own pictures for the marks on a location painting (design bible 03 `hotspot_mark`,
+ * 06): paths relative to the universe folder. `clue` is a clue that can be opened, `glimpsed` one
+ * only half noticed, `resolved` one already done, `area` a part of the place to step up to. The
+ * picture itself tells the state (an open, half-closed, closed eye), the UI only dims it. A mark
+ * left out keeps the theme's drawn one (05 `controls.hotspot.mark`); a missing `glimpsed` or
+ * `resolved` falls back to `clue`.
+ */
+export const UniverseHotspotMarks = z.strictObject({
+  clue: z.string().min(1).optional(),
+  glimpsed: z.string().min(1).optional(),
+  resolved: z.string().min(1).optional(),
+  area: z.string().min(1).optional(),
+});
+export type UniverseHotspotMarks = z.infer<typeof UniverseHotspotMarks>;
+
 /** The pools of scene paintings a universe draws from, one at random each time the game opens (design bible 06). */
 export const UniverseScenes = z.strictObject({
   /** Behind the title panel. */
@@ -234,6 +250,7 @@ export const UniverseManifest = z.strictObject({
   /** Paintings for the title and settings screens; without them those screens show the plain surface. */
   scenes: UniverseScenes.optional(),
   barIcons: UniverseBarIcons.optional(),
+  hotspotMarks: UniverseHotspotMarks.optional(),
 });
 export type UniverseManifest = z.infer<typeof UniverseManifest>;
 

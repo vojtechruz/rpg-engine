@@ -419,11 +419,72 @@
         },
         "saves": {
           "$ref": "#/$defs/__schema17"
+        },
+        "table": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "watch": {
+          "$ref": "#/$defs/__schema17"
+        },
+        "newMember": {
+          "$ref": "#/$defs/__schema17"
         }
       },
       "required": [
         "title"
       ],
+      "additionalProperties": false
+    },
+    "barIcons": {
+      "type": "object",
+      "properties": {
+        "map": {
+          "type": "string",
+          "minLength": 1
+        },
+        "party": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glossary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narrator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "settings": {
+          "type": "string",
+          "minLength": 1
+        },
+        "menu": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "hotspotMarks": {
+      "type": "object",
+      "properties": {
+        "clue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glimpsed": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolved": {
+          "type": "string",
+          "minLength": 1
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
       "additionalProperties": false
     }
   },

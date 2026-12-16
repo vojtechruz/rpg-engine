@@ -27,7 +27,7 @@ content/
                          world picker (id, image relative to content/, alt), one drawn per opening
   images/scenes/         the picker paintings (WebP q85, with their .gen.json)
   universes/<universe-id>/
-    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures, `table`: the top-down desk or bench play lies on, `watch`: the painted face of the title bar's watch, `newMember`: the picture of the New character card in party creation), barIcons (the universe's own drawings for the title bar buttons)
+    universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures, `table`: the top-down desk or bench play lies on, `watch`: the painted face of the title bar's watch, `newMember`: the picture of the New character card in party creation), barIcons (the universe's own drawings for the title bar buttons), hotspotMarks (pictures for the marks on location paintings: `clue`, `glimpsed`, `resolved`, `area`; each optional, a missing one keeps the theme's drawn mark)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
     enemies.yaml         archetypes.yaml     events.yaml

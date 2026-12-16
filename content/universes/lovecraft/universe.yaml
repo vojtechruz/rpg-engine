@@ -89,6 +89,12 @@ barIcons:
   narrator: images/ui/bar-narrator.webp
   settings: images/ui/bar-settings.webp
   menu: images/ui/bar-menu.webp
+# Marks on location paintings (design bible 03 `hotspot_mark`): the eye tells a clue's state, the lens a part of the place to step up to.
+hotspotMarks:
+  clue: images/ui/mark-clue.webp
+  glimpsed: images/ui/mark-glimpsed.webp
+  resolved: images/ui/mark-resolved.webp
+  area: images/ui/mark-area.webp
 scenes:
   newMember:
     id: new-member

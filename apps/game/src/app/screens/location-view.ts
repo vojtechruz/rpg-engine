@@ -103,6 +103,7 @@ export function nearPosition(x: number, y: number): string {
                   <button
                     type="button"
                     class="hotspot area"
+                    [class.pictured]="!!markImages().area"
                     [class.resolved]="a.done"
                     [style.left.%]="(a.area.position?.x ?? 0.5) * 100"
                     [style.top.%]="(a.area.position?.y ?? 0.5) * 100"
@@ -110,7 +111,11 @@ export function nearPosition(x: number, y: number): string {
                     [appTip]="areaTip(a.area.label | t)"
                     (click)="areaId.set(a.area.id)"
                   >
-                    <span class="mark-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></span>
+                    @if (markImages().area; as src) {
+                      <img class="mark-img" [src]="src" alt="" />
+                    } @else {
+                      <span class="mark-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></span>
+                    }
                   </button>
                 }
               }
@@ -118,6 +123,7 @@ export function nearPosition(x: number, y: number): string {
                 <button
                   type="button"
                   class="hotspot"
+                  [class.pictured]="!!markImages().clue"
                   [class.glimpsed]="c.display === 'glimpsed'"
                   [class.resolved]="c.display === 'resolved'"
                   [style.left.%]="(c.clue.position?.x ?? 0.5) * 100"
@@ -127,7 +133,11 @@ export function nearPosition(x: number, y: number): string {
                   [attr.aria-disabled]="c.display === 'glimpsed' ? 'true' : null"
                   (click)="c.display === 'glimpsed' ? null : openId.set(c.clue.id)"
                 >
-                  <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
+                  @if (markImages().clue) {
+                    <img class="mark-img" [src]="c.display === 'glimpsed' ? markImages().glimpsed : c.display === 'resolved' ? markImages().resolved : markImages().clue" alt="" />
+                  } @else {
+                    <span class="mark-glyph">{{ c.display === 'resolved' ? '✓' : '?' }}</span>
+                  }
                 </button>
               }
             }
@@ -320,6 +330,14 @@ export function nearPosition(x: number, y: number): string {
 export class LocationView {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
+
+  /** The universe's pictures for the marks on the painting (03 `hotspot_mark`); none keeps the theme's drawn marks. */
+  protected readonly markImages = computed(() => {
+    const m = this.session.universe()?.hotspotMarks;
+    const dir = this.content.universeDir();
+    const clue = assetUrl(dir, m?.clue);
+    return { clue, glimpsed: assetUrl(dir, m?.glimpsed) ?? clue, resolved: assetUrl(dir, m?.resolved) ?? clue, area: assetUrl(dir, m?.area) };
+  });
   private readonly uiText = inject(UiTextService);
   /** The location image: paths in a scenario are relative to its folder. */
   protected readonly imageUrl = computed(() => assetUrl(this.content.scenarioDir(), this.session.view()?.location.image));
