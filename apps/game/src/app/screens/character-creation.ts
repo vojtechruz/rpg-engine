@@ -2,7 +2,7 @@ import { Component, ElementRef, computed, inject, signal } from '@angular/core';
 import { creationKey } from './creation-keys';
 import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
-import { resolveText, type Archetype, type Attribute, type LocalizedText } from '@rpg-engine/content-schema';
+import { EQUIP_SLOTS, itemSlot, resolveText, type Archetype, type Attribute, type EquipSlot, type LocalizedText } from '@rpg-engine/content-schema';
 import { CUSTOM_ARCHETYPE, archetypeLook, archetypePortraits, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -94,7 +94,7 @@ type Step = (typeof STEPS)[number];
             </div>
             @if (stage(); as st) {
               <div class="stack stage-caption" aria-live="polite">
-                <strong>@if (st.icon) { <img class="icon" [src]="st.icon" alt="" /> }{{ st.name | t }} <span class="value">{{ st.kind === 'attribute' ? m.budget.attributes[st.id] : m.budget.skills[st.id] }}</span></strong>
+                <strong>@if (st.icon) { <img class="icon" [src]="st.icon" alt="" /> }{{ st.name | t }} @if (st.kind !== 'item') { <span class="value">{{ st.kind === 'attribute' ? m.budget.attributes[st.id] : m.budget.skills[st.id] }}</span> }</strong>
                 @if (st.description) { <span class="small">{{ st.description | t }}</span> }
                 @if (st.related) { <span class="muted small">{{ st.related }}</span> }
               </div>
@@ -298,18 +298,53 @@ type Step = (typeof STEPS)[number];
                 </div>
               }
               @case ('kit') {
-                @if (m.custom) {
-                  <div class="row between">
-                    <strong>{{ stepLabel('kit') }}</strong>
-                    <span class="small">
-                      <span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span>
-                      @if (m.carry.enabled) { · <span [class.error]="m.carry.overloaded">{{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}</span> }
-                    </span>
+                @let lo = loadout(m);
+                <div class="row between">
+                  <strong>{{ stepLabel('kit') }}</strong>
+                  <span class="small">
+                    @if (m.custom) { <span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span>@if (m.carry.enabled) { · } }
+                    @if (m.carry.enabled) { <span [class.error]="m.carry.overloaded">{{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}@if (m.carry.overloaded) { · {{ 'carry.overloaded' | ui }} }</span> }
+                  </span>
+                </div>
+                <div class="loadout">
+                  <div class="slot-tiles">
+                    @for (s of lo.slots; track s.slot) {
+                      @if (s.item; as it) {
+                        <div class="ware slot-tile" (mouseenter)="focusOn('item', it.id)">
+                          @if (it.icon) { <img class="ware-icon" [src]="it.icon" alt="" /> } @else { <span class="ware-icon"></span> }
+                          <span class="ware-body">
+                            <strong class="tip-term" [appTip]="{ kind: 'item', id: it.id }">{{ it.name }}</strong>
+                            <span class="muted small">{{ slotLabel(s.slot) }}</span>
+                          </span>
+                          @if (m.custom) { <button type="button" class="tile-x" [attr.aria-label]="('create.sell' | ui) + ' ' + it.name" [title]="'create.sell' | ui" (click)="sell(m, it.id)">×</button> }
+                        </div>
+                      } @else {
+                        <div class="ware slot-tile empty">
+                          <span class="ware-icon"></span>
+                          <span class="ware-body"><strong>{{ slotLabel(s.slot) }}</strong><span class="muted small">{{ 'slot.empty' | ui }}</span></span>
+                        </div>
+                      }
+                    }
                   </div>
+                  @if (lo.pack.length) {
+                    <span class="muted small">{{ 'create.pack' | ui }}@if (m.custom && lo.wearable) { · {{ 'create.wearHint' | ui }} }</span>
+                    <div class="item-tiles">
+                      @for (p of lo.pack; track p.id) {
+                        <button type="button" class="ware item-tile" [class.static]="!m.custom || !p.slot" [attr.aria-disabled]="!m.custom || !p.slot" (click)="wear(m, p.id, p.slot)" (mouseenter)="focusOn('item', p.id)" (focusin)="focusOn('item', p.id)">
+                          @if (p.icon) { <img class="ware-icon" [src]="p.icon" alt="" /> } @else { <span class="ware-icon"></span> }
+                          <span class="ware-body"><strong>{{ p.name }}@if (p.count > 1) { ×{{ p.count }} }</strong>@if (p.slot) { <span class="muted small">{{ slotLabel(p.slot) }}</span> }</span>
+                        </button>
+                      }
+                    </div>
+                  }
+                </div>
+                @if (m.custom) {
                   <p class="muted small">{{ (content.universe()?.settings?.money?.enabled ? 'create.shopHintKept' : 'create.shopHint') | ui }}</p>
+                  @for (g of wareGroups(m); track g.key) {
+                  <span class="muted small shop-group">{{ g.key | ui }}</span>
                   <div class="shop">
-                    @for (w of wares(m); track w.id) {
-                      <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason">
+                    @for (w of g.wares; track w.id) {
+                      <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason" (mouseenter)="focusOn('item', w.id)" (focusin)="focusOn('item', w.id)">
                         @if (w.icon) { <img class="ware-icon" [src]="w.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                         <span class="ware-body">
                           <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id }">{{ w.name }}@if (w.count > 1) { ×{{ w.count }} }</strong>
@@ -321,23 +356,16 @@ type Step = (typeof STEPS)[number];
                           <button type="button" class="btn small" [attr.aria-label]="('create.buy' | ui) + ' ' + w.name" (click)="buy(m, w.id)" [disabled]="!!w.reason">+</button>
                         </span>
                       </div>
-                    } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
+                    }
                   </div>
+                  } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
                 } @else {
-                <div class="row between">
-                  <strong>{{ stepLabel('kit') }}</strong>
-                  @if (m.carry.enabled) {
-                    <span class="small" [class.error]="m.carry.overloaded">
-                      {{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}@if (m.carry.overloaded) { · {{ 'carry.overloaded' | ui }} }
-                    </span>
-                  }
-                </div>
                 <div class="kit-cards">
                   <button type="button" class="card selectable" [class.selected]="m.sheet.kit === undefined" [attr.aria-pressed]="m.sheet.kit === undefined" [disabled]="!m.editable" (click)="setKit(m.index, undefined)">
                     <strong>{{ 'create.asWritten' | ui }}</strong>
                     <span class="kit-items">
                       @for (it of kitItems(m.archetype.items); track it.id) {
-                        <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
+                        <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
                       } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
                     </span>
                     @if (m.carry.enabled) { <span class="muted small">{{ weightLine(m.archetype.items) }}</span> }
@@ -348,7 +376,7 @@ type Step = (typeof STEPS)[number];
                       @if (k.description) { <span class="small">{{ k.description | t }}</span> }
                       <span class="kit-items">
                         @for (it of kitItems(k.items); track it.id) {
-                          <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
+                          <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
                         } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
                       </span>
                       @if (m.carry.enabled) { <span class="muted small">{{ weightLine(k.items) }}</span> }
@@ -422,17 +450,25 @@ export class CharacterCreation {
     return STEPS.filter((s) => (s !== 'origin' || this.party().mode !== 'fixed') && (s !== 'perk' || custom));
   });
   /** The attribute or skill row the player last pointed at or tabbed into. */
-  private readonly focus = signal<{ kind: 'attribute' | 'skill'; id: string } | undefined>(undefined);
+  private readonly focus = signal<{ kind: 'attribute' | 'skill' | 'item'; id: string } | undefined>(undefined);
   /**
    * The showcase as a stage: on the Attributes and Skills steps the focused row's scene takes
    * the portrait's place (the portrait shrinks to a medallion) and its description the
-   * archetype's. A row without a scene, or no row yet, leaves the showcase as it is.
+   * archetype's. On the Kit step the item under the pointer shows its scene (the item in use, as
+   * in drd-game's shop). A row without a scene, or no row yet, leaves the showcase as it is.
    */
   protected readonly stage = computed(() => {
     const f = this.focus();
     const u = this.content.universe();
     const step = this.activeStep();
-    if (!f || !u || (f.kind === 'attribute' ? step !== 'attributes' : step !== 'skills')) return undefined;
+    if (!f || !u || step !== (f.kind === 'attribute' ? 'attributes' : f.kind === 'skill' ? 'skills' : 'kit')) return undefined;
+    if (f.kind === 'item') {
+      const item = u.items.find((i) => i.id === f.id);
+      const image = this.universeAsset(item?.scene);
+      if (!item || !image) return undefined;
+      const slot = itemSlot(item);
+      return { kind: f.kind, id: f.id, name: item.name, description: item.description, icon: this.universeAsset(item.image), image, related: slot ? this.slotLabel(slot) : '' };
+    }
     const entity = f.kind === 'attribute' ? u.attributes.find((a) => a.id === f.id) : u.skills.find((s) => s.id === f.id);
     const image = this.universeAsset(entity?.scene);
     if (!entity || !image) return undefined;
@@ -559,7 +595,7 @@ export class CharacterCreation {
     return taken(this.draft.value(), id);
   }
 
-  protected focusOn(kind: 'attribute' | 'skill', id: string): void {
+  protected focusOn(kind: 'attribute' | 'skill' | 'item', id: string): void {
     const f = this.focus();
     if (f?.kind !== kind || f.id !== id) this.focus.set({ kind, id });
   }
@@ -641,6 +677,67 @@ export class CharacterCreation {
         return { id: i.id, name: this.itemName(i.id), icon: this.universeAsset(i.image), price, weight: u.settings.carry.enabled ? `${i.weight} ${u.settings.carry.unit ?? ''}`.trim() : '', count, reason };
       })
       .sort((a, b) => a.price - b.price);
+  }
+
+  /** The shop in groups: weapons, armour, gear, consumables; an empty group is left out. */
+  protected wareGroups(m: MemberView) {
+    const u = this.content.universe();
+    const kindOf = (id: string) => u?.items.find((i) => i.id === id)?.kind;
+    const groups = [
+      { key: 'shop.weapons' as const, kinds: ['weapon'] },
+      { key: 'shop.armor' as const, kinds: ['armor'] },
+      { key: 'shop.gear' as const, kinds: ['tool', 'misc', 'clue'] },
+      { key: 'shop.consumables' as const, kinds: ['consumable'] },
+    ];
+    const wares = this.wares(m);
+    return groups.map((g) => ({ key: g.key, wares: wares.filter((w) => g.kinds.includes(kindOf(w.id) ?? 'misc')) })).filter((g) => g.wares.length > 0);
+  }
+
+  /**
+   * What the member starts with, as drd-game's inventory: one tile per slot (worn or empty) and
+   * the pack. Worn is the first item of each slot, so wearing another moves it to the front.
+   */
+  protected loadout(m: MemberView) {
+    const u = this.content.universe();
+    const items = u ? sheetItems(m.archetype, m.sheet, u) : [];
+    const find = (id: string) => u?.items.find((i) => i.id === id);
+    const tile = (id: string) => ({ id, name: this.itemName(id), icon: this.universeAsset(find(id)?.image) });
+    const worn = new Map<EquipSlot, string>();
+    const pack = new Map<string, number>();
+    for (const i of items) {
+      const item = find(i.item);
+      const slot = item ? itemSlot(item) : undefined;
+      if (i.equipped && slot && !worn.has(slot)) worn.set(slot, i.item);
+      else pack.set(i.item, (pack.get(i.item) ?? 0) + 1);
+    }
+    const packTiles = [...pack].map(([id, count]) => {
+      const item = find(id);
+      return { ...tile(id), count, slot: item ? itemSlot(item) : undefined };
+    });
+    return {
+      slots: EQUIP_SLOTS.map((slot) => {
+        const id = worn.get(slot);
+        return { slot, item: id === undefined ? undefined : tile(id) };
+      }),
+      pack: packTiles,
+      wearable: packTiles.some((p) => p.slot !== undefined),
+    };
+  }
+
+  /** Wears a bought item from the pack: it moves before the others, and what held its slot goes to the pack. */
+  protected wear(m: MemberView, id: string, slot: EquipSlot | undefined): void {
+    if (!m.custom || !slot) return;
+    this.draft.update(m.index, (s) => {
+      const items = [...(s.items ?? [])];
+      const at = items.indexOf(id);
+      if (at < 0) return s;
+      items.splice(at, 1);
+      return { ...s, items: [id, ...items] };
+    });
+  }
+
+  protected slotLabel(slot: EquipSlot): string {
+    return this.ui.t(`slot.${slot}` as const);
   }
 
   protected buy(m: MemberView, id: string): void {

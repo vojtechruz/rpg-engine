@@ -2,8 +2,8 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
-import { resolveText, type Condition, type LocalizedText } from '@rpg-engine/content-schema';
-import { archetypeLook, carryState, shortfall, skillProgress, type CarryState, type CharacterState, type InventoryEntry } from '@rpg-engine/core';
+import { EQUIP_SLOTS, itemSlot, resolveText, type Condition, type EquipSlot, type LocalizedText } from '@rpg-engine/content-schema';
+import { archetypeLook, carryState, shortfall, skillProgress, slotOf, type CarryState, type CharacterState, type InventoryEntry } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -121,6 +121,24 @@ import { TipDirective } from '../tip/tip.directive';
                 <span class="small" [class.error]="w.overloaded">
                   {{ 'carry.load' | ui: { load: w.load, capacity: w.capacity, unit: w.unit ?? '' } }}@if (w.overloaded) { · {{ 'carry.overloaded' | ui }} }
                 </span>
+              }
+            }
+          </div>
+          <div class="slot-tiles">
+            @for (s of slotTiles(c); track s.slot) {
+              @if (s.tile; as t) {
+                <button type="button" class="ware item-tile slot-tile" [class.selected]="picked() === t.index" [attr.aria-pressed]="picked() === t.index" (click)="pick(t.index)">
+                  @if (t.icon) { <img class="ware-icon" [src]="t.icon" alt="" /> } @else { <span class="ware-icon"></span> }
+                  <span class="ware-body">
+                    <strong>{{ t.name }}</strong>
+                    <span class="muted small">{{ slotLabel(s.slot) }} · {{ t.facts }}</span>
+                  </span>
+                </button>
+              } @else {
+                <div class="ware slot-tile empty">
+                  <span class="ware-icon"></span>
+                  <span class="ware-body"><strong>{{ slotLabel(s.slot) }}</strong><span class="muted small">{{ 'slot.empty' | ui }}</span></span>
+                </div>
               }
             }
           </div>
@@ -340,10 +358,21 @@ export class PartyView {
   /** The inventory as tiles, what is equipped first, then what is carried. */
   protected inventoryGroups(c: CharacterState) {
     const tiles = c.inventory.map((entry, index) => this.tile(entry, index));
-    return [
-      { key: 'party.equippedGroup' as const, tiles: tiles.filter((t) => t.entry.equipped) },
-      { key: 'party.carriedGroup' as const, tiles: tiles.filter((t) => !t.entry.equipped) },
-    ].filter((g) => g.tiles.length > 0);
+    return [{ key: 'party.carriedGroup' as const, tiles: tiles.filter((t) => !t.entry.equipped) }].filter((g) => g.tiles.length > 0);
+  }
+
+  /** The three slots as tiles (drd-game's equipment): what is worn, or an empty frame with the slot's name. */
+  protected slotTiles(c: CharacterState) {
+    const ctx = this.session.ctx();
+    return EQUIP_SLOTS.map((slot) => {
+      const index = ctx ? c.inventory.findIndex((e) => e.equipped && slotOf(ctx, e.item) === slot) : -1;
+      const entry = index >= 0 ? c.inventory[index] : undefined;
+      return { slot, tile: entry ? this.tile(entry, index) : undefined };
+    });
+  }
+
+  protected slotLabel(slot: EquipSlot): string {
+    return this.ui.t(`slot.${slot}` as const);
   }
 
   protected pickedTile(c: CharacterState) {
@@ -390,6 +419,6 @@ export class PartyView {
 
   protected isEquippable(id: string): boolean {
     const item = this.session.ctx()?.items.get(id);
-    return !!item && (item.weapon !== undefined || item.armor !== undefined || item.modifiers.some((m) => !m.carried));
+    return !!item && itemSlot(item) !== undefined;
   }
 }

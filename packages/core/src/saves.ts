@@ -3,6 +3,7 @@ import type { EngineContext } from './context.js';
 import { EngineError } from './effects.js';
 import type { GameState } from './state.js';
 import { clockView } from './view.js';
+import { settleEquipment } from './equipment.js';
 
 /** What a save slot shows without loading the game. */
 export interface SaveSummary {
@@ -92,5 +93,6 @@ export function deserializeState(ctx: EngineContext, text: string): GameState {
   if (state.universeId !== ctx.universe.id || state.scenarioId !== ctx.scenario.id) {
     throw new EngineError('wrong-content', `the save is for ${state.universeId}/${state.scenarioId}`);
   }
+  settleEquipment(ctx, state);
   return state;
 }

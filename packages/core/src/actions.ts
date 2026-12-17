@@ -1,6 +1,8 @@
 import type { Clue, LocalizedText, Option } from '@rpg-engine/content-schema';
 import { createCharacter } from './character.js';
 import { CUSTOM_ARCHETYPE, type CharacterSheet } from './creation.js';
+import { itemSlot } from '@rpg-engine/content-schema';
+import { slotOf } from './equipment.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import {
@@ -500,18 +502,23 @@ export function useItem(ctx: EngineContext, input: GameState, ownerId: string, i
   return finish(state, from);
 }
 
-/** Equips or unequips one inventory entry. */
+/**
+ * Wears an item or puts it away. Each slot holds one item (`itemSlot`): wearing a second
+ * weapon of the same kind or a second armour puts the first one into the pack, as in drd-game.
+ */
 export function equip(ctx: EngineContext, input: GameState, ownerId: string, itemId: string, equipped: boolean): ActionResult {
   const state = structuredClone(input);
   const from = state.log.length;
   requireLive(state);
   const owner = findCharacter(state, ownerId);
   if (!owner) throw new EngineError('unknown-character', `unknown character ${ownerId}`);
-  const entry = owner.inventory.find((e) => e.item === itemId);
+  const entry = owner.inventory.find((e) => e.item === itemId && e.equipped === equipped) ?? owner.inventory.find((e) => e.item === itemId);
   if (!entry) throw new EngineError('no-item', `${ownerId} has no ${itemId}`);
-  const item = ctx.items.get(itemId);
-  if (equipped && item && !item.weapon && !item.armor && item.modifiers.every((m) => m.carried)) {
-    throw new EngineError('not-equippable', `${itemId} cannot be equipped`);
+  if (equipped) {
+    const item = ctx.items.get(itemId);
+    const slot = item ? itemSlot(item) : undefined;
+    if (!slot) throw new EngineError('not-equippable', `${itemId} cannot be equipped`);
+    for (const e of owner.inventory) if (e !== entry && e.equipped && slotOf(ctx, e.item) === slot) e.equipped = false;
   }
   entry.equipped = equipped;
   return finish(state, from);

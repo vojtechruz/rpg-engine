@@ -1,4 +1,4 @@
-import type { Archetype, LocalizedText, Universe } from '@rpg-engine/content-schema';
+import { itemSlot, type Archetype, type EquipSlot, type LocalizedText, type Universe } from '@rpg-engine/content-schema';
 
 /**
  * What the player decided about one party member before the game: a name,
@@ -211,12 +211,13 @@ export function sheetBudget(universe: Universe, archetype: Archetype, sheet: Cha
 /** The items a sheet starts with: the chosen kit's, else the archetype's; a custom character's are the bought ones. */
 export function sheetItems(archetype: Archetype, sheet: CharacterSheet = {}, universe?: Universe): Archetype['items'] {
   if (isCustom(archetype)) {
-    // Bought items: the first weapon and the first armour are worn from the start.
-    const worn = new Set<string>();
+    // Bought items go into their free slot by themselves (as in drd-game); the rest waits in the pack.
+    const worn = new Set<EquipSlot>();
     return (sheet.items ?? []).map((id) => {
-      const kind = universe?.items.find((i) => i.id === id)?.kind;
-      const equipped = (kind === 'weapon' || kind === 'armor') && !worn.has(kind);
-      if (equipped) worn.add(kind);
+      const item = universe?.items.find((i) => i.id === id);
+      const slot = item ? itemSlot(item) : undefined;
+      const equipped = slot !== undefined && !worn.has(slot);
+      if (slot && equipped) worn.add(slot);
       return { item: id, equipped };
     });
   }

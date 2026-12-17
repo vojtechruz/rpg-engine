@@ -33,6 +33,7 @@ import {
   useItem,
   dropItem,
   giveItem,
+  settleEquipment,
   type ActionResult,
   type EngineContext,
   type GameState,
@@ -212,7 +213,9 @@ export class GameSessionService {
     if (!ctx) return false;
     this.ctx.set(ctx);
     this.scenarioDir.set(this.content.scenarioDir());
-    this.state.set(structuredClone(record.state));
+    const state = structuredClone(record.state);
+    settleEquipment(ctx, state);
+    this.state.set(state);
     this.lastEvents.set([]);
     this.narrator.stop();
     this.error.set(undefined);

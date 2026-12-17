@@ -251,11 +251,20 @@ while the ability's row is in focus; without it nothing changes.
 
 **Starting shop.** An item with `buyableAtStart: true` and a `price` is sold to a custom
 character before the game; nothing else is, however cheap. A piece of a `consumable` or
-`stackable` item may be bought more than once, anything else once. The first weapon and the
-first armour bought are worn from the start. Money left over stays with the character when
+`stackable` item may be bought more than once, anything else once. What is bought goes into
+its free slot by itself (see Equipment slots), the rest waits in the pack. Money left over stays with the character when
 the universe's `settings.money` is on, and is gone when it is off. In play a scenario spends
 and earns money with the `changeMoney` effect and gates on it with the `money` condition;
 an item's `price` is still read only here, a scenario names its own prices.
+
+**Equipment slots.** A character wears at most one item in each of three slots (2026-12-17,
+after drd-game's equipment): `hand` takes a melee weapon (`weapon` without `ranged`), `ranged`
+a ranged weapon, `armor` an item with `armor`. Nothing else is worn: tools, consumables and
+clues are only carried, so their `modifiers` must say `carried: true` (the content check
+reports one that does not). Wearing an item puts away what held its slot. An archetype's or a
+kit's `equipped: true` must name a weapon or armour, at most one per slot; the content check
+reports two armours or two melee weapons worn at once. A save from before slots that wore two
+items of one slot keeps the first worn when it is loaded.
 
 **Links in descriptions.** An entity's `description` may link to another entity of the
 universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens

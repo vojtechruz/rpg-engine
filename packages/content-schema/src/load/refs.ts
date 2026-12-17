@@ -2,6 +2,7 @@ import type { Condition } from '../common/condition.js';
 import type { Effect } from '../common/effect.js';
 import type { Scenario } from '../scenario/scenario.js';
 import type { Universe } from '../universe/universe.js';
+import { itemSlot, type EquipSlot } from '../universe/entities.js';
 import type { Issue } from './issues.js';
 import { collectScenarioNodes, collectUniverseNodes, conditionAtoms, type ContentNodes } from './walk.js';
 
@@ -65,10 +66,29 @@ export function indexScenario(base: RefIndex, s: Scenario): RefIndex {
   };
 }
 
+/** Worn items of an archetype or a kit: each must have a slot, and no slot may hold two. */
+function wornTwice(u: Universe, items: readonly { item: string; equipped: boolean }[], path: string, file: string): Issue[] {
+  const issues: Issue[] = [];
+  const taken = new Map<EquipSlot, string>();
+  items.forEach((it, ii) => {
+    const item = u.items.find((x) => x.id === it.item);
+    if (!it.equipped || !item) return;
+    const slot = itemSlot(item);
+    if (!slot) {
+      issues.push({ level: 'error', file, path: `${path}[${ii}].equipped`, message: `"${it.item}" is not a weapon or armour and cannot be worn` });
+      return;
+    }
+    const other = taken.get(slot);
+    if (other !== undefined) issues.push({ level: 'error', file, path: `${path}[${ii}].equipped`, message: `"${it.item}" and "${other}" are both worn in the ${slot} slot` });
+    else taken.set(slot, it.item);
+  });
+  return issues;
+}
+
 class Checker {
   readonly issues: Issue[] = [];
   constructor(
-    private readonly file: string,
+    readonly file: string,
     private readonly idx: RefIndex,
   ) {}
 
@@ -154,6 +174,11 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     });
     e.loot.forEach((l, li) => ck.ref(`enemies[${i}].loot[${li}].item`, 'items', l.item));
   });
+  u.items.forEach((it, i) => {
+    if (!itemSlot(it) && it.modifiers.some((m) => !m.carried)) {
+      ck.issues.push({ level: 'error', file: ck.file, path: `items[${i}].modifiers`, message: `"${it.id}" is only carried, so its modifiers need carried: true` });
+    }
+  });
   const custom = u.settings.creation.custom;
   if (custom) {
     Object.keys(custom.skills).forEach((k) => ck.ref(`settings.creation.custom.skills.${k}`, 'skills', k));
@@ -168,6 +193,8 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     a.abilities.forEach((ab, ai) => ck.ref(`archetypes[${i}].abilities[${ai}]`, 'abilities', ab));
     a.items.forEach((it, ii) => ck.ref(`archetypes[${i}].items[${ii}].item`, 'items', it.item));
     a.kits.forEach((kit, ki) => kit.items.forEach((it, ii) => ck.ref(`archetypes[${i}].kits[${ki}].items[${ii}].item`, 'items', it.item)));
+    ck.issues.push(...wornTwice(u, a.items, `archetypes[${i}].items`, ck.file));
+    a.kits.forEach((kit, ki) => ck.issues.push(...wornTwice(u, kit.items, `archetypes[${i}].kits[${ki}].items`, ck.file)));
   });
   ck.nodes(collectUniverseNodes(u));
   return ck.issues;

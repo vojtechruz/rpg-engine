@@ -127,6 +127,21 @@ export const Item = z.strictObject({
 }).refine((i) => !i.buyableAtStart || i.price !== undefined, { message: 'an item buyable at the start needs a price', path: ['price'] });
 export type Item = z.infer<typeof Item>;
 
+/**
+ * The places a character wears things, one item each (design bible 06, after drd-game's
+ * equipment): a melee weapon in the hand, a ranged weapon in its own place, armour on the body.
+ * Everything else is only carried.
+ */
+export const EQUIP_SLOTS = ['hand', 'ranged', 'armor'] as const;
+export type EquipSlot = (typeof EQUIP_SLOTS)[number];
+
+/** Where an item is worn, or undefined for an item that is only carried. */
+export function itemSlot(item: Pick<Item, 'weapon' | 'armor'>): EquipSlot | undefined {
+  if (item.weapon) return item.weapon.ranged ? 'ranged' : 'hand';
+  if (item.armor) return 'armor';
+  return undefined;
+}
+
 export const EnemyAttack = z.strictObject({
   name: LocalizedText,
   /** Chance to hit before modifiers, as a percent. */

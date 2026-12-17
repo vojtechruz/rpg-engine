@@ -4,6 +4,7 @@ import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import { archetypeLook, sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
 import { EngineError } from './effects.js';
+import { slotOf, wornIn } from './equipment.js';
 import type { CharacterState, CheckBreakdownLine, GameState } from './state.js';
 
 export interface SkillValue {
@@ -112,7 +113,12 @@ export function createCharacter(
     const stackable = ctx.items.get(i.item)?.stackable ?? false;
     const existing = stackable ? c.inventory.find((e) => e.item === i.item) : undefined;
     if (existing) existing.quantity += 1;
-    else c.inventory.push({ item: i.item, quantity: 1, equipped: i.equipped });
+    else {
+      // One item per slot, even if the content asks for more (the content check reports it).
+      const slot = slotOf(ctx, i.item);
+      const equipped = i.equipped && slot !== undefined && !wornIn(ctx, c, slot);
+      c.inventory.push({ item: i.item, quantity: 1, equipped });
+    }
   }
   for (const perkId of c.perks) {
     const perk = ctx.perks.get(perkId);
