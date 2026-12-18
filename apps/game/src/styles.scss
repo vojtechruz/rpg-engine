@@ -390,9 +390,11 @@ app-game-shell.play { display: grid; grid-template-rows: auto auto minmax(0, 1fr
     &.static { cursor: var(--cursor-arrow); &:hover { border-color: var(--color-border); } }
   }
 }
-.slot-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.slot-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-2); }
 .slot-tile { position: relative;
-  &.empty { border-style: dashed; background: transparent; color: var(--color-text-muted); }
+  &.empty { border-style: dashed; background: transparent; color: var(--color-text-muted);
+    .ghost { opacity: 0.35; }
+  }
   .tile-x { position: absolute; top: 0.125rem; right: 0.25rem; border: 0; background: none; color: var(--color-text-muted); font: inherit; line-height: 1; padding: 0.125rem 0.25rem; cursor: var(--cursor-hand);
     &:hover { color: var(--color-error); }
   }

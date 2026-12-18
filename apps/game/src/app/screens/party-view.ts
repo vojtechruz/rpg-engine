@@ -131,12 +131,12 @@ import { TipDirective } from '../tip/tip.directive';
                   @if (t.icon) { <img class="ware-icon" [src]="t.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                   <span class="ware-body">
                     <strong>{{ t.name }}</strong>
-                    <span class="muted small">{{ slotLabel(s.slot) }} · {{ t.facts }}</span>
+                    <span class="muted small">{{ slotLabel(s.slot) }}</span>
                   </span>
                 </button>
               } @else {
                 <div class="ware slot-tile empty">
-                  <span class="ware-icon"></span>
+                  @if (slotIcon(s.slot); as g) { <img class="ware-icon ghost" [src]="g" alt="" /> } @else { <span class="ware-icon"></span> }
                   <span class="ware-body"><strong>{{ slotLabel(s.slot) }}</strong><span class="muted small">{{ 'slot.empty' | ui }}</span></span>
                 </div>
               }
@@ -369,6 +369,11 @@ export class PartyView {
       const entry = index >= 0 ? c.inventory[index] : undefined;
       return { slot, tile: entry ? this.tile(entry, index) : undefined };
     });
+  }
+
+  /** The universe's ghost icon of an empty slot (04 family `slot`), if it has one. */
+  protected slotIcon(slot: EquipSlot): string | undefined {
+    return this.universeAsset(this.session.universe()?.slotIcons?.[slot]);
   }
 
   protected slotLabel(slot: EquipSlot): string {

@@ -134,3 +134,8 @@ scenes:
     id: menu-saves
     image: images/menu/menu-saves.webp
     alt: { cs: "Dubová kartotéka katedry u nástěnné lampy, jedna zásuvka vysunutá s řadou prázdných kartiček.", en: "The department's oak card index by a wall lamp, one drawer pulled out with a row of blank cards." }
+# Ghost icons of the empty equipment slots (design bible 04 family `slot`).
+slotIcons:
+  hand: images/icons/icon-slot-hand.png
+  ranged: images/icons/icon-slot-ranged.png
+  armor: images/icons/icon-slot-armor.png

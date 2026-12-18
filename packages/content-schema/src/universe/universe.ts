@@ -203,6 +203,18 @@ export const UniverseHotspotMarks = z.strictObject({
 });
 export type UniverseHotspotMarks = z.infer<typeof UniverseHotspotMarks>;
 
+/**
+ * The universe's ghost icons of the equipment slots (design bible 04 family `slot`, after
+ * drd-game): what an empty slot tile shows faintly beside its name. Paths relative to the
+ * universe folder; a slot left out shows only its name.
+ */
+export const UniverseSlotIcons = z.strictObject({
+  hand: z.string().min(1).optional(),
+  ranged: z.string().min(1).optional(),
+  armor: z.string().min(1).optional(),
+});
+export type UniverseSlotIcons = z.infer<typeof UniverseSlotIcons>;
+
 /** The pools of scene paintings a universe draws from, one at random each time the game opens (design bible 06). */
 export const UniverseScenes = z.strictObject({
   /** Behind the title panel. */
@@ -248,6 +260,7 @@ export const UniverseManifest = z.strictObject({
   scenes: UniverseScenes.optional(),
   barIcons: UniverseBarIcons.optional(),
   hotspotMarks: UniverseHotspotMarks.optional(),
+  slotIcons: UniverseSlotIcons.optional(),
 });
 export type UniverseManifest = z.infer<typeof UniverseManifest>;
 

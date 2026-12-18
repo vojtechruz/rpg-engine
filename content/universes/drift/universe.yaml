@@ -109,3 +109,8 @@ scenes:
     id: menu-saves
     image: images/menu/menu-saves.webp
     alt: { cs: "Stojan s datovými kazetami lodního deníku pod pracovní lampou, jedna kazeta vysunutá, prázdné štítky.", en: "A rack of ship's log data cartridges under a work light, one cartridge pulled out, blank labels." }
+# Ghost icons of the empty equipment slots (design bible 04 family `slot`).
+slotIcons:
+  hand: images/icons/icon-slot-hand.png
+  ranged: images/icons/icon-slot-ranged.png
+  armor: images/icons/icon-slot-armor.png

@@ -26,7 +26,7 @@ Two kinds of icons exist and they differ on purpose:
   mark. One monochrome family, inline SVG, `currentColor`, 24 px design grid, 2 px stroke,
   round caps, no fill except the solid disc behind a hotspot glyph. They never change with the
   universe: the player's hands learn them once.
-- **Universe icons** (attribute, skill, status/condition): generated as sheets in the universe
+- **Universe icons** (attribute, skill, status/condition, and since 2026-12-18 `slot`: the ghost of an empty equipment slot, drawn at 35 % opacity): generated as sheets in the universe
   style, cut to 64 px PNG tiles, displayed at 16, 24 and 32 px. Families, construction, colour
   and backgrounds are decided in each universe's 04 within these limits: maximum three colours
   plus transparency, silhouette-first, 6 px padding in the 64 px box, readable at 16 px against

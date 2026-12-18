@@ -131,3 +131,8 @@ scenes:
     id: menu-saves
     image: images/menu/menu-saves.webp
     alt: { cs: "Psací stůl v noci: svázané zápisníky s lupou, prázdné výstřižky a fotografie, petrolejka, déšť za oknem.", en: "A desk at night: tied notebooks with a magnifier, blank clippings and photographs, a kerosene lamp, rain on the window." }
+# Ghost icons of the empty equipment slots (design bible 04 family `slot`).
+slotIcons:
+  hand: images/icons/icon-slot-hand.png
+  ranged: images/icons/icon-slot-ranged.png
+  armor: images/icons/icon-slot-armor.png
