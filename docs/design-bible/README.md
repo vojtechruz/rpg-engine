@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.7.2
+framework_version: 0.8.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-11
 ---
@@ -106,6 +106,8 @@ get their state in the universe README.
 | V26 Scene paintings behind panel screens | engine / universe pools | decided, [03](03-asset-types.md) (origin of the framework topic) |
 | V27 Living stills | engine kinds / universe video locations | decided, [03](03-asset-types.md), [09](09-accessibility-motion.md): shader ambience on every scene and location still, video loops on the title pool and locations a universe names (none named yet), portraits still; settle, layers and depth map deferred |
 | V28 UI scale | engine | decided (origin), [05](05-ui-visual.md): rem sizes, 1920 px wide = 1:1, root font size clamped 1x to 1.75x, Settings override auto / 100-175 % |
+| V29 Focus scenes | engine + universe | decided, [03](03-asset-types.md): `ability_scene` (attributes and skills, 2026-12-09) and `item_scene` (2026-12-16) take the portrait's place on the creation stage and the sheet while in focus; the anonymous figure from behind, the lower left corner for the medallion, icon first |
+| V30 Location marks | universe | decided (origin), [03](03-asset-types.md), [06](06-ux-layout.md): `hotspot_mark`, a brass plaque per kind (clue, area), greyed whole when spent (2026-12-16; the motif on a dark disc tried and set aside 2026-12-17) |
 | U01 Screen skeleton | engine | decided, [06](06-ux-layout.md) |
 | U02 Screen list | engine | decided, [06](06-ux-layout.md) |
 | U03 Navigation, back, escape | engine | decided, [06](06-ux-layout.md) |
@@ -135,6 +137,7 @@ get their state in the universe README.
 | U27 Motion language | engine | decided, [09](09-accessibility-motion.md) |
 | U28 Motion budget | engine | decided, [09](09-accessibility-motion.md): one decoding loop per screen, 1 MB per clip, VP9 + H.264, quality setting off/low/high (default high), tuned for desktop and one high-end Android device, reduced motion shows the poster or the still, still painted first and the clip crossfaded in; `tokens.yaml` -> `motion.living_stills` |
 | U29 Developer console | engine | decided (origin), [08](08-input.md), [05](05-ui-visual.md) and `docs/engine.md` "Developer console": the shared convention of `framework/process/dev-console.md`; own commands are the content effects under short names, `act`, `event`, `skill`, `attr`; `roll` queues d100 results; checkpoints deferred (trigger: first jump that needs the flags of earlier acts) |
+| U30 Equipment slots | engine + universe | decided, [06](06-ux-layout.md), content model "Equipment slots": hand, ranged weapon, armour, one item each, wearing a second puts the first into the pack, bought items fill free slots, the Kit step and the sheet as tiles with dashed empty slots and the universe's `slot` ghost icons ([04](04-iconography.md)), the content check reports kits wearing two items of one slot (2026-12-17) |
 | A01–A09, A13, A14 | universe | see universe bibles |
 | A10 Mix | engine | decided, [11](11-audio.md) |
 | A11 Platform | engine | decided, [11](11-audio.md) |
@@ -148,7 +151,7 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.7.2 (2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.8.0 (2026-12-18: V29, V30 and U30, all three already built here; 0.7.2 on 2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |
