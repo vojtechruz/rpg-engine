@@ -23,9 +23,14 @@ export interface WeaponAmmo {
   canReload: boolean;
 }
 
-/** The carried stacks of rounds of a type, in inventory order (the first is fired first). */
+/**
+ * The carried stacks of rounds of a type, the first fired first: ordinary rounds in inventory
+ * order, then the reserve ones (silver), as drd-game fires plain arrows before silver.
+ */
 export function roundsOf(ctx: EngineContext, c: CharacterState, type: string): InventoryEntry[] {
-  return c.inventory.filter((e) => e.quantity > 0 && ctx.items.get(e.item)?.ammo?.type === type);
+  const all = c.inventory.filter((e) => e.quantity > 0 && ctx.items.get(e.item)?.ammo?.type === type);
+  const reserve = (e: InventoryEntry) => ctx.items.get(e.item)?.ammo?.reserve === true;
+  return [...all.filter((e) => !reserve(e)), ...all.filter(reserve)];
 }
 
 export function spareRounds(ctx: EngineContext, c: CharacterState, type: string): number {

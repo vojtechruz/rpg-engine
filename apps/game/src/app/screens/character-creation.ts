@@ -338,6 +338,7 @@ type Step = (typeof STEPS)[number];
                     </div>
                   }
                 </div>
+                @for (w of lo.dry; track w) { <p class="small error">{{ 'create.noRounds' | ui: { weapon: w } }}</p> }
                 @if (m.custom) {
                   <p class="muted small">{{ (content.universe()?.settings?.money?.enabled ? 'create.shopHintKept' : 'create.shopHint') | ui }}</p>
                   @for (g of wareGroups(m); track g.key) {
@@ -724,6 +725,13 @@ export class CharacterCreation {
       }),
       pack: packTiles,
       wearable: packTiles.some((p) => p.slot !== undefined),
+      // weapons that would start the game with nothing to fire (drd-game warns at creation too)
+      dry: [...new Set(items.map((i) => i.item))]
+        .filter((id) => {
+          const type = find(id)?.weapon?.ammo;
+          return type !== undefined && !items.some((i) => find(i.item)?.ammo?.type === type);
+        })
+        .map((id) => this.itemName(id)),
     };
   }
 

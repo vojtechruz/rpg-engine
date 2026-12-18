@@ -10,6 +10,7 @@ import {
   createContext,
   giveItem,
   interact,
+  roundsOf,
   spareRounds,
   start,
   travel,
@@ -26,7 +27,8 @@ const revolver = loaded.items.find((i) => i.id === 'revolver')!;
 const cartridges = loaded.items.find((i) => i.id === 'cartridges')!;
 const extra: Item[] = [
   { ...revolver, id: 'bow', name: 'Bow', weapon: { skill: 'firearms', damage: 3, ranged: true, ammo: 'arrow' } },
-  { ...cartridges, id: 'arrows', name: 'Arrows', ammo: { type: 'arrow', recoverable: true } },
+  { ...cartridges, id: 'arrows', name: 'Arrows', ammo: { type: 'arrow', recoverable: true, reserve: false } },
+  { ...cartridges, id: 'silver-cartridges', name: 'Silver cartridges', ammo: { type: 'cartridge', recoverable: false, reserve: true } },
 ];
 const universe: Universe = { ...loaded, items: [...loaded.items, ...extra] };
 const scenario = loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-missing-scholar'), loaded).data!;
@@ -77,6 +79,19 @@ describe('ammunition', () => {
     expect(spareRounds(ctx, after.state.party[0]!, 'cartridge')).toBe(1);
     expect(after.events.some((e) => e.kind === 'combat' && e.phase === 'reload' && e.who === 'c1')).toBe(true);
     expect(after.state.combat!.order[after.state.combat!.turn]).not.toBe('c1');
+  });
+
+  it('keeps reserve rounds (silver) for when the ordinary ones are gone', () => {
+    const s = enterCombat(ctx, (st) => st.party[0]!.inventory.unshift({ item: 'silver-cartridges', quantity: 2, equipped: false }));
+    // the six loaded at the start came from the ordinary box, the silver ones wait
+    expect(spareRounds(ctx, s.party[0]!, 'cartridge')).toBe(8);
+    expect(roundsOf(ctx, s.party[0]!, 'cartridge').map((e) => e.item)).toEqual(['cartridges', 'silver-cartridges']);
+    s.party[0]!.inventory.find((e) => e.item === 'cartridges')!.quantity = 1;
+    gun(s).loaded = 0;
+    const after = combatReload(ctx, s);
+    expect(gun(after.state).loaded).toBe(3);
+    expect(after.state.party[0]!.inventory.some((e) => e.item === 'cartridges')).toBe(false);
+    expect(spareRounds(ctx, after.state.party[0]!, 'cartridge')).toBe(0);
   });
 
   it('cannot reload without spare rounds', () => {

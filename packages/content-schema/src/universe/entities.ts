@@ -126,9 +126,12 @@ export const Item = z.strictObject({
   armor: z.strictObject({ value: z.number().int().min(0) }).optional(),
   /**
    * A round for weapons that fire `type`. A `recoverable` round (an arrow) that misses is picked
-   * up after a won fight; one that hits, and every bullet, is spent. Needs `stackable`.
+   * up after a won fight; one that hits, and every bullet, is spent. A `reserve` round (a silver
+   * bullet) is fired only once the ordinary rounds of its type are gone. Needs `stackable`.
    */
-  ammo: z.strictObject({ type: Id, recoverable: z.boolean().default(false) }).optional(),
+  ammo: z
+    .strictObject({ type: Id, recoverable: z.boolean().default(false), reserve: z.boolean().default(false) })
+    .optional(),
   consumable: z.strictObject({ effects: Effects, uses: z.number().int().min(1).default(1) }).optional(),
   /** Modifiers while equipped or carried (`carried: true`). */
   modifiers: z.array(PassiveModifier.extend({ carried: z.boolean().default(false) })).default([]),

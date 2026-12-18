@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.8.0
+framework_version: 0.9.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-11
 ---
@@ -138,6 +138,7 @@ get their state in the universe README.
 | U28 Motion budget | engine | decided, [09](09-accessibility-motion.md): one decoding loop per screen, 1 MB per clip, VP9 + H.264, quality setting off/low/high (default high), tuned for desktop and one high-end Android device, reduced motion shows the poster or the still, still painted first and the clip crossfaded in; `tokens.yaml` -> `motion.living_stills` |
 | U29 Developer console | engine | decided (origin), [08](08-input.md), [05](05-ui-visual.md) and `docs/engine.md` "Developer console": the shared convention of `framework/process/dev-console.md`; own commands are the content effects under short names, `act`, `event`, `skill`, `attr`; `roll` queues d100 results; checkpoints deferred (trigger: first jump that needs the flags of earlier acts) |
 | U30 Equipment slots | engine + universe | decided, [06](06-ux-layout.md), content model "Equipment slots": hand, ranged weapon, armour, one item each, wearing a second puts the first into the pack, bought items fill free slots, the Kit step and the sheet as tiles with dashed empty slots and the universe's `slot` ghost icons ([04](04-iconography.md)), the content check reports kits wearing two items of one slot (2026-12-17) |
+| U31 Ammunition | engine + universe | decided, [06](06-ux-layout.md), content model "Ammunition", after drd-game's A18: a bow shoots from the stack, a weapon with `ammoMax` holds rounds, reloading in combat costs the turn and every fight begins loaded; a missed round comes back after a won fight if the item says `recoverable` (arrows), bullets are spent; `reserve` rounds (silver) go last; enemies do not count; the attack, the fight log and the sheet's slot tile show the count, an empty weapon stays dimmed with why; packs in the shop, pieces in kits, a warning in the Kit step and the content check for a weapon with nothing to fire (2026-12-18) |
 | A01–A09, A13, A14 | universe | see universe bibles |
 | A10 Mix | engine | decided, [11](11-audio.md) |
 | A11 Platform | engine | decided, [11](11-audio.md) |
@@ -151,7 +152,7 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.8.0 (2026-12-18: V29, V30 and U30, all three already built here; 0.7.2 on 2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.9.0 (2026-12-18: U31 ammunition, built here the same day; 0.8.0 the same day: V29, V30 and U30, all three already built here; 0.7.2 on 2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |

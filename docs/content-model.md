@@ -274,13 +274,16 @@ from the carried rounds and costs the turn, and every fight begins with the worn
 loaded as full as the rounds allow (between fights there is time). A weapon without `ammoMax`
 (a bow) shoots straight from the stack. A round with `recoverable: true` (an arrow) that misses
 is picked up by its shooter after a won fight; one that hits is spent, and so is every bullet.
+A round with `reserve: true` (a silver bullet) is fired only once the ordinary rounds of its
+type are gone, as drd-game fires plain arrows before silver ones.
 Without rounds the weapon cannot attack and the default attack falls to the next weapon or the
 fists. Enemies shoot without counting. A weapon given away or dropped leaves its rounds in the
 pack. `packOf` sets how many pieces one purchase in the starting shop gives (a box of twelve;
 `price` is for the box, `weight` for one piece), and an archetype's or kit's item takes
 `quantity` for pieces of a stackable item (`{ item: cartridges, quantity: 12 }`). The content
 check reports `ammoMax` without `ammo`, an `ammo` type no item provides, ammunition or a pack
-that is not stackable, and warns about a starting weapon with no rounds of its type.
+that is not stackable, and warns about a starting weapon with no rounds of its type; the
+Kit step of character creation says the same about a bought weapon.
 
 **Links in descriptions.** An entity's `description` may link to another entity of the
 universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens
