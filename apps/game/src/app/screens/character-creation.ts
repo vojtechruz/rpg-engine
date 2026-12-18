@@ -313,7 +313,7 @@ type Step = (typeof STEPS)[number];
                         <div class="ware slot-tile" (mouseenter)="focusOn('item', it.id)">
                           @if (it.icon) { <img class="ware-icon" [src]="it.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                           <span class="ware-body">
-                            <strong class="tip-term" [appTip]="{ kind: 'item', id: it.id }">{{ it.name }}</strong>
+                            <strong class="tip-term" [appTip]="{ kind: 'item', id: it.id, scene: false }">{{ it.name }}</strong>
                             <span class="muted small">{{ slotLabel(s.slot) }}</span>
                           </span>
                           @if (m.custom) { <button type="button" class="tile-x" [attr.aria-label]="('create.sell' | ui) + ' ' + it.name" [title]="'create.sell' | ui" (click)="sell(m, it.id)">×</button> }
@@ -347,7 +347,7 @@ type Step = (typeof STEPS)[number];
                       <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason" (mouseenter)="focusOn('item', w.id)" (focusin)="focusOn('item', w.id)">
                         @if (w.icon) { <img class="ware-icon" [src]="w.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                         <span class="ware-body">
-                          <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id }">{{ w.name }}@if (w.count > 1) { ×{{ w.count }} }</strong>
+                          <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id, scene: false }">{{ w.name }}@if (w.count > 1) { ×{{ w.count }} }</strong>
                           <span class="muted small">{{ w.weight }}@if (w.reason) { · {{ w.reason }} }</span>
                         </span>
                         <span class="ware-price">{{ money(w.price) }}</span>
@@ -365,7 +365,7 @@ type Step = (typeof STEPS)[number];
                     <strong>{{ 'create.asWritten' | ui }}</strong>
                     <span class="kit-items">
                       @for (it of kitItems(m.archetype.items); track it.id) {
-                        <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
+                        <span class="tip-term" [appTip]="{ kind: 'item', id: it.id, scene: false }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
                       } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
                     </span>
                     @if (m.carry.enabled) { <span class="muted small">{{ weightLine(m.archetype.items) }}</span> }
@@ -376,7 +376,7 @@ type Step = (typeof STEPS)[number];
                       @if (k.description) { <span class="small">{{ k.description | t }}</span> }
                       <span class="kit-items">
                         @for (it of kitItems(k.items); track it.id) {
-                          <span class="tip-term" [appTip]="{ kind: 'item', id: it.id }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
+                          <span class="tip-term" [appTip]="{ kind: 'item', id: it.id, scene: false }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
                         } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
                       </span>
                       @if (m.carry.enabled) { <span class="muted small">{{ weightLine(k.items) }}</span> }
