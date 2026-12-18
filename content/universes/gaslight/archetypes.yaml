@@ -11,6 +11,7 @@
   items:
     - { item: ulster-coat, equipped: true }
     - { item: derringer, equipped: true }
+    - { item: cartridges, quantity: 6 }
     - { item: bullseye-lantern }
     - { item: notebook }
   portrait: images/portraits/portrait-investigator.png
@@ -27,6 +28,7 @@
   items:
     - { item: ulster-coat, equipped: true }
     - { item: revolver, equipped: true }
+    - { item: cartridges, quantity: 12 }
     - { item: bandage }
     - { item: bandage }
   kits:

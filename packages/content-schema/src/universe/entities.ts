@@ -100,11 +100,16 @@ export type Perk = z.infer<typeof Perk>;
 
 export const Item = z.strictObject({
   ...Named,
-  kind: z.enum(['weapon', 'armor', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
+  kind: z.enum(['weapon', 'armor', 'ammo', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
   image: AssetPath.optional(),
   /** The item in use, shown on the character sheet's stage while its tile is picked (design bible 03 `item_scene`). */
   scene: AssetPath.optional(),
   stackable: z.boolean().default(false),
+  /**
+   * How many pieces one purchase in the starting shop gives (a box of cartridges, a bundle of
+   * arrows); `price` is for the pack, `weight` for one piece. Needs `stackable`.
+   */
+  packOf: z.number().int().min(1).default(1),
   /** Weight in the universe's `settings.carry.unit`; counts only when carrying is enabled. */
   weight: z.number().min(0).default(0),
   weapon: z
@@ -112,10 +117,18 @@ export const Item = z.strictObject({
       skill: Id,
       damage: z.number().int().min(0),
       ranged: z.boolean().default(false),
+      /** The ammunition type it fires (an `ammo.type` of some item); each shot uses one round. */
+      ammo: Id.optional(),
+      /** Rounds it holds when loaded (a revolver's six); reloading in combat costs a turn. Needs `ammo`. */
       ammoMax: z.number().int().min(1).optional(),
     })
     .optional(),
   armor: z.strictObject({ value: z.number().int().min(0) }).optional(),
+  /**
+   * A round for weapons that fire `type`. A `recoverable` round (an arrow) that misses is picked
+   * up after a won fight; one that hits, and every bullet, is spent. Needs `stackable`.
+   */
+  ammo: z.strictObject({ type: Id, recoverable: z.boolean().default(false) }).optional(),
   consumable: z.strictObject({ effects: Effects, uses: z.number().int().min(1).default(1) }).optional(),
   /** Modifiers while equipped or carried (`carried: true`). */
   modifiers: z.array(PassiveModifier.extend({ carried: z.boolean().default(false) })).default([]),
@@ -167,7 +180,8 @@ export const Enemy = z.strictObject({
 });
 export type Enemy = z.infer<typeof Enemy>;
 
-const ArchetypeItem = z.strictObject({ item: Id, equipped: z.boolean().default(false) });
+/** `quantity` counts pieces of a stackable item (twelve cartridges), not packs. */
+const ArchetypeItem = z.strictObject({ item: Id, equipped: z.boolean().default(false), quantity: z.number().int().min(1).default(1) });
 
 /** Alternative starting equipment the player may pick at character creation instead of the archetype's `items`. */
 export const ArchetypeKit = z.strictObject({

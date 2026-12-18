@@ -74,7 +74,7 @@ describe('start with sheets', () => {
     expect(nora!.inventory.map((e) => e.item)).toEqual(['knife', 'wool-coat', 'lockpick-set', 'lantern', 'bandage']);
     expect(nora!.inventory.find((e) => e.item === 'bandage')?.quantity).toBe(2);
     expect(fighterChar!.name).toEqual(fighter.name);
-    expect(fighterChar!.inventory.map((e) => e.item)).toEqual(['revolver', 'wool-coat', 'bandage']);
+    expect(fighterChar!.inventory.map((e) => e.item)).toEqual(['revolver', 'cartridges', 'wool-coat', 'bandage']);
     expect(sheetItems(fighter)).toBe(fighter.items);
   });
 

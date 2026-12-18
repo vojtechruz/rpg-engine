@@ -25,6 +25,7 @@ import {
   combatAttack,
   combatFlee,
   combatGuard,
+  combatReload,
   combatUseItem,
   combatView,
   useAbility,
@@ -393,6 +394,10 @@ export class GameSessionService {
 
   combatGuard(): boolean {
     return this.run((ctx, state) => combatGuard(ctx, state));
+  }
+
+  combatReload(weaponItemId?: string): boolean {
+    return this.run((ctx, state) => combatReload(ctx, state, weaponItemId));
   }
 
   combatUseItem(itemId: string, targetId?: string): boolean {

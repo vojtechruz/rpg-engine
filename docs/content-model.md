@@ -266,6 +266,22 @@ kit's `equipped: true` must name a weapon or armour, at most one per slot; the c
 reports two armours or two melee weapons worn at once. A save from before slots that wore two
 items of one slot keeps the first worn when it is loaded.
 
+**Ammunition.** A weapon with `weapon.ammo: <type>` fires rounds of that type (2026-12-18,
+after drd-game's A18): an item with `kind: ammo` and `ammo: { type }` is such a round, and it
+must be `stackable`. Each shot uses one round, whatever the roll. A weapon with `ammoMax`
+holds that many (a revolver's six): it shoots from what is loaded, "Reload" in combat fills it
+from the carried rounds and costs the turn, and every fight begins with the worn weapons
+loaded as full as the rounds allow (between fights there is time). A weapon without `ammoMax`
+(a bow) shoots straight from the stack. A round with `recoverable: true` (an arrow) that misses
+is picked up by its shooter after a won fight; one that hits is spent, and so is every bullet.
+Without rounds the weapon cannot attack and the default attack falls to the next weapon or the
+fists. Enemies shoot without counting. A weapon given away or dropped leaves its rounds in the
+pack. `packOf` sets how many pieces one purchase in the starting shop gives (a box of twelve;
+`price` is for the box, `weight` for one piece), and an archetype's or kit's item takes
+`quantity` for pieces of a stackable item (`{ item: cartridges, quantity: 12 }`). The content
+check reports `ammoMax` without `ammo`, an `ammo` type no item provides, ammunition or a pack
+that is not stackable, and warns about a starting weapon with no rounds of its type.
+
 **Links in descriptions.** An entity's `description` may link to another entity of the
 universe: `{skill:library-use} +10` shows the skill's name and, in the game's tooltip, opens
 that skill's tooltip; `{condition:sedated|under chloral}` shows its own label instead (for an

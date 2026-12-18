@@ -7,6 +7,7 @@ export * from './character.js';
 export * from './carry.js';
 export * from './creation.js';
 export * from './equipment.js';
+export * from './ammo.js';
 export * from './check.js';
 export {
   EngineError,
@@ -40,6 +41,7 @@ export {
   fleePenalty,
   combatAttack,
   combatGuard,
+  combatReload,
   combatUseItem,
   combatAbility,
   combatFlee,

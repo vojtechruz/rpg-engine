@@ -78,11 +78,12 @@ describe('custom character', () => {
   });
 
   it('puts what it bought into the free slots: knife in the hand, revolver in the ranged slot, the coat on', () => {
-    expect(sheetItems(custom, { items: ['knife', 'revolver', 'wool-coat', 'bandage'] }, universe)).toEqual([
-      { item: 'knife', equipped: true },
-      { item: 'revolver', equipped: true },
-      { item: 'wool-coat', equipped: true },
-      { item: 'bandage', equipped: false },
+    expect(sheetItems(custom, { items: ['knife', 'revolver', 'wool-coat', 'bandage', 'cartridges'] }, universe)).toEqual([
+      { item: 'knife', equipped: true, quantity: 1 },
+      { item: 'revolver', equipped: true, quantity: 1 },
+      { item: 'wool-coat', equipped: true, quantity: 1 },
+      { item: 'bandage', equipped: false, quantity: 1 },
+      { item: 'cartridges', equipped: false, quantity: 12 }, // one purchase is a box of twelve
     ]);
   });
 

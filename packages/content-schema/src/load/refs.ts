@@ -85,6 +85,24 @@ function wornTwice(u: Universe, items: readonly { item: string; equipped: boolea
   return issues;
 }
 
+/**
+ * Starting items of an archetype or a kit: several pieces only of a stackable item, and a worn
+ * weapon that fires ammunition should come with some (a warning: an empty gun is a choice).
+ */
+function pieces(u: Universe, items: readonly { item: string; equipped: boolean; quantity: number }[], path: string, file: string): Issue[] {
+  const issues: Issue[] = [];
+  items.forEach((it, ii) => {
+    const item = u.items.find((x) => x.id === it.item);
+    if (!item) return;
+    if (it.quantity > 1 && !item.stackable) issues.push({ level: 'error', file, path: `${path}[${ii}].quantity`, message: `"${it.item}" is not stackable, list it once per piece` });
+    const fires = item.weapon?.ammo;
+    if (fires !== undefined && !items.some((o) => u.items.find((x) => x.id === o.item)?.ammo?.type === fires)) {
+      issues.push({ level: 'warning', file, path: `${path}[${ii}]`, message: `"${it.item}" starts without ammunition of type "${fires}"` });
+    }
+  });
+  return issues;
+}
+
 class Checker {
   readonly issues: Issue[] = [];
   constructor(
@@ -175,6 +193,16 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     e.loot.forEach((l, li) => ck.ref(`enemies[${i}].loot[${li}].item`, 'items', l.item));
   });
   u.items.forEach((it, i) => {
+    const at = `items[${i}]`;
+    if (it.ammo && !it.stackable) ck.issues.push({ level: 'error', file: ck.file, path: `${at}.stackable`, message: `"${it.id}" is ammunition, so it must be stackable` });
+    if (it.packOf > 1 && !it.stackable) ck.issues.push({ level: 'error', file: ck.file, path: `${at}.packOf`, message: `"${it.id}" comes in packs, so it must be stackable` });
+    const fires = it.weapon?.ammo;
+    if (it.weapon?.ammoMax !== undefined && fires === undefined) {
+      ck.issues.push({ level: 'error', file: ck.file, path: `${at}.weapon.ammoMax`, message: `"${it.id}" holds rounds, so it needs weapon.ammo` });
+    }
+    if (fires !== undefined && !u.items.some((x) => x.ammo?.type === fires)) {
+      ck.issues.push({ level: 'error', file: ck.file, path: `${at}.weapon.ammo`, message: `no item is ammunition of type "${fires}"` });
+    }
     if (!itemSlot(it) && it.modifiers.some((m) => !m.carried)) {
       ck.issues.push({ level: 'error', file: ck.file, path: `items[${i}].modifiers`, message: `"${it.id}" is only carried, so its modifiers need carried: true` });
     }
@@ -194,6 +222,8 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     a.items.forEach((it, ii) => ck.ref(`archetypes[${i}].items[${ii}].item`, 'items', it.item));
     a.kits.forEach((kit, ki) => kit.items.forEach((it, ii) => ck.ref(`archetypes[${i}].kits[${ki}].items[${ii}].item`, 'items', it.item)));
     ck.issues.push(...wornTwice(u, a.items, `archetypes[${i}].items`, ck.file));
+    ck.issues.push(...pieces(u, a.items, `archetypes[${i}].items`, ck.file));
+    a.kits.forEach((kit, ki) => ck.issues.push(...pieces(u, kit.items, `archetypes[${i}].kits[${ki}].items`, ck.file)));
     a.kits.forEach((kit, ki) => ck.issues.push(...wornTwice(u, kit.items, `archetypes[${i}].kits[${ki}].items`, ck.file)));
   });
   ck.nodes(collectUniverseNodes(u));

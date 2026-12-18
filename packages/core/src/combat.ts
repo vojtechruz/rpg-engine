@@ -18,6 +18,7 @@ import {
   extendClueRecord,
 } from './effects.js';
 import { rollDie } from './rng.js';
+import { reload, reloadAll, takeRound, weaponAmmo, type WeaponAmmo } from './ammo.js';
 import type { ActionResult } from './actions.js';
 import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState } from './state.js';
 
@@ -73,6 +74,8 @@ export function initCombat(ctx: EngineContext, state: GameState, combatId: strin
       enemies.push({ id: `${group.enemy}-${n}`, enemy: group.enemy, index: n, health: enemy.health, maxHealth: enemy.health, down: false });
     }
   }
+  // Between fights there is always time to reload.
+  for (const c of state.party) reloadAll(ctx, c);
   const party = state.party.map((c) => c.id);
   const order: string[] = [];
   for (let i = 0; i < Math.max(party.length, enemies.length); i++) {
@@ -104,17 +107,22 @@ export interface WeaponOption {
   skill: string;
   damage: number;
   ranged: boolean;
+  /** Index of the weapon's inventory entry; undefined for the unarmed attack. */
+  index?: number | undefined;
+  /** Rounds, for a weapon that fires ammunition. */
+  ammo?: WeaponAmmo | undefined;
 }
 
 /** Equipped weapons of a character plus the unarmed option when the universe has one. */
 export function weaponOptions(ctx: EngineContext, c: CharacterState): WeaponOption[] {
   const options: WeaponOption[] = [];
-  for (const e of c.inventory) {
+  c.inventory.forEach((e, index) => {
     const item = ctx.items.get(e.item);
     if (item?.weapon && e.equipped) {
-      options.push({ item, name: item.name, skill: item.weapon.skill, damage: item.weapon.damage, ranged: item.weapon.ranged });
+      const ammo = weaponAmmo(ctx, c, e);
+      options.push({ item, name: item.name, skill: item.weapon.skill, damage: item.weapon.damage, ranged: item.weapon.ranged, index, ...(ammo ? { ammo } : {}) });
     }
-  }
+  });
   const unarmed = ctx.universe.settings.combat.unarmedSkill;
   if (unarmed !== undefined) {
     options.push({
@@ -155,12 +163,31 @@ export function combatAttack(ctx: EngineContext, input: GameState, targetId: str
   const target = combat.enemies.find((e) => e.id === targetId);
   if (!target || target.down) throw new EngineError('bad-target', `no standing enemy ${targetId}`);
   const weapons = weaponOptions(ctx, actor);
-  const weapon = weaponItemId === undefined ? weapons[0] : weapons.find((w) => w.item?.id === weaponItemId);
+  const weapon =
+    weaponItemId === undefined ? (weapons.find((w) => w.ammo?.ready !== false) ?? weapons[0]) : weapons.find((w) => w.item?.id === weaponItemId);
   if (!weapon) throw new EngineError('no-weapon', 'nothing to attack with');
+  if (weapon.ammo && !weapon.ammo.ready) {
+    throw new EngineError('no-ammo', weapon.ammo.capacity !== undefined ? `${weapon.item?.id} is empty` : `no rounds for ${weapon.item?.id}`);
+  }
   const enemy = enemyOf(ctx, target);
 
+  // The shot leaves the weapon whatever the roll.
+  let rounds: number | undefined;
+  let fired: Item | undefined;
+  if (weapon.ammo) {
+    const entry = actor.inventory[weapon.index ?? -1];
+    if (weapon.ammo.capacity !== undefined && entry) {
+      entry.loaded = (entry.loaded ?? 0) - 1;
+      rounds = entry.loaded;
+      fired = ctx.universe.items.find((i) => i.ammo?.type === weapon.ammo?.type);
+    } else {
+      fired = takeRound(ctx, actor, weapon.ammo.type);
+      rounds = weapon.ammo.spare - 1;
+    }
+  }
   const record = performCheck(ctx, state, actor, { skill: weapon.skill });
   const damage = damageFor(weapon.damage, record.degree, enemy.armor);
+  if (fired?.ammo?.recoverable && !isSuccess(record.degree)) (combat.missed ??= []).push({ who: actor.id, item: fired.id });
   log(state, {
     kind: 'attack',
     attacker: actor.id,
@@ -172,8 +199,25 @@ export function combatAttack(ctx: EngineContext, input: GameState, targetId: str
     degree: record.degree,
     damage,
     resource: ctx.universe.settings.primaryResource,
+    ...(rounds !== undefined ? { rounds } : {}),
   });
   damageEnemy(ctx, state, combat, target, damage);
+  endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** The acting character reloads a worn weapon that holds rounds; costs the turn. */
+export function combatReload(ctx: EngineContext, input: GameState, weaponItemId?: string): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const actor = requireActor(state, combat);
+  const entry = actor.inventory.find(
+    (e) => e.equipped && (weaponItemId === undefined || e.item === weaponItemId) && weaponAmmo(ctx, actor, e)?.canReload,
+  );
+  if (!entry) throw new EngineError('cannot-reload', weaponItemId === undefined ? 'nothing to reload' : `${weaponItemId} cannot be reloaded`);
+  reload(ctx, actor, entry);
+  log(state, { kind: 'combat', phase: 'reload', who: actor.id });
   endTurn(ctx, state);
   return { state, events: state.log.slice(from) };
 }
@@ -382,6 +426,11 @@ export function finishCombat(ctx: EngineContext, state: GameState, result: 'vict
         if (r.value <= loot.chance) addItem(ctx, state, receiver, loot.item, 1);
       }
     }
+    // Arrows that missed lie about the room; whoever shot them picks them up.
+    for (const m of combat.missed ?? []) {
+      const shooter = state.party.find((c) => c.id === m.who) ?? receiver;
+      addItem(ctx, state, shooter, m.item, 1);
+    }
     if (clue !== undefined) setClueState(state, clue, 'resolved');
   }
   const effects = result === 'victory' ? def.onVictory : result === 'defeat' ? def.onDefeat : def.onFlee;
@@ -415,6 +464,8 @@ export interface CombatView {
   abilities: { id: string; name: LocalizedText; affordable: boolean; missing?: { resource: string; need: number; have: number } | undefined }[];
   flee: { allowed: boolean; preview?: CheckPreview | undefined };
   canAttack: boolean;
+  /** Worn weapons of the actor that a turn of reloading would fill. */
+  reloads: { item: Item; ammo: WeaponAmmo }[];
 }
 
 /** Everything the combat screen needs for the current turn. */
@@ -474,7 +525,8 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
         ? previewCheck(ctx, state, actor, fleeSkill, penalty !== 0 ? [{ label: { cs: 'Rychlý nepřítel', en: 'Fast enemy' }, value: penalty }] : [])
         : undefined,
   };
-  return { combat: def, state: cs, actor, order, enemies, items, abilities, flee, canAttack: weapons.length > 0 };
+  const reloads = weapons.flatMap((w) => (w.item && w.ammo?.canReload ? [{ item: w.item, ammo: w.ammo }] : []));
+  return { combat: def, state: cs, actor, order, enemies, items, abilities, flee, canAttack: weapons.length > 0, reloads };
 }
 
 /** Effective skill helper re-exported for UI convenience. */

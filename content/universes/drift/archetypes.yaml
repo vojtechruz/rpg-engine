@@ -27,6 +27,7 @@
   items:
     - { item: vac-suit, equipped: true }
     - { item: pulse-pistol, equipped: true }
+    - { item: pulse-charges, quantity: 16 }
     - { item: medkit }
   kits:
     - id: boarding-party

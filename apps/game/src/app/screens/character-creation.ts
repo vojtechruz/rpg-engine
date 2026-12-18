@@ -347,7 +347,7 @@ type Step = (typeof STEPS)[number];
                       <div class="ware" [class.bought]="w.count > 0" [class.off]="w.count === 0 && w.reason" (mouseenter)="focusOn('item', w.id)" (focusin)="focusOn('item', w.id)">
                         @if (w.icon) { <img class="ware-icon" [src]="w.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                         <span class="ware-body">
-                          <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id, scene: false }">{{ w.name }}@if (w.count > 1) { ×{{ w.count }} }</strong>
+                          <strong class="tip-term" [appTip]="{ kind: 'item', id: w.id, scene: false }">{{ w.name }}@if (w.pieces > 1) { ×{{ w.pieces }} }</strong>
                           <span class="muted small">{{ w.weight }}@if (w.reason) { · {{ w.reason }} }</span>
                         </span>
                         <span class="ware-price">{{ money(w.price) }}</span>
@@ -664,7 +664,7 @@ export class CharacterCreation {
   }
 
   /** The starting shop: every item flagged `buyableAtStart`, cheapest first, with what the member bought and why one more cannot be. */
-  protected wares(m: MemberView): { id: string; name: string; icon: string | undefined; price: number; weight: string; count: number; reason: string }[] {
+  protected wares(m: MemberView): { id: string; name: string; icon: string | undefined; price: number; weight: string; count: number; pieces: number; reason: string }[] {
     const u = this.content.universe();
     if (!u) return [];
     const bought = m.sheet.items ?? [];
@@ -674,7 +674,10 @@ export class CharacterCreation {
         const price = i.price ?? 0;
         const count = bought.filter((b) => b === i.id).length;
         const reason = count > 0 && !buyableTwice(i) ? this.ui.t('create.shopOwned') : price > m.budget.moneyLeft ? this.ui.t('create.shopShort', { n: this.money(price - m.budget.moneyLeft) }) : '';
-        return { id: i.id, name: this.itemName(i.id), icon: this.universeAsset(i.image), price, weight: u.settings.carry.enabled ? `${i.weight} ${u.settings.carry.unit ?? ''}`.trim() : '', count, reason };
+        // A pack (a box of cartridges) is priced and weighed whole.
+        const weight = u.settings.carry.enabled ? `${Math.round(i.weight * i.packOf * 100) / 100} ${u.settings.carry.unit ?? ''}`.trim() : '';
+        const pack = i.packOf > 1 ? this.ui.t('shop.packOf', { n: i.packOf }) : '';
+        return { id: i.id, name: this.itemName(i.id), icon: this.universeAsset(i.image), price, weight: [pack, weight].filter(Boolean).join(' · '), count, pieces: count * i.packOf, reason };
       })
       .sort((a, b) => a.price - b.price);
   }
@@ -684,7 +687,7 @@ export class CharacterCreation {
     const u = this.content.universe();
     const kindOf = (id: string) => u?.items.find((i) => i.id === id)?.kind;
     const groups = [
-      { key: 'shop.weapons' as const, kinds: ['weapon'] },
+      { key: 'shop.weapons' as const, kinds: ['weapon', 'ammo'] },
       { key: 'shop.armor' as const, kinds: ['armor'] },
       { key: 'shop.gear' as const, kinds: ['tool', 'misc', 'clue'] },
       { key: 'shop.consumables' as const, kinds: ['consumable'] },
@@ -708,7 +711,7 @@ export class CharacterCreation {
       const item = find(i.item);
       const slot = item ? itemSlot(item) : undefined;
       if (i.equipped && slot && !worn.has(slot)) worn.set(slot, i.item);
-      else pack.set(i.item, (pack.get(i.item) ?? 0) + 1);
+      else pack.set(i.item, (pack.get(i.item) ?? 0) + (i.quantity ?? 1));
     }
     const packTiles = [...pack].map(([id, count]) => {
       const item = find(id);
@@ -843,9 +846,9 @@ export class CharacterCreation {
   }
 
   /** A kit as its items with icons and counts. */
-  protected kitItems(items: { item: string }[]): { id: string; name: string; icon: string | undefined; count: number }[] {
+  protected kitItems(items: { item: string; quantity?: number }[]): { id: string; name: string; icon: string | undefined; count: number }[] {
     const counts = new Map<string, number>();
-    for (const i of items) counts.set(i.item, (counts.get(i.item) ?? 0) + 1);
+    for (const i of items) counts.set(i.item, (counts.get(i.item) ?? 0) + (i.quantity ?? 1));
     return [...counts].map(([id, count]) => ({
       id,
       count,

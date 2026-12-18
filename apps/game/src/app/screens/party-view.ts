@@ -3,7 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { EQUIP_SLOTS, itemSlot, resolveText, type Condition, type EquipSlot, type LocalizedText } from '@rpg-engine/content-schema';
-import { archetypeLook, carryState, shortfall, skillProgress, slotOf, type CarryState, type CharacterState, type InventoryEntry } from '@rpg-engine/core';
+import { archetypeLook, carryState, shortfall, skillProgress, slotOf, weaponAmmo, type CarryState, type CharacterState, type InventoryEntry } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -131,7 +131,7 @@ import { TipDirective } from '../tip/tip.directive';
                   @if (t.icon) { <img class="ware-icon" [src]="t.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                   <span class="ware-body">
                     <strong>{{ t.name }}</strong>
-                    <span class="muted small">{{ slotLabel(s.slot) }}</span>
+                    <span class="muted small">{{ slotLabel(s.slot) }}@if (roundsLine(c, t.index); as r) { · {{ r }} }</span>
                   </span>
                 </button>
               } @else {
@@ -371,6 +371,22 @@ export class PartyView {
     });
   }
 
+  /**
+   * Rounds of a worn weapon that fires ammunition, as the next fight will find it: there is
+   * always time to reload between fights.
+   */
+  protected roundsLine(c: CharacterState, index: number): string {
+    const ctx = this.session.ctx();
+    const entry = c.inventory[index];
+    const a = ctx && entry ? weaponAmmo(ctx, c, entry) : undefined;
+    if (!a || !entry) return '';
+    if (a.capacity === undefined) return this.ui.t('slot.spare', { n: a.spare });
+    const total = (entry.loaded ?? 0) + a.spare;
+    const loaded = Math.min(a.capacity, total);
+    const spare = total - loaded;
+    return this.ui.t('slot.rounds', { loaded, cap: a.capacity, spare });
+  }
+
   /** The universe's ghost icon of an empty slot (04 family `slot`), if it has one. */
   protected slotIcon(slot: EquipSlot): string | undefined {
     return this.universeAsset(this.session.universe()?.slotIcons?.[slot]);
@@ -406,6 +422,7 @@ export class PartyView {
     const skillName = (s: string) => (s === 'all' ? this.ui.t('party.fact.allChecks') : this.text(ctx.skills.get(s)?.name ?? s));
     const parts: string[] = [];
     if (item.weapon) parts.push(skillName(item.weapon.skill), this.ui.t('party.fact.damage', { n: item.weapon.damage }));
+    if (item.weapon?.ammoMax !== undefined) parts.push(this.ui.t('party.fact.holds', { n: item.weapon.ammoMax }));
     if (item.armor) parts.push(this.ui.t('party.fact.armor', { n: item.armor.value }));
     for (const m of item.modifiers) parts.push(`${skillName(m.skill)} ${m.value > 0 ? '+' : '−'}${Math.abs(m.value)}`);
     if (item.consumable) parts.push(this.ui.t('glossary.item.consumable'));

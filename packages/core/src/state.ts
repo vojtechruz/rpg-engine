@@ -4,6 +4,8 @@ export interface InventoryEntry {
   item: string;
   quantity: number;
   equipped: boolean;
+  /** Rounds in a weapon that holds them (`weapon.ammoMax`); absent means not loaded yet. */
+  loaded?: number;
 }
 
 export interface ResourceState {
@@ -91,7 +93,7 @@ export type LogEntry = { t: number } & (
   | { kind: 'ending'; ending: string }
   | { kind: 'down'; who: string; resource: string }
   | { kind: 'ability'; who: string; ability: string }
-  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number }
+  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'reload' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number }
   | {
       kind: 'attack';
       attacker: string;
@@ -103,6 +105,8 @@ export type LogEntry = { t: number } & (
       degree: Degree;
       damage: number;
       resource: string;
+      /** Rounds the attacker has left for this weapon after the shot, when it fires ammunition. */
+      rounds?: number;
     }
   | { kind: 'warning'; message: string }
 );
@@ -133,6 +137,8 @@ export interface CombatState {
   enemies: EnemyState[];
   /** Participants guarding until their next turn. */
   guarding: string[];
+  /** Recoverable rounds that missed, picked up after a won fight. */
+  missed?: { who: string; item: string }[];
 }
 
 /** A scenario the party finished earlier in the campaign. */

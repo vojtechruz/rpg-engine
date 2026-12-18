@@ -218,7 +218,8 @@ export function sheetItems(archetype: Archetype, sheet: CharacterSheet = {}, uni
       const slot = item ? itemSlot(item) : undefined;
       const equipped = slot !== undefined && !worn.has(slot);
       if (slot && equipped) worn.add(slot);
-      return { item: id, equipped };
+      // One purchase is one pack: a box of cartridges goes into the pack as its rounds.
+      return { item: id, equipped, quantity: item?.packOf ?? 1 };
     });
   }
   const kit = sheet.kit !== undefined ? archetype.kits.find((k) => k.id === sheet.kit) : undefined;

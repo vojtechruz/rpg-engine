@@ -3,6 +3,7 @@ import { createCharacter } from './character.js';
 import { CUSTOM_ARCHETYPE, type CharacterSheet } from './creation.js';
 import { itemSlot } from '@rpg-engine/content-schema';
 import { slotOf } from './equipment.js';
+import { unload } from './ammo.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
 import {
@@ -533,6 +534,7 @@ export function dropItem(ctx: EngineContext, input: GameState, ownerId: string, 
   const owner = findCharacter(state, ownerId);
   if (!owner) throw new EngineError('unknown-character', `unknown character ${ownerId}`);
   if (!ctx.items.has(itemId)) throw new EngineError('unknown-item', `unknown item ${itemId}`);
+  unload(ctx, owner, itemId);
   if (removeItem(state, [owner], itemId, quantity) === 0) throw new EngineError('no-item', `${ownerId} has no ${itemId}`);
   return finish(state, from);
 }
@@ -545,6 +547,7 @@ export function giveItem(ctx: EngineContext, input: GameState, fromId: string, t
   const giver = findCharacter(state, fromId);
   const receiver = findCharacter(state, toId);
   if (!giver || !receiver) throw new EngineError('unknown-character', 'unknown character');
+  unload(ctx, giver, itemId);
   const moved = removeItem(state, [giver], itemId, quantity);
   if (moved === 0) throw new EngineError('no-item', `${fromId} has no ${itemId}`);
   addItem(ctx, state, receiver, itemId, moved);

@@ -7,7 +7,19 @@
   weight: 1
   price: 22
   buyableAtStart: true
-  weapon: { skill: firearms, damage: 4, ranged: true, ammoMax: 6 }
+  weapon: { skill: firearms, damage: 4, ranged: true, ammo: cartridge, ammoMax: 6 }
+- id: cartridges
+  image: images/items/item-cartridges.png
+  scene: images/items/scene-item-cartridges.webp
+  name: { cs: "Náboje do revolveru", en: "Revolver cartridges" }
+  description: { cs: "Krabička po dvanácti. Každá rána jeden; nabít bubínek v boji stojí tah.", en: "A box of twelve. One per shot; reloading the cylinder in a fight costs a turn." }
+  kind: ammo
+  weight: 0.01
+  price: 1
+  packOf: 12
+  buyableAtStart: true
+  stackable: true
+  ammo: { type: cartridge }
 - id: knife
   image: images/items/item-knife.png
   scene: images/items/scene-item-knife.webp

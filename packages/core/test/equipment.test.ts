@@ -59,7 +59,7 @@ describe('equipment slots', () => {
   it('reports an archetype that wears two armours or a tool', () => {
     const bad: Universe = {
       ...universe,
-      archetypes: universe.archetypes.map((a, i) => (i === 0 ? { ...a, items: [{ item: 'wool-coat', equipped: true }, { item: 'leather-vest', equipped: true }, { item: 'lantern', equipped: true }] } : a)),
+      archetypes: universe.archetypes.map((a, i) => (i === 0 ? { ...a, items: [{ item: 'wool-coat', equipped: true, quantity: 1 }, { item: 'leather-vest', equipped: true, quantity: 1 }, { item: 'lantern', equipped: true, quantity: 1 }] } : a)),
     };
     const messages = validateUniverseRefs(bad).map((i) => i.message);
     expect(messages).toContainEqual(expect.stringContaining('both worn in the armor slot'));

@@ -5,7 +5,7 @@
   weight: 1
   price: 4
   buyableAtStart: true
-  weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 6 }
+  weapon: { skill: firearms, damage: 3, ranged: true, ammo: cartridge, ammoMax: 6 }
   image: images/items/item-revolver.png
   scene: images/items/scene-item-revolver.webp
 - id: derringer
@@ -15,9 +15,21 @@
   weight: 0.3
   price: 3
   buyableAtStart: true
-  weapon: { skill: firearms, damage: 2, ranged: true, ammoMax: 2 }
+  weapon: { skill: firearms, damage: 2, ranged: true, ammo: cartridge, ammoMax: 2 }
   image: images/items/item-derringer.png
   scene: images/items/scene-item-derringer.webp
+- id: cartridges
+  image: images/items/item-cartridges.png
+  scene: images/items/scene-item-cartridges.webp
+  name: { cs: "Náboje", en: "Cartridges" }
+  description: { cs: "Papírová krabička po dvanácti, sedí do revolveru i do derringeru. Každá rána jeden; nabít v boji stojí tah.", en: "A paper box of twelve that fits the revolver and the derringer alike. One per shot; reloading in a fight costs a turn." }
+  kind: ammo
+  weight: 0.01
+  price: 1
+  packOf: 12
+  buyableAtStart: true
+  stackable: true
+  ammo: { type: cartridge }
 - id: sword-cane
   name: { cs: "Hůl s kordem", en: "Sword-cane" }
   description: { cs: "{skill:melee}, zranění 2. Vycházková hůl, dokud ji neotočíte.", en: "{skill:melee}, damage 2. A walking stick until you twist it." }

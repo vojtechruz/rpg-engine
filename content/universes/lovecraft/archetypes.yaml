@@ -12,6 +12,7 @@
   abilities: [steady-aim]
   items:
     - { item: revolver, equipped: true }
+    - { item: cartridges, quantity: 12 }
     - { item: wool-coat, equipped: true }
     - { item: lockpick-set }
     - { item: lantern }
@@ -47,6 +48,7 @@
       description: { cs: "Revolver z války místo nože. Jeden obvaz.", en: "The revolver from the war instead of the knife. One bandage." }
       items:
         - { item: revolver, equipped: true }
+        - { item: cartridges, quantity: 12 }
         - { item: wool-coat, equipped: true }
         - { item: bandage }
   resources: { health: 12 }

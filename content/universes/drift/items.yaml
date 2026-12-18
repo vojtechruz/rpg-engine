@@ -7,7 +7,19 @@
   weight: 1.2
   price: 55
   buyableAtStart: true
-  weapon: { skill: firearms, damage: 3, ranged: true, ammoMax: 8 }
+  weapon: { skill: firearms, damage: 3, ranged: true, ammo: pulse-charge, ammoMax: 8 }
+- id: pulse-charges
+  image: images/items/item-pulse-charges.png
+  scene: images/items/scene-item-pulse-charges.webp
+  name: { cs: "Pulzní náboje", en: "Pulse charges" }
+  description: { cs: "Balení po osmi do pulzní pistole. Každý výstřel jeden; vyměnit zásobník v boji stojí tah.", en: "A pack of eight for the pulse pistol. One per shot; swapping the magazine in a fight costs a turn." }
+  kind: ammo
+  weight: 0.05
+  price: 5
+  packOf: 8
+  buyableAtStart: true
+  stackable: true
+  ammo: { type: pulse-charge }
 - id: wrench
   image: images/items/item-wrench.png
   scene: images/items/scene-item-wrench.webp

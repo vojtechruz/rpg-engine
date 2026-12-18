@@ -12,7 +12,7 @@ layer of signals over it; tests drive it directly.
 createContext(universe, scenario, scripts?)  -> EngineContext   indexes, built once
 start(ctx, { party, seed })                   -> { state, events }
 travel / interact / choose / dialogueChoose / endDialogue / useItem / equip / giveItem
-combatAttack / combatGuard / combatUseItem / combatAbility / combatFlee / combatView
+combatAttack / combatReload / combatGuard / combatUseItem / combatAbility / combatFlee / combatView
 summarizeState / serializeState / deserializeState   saves
 locationView / optionsView / cluePreview / dialogueView / mapView / goalsView / clockView
 ```
@@ -223,6 +223,7 @@ Actions for the acting character, each ending the turn:
 | Action | Rule |
 |---|---|
 | `combatAttack(target, weapon?)` | Check on the weapon's skill (equipped weapon, or the universe's `combat.unarmedSkill`); environment and passive modifiers apply. Damage by degree: critical ×2, success ×1, partial ½ (rounded down), failure and fumble 0; the target's armor is subtracted. |
+| `combatReload(weapon?)` | Fills a worn weapon with `ammoMax` from the carried rounds of its `ammo` type; refused when it is full or nothing is left. Costs the turn. A shot by `combatAttack` uses one round (loaded, or from the stack for a weapon without `ammoMax`) and is refused without one; recoverable rounds that missed return after a victory. `initCombat` loads every worn weapon first. |
 | `combatGuard()` | Attacks against the character get `combat.guardModifier` (−20) until their next turn. |
 | `combatUseItem(item, target?)` | Consumable on a party member. |
 | `combatAbility(ability, target?)` | Pays the ability's resource costs, applies its effects (and script). `useAbility` does the same outside combat. |

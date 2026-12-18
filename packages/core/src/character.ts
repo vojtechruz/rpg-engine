@@ -112,12 +112,13 @@ export function createCharacter(
   for (const i of sheetItems(archetype, sheet, ctx.universe)) {
     const stackable = ctx.items.get(i.item)?.stackable ?? false;
     const existing = stackable ? c.inventory.find((e) => e.item === i.item) : undefined;
-    if (existing) existing.quantity += 1;
+    const quantity = i.quantity ?? 1;
+    if (existing) existing.quantity += quantity;
     else {
       // One item per slot, even if the content asks for more (the content check reports it).
       const slot = slotOf(ctx, i.item);
       const equipped = i.equipped && slot !== undefined && !wornIn(ctx, c, slot);
-      c.inventory.push({ item: i.item, quantity: 1, equipped });
+      c.inventory.push({ item: i.item, quantity: stackable ? quantity : 1, equipped });
     }
   }
   for (const perkId of c.perks) {

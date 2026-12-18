@@ -17,7 +17,7 @@ describe('carry', () => {
     expect(i.enabled).toBe(true);
     expect(i.unit).toBe('kg');
     expect(i.capacity).toBe(carry.base + carry.perPoint * 40); // STR 40 → 15 kg
-    expect(i.load).toBe(1 + 2 + 0.3 + 1.5); // revolver, wool coat, lockpick set, lantern
+    expect(i.load).toBe(1 + 0.12 + 2 + 0.3 + 1.5); // revolver, 12 cartridges, wool coat, lockpick set, lantern
     expect(i.overloaded).toBe(false);
     expect(carryState(ctx, fighter!).capacity).toBe(carry.base + carry.perPoint * 70);
   });
@@ -38,7 +38,7 @@ describe('carry', () => {
     let { state } = start(ctx, { party, seed: 'carry' });
     const [a, b] = state.party.map((c) => c.id);
     state = giveItem(ctx, state, a!, b!, 'lantern').state;
-    expect(carryState(ctx, state.party[0]!).load).toBe(1 + 2 + 0.3);
+    expect(carryState(ctx, state.party[0]!).load).toBe(1 + 0.12 + 2 + 0.3);
     expect(state.party[1]!.inventory.some((e) => e.item === 'lantern')).toBe(true);
     state = dropItem(ctx, state, b!, 'lantern').state;
     expect(state.party[1]!.inventory.some((e) => e.item === 'lantern')).toBe(false);

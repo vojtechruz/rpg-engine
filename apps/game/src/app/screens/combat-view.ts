@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import type { Degree, LocalizedText } from '@rpg-engine/content-schema';
-import type { CheckPreview, EnemyView } from '@rpg-engine/core';
+import type { CheckPreview, EnemyView, WeaponAmmo } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -8,6 +8,7 @@ import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
+import { UiTextService } from '../i18n/ui-text.service';
 import { WhyNot } from '../shell/why-not';
 import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
@@ -82,15 +83,27 @@ import { TipDirective } from '../tip/tip.directive';
               <div class="actions">
                 @if (target(); as t) {
                   @for (a of t.attacks; track $index) {
-                    <button type="button" class="btn opt" (click)="session.combatAttack(t.state.id, a.weapon.item?.id)">
+                    <button type="button" class="btn opt" [disabled]="a.weapon.ammo?.ready === false" (click)="session.combatAttack(t.state.id, a.weapon.item?.id)">
                       <span>{{ 'combat.attack' | ui: { target: t.name | t, weapon: a.weapon.name | t } }}</span>
-                      <span class="muted small">{{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }}</span>
+                      <span class="muted small">
+                        @if (a.weapon.ammo; as am) {
+                          @if (!am.ready) { {{ (am.capacity !== undefined ? 'combat.empty' : 'combat.noRounds') | ui }} } @else { {{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }} · {{ rounds(am) }} }
+                        } @else {
+                          {{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }}
+                        }
+                      </span>
                     </button>
                   }
                 } @else if (cv.canAttack) {
                   <span class="muted small">{{ 'combat.pickEnemy' | ui }}</span>
                 } @else {
                   <span class="muted small">{{ 'combat.nothingToAttack' | ui }}</span>
+                }
+                @for (r of cv.reloads; track r.item.id) {
+                  <button type="button" class="btn opt" (click)="session.combatReload(r.item.id)">
+                    <span>{{ 'combat.reload' | ui: { weapon: r.item.name | t } }} · {{ rounds(r.ammo) }}</span>
+                    <span class="muted small">{{ 'combat.reloadHint' | ui: { n: r.ammo.spare } }}</span>
+                  </button>
                 }
                 <button type="button" class="btn opt" (click)="session.combatGuard()">
                   <span>{{ 'combat.guard' | ui }}</span><span class="muted small">{{ 'combat.guardHint' | ui: { n: guardModifier() } }}</span>
@@ -122,7 +135,7 @@ import { TipDirective } from '../tip/tip.directive';
                 <div [class]="'check ' + e.degree">
                   <span class="small">
                     <strong>{{ session.participantName(e.attacker) | t }}</strong> → {{ session.participantName(e.target) | t }} · {{ e.weapon | t }}
-                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }
+                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.rounds !== undefined) { · {{ 'log.roundsLeft' | ui: { n: e.rounds } }} }
                   </span>
                 </div>
               } @else if (e | logLine; as line) {
@@ -139,6 +152,7 @@ export class CombatView {
   protected readonly barState = barState;
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
+  private readonly ui = inject(UiTextService);
   protected readonly targetId = signal<string | undefined>(undefined);
   protected readonly target = computed<EnemyView | undefined>(() => {
     const cv = this.session.combatView();
@@ -193,6 +207,11 @@ export class CombatView {
   }
 
   private readonly language = inject(LanguageService);
+
+  /** Rounds of a weapon: loaded out of what it holds, or what is left in the quiver. */
+  protected rounds(a: WeaponAmmo): string {
+    return a.capacity !== undefined ? this.ui.t('combat.loaded', { n: a.loaded ?? 0, cap: a.capacity }) : this.ui.t('combat.roundsLeft', { n: a.spare });
+  }
 
   protected odds(p: CheckPreview): string {
     return oddsText(p, this.session.universe()?.settings.oddsDisplay.combat ?? 'exact', this.language.current());
