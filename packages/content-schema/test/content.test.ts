@@ -84,6 +84,7 @@ describe('reference validation', () => {
     const loc = s.locations[0]!;
     loc.clues.push({
       id: 'broken',
+      imageWhen: 'open',
       label: 'Broken',
       blocksProgress: false,
       repeatable: false,

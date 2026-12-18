@@ -34,6 +34,11 @@ export const Clue = z.strictObject({
    */
   image: AssetPath.optional(),
   /**
+   * When `image` shows: as soon as the clue is open, or only once its notice roll has found it
+   * (a tattoo the picture would give away). Until then the view it lies in is pushed in.
+   */
+  imageWhen: z.enum(['open', 'found']).default('open'),
+  /**
    * The area of the location the clue lies in: it shows only after the party has stepped up to
    * that area, and its `position` is then a point of the area's view, not of the location's.
    */

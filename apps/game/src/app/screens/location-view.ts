@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import type { Degree } from '@rpg-engine/content-schema';
-import type { Area } from '@rpg-engine/content-schema';
-import type { AreaView, CheckPreview, ClueView, LocationView as LocationViewModel } from '@rpg-engine/core';
+import type { Area, Enemy } from '@rpg-engine/content-schema';
+import type { AreaView, AssetSource, CheckPreview, ClueView, LocationView as LocationViewModel } from '@rpg-engine/core';
 import { ActivatedRoute } from '@angular/router';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -97,9 +97,25 @@ export function nearPosition(x: number, y: number): string {
                 <span class="clue-near" [class.crop]="areaGround(a.area).crop" aria-hidden="true" [style.background-image]="areaGround(a.area).image" [style.background-position]="areaGround(a.area).position"></span>
                 <button type="button" class="btn clue-back" (click)="areaId.set(undefined)">← {{ 'clue.back' | ui: { place: (view.location.name | t) } }} <kbd>Esc</kbd></button>
                 <span class="clue-inset" aria-hidden="true" [style.background-image]="photoImage()"><i [style.left.%]="(a.area.position?.x ?? 0.5) * 100" [style.top.%]="(a.area.position?.y ?? 0.5) * 100"></i></span>
-                <span class="clue-plate"><span class="small-caps">{{ view.location.name | t }}</span><strong>{{ a.area.label | t }}</strong></span>
+                <span class="clue-plate"><span class="small-caps">{{ view.location.name | t }}</span><strong>{{ a.area.label | t }}{{ times(a) }}</strong></span>
               } @else {
                 @for (a of view.areas; track a.area.id) {
+                  @if (a.remains; as r) {
+                    <button
+                      type="button"
+                      class="fallen"
+                      [class.resolved]="a.done"
+                      [class.stand-in]="!r.enemy.remains?.image"
+                      [style.left.%]="(a.area.position?.x ?? 0.5) * 100"
+                      [style.top.%]="(a.area.position?.y ?? 0.5) * 100"
+                      [attr.aria-label]="(a.area.label | t) + times(a) + (a.done ? ' · ' + ('clue.examined' | ui) : '')"
+                      [appTip]="areaTip((a.area.label | t) + times(a), a.done, true)"
+                      (click)="areaId.set(a.area.id)"
+                    >
+                      <img [src]="fallenImage(r.enemy)" alt="" />
+                      @if (r.state.count > 1) { <span class="fallen-count">×{{ r.state.count }}</span> }
+                    </button>
+                  } @else {
                   <button
                     type="button"
                     class="hotspot area"
@@ -117,6 +133,7 @@ export function nearPosition(x: number, y: number): string {
                       <span class="mark-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" /></svg></span>
                     }
                   </button>
+                  }
                 }
               }
               @for (c of marks(); track c.clue.id) {
@@ -158,7 +175,7 @@ export function nearPosition(x: number, y: number): string {
           @if (!open() && area(); as a) {
           <div class="panel">
             <div class="row between">
-              <strong class="title">{{ a.area.label | t }}</strong>
+              <strong class="title">{{ a.area.label | t }}{{ times(a) }}</strong>
               <span class="muted small">{{ view.location.name | t }}</span>
             </div>
             @if (a.area.description; as d) { <p>{{ d | t }}</p> }
@@ -382,35 +399,47 @@ export class LocationView {
     return this.session.view()?.clues.filter((c) => c.clue.area === id) ?? [];
   });
   private areaOf(c: ClueView): Area | undefined {
-    return c.clue.area === undefined ? undefined : this.session.view()?.location.areas.find((a) => a.id === c.clue.area);
+    return c.clue.area === undefined ? undefined : this.session.view()?.areas.find((a) => a.area.id === c.clue.area)?.area;
   }
-  private css(path: string | undefined): string | undefined {
-    const url = assetUrl(this.content.scenarioDir(), path);
+  /** Whose folder an area's painting is in: what fallen enemies left is the universe's. */
+  private sourceOf(a: Area): AssetSource {
+    return this.session.view()?.areas.find((v) => v.area.id === a.id)?.remains ? 'universe' : 'scenario';
+  }
+  private css(path: string | undefined, source: AssetSource = 'scenario'): string | undefined {
+    const url = assetUrl(source === 'universe' ? this.content.universeDir() : this.content.scenarioDir(), path);
     return url === undefined ? undefined : `url("${url}")`;
+  }
+  /** The fallen figure on the painting; a kind without one lies as its standing figure, laid down. */
+  protected fallenImage(enemy: Enemy): string | undefined {
+    return assetUrl(this.content.universeDir(), enemy.remains?.image ?? enemy.image);
+  }
+  /** " ×2" after the name of remains more than one enemy left. */
+  protected times(a: AreaView): string {
+    return a.remains && a.remains.state.count > 1 ? ` ×${a.remains.state.count}` : '';
   }
   /** An area seen close: its own painting, or the location's pushed in on the area's mark. */
   protected areaGround(a: Area): Ground {
-    return a.image ? { image: this.css(a.image), position: undefined, crop: false } : { image: this.photoImage(), position: nearPosition(a.position?.x ?? 0.5, a.position?.y ?? 0.5), crop: true };
+    return a.image ? { image: this.css(a.image, this.sourceOf(a)), position: undefined, crop: false } : { image: this.photoImage(), position: nearPosition(a.position?.x ?? 0.5, a.position?.y ?? 0.5), crop: true };
   }
   /** A clue seen close: its own painting, or the view it lies in (the area's, else the location's) pushed in on its mark. */
   protected nearGround(c: ClueView): Ground {
-    if (c.clue.image) return { image: this.css(c.clue.image), position: undefined, crop: false };
+    if (c.clue.image && (c.clue.imageWhen !== 'found' || c.phase === 'act')) return { image: this.css(c.clue.image, c.source), position: undefined, crop: false };
     const at = nearPosition(c.clue.position?.x ?? 0.5, c.clue.position?.y ?? 0.5);
     const area = this.areaOf(c);
     if (!area) return { image: this.photoImage(), position: at, crop: true };
-    return area.image ? { image: this.css(area.image), position: at, crop: true } : this.areaGround(area);
+    return area.image ? { image: this.css(area.image, this.sourceOf(area)), position: at, crop: true } : this.areaGround(area);
   }
   /** The small view an open clue is ringed in: the area it lies in when that has a painting, else the room. */
   protected inset(c: ClueView): { image: string | undefined; x: number; y: number } {
     const area = this.areaOf(c);
-    if (area?.image) return { image: this.css(area.image), x: c.clue.position?.x ?? 0.5, y: c.clue.position?.y ?? 0.5 };
+    if (area?.image) return { image: this.css(area.image, this.sourceOf(area)), x: c.clue.position?.x ?? 0.5, y: c.clue.position?.y ?? 0.5 };
     const at = area ? area.position : c.clue.position;
     return { image: this.photoImage(), x: at?.x ?? 0.5, y: at?.y ?? 0.5 };
   }
   /** A found clue's print: cut from the view it lies in. */
   protected pin(c: ClueView): { image: string | undefined; position: string } {
     const area = this.areaOf(c);
-    if (area?.image) return { image: this.css(area.image), position: this.photoPosition(c.clue.position) };
+    if (area?.image) return { image: this.css(area.image, this.sourceOf(area)), position: this.photoPosition(c.clue.position) };
     return { image: this.photoImage(), position: this.photoPosition(area ? area.position : c.clue.position) };
   }
   /** Where "back" from an open clue leads: the area it lies in, else the room. */
@@ -421,8 +450,8 @@ export class LocationView {
     this.areaId.set(this.open()?.clue.area);
     this.openId.set(undefined);
   }
-  protected areaTip(title: string, done: boolean): TipTopic {
-    return { kind: 'text', title, body: this.uiText.t(done ? 'tip.area.done' : 'tip.area') };
+  protected areaTip(title: string, done: boolean, fallen = false): TipTopic {
+    return { kind: 'text', title, body: this.uiText.t(done ? 'tip.area.done' : fallen ? 'tip.fallen' : 'tip.area') };
   }
   /** The location painting as a CSS image: a clue's photograph is a crop of it around the mark. */
   protected readonly photoImage = computed(() => {

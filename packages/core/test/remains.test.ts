@@ -1,0 +1,140 @@
+import { describe, expect, it } from 'vitest';
+import { applyEffects, casebook, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
+import { alternating, force, fx, high, loadExample, low } from './helpers.js';
+
+// What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
+// its own and "search"; the armed cultist and the hound have no `remains` and leave nothing.
+const example = loadExample();
+/** The cellar fight without its ending, so the party can look around afterwards. */
+const ctx = createContext(example.universe, { ...example.scenario, combats: example.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });
+
+function enterCombat(c: EngineContext = ctx): GameState {
+  let { state } = start(c, { party: [{ archetype: 'investigator' }, { archetype: 'fighter' }], seed: 'remains' });
+  state.flags['cellar-unlocked'] = true;
+  state = travel(c, state, 'cellar').state;
+  return alternating(interact(c, state, 'the-ritual').state);
+}
+
+/** Drops the named enemies (all of them when none is named) and lets c1's guard end or pass the turn. */
+function drop(state: GameState, ...ids: string[]): GameState {
+  const s = structuredClone(state);
+  for (const e of s.combat!.enemies) {
+    if (ids.length > 0 && !ids.includes(e.id)) continue;
+    e.health = 0;
+    e.down = true;
+  }
+  return s;
+}
+
+const BODY = 'fallen-cellar-ritual-cultist';
+/** Knives the party carries: the fighter starts with one. */
+const knives = (s: GameState) => s.party.reduce((n, c) => n + c.inventory.reduce((m, e) => m + (e.item === 'knife' ? e.quantity : 0), 0), 0);
+
+describe('remains', () => {
+  it('leaves the fallen in the room with what they carried, and tells the aftermath', () => {
+    const entered = enterCombat();
+    const won = combatGuard(ctx, drop(entered));
+    const state = won.state;
+    expect(state.combat).toBeUndefined();
+    expect(state.remains).toEqual([
+      { id: BODY, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, position: { x: 0.5, y: 0.84 }, loot: [{ item: 'knife', quantity: 1 }] },
+    ]);
+    const aftermath = won.events.find((e) => e.kind === 'aftermath');
+    expect(aftermath).toMatchObject({
+      combat: 'cellar-ritual',
+      result: 'victory',
+      fallen: [{ enemy: 'cultist', count: 1 }, { enemy: 'armed-cultist', count: 1 }, { enemy: 'hound', count: 1 }],
+      remains: [BODY],
+      loot: [],
+      recovered: [],
+    });
+    // The knife lies with the body, not in anybody's pack yet.
+    expect(knives(state)).toBe(knives(entered));
+  });
+
+  it('shows the remains as an area of the room with the kind’s clues and search', () => {
+    const state = combatGuard(ctx, drop(enterCombat())).state;
+    const view = locationView(ctx, state);
+    const area = view.areas.find((a) => a.area.id === BODY)!;
+    expect(area.remains?.enemy.id).toBe('cultist');
+    expect(area.area.image).toBe('images/enemies/remains-cultist.webp');
+    expect(area.done).toBe(false);
+    const there = view.clues.filter((c) => c.clue.area === BODY);
+    expect(there.map((c) => [c.clue.id, c.source, c.phase])).toEqual([
+      [`${BODY}-wrist`, 'universe', 'look'],
+      [`${BODY}-search`, 'universe', 'act'],
+    ]);
+  });
+
+  it('hands the loot over on search and finds the tattoo with a look', () => {
+    let state = combatGuard(ctx, drop(enterCombat())).state;
+    const before = state.minutes;
+    state = interact(ctx, state, `${BODY}-search`).state;
+    expect(state.clues[`${BODY}-search`]).toBe('resolved');
+    expect(state.party[0]!.inventory.find((e) => e.item === 'knife')?.quantity).toBe(1);
+    expect(state.minutes).toBe(before + 2);
+    // Searched once: nothing is handed over twice.
+    expect(() => interact(ctx, state, `${BODY}-search`)).toThrow(/not available/);
+
+    const missed = interact(ctx, force(state, high), `${BODY}-wrist`).state;
+    expect(missed.clues[`${BODY}-wrist`]).toBeUndefined();
+    expect(locationView(ctx, missed).clues.find((c) => c.clue.id === `${BODY}-wrist`)?.display).toBe('resolved');
+
+    state = interact(ctx, force(state, low), `${BODY}-wrist`).state;
+    expect(state.clues[`${BODY}-wrist`]).toBe('resolved');
+    expect(locationView(ctx, state).areas.find((a) => a.area.id === BODY)?.done).toBe(true);
+    // The casebook keeps what the body told.
+    expect(casebook(ctx, state).findings.map((f) => f.clue.id)).toContain(`${BODY}-wrist`);
+  });
+
+  it('leaves only those already down after a flight, and nothing where the fight says so', () => {
+    // Only the cultist is down; c1's guard passes the turn, then the fight is dropped as fled.
+    const fleeing = createContext(example.universe, { ...example.scenario, combats: example.scenario.combats.map((c) => ({ ...c, onFlee: [] })) });
+    const state = drop(enterCombat(fleeing), 'cultist-1');
+    state.combat!.turn = 0;
+    // athletics against the hound: only a 1 gets out.
+    const fled = fleeFrom(fleeing, state);
+    expect(fled.remains?.map((r) => [r.id, r.count])).toEqual([[BODY, 1]]);
+    expect(fled.log.find((e) => e.kind === 'aftermath')).toMatchObject({ result: 'flee', fallen: [{ enemy: 'cultist', count: 1 }] });
+
+    const sea = createContext(example.universe, {
+      ...example.scenario,
+      combats: example.scenario.combats.map((c) => ({ ...c, onVictory: [], enemies: c.enemies.map((g) => ({ ...g, remains: { clues: [], none: true } })) })),
+    });
+    const before = enterCombat(sea);
+    const gone = combatGuard(sea, drop(before)).state;
+    expect(gone.remains).toBeUndefined();
+    // Nothing stays, so what the cultist carried is picked up at once.
+    expect(knives(gone)).toBe(knives(before) + 1);
+  });
+
+  it('adds the fight’s own clues and clears the room on an effect', () => {
+    const letter = {
+      id: 'letter',
+      label: 'Letter',
+      imageWhen: 'open' as const,
+      costMinutes: 0,
+      interaction: { type: 'describe' as const, text: 'A letter in the breast pocket.', effects: [] },
+    };
+    const written = createContext(example.universe, {
+      ...example.scenario,
+      combats: example.scenario.combats.map((c) => ({
+        ...c,
+        onVictory: [],
+        enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { position: { x: 0.2, y: 0.7 }, clues: [letter], none: false } } : g)),
+      })),
+    });
+    const state = combatGuard(written, drop(enterCombat(written))).state;
+    expect(state.remains![0]!.position).toEqual({ x: 0.2, y: 0.7 });
+    const letterView = locationView(written, state).clues.find((c) => c.clue.id === `${BODY}-letter`);
+    expect(letterView?.source).toBe('scenario');
+    applyEffects(written, state, fx({ type: 'clearRemains' }));
+    expect(state.remains).toEqual([]);
+    expect(locationView(written, state).areas.some((a) => a.remains)).toBe(false);
+  });
+});
+
+import { combatFlee } from '../src/index.js';
+function fleeFrom(c: EngineContext, state: GameState): GameState {
+  return combatFlee(c, force(state, (r) => r === 1)).state;
+}

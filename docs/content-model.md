@@ -121,7 +121,7 @@ the engine:
 
 `setFlag`, `changeResource`, `addItem`, `removeItem`, `changeMoney`, `addCondition`,
 `removeCondition`, `incrementCounter`, `passTime`, `revealClue`, `resolveClue`,
-`progressGoal`, `moveTo`, `startCombat`, `startDialogue`, `narrate`,
+`progressGoal`, `moveTo`, `startCombat`, `clearRemains`, `startDialogue`, `narrate`,
 `endScenario`, `script`.
 
 `changeMoney` takes a `delta` and `who`. A gain goes to the actor, or with
@@ -271,6 +271,24 @@ of an attribute. The universe names the attribute in `settings.combat.initiative
 (lovecraft `agility`, gaslight `dexterity`, drift `reflexes`); an enemy has one number for it,
 `speed`, on the same 0–100 scale (default 50; a hound 70, a cultist 40). Higher goes first and
 the party wins a tie, so the party no longer always opens the fight.
+
+**Remains.** An enemy with `remains` stays in the room where it fell (2026-12-19) as something
+to step up to, like an area: `label` ("Cultist's body"), `description`, `image` (the fallen
+figure on the room's painting; without it the standing figure is laid down), `closeup` (the view
+its clues are placed on; without it the room's painting is pushed in), `search` (`label`,
+`position` on the close view, `costMinutes`, default 2) and `clues`. A clue there is a location's
+clue without `area`, `blocksProgress` and `repeatable`; its `position` is a point of the close
+view and its `image` is in the universe's folder. `imageWhen: found` on any clue shows its image
+only once its notice roll has found it. The enemy's `loot` is rolled as it falls and lies on the
+remains: "Search" hands it to whoever looks. An enemy without `remains` leaves nothing and its
+loot is picked up as a won fight ends. A fight can add to its own fallen in
+`enemies[].remains`: `position` (where they lie on the room's painting; otherwise along the
+floor), `clues` (only theirs; images in the scenario's folder) and `none: true` (nothing stays).
+Enemies of one kind from one fight share one remains (`count`). Its id is
+`fallen-<combat>-<enemy>` and its clues are `<that id>-<clue id>` (`-search` for the search), so
+a condition can ask for them. The effect `clearRemains` (`location` optional, the current one
+otherwise) takes them away. Remains last to the end of the scenario and are not carried into
+the next one.
 
 **Ammunition.** A weapon with `weapon.ammo: <type>` fires rounds of that type (2026-12-18,
 after drd-game's A18): an item with `kind: ammo` and `ammo: { type }` is such a round, and it

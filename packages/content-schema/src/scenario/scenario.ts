@@ -5,7 +5,8 @@ import { Condition } from '../common/condition.js';
 import { Effects } from '../common/effect.js';
 import { AssetPath, Id, LocalizedAsset, Minutes } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';
-import { Location } from './location.js';
+import { ImagePosition, Location } from './location.js';
+import { RemainsClue } from '../universe/entities.js';
 
 /** What an act needs. Counter goals are advanced by `progressGoal` effects. */
 export const Goal = z.discriminatedUnion('type', [
@@ -95,7 +96,20 @@ export type Dialogue = z.infer<typeof Dialogue>;
 export const Combat = z.strictObject({
   id: Id,
   intro: LocalizedText.optional(),
-  enemies: z.array(z.strictObject({ enemy: Id, count: z.number().int().min(1).default(1) })).min(1),
+  enemies: z
+    .array(
+      z.strictObject({
+        enemy: Id,
+        count: z.number().int().min(1).default(1),
+        /**
+         * What this fight adds to the remains of these enemies: where they lie on the room's
+         * painting, and clues only they carry (a letter in this one's pocket). `none` leaves
+         * nothing behind (the body falls into the sea).
+         */
+        remains: z.strictObject({ position: ImagePosition.optional(), clues: z.array(RemainsClue).default([]), none: z.boolean().default(false) }).optional(),
+      }),
+    )
+    .min(1),
   /** Mandatory fights cannot be fled. */
   mandatory: z.boolean().default(false),
   /** Modifiers that apply to every check in this fight (darkness, cramped space). */

@@ -29,6 +29,7 @@ import { bestRoller } from './character.js';
 import { findCharacter } from './condition.js';
 import { seedFromString } from './rng.js';
 import { useAbilityNow } from './combat.js';
+import { findClue } from './remains.js';
 import type { GameState, LogEntry } from './state.js';
 
 export interface ActionResult {
@@ -268,7 +269,7 @@ export function cluePhase(state: GameState, clue: Clue): 'look' | 'act' {
 
 /** Whether a clue of the current location can be engaged right now. */
 export function clueAvailable(ctx: EngineContext, state: GameState, clueId: string): boolean {
-  const found = ctx.clues.get(clueId);
+  const found = findClue(ctx, state, clueId);
   if (!found || found.locationId !== state.locationId) return false;
   const { clue } = found;
   if (!evaluate(ctx, state, clue.visibleIf)) return false;
@@ -333,7 +334,7 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
   const from = state.log.length;
   requireFree(state);
   if (!clueAvailable(ctx, state, clueId)) throw new EngineError('unavailable', `clue ${clueId} is not available`);
-  const { clue } = ctx.clues.get(clueId)!;
+  const { clue } = findClue(ctx, state, clueId)!;
   const inter = clue.interaction;
   const look = cluePhase(state, clue) === 'look';
   if (inter.type === 'choice' && !look) return finish(state, from);
@@ -376,9 +377,9 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
 function optionsOf(ctx: EngineContext, state: GameState, source: { clue?: string | undefined; event?: string | undefined }): { options: Option[]; clue?: string } {
   if (source.clue !== undefined) {
     if (!clueAvailable(ctx, state, source.clue)) throw new EngineError('unavailable', `clue ${source.clue} is not available`);
-    const looked = ctx.clues.get(source.clue)?.clue;
+    const looked = findClue(ctx, state, source.clue)?.clue;
     if (looked && cluePhase(state, looked) === 'look') throw new EngineError('unavailable', `clue ${source.clue} has not been looked at`);
-    const inter = ctx.clues.get(source.clue)!.clue.interaction;
+    const inter = findClue(ctx, state, source.clue)!.clue.interaction;
     if (inter.type !== 'choice') throw new EngineError('not-a-choice', `clue ${source.clue} is not a choice`);
     return { options: inter.options, clue: source.clue };
   }
@@ -411,7 +412,7 @@ export function choose(
   if (!evaluate(ctx, state, option.condition, { actorId })) throw new EngineError('unavailable', `option ${optionId} is not available`);
 
   if (source.event !== undefined) delete state.pending;
-  const clue = clueId !== undefined ? ctx.clues.get(clueId)?.clue : undefined;
+  const clue = clueId !== undefined ? findClue(ctx, state, clueId)?.clue : undefined;
   const started = state.minutes;
   advanceTime(ctx, state, (clue?.costMinutes ?? 0) + option.costMinutes);
   if (state.ending !== undefined) return finish(state, from);

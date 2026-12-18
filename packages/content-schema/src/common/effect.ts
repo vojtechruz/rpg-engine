@@ -30,6 +30,8 @@ export const Effect = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('progressGoal'), goal: Id, amount: z.number().int().default(1) }),
   z.strictObject({ type: z.literal('moveTo'), location: Id }),
   z.strictObject({ type: z.literal('startCombat'), combat: Id }),
+  /** Takes away what fallen enemies left in a location (the current one when not named): somebody cleaned up. */
+  z.strictObject({ type: z.literal('clearRemains'), location: Id.optional() }),
   z.strictObject({ type: z.literal('startDialogue'), dialogue: Id }),
   z.strictObject({ type: z.literal('narrate'), text: LocalizedText, audio: LocalizedAsset.optional() }),
   z.strictObject({ type: z.literal('endScenario'), ending: Id }),

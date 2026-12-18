@@ -6,6 +6,7 @@ import { BAR_ICONS, type BarIcon } from '@rpg-engine/content-schema';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import type { UiKey } from '../i18n/ui-strings';
+import { AftermathView } from '../screens/aftermath-view';
 import { CombatView } from '../screens/combat-view';
 import { ContentService } from '../content/content.service';
 import { sceneUrl } from '../content/scenes';
@@ -57,7 +58,7 @@ export function durationText(minutes: number): string {
 
 @Component({
   selector: 'app-game-shell',
-  imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, PartyStrip, TipDirective],
+  imports: [RouterOutlet, RouterLink, TextPipe, UiPipe, CombatView, AftermathView, PartyStrip, TipDirective],
   host: {
     '[class.play]': 'session.running()',
     '[class.on-table]': 'session.running() && table() !== undefined',
@@ -191,6 +192,8 @@ export function durationText(minutes: number): string {
         </main>
       } @else if (session.inCombat()) {
         <main class="screen play-stage"><app-combat-view /></main>
+      } @else if (session.aftermath()) {
+        <main class="screen play-stage"><app-aftermath-view /></main>
       } @else {
         <main class="screen play-stage"><router-outlet /></main>
       }
@@ -249,7 +252,7 @@ export class GameShell {
     this.url().startsWith('/play/map') ? 'map' : this.url().startsWith('/play/party') ? 'party' : this.url().startsWith('/play/case') ? 'case' : 'location',
   );
   /** A fight or an ending holds the stage: the map and the sheets wait. */
-  protected readonly locked = computed(() => this.session.inCombat() || this.session.ending() !== undefined);
+  protected readonly locked = computed(() => this.session.inCombat() || this.session.aftermath() !== undefined || this.session.ending() !== undefined);
   protected readonly dialHours = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
   /** The hands of the dial: angles that only grow with game time, so a hand never runs back. */
   protected readonly hands = computed(() => {

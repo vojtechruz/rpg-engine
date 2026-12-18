@@ -29,6 +29,7 @@ import {
   combatReload,
   combatUseItem,
   combatView,
+  findClue,
   useAbility,
   start,
   travel,
@@ -65,6 +66,12 @@ export class GameSessionService {
   readonly state = signal<GameState | undefined>(undefined);
   /** Log entries the last command produced; the UI shows them as the result of what the player just did. */
   readonly lastEvents = signal<LogEntry[]>([]);
+  /**
+   * How the last fight ended, while its screen is up (06 "After the fight"): set when a fight ends
+   * without ending the scenario, dropped when the player goes back to the room. Not saved: a
+   * reload lands in the room.
+   */
+  readonly aftermath = signal<Extract<LogEntry, { kind: 'aftermath' }> | undefined>(undefined);
   /** True while the needle of the last check is still moving. */
   readonly rolling = signal(false);
   readonly error = signal<string | undefined>(undefined);
@@ -219,6 +226,7 @@ export class GameSessionService {
     settleEquipment(ctx, state);
     this.state.set(state);
     this.lastEvents.set([]);
+    this.aftermath.set(undefined);
     this.narrator.stop();
     this.error.set(undefined);
     return true;
@@ -291,6 +299,7 @@ export class GameSessionService {
       this.scenarioDir.set(this.content.scenarioDir());
       this.state.set(state);
       this.lastEvents.set([]);
+      this.aftermath.set(undefined);
     this.narrator.stop();
       this.error.set(undefined);
       void this.autosave();
@@ -305,6 +314,7 @@ export class GameSessionService {
     this.ctx.set(undefined);
     this.state.set(undefined);
     this.lastEvents.set([]);
+    this.aftermath.set(undefined);
     this.narrator.stop();
   }
 
@@ -397,6 +407,11 @@ export class GameSessionService {
     return this.run((ctx, state) => combatGuard(ctx, state));
   }
 
+  /** Back to the room from the screen after a fight. */
+  dismissAftermath(): void {
+    this.aftermath.set(undefined);
+  }
+
   /** Plays the turn of the enemy the fight waits on. */
   combatEnemyTurn(): boolean {
     return this.run((ctx, state) => combatEnemyTurn(ctx, state));
@@ -480,7 +495,9 @@ export class GameSessionService {
 
   /** A clue's name for the log; the id when the scenario no longer has it. */
   clueLabel(id: string) {
-    return this.ctx()?.clues.get(id)?.clue.label ?? id;
+    const ctx = this.ctx();
+    const state = this.state();
+    return (ctx && state ? findClue(ctx, state, id)?.clue.label : undefined) ?? id;
   }
 
   characterName(id: string) {
@@ -526,6 +543,9 @@ export class GameSessionService {
       const result = fn(ctx, state);
       this.state.set(result.state);
       this.lastEvents.set(result.events);
+      const fought = result.events.find((e) => e.kind === 'aftermath');
+      if (fought?.kind === 'aftermath' && result.state.ending === undefined) this.aftermath.set(fought);
+      else if (result.state.ending !== undefined) this.aftermath.set(undefined);
       this.present(result);
       this.error.set(undefined);
       void this.autosave();

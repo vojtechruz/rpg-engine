@@ -108,6 +108,18 @@ export type LogEntry = { t: number } & (
       /** Rounds the attacker has left for this weapon after the shot, when it fires ammunition. */
       rounds?: number;
     }
+  /** How a fight ended, for the screen after it: who fell, what they left and what was picked up at once. */
+  | {
+      kind: 'aftermath';
+      combat: string;
+      result: 'victory' | 'flee';
+      rounds: number;
+      fallen: { enemy: string; count: number }[];
+      /** Ids of the remains left in the room. */
+      remains: string[];
+      loot: { who: string; item: string; quantity: number }[];
+      recovered: { who: string; item: string; quantity: number }[];
+    }
   | { kind: 'warning'; message: string }
 );
 
@@ -141,6 +153,21 @@ export interface CombatState {
   guarding: string[];
   /** Recoverable rounds that missed, picked up after a won fight. */
   missed?: { who: string; item: string }[];
+}
+
+/** What fallen enemies of one kind left in a room after one fight (`remains.ts`). */
+export interface RemainsState {
+  /** `fallen-<combat>-<enemy>`; also the id of the area and the prefix of its clues' ids. */
+  id: string;
+  location: string;
+  enemy: string;
+  combat: string;
+  /** How many of that kind fell there; they share one mark. */
+  count: number;
+  /** Where the mark lies on the room's painting. */
+  position: { x: number; y: number };
+  /** What they carried, rolled as they fell: "search" hands it over. */
+  loot: { item: string; quantity: number }[];
 }
 
 /** A scenario the party finished earlier in the campaign. */
@@ -184,6 +211,8 @@ export interface GameState {
   deadlinesPassed: string[];
   pending?: Pending;
   combat?: CombatState;
+  /** What fallen enemies left in the rooms of this scenario. */
+  remains?: RemainsState[];
   ending?: string;
   /**
    * Present once the developer console changed the game (`dev.ts`): such a state did not come from play

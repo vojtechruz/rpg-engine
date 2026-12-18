@@ -146,6 +146,7 @@ class Checker {
       case 'progressGoal': this.ref(path, 'goals', e.goal); break;
       case 'moveTo': this.ref(path, 'locations', e.location); break;
       case 'startCombat': this.ref(path, 'combats', e.combat); break;
+      case 'clearRemains': if (e.location !== undefined) this.ref(path, 'locations', e.location); break;
       case 'startDialogue': this.ref(path, 'dialogues', e.dialogue); break;
       case 'endScenario': this.ref(path, 'endings', e.ending); break;
       default: break;

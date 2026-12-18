@@ -4,7 +4,9 @@ import { previewCheck, type CheckPreview } from './check.js';
 import { evaluate, shortfall, type Shortfall } from './condition.js';
 import type { EngineContext } from './context.js';
 import { pickRoller } from './effects.js';
-import type { CheckRecord, ClueRecord, ClueState, GameState, LogEntry } from './state.js';
+import { cluesAt, findClue, remainsAreas, type AssetSource } from './remains.js';
+import type { CheckRecord, ClueRecord, ClueState, GameState, LogEntry, RemainsState } from './state.js';
+import type { Enemy } from '@rpg-engine/content-schema';
 
 /** How a clue shows on the location image. */
 export type ClueDisplay = 'hidden' | 'glimpsed' | 'available' | 'resolved';
@@ -23,6 +25,8 @@ export interface ClueView {
   glimpsedText?: LocalizedText | undefined;
   /** The party's last work on the clue, when it has engaged it. */
   record?: ClueRecord | undefined;
+  /** Whose folder the clue's image is in: the scenario's, or the universe's for a clue an enemy kind carries. */
+  source: AssetSource;
 }
 
 export interface ExitView {
@@ -40,6 +44,8 @@ export interface AreaView {
   area: Area;
   /** Every clue there is looked at and has nothing more for the party (and there is at least one). */
   done: boolean;
+  /** Set when the area is what fallen enemies left: its images are the universe's. */
+  remains?: { state: RemainsState; enemy: Enemy } | undefined;
 }
 
 export interface LocationView {
@@ -58,19 +64,20 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
   // Every clue in sight shows the same mark until it is looked at (06 "Searching a place"):
   // the mark never tells whether something is there. Done, it greys.
   const clues: ClueView[] = [];
-  const there = location.areas.filter((a) => evaluate(ctx, state, a.visibleIf));
-  for (const clue of location.clues) {
+  const fallen = remainsAreas(ctx, state, location.id);
+  const there = [...location.areas.filter((a) => evaluate(ctx, state, a.visibleIf)), ...fallen.map((f) => f.area)];
+  for (const { clue, source } of cluesAt(ctx, state, location.id)) {
     const s = state.clues[clue.id];
     if (clue.area !== undefined && !there.some((a) => a.id === clue.area)) continue;
     if (!evaluate(ctx, state, clue.visibleIf)) continue;
     const record = state.clueRecords?.[clue.id];
     const phase = cluePhase(state, clue);
     if ((s === 'resolved' && !clue.repeatable) || clueSpent(state, clue)) {
-      clues.push({ clue, display: 'resolved', state: s, phase, ready: false, record });
+      clues.push({ clue, display: 'resolved', state: s, phase, ready: false, record, source });
       continue;
     }
     const ready = clueAvailable(ctx, state, clue.id);
-    clues.push({ clue, display: 'available', state: s, phase, ready, retryHint: ready ? undefined : clue.retryHint, record });
+    clues.push({ clue, display: 'available', state: s, phase, ready, retryHint: ready ? undefined : clue.retryHint, record, source });
   }
 
   const exits: ExitView[] = [];
@@ -85,7 +92,8 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
   }
   const areas = there.map((area) => {
     const inside = clues.filter((c) => c.clue.area === area.id);
-    return { area, done: inside.length > 0 && inside.every((c) => c.display === 'resolved') };
+    const left = fallen.find((f) => f.area.id === area.id);
+    return { area, done: inside.length > 0 && inside.every((c) => c.display === 'resolved'), remains: left ? { state: left.remains, enemy: left.enemy } : undefined };
   });
   return { location, areas, clues, exits };
 }
@@ -112,7 +120,7 @@ export function optionsView(
   let text: LocalizedText | undefined;
   let clueCost = 0;
   if (source.clue !== undefined) {
-    const found = ctx.clues.get(source.clue);
+    const found = findClue(ctx, state, source.clue);
     if (found && found.clue.interaction.type === 'choice') {
       options = found.clue.interaction.options;
       text = found.clue.interaction.text;
@@ -145,7 +153,7 @@ export function optionsView(
 
 /** Preview of a `check` clue before the player commits. */
 export function cluePreview(ctx: EngineContext, state: GameState, clueId: string, actorId?: string): CheckPreview | undefined {
-  const found = ctx.clues.get(clueId);
+  const found = findClue(ctx, state, clueId);
   if (!found || found.clue.interaction.type !== 'check') return undefined;
   const check = found.clue.interaction.check;
   const roller = pickRoller(ctx, state, check, actorId);
@@ -322,7 +330,7 @@ export function casebook(ctx: EngineContext, state: GameState): Casebook {
     const location = ctx.locations.get(id);
     if (!location) continue;
     const clues: CaseClue[] = [];
-    for (const clue of location.clues) {
+    for (const { clue } of cluesAt(ctx, state, location.id)) {
       const s = state.clues[clue.id];
       const record = state.clueRecords?.[clue.id];
       if (s === 'resolved' && !clue.repeatable) {

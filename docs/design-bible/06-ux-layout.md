@@ -146,6 +146,41 @@ once every thing in the area has been looked at and has nothing more to give; an
 gone through never greys, even if it holds only flavour. The casebook lists an area's clues
 under the room and names the area in the clue's detail.
 
+Remains (2026-12-19; first the Kingsport cultist): an enemy that falls stays in the room where
+it fell, to the end of the scenario, and is something to investigate. Three views, each with a
+stand-in so nothing has to be drawn before it works:
+
+1. In the room the fallen figure lies on the painting and is itself the mark (`enemy_fallen`,
+   03), about a quarter of the painting wide, with a soft shadow; several of one kind from one
+   fight share one figure with "×2". Without a drawn figure the standing one lies on its side,
+   greyed. The pointer or the focus lights it like a mark; once everything on it has been looked
+   at it loses its colour, like any mark with nothing more to give.
+2. A click steps up to it exactly as to an area of a place: the close view (`remains_closeup`)
+   takes the painting's place, the plate names it ("Cultist's body ×2"), the side tells what the
+   party sees, and its clues are the ordinary marks on the close view (a wrist, a pocket). One of
+   them is always "Search", which hands over what the fallen carried. Without a close view the
+   room's painting is pushed in on the figure. Stepping up costs no time.
+3. A clue there opens like any clue; one worth it has a painting of its own (`remains_detail`).
+   A clue found by a roll shows that painting only once the roll has found it (`imageWhen:
+   found`), so the picture never gives away what the look might miss; until then the close view
+   is pushed in on the clue's mark.
+
+What lies on them is theirs: the weapon an enemy fought with is in its loot and is found by
+"Search", not handed over as the fight ends. The kind says what it leaves (a body, a wreck,
+nothing) and the clues every one of the kind carries; a fight adds clues only its own fallen
+carry and says where they lie. Time does not change remains. They are one level deep, like
+areas: they lie in the room, never inside another area.
+
+After the fight (2026-12-19): between a fight and the room stands one short screen, a card on
+the dimmed painting of the place: how it ended ("The fight is won", "You got away") and in how
+many rounds; who fell, as their figures in grey, those that stay lying framed in the clue colour;
+the party, each member with every resource as a bar and number, the down tag and conditions;
+what was picked up at once (arrows gathered after a won fight, the loot of an enemy that leaves
+nothing); and what stays in the room, with one line saying it can be looked over and searched
+there. One numbered option, also Enter, leads back to the room. Nothing is decided on it and it
+is not saved: a reload lands in the room. A fight that ends the scenario goes to the ending
+instead.
+
 Searching a place (2026-12-16; first in the professor's study, the same day in every Kingsport
 place of the example campaign): the party searches a room
 by clicking the things in it, and only the clue's view tells what came of it. Every thing in

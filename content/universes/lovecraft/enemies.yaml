@@ -7,7 +7,29 @@
   attacks:
     - { name: { cs: "Nůž", en: "Knife" }, chance: 40, damage: 2 }
   countsAs: [cultists-defeated]
-  loot: [{ item: knife, chance: 50 }]
+  # He fought with the knife, so it lies with him.
+  loot: [{ item: knife, chance: 100 }]
+  remains:
+    label: { cs: "Tělo kultisty", en: "Cultist's body" }
+    description: { cs: "Leží na zádech, kabát rozhalený. Bez nože v ruce vypadá jako kdokoli z přístavu.", en: "He lies on his back, the coat fallen open. Without the knife in his hand he looks like anyone from the harbour." }
+    image: images/enemies/enemy-cultist-fallen.png
+    closeup: images/enemies/remains-cultist.webp
+    search: { label: { cs: "Prohledat kapsy", en: "Search the pockets" }, position: { x: 0.6, y: 0.74 } }
+    clues:
+      - id: wrist
+        label: { cs: "Zápěstí", en: "Wrist" }
+        position: { x: 0.85, y: 0.72 }
+        image: images/enemies/remains-cultist-wrist.webp
+        imageWhen: found
+        costMinutes: 1
+        notice:
+          skill: spot
+          difficulty: 10
+          missedText: { cs: "Ruka rybáře: jizvy od lan a háčků, nic víc.", en: "A fisherman's hand: scars from lines and hooks, nothing more." }
+          glimpsedText: { cs: "Pod manžetou je na kůži něco tmavého. Špína, nebo inkoust; v tomhle světle se to nedá říct.", en: "There is something dark on the skin under the cuff. Dirt, or ink; in this light there is no telling." }
+        interaction:
+          type: describe
+          text: { cs: "Pod manžetou má na vnitřní straně zápěstí vytetovaný kruh přerušený na několika místech a v něm tři krátké čárky. Stejné znamení nese medailon Řádu. Nebyl to najatý rváč. Patřil k nim.", en: "Under the cuff, on the inside of his wrist, a tattooed ring broken in places, three short strokes inside it. The Order's medallion bears the same mark. He was no hired tough. He was one of them." }
 - id: armed-cultist
   image: images/enemies/enemy-armed-cultist.png
   name: { cs: "Ozbrojený kultista", en: "Armed cultist" }

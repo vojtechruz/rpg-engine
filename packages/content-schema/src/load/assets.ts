@@ -21,6 +21,11 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   check('universe.yaml', 'settings.creation.custom.image', universe.settings.creation.custom?.image);
   universe.settings.creation.custom?.portraits.forEach((p, i) => check('universe.yaml', `settings.creation.custom.portraits[${i}]`, p));
   universe.enemies.forEach((e, i) => check('enemies.yaml', `enemies[${i}].image`, e.image));
+  universe.enemies.forEach((e, i) => {
+    check('enemies.yaml', `enemies[${i}].remains.image`, e.remains?.image);
+    check('enemies.yaml', `enemies[${i}].remains.closeup`, e.remains?.closeup);
+    e.remains?.clues.forEach((c) => check('enemies.yaml', `enemies[${i}].remains.clues.${c.id}.image`, c.image));
+  });
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].image`, it.image));
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].scene`, it.scene));
   universe.attributes.forEach((a, i) => check('attributes.yaml', `attributes[${i}].icon`, a.icon));
@@ -56,6 +61,7 @@ export function scenarioAssetIssues(scenario: Scenario, dir: string): Issue[] {
   scenario.locations.forEach((l) => check('locations/*.yaml', `${l.id}.image`, l.image));
   scenario.locations.forEach((l) => l.areas.forEach((a) => check('locations/*.yaml', `${l.id}.areas.${a.id}.image`, a.image)));
   scenario.locations.forEach((l) => l.clues.forEach((c) => check('locations/*.yaml', `${l.id}.clues.${c.id}.image`, c.image)));
+  scenario.combats.forEach((c) => c.enemies.forEach((g) => g.remains?.clues.forEach((k) => check('combats/*.yaml', `${c.id}.enemies.${g.enemy}.remains.clues.${k.id}.image`, k.image))));
   scenario.dialogues.forEach((d) => check('dialogues/*.yaml', `${d.id}.npc.portrait`, d.npc.portrait));
   return issues;
 }

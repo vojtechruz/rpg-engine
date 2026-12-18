@@ -244,6 +244,11 @@ function applyEffect(ctx: EngineContext, state: GameState, e: Effect, scope: Sco
     case 'narrate':
       log(state, e.audio !== undefined ? { kind: 'narration', text: e.text, audio: e.audio } : { kind: 'narration', text: e.text });
       return;
+    case 'clearRemains': {
+      const where = e.location ?? state.locationId;
+      if (state.remains) state.remains = state.remains.filter((r) => r.location !== where);
+      return;
+    }
     case 'endScenario':
       endScenario(ctx, state, e.ending);
       return;

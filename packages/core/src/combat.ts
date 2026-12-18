@@ -20,6 +20,7 @@ import {
 import { rollDie } from './rng.js';
 import { reload, reloadAll, takeRound, weaponAmmo, type WeaponAmmo } from './ammo.js';
 import type { ActionResult } from './actions.js';
+import { remainsId, remainsSpot } from './remains.js';
 import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState } from './state.js';
 
 /*
@@ -450,7 +451,64 @@ function checkOutcome(ctx: EngineContext, state: GameState): boolean {
   return false;
 }
 
-/** Applies the outcome: loot and counters on victory, the scenario's effects, scene cleanup. */
+const tally = <T extends { quantity: number }>(list: T[], same: (x: T) => boolean, one: T): void => {
+  const have = list.find(same);
+  if (have) have.quantity += one.quantity;
+  else list.push(one);
+};
+
+/**
+ * What the fight leaves: the fallen stay in the room as remains with what they carried (a kind
+ * without `remains` leaves nothing, and its loot is picked up at once, after a won fight); won,
+ * the arrows that missed go back to whoever shot them. After a flight only those already down
+ * lie there. Ends with the `aftermath` entry the screen after the fight is told from.
+ */
+function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, def: NonNullable<ReturnType<EngineContext['combats']['get']>>, result: 'victory' | 'flee'): void {
+  const receiver = state.party.find((c) => !c.down) ?? leader(state);
+  const fallen: { enemy: string; count: number }[] = [];
+  const left = new Map<string, { item: string; quantity: number }[]>();
+  const loot: { who: string; item: string; quantity: number }[] = [];
+  const recovered: { who: string; item: string; quantity: number }[] = [];
+  const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && def.enemies.find((g) => g.enemy === kind)?.remains?.none !== true;
+  for (const e of combat.enemies) {
+    if (result !== 'victory' && !e.down) continue;
+    const kind = fallen.find((f) => f.enemy === e.enemy);
+    if (kind) kind.count++;
+    else fallen.push({ enemy: e.enemy, count: 1 });
+    for (const l of enemyOf(ctx, e).loot) {
+      const r = rollDie(state.rng, 100);
+      state.rng = r.state;
+      if (r.value > l.chance) continue;
+      if (stays(e.enemy)) {
+        const on = left.get(e.enemy) ?? [];
+        left.set(e.enemy, on);
+        tally(on, (x) => x.item === l.item, { item: l.item, quantity: 1 });
+      } else if (result === 'victory') {
+        addItem(ctx, state, receiver, l.item, 1);
+        tally(loot, (x) => x.item === l.item, { who: receiver.id, item: l.item, quantity: 1 });
+      }
+    }
+  }
+  const remains: string[] = [];
+  for (const f of fallen) {
+    if (!stays(f.enemy)) continue;
+    const id = remainsId(state, combat.combat, f.enemy);
+    const position = def.enemies.find((g) => g.enemy === f.enemy)?.remains?.position ?? remainsSpot(state, state.locationId);
+    (state.remains ??= []).push({ id, location: state.locationId, enemy: f.enemy, combat: combat.combat, count: f.count, position, loot: left.get(f.enemy) ?? [] });
+    remains.push(id);
+  }
+  if (result === 'victory') {
+    // Arrows that missed lie about the room; whoever shot them picks them up.
+    for (const m of combat.missed ?? []) {
+      const shooter = state.party.find((c) => c.id === m.who) ?? receiver;
+      addItem(ctx, state, shooter, m.item, 1);
+      tally(recovered, (x) => x.who === shooter.id && x.item === m.item, { who: shooter.id, item: m.item, quantity: 1 });
+    }
+  }
+  log(state, { kind: 'aftermath', combat: combat.combat, result, rounds: combat.round, fallen, remains, loot, recovered });
+}
+
+/** Applies the outcome: remains, loot and counters, the scenario's effects, scene cleanup. */
 export function finishCombat(ctx: EngineContext, state: GameState, result: 'victory' | 'defeat' | 'flee'): void {
   const combat = state.combat;
   if (!combat) return;
@@ -463,22 +521,8 @@ export function finishCombat(ctx: EngineContext, state: GameState, result: 'vict
   for (const c of state.party) {
     for (const id of [...c.conditions]) if (ctx.conditions.get(id)?.duration === 'scene') removeCondition(ctx, state, c, id);
   }
-  if (result === 'victory') {
-    const receiver = state.party.find((c) => !c.down) ?? leader(state);
-    for (const e of combat.enemies) {
-      for (const loot of enemyOf(ctx, e).loot) {
-        const r = rollDie(state.rng, 100);
-        state.rng = r.state;
-        if (r.value <= loot.chance) addItem(ctx, state, receiver, loot.item, 1);
-      }
-    }
-    // Arrows that missed lie about the room; whoever shot them picks them up.
-    for (const m of combat.missed ?? []) {
-      const shooter = state.party.find((c) => c.id === m.who) ?? receiver;
-      addItem(ctx, state, shooter, m.item, 1);
-    }
-    if (clue !== undefined) setClueState(state, clue, 'resolved');
-  }
+  if (result !== 'defeat') leaveBehind(ctx, state, combat, def, result);
+  if (result === 'victory' && clue !== undefined) setClueState(state, clue, 'resolved');
   const effects = result === 'victory' ? def.onVictory : result === 'defeat' ? def.onDefeat : def.onFlee;
   applyEffects(ctx, state, effects, {});
   extendClueRecord(state, clue);

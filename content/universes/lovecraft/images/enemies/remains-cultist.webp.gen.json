@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-18T23:17:44+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A close view from directly above, as someone kneeling over him would see: the upper body of the man from the attached reference image lying motionless on his back on bare dark floorboards, knocked out. The same clothes: a long dark oilskin coat fallen open over a grey wool jersey, the wool collar loose around his chin, a dark knitted watch cap, eyes closed, face calm and partly in shadow. His head is at the upper left; his right arm lies stretched outward across the lower right of the picture, palm up, the oilskin cuff pushed back a little so the inner wrist is bare; the wide coat pocket on his left hip, in the lower middle of the picture, gapes a little. No blood, no wounds, no weapon, nothing gory: a quiet, sober study, like a police sketch of a man found on a floor. One small warm kerosene lamp glow from the lower left on the boards and the coat, the rest falling into blue-grey shadow. The figure from the cap to the belt fills the frame; landscape composition, worn floorboards running across the whole background, edge to edge.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA close view from directly above, as someone kneeling over him would see: the upper body of the man from the attached reference image lying motionless on his back on bare dark floorboards, knocked out. The same clothes: a long dark oilskin coat fallen open over a grey wool jersey, the wool collar loose around his chin, a dark knitted watch cap, eyes closed, face calm and partly in shadow. His head is at the upper left; his right arm lies stretched outward across the lower right of the picture, palm up, the oilskin cuff pushed back a little so the inner wrist is bare; the wide coat pocket on his left hip, in the lower middle of the picture, gapes a little. No blood, no wounds, no weapon, nothing gory: a quiet, sober study, like a police sketch of a man found on a floor. One small warm kerosene lamp glow from the lower left on the boards and the coat, the rest falling into blue-grey shadow. The figure from the cap to the belt fills the frame; landscape composition, worn floorboards running across the whole background, edge to edge.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content\\universes\\lovecraft\\images\\enemies\\enemy-cultist.png",
+      "sha256": "01dfd6eb02d6a487ed686b4b77aebffe81a5cac264620ebeaa4a9d918910a477"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1853,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 829
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 2196
+  },
+  "notes": "",
+  "output": "remains-cultist.webp",
+  "sha256": "1d8242914e73cd77b692a8345f713923ada70705d4552437ed7c01b30a1b874a",
+  "post_processing": [
+    "converted png -> webp quality 86 (Pillow)"
+  ],
+  "asset_type": "remains_closeup",
+  "shipped": "webp 1536x1024, quality 86",
+  "sha256_shipped": "e70fa4366c2de7f459cedf841257f0ef54425dec35e9243652b0d6e75c6d6d39"
+}

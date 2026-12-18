@@ -763,6 +763,34 @@ html[data-log-surface="paper"] .node:disabled:not(.current) .node-tag { color: v
 .btn.opt.leave { color: var(--color-text-muted); }
 button.clue-pin { padding: 0; cursor: var(--cursor-hand); }
 /* An area of the place to step up to (06): the same disc as a clue, a frame for its glyph, a square corner to tell it without colour. */
+/* After the fight (06): one card on the dimmed painting of the place. */
+.combat-stage.aftermath { height: 100%; }
+.aftermath-card {
+  position: relative; width: min(38rem, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: var(--space-4);
+  h1 { margin: 0; font-size: var(--text-2xl, 1.75rem); }
+  section { gap: var(--space-2); }
+}
+.aftermath-foe { display: inline-flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-md);
+  .portrait { width: 3rem; height: 3rem; filter: grayscale(1) brightness(0.8); }
+  /* Those that stay lying in the room keep the accent of a clue still to look at. */
+  &.stays { border-color: var(--color-clue-available); }
+}
+.aftermath-member { display: grid; grid-template-columns: minmax(8rem, 1fr) repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--space-2) var(--space-3); align-items: center;
+  &.down strong { color: var(--color-text-muted); }
+}
+.aftermath-res { display: flex; flex-direction: column; gap: 2px; .bar { display: block; } .fill { display: block; height: 100%; } }
+/* What a fallen enemy left (06 "Remains"): its figure lies on the painting and is the mark itself.
+   Looked over, it loses its colour like a resolved mark. */
+.fallen {
+  position: absolute; translate: -50% -50%; width: 24%; padding: 0; border: 0; background: none; cursor: var(--cursor-look); z-index: 1;
+  img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0.35rem 0.5rem rgb(0 0 0 / 0.55)); transition: filter var(--motion-fast) var(--motion-easing), opacity var(--motion-fast) var(--motion-easing); }
+  /* No lying figure drawn yet: the standing one, laid on its side. */
+  &.stand-in { width: 14%; img { rotate: -90deg; filter: grayscale(0.6) drop-shadow(0 0.35rem 0.5rem rgb(0 0 0 / 0.55)); } }
+  &:hover img, &:focus-visible img { filter: brightness(1.25) drop-shadow(0 0 0.5rem var(--color-clue-available)); }
+  &:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: var(--radius-md); }
+  &.resolved img { filter: grayscale(1) brightness(0.8); opacity: 0.6; }
+  .fallen-count { position: absolute; right: 8%; bottom: 8%; padding: 0 var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface-raised); font-size: var(--text-sm); }
+}
 .hotspot.area { border-radius: 22%; cursor: var(--cursor-hand); .mark-glyph { display: grid; place-items: center; } svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } &.resolved { cursor: var(--cursor-hand); } }
 /* The casebook (06): places as cards with their clues, beside them what the party has established. */
 .case-places { overflow-y: auto; padding-right: var(--space-2); }

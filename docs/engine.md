@@ -248,11 +248,24 @@ condition. When the order wraps, the round counter increases and
 deadlines can end a scenario mid-fight.
 
 The fight ends when every enemy is down (**victory**: `countsAs` counters
-were incremented as each enemy fell, loot is rolled per item, the clue that
-started it is resolved, `onVictory` runs) or every party member is down
+were incremented as each enemy fell, the clue that started it is resolved,
+`onVictory` runs) or every party member is down
 (**defeat**: `onDefeat`), or on a successful flee. Conditions with duration
 `scene` end with the fight; the environment is cleared. Attack checks grow
 skills like any other.
+
+What a fight leaves (`remains.ts`): after a victory every enemy, after a flight
+those already down, has its `loot` rolled. A kind with `remains` stays in the
+room as a `RemainsState` in `state.remains` (one per kind and fight, with the
+count, where it lies and what it carried); a kind without leaves nothing and,
+after a victory, its loot goes to the first standing member. Recoverable rounds
+that missed return after a victory. The last entry is `aftermath` (result,
+rounds, who fell, the remains left, what was picked up), which the screen after
+the fight is told from. `locationView` adds each remains of the current location
+as an area (`AreaView.remains`) and its clues (the kind's, the fight's, and
+"search") as ordinary clues with `source: 'universe' | 'scenario'` for their
+images; `findClue` resolves a clue id whether the scenario wrote it or remains
+carry it, so `interact`, `choose` and the casebook treat both alike.
 
 `combatView` gives the screen the order, enemies with per-weapon previews
 (exact chance and damage after armor), usable items and abilities, and the

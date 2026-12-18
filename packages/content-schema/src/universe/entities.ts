@@ -3,6 +3,8 @@ import { Condition } from '../common/condition.js';
 import { Effects } from '../common/effect.js';
 import { AssetPath, Delta, Id, Percent, ScriptId } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';
+import { Clue, ImagePosition } from '../scenario/location.js';
+import { Minutes } from '../common/ids.js';
 
 const Named = {
   id: Id,
@@ -169,6 +171,32 @@ export const EnemyAttack = z.strictObject({
   inflicts: Id.optional(),
 });
 
+/** A clue on what a fallen enemy leaves: a clue of a location without what only a room's clue needs. */
+export const RemainsClue = Clue.omit({ area: true, blocksProgress: true, repeatable: true });
+export type RemainsClue = z.infer<typeof RemainsClue>;
+
+/**
+ * What an enemy leaves in the room when it falls (a body, a wreck): a mark on the room's painting
+ * the party can step up to, with clues of its own and "search", which hands over its `loot`.
+ * It stays to the end of the scenario. An enemy without `remains` leaves nothing and its loot is
+ * picked up as the fight ends.
+ */
+export const Remains = z.strictObject({
+  /** What the mark is called: "Cultist's body", "Wrecked drone". */
+  label: LocalizedText,
+  /** What the party sees standing over it. */
+  description: LocalizedText.optional(),
+  /** The fallen figure on the room's painting, a transparent cut-out. Without it the standing figure is laid down, greyed. */
+  image: AssetPath.optional(),
+  /** The remains seen close: the painting its clues are placed on. Without it the room's painting is pushed in. */
+  closeup: AssetPath.optional(),
+  /** "Search": its name, where it sits on the close view, and the minutes it takes. */
+  search: z.strictObject({ label: LocalizedText.optional(), position: ImagePosition.optional(), costMinutes: Minutes.default(2) }).prefault({}),
+  /** Clues on every remains of this kind (a tattoo all of them wear); positions are points of the close view. */
+  clues: z.array(RemainsClue).default([]),
+});
+export type Remains = z.infer<typeof Remains>;
+
 export const Enemy = z.strictObject({
   ...Named,
   image: AssetPath.optional(),
@@ -182,6 +210,7 @@ export const Enemy = z.strictObject({
   /** Counters incremented on the party when this enemy is defeated. */
   countsAs: z.array(Id).default([]),
   loot: z.array(z.strictObject({ item: Id, chance: Percent.default(100) })).default([]),
+  remains: Remains.optional(),
 });
 export type Enemy = z.infer<typeof Enemy>;
 
