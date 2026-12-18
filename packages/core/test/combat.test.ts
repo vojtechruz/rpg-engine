@@ -2,21 +2,30 @@ import { describe, expect, it } from 'vitest';
 import {
   EngineError,
   applyEffects,
-  combatAbility,
-  combatAttack,
-  combatFlee,
-  combatGuard,
-  combatUseItem,
+  actingEnemy,
+  combatAbility as abilityOnly,
+  combatAttack as attackOnly,
+  combatEnemyTurn,
+  combatFlee as fleeOnly,
+  combatGuard as guardOnly,
+  combatUseItem as useItemOnly,
   combatView,
   createContext,
   interact,
+  rollDie,
   start,
   travel,
   type GameState,
 } from '../src/index.js';
-import { any, force, fx, high, loadExample, low } from './helpers.js';
+import { alternating, any, force, fx, high, loadExample, low, settled } from './helpers.js';
 
 const ctx = loadExample();
+// The rules below are told with the enemies answering at once; the turns themselves have their own tests.
+const combatAttack = settled(attackOnly);
+const combatGuard = settled(guardOnly);
+const combatFlee = settled(fleeOnly);
+const combatUseItem = settled(useItemOnly);
+const combatAbility = settled(abilityOnly);
 const crit = (r: number) => r >= 1 && r <= 4;
 const hit = (r: number) => r >= 6 && r <= 10;
 const miss = (r: number) => r >= 90 && r <= 95;
@@ -25,16 +34,73 @@ const fumble = (r: number) => r >= 96;
 const first = (r: number) => r <= 50;
 const second = (r: number) => r > 50;
 
-/** Starts a two-member party and walks straight into the cellar fight. */
-function enterCombat(seed = 'combat'): GameState {
+/** Starts a two-member party and walks straight into the cellar fight, as the dice order it. */
+function rolledCombat(seed = 'combat', rolls: Array<(r: number) => boolean> = []): GameState {
   let { state } = start(ctx, { party: [{ archetype: 'investigator' }, { archetype: 'fighter' }], seed });
   state.flags['cellar-unlocked'] = true;
   state = travel(ctx, state, 'cellar').state;
-  return interact(ctx, state, 'the-ritual').state;
+  return interact(ctx, rolls.length > 0 ? forceD10(state, ...rolls) : state, 'the-ritual').state;
 }
 
+/** The same fight in a fixed order: c1, cultist, c2, armed cultist, hound. */
+function enterCombat(seed = 'combat'): GameState {
+  return alternating(rolledCombat(seed));
+}
+
+/** Forces the next d10 rolls (initiative), as `force` does for d100. */
+function forceD10(state: GameState, ...wanted: Array<(roll: number) => boolean>): GameState {
+  for (let seed = 1; seed < 1_000_000; seed++) {
+    let s = seed;
+    if (wanted.every((pred) => {
+      const r = rollDie(s, 10);
+      s = r.state;
+      return pred(r.value);
+    })) return { ...state, rng: seed };
+  }
+  throw new Error('no rng state found');
+}
+const d = (n: number) => (r: number) => r === n;
+
 describe('combat', () => {
-  it('sets up alternating order, enemy instances and the first turn', () => {
+  it('orders the fight by initiative: d10 plus a tenth of agility or speed, the party first on a tie', () => {
+    // Bonuses: investigator and fighter by agility, cultist 4, armed cultist 4, hound 7.
+    const agility = (id: string) => Math.floor(rolledCombat().party.find((c) => c.id === id)!.attributes['agility']! / 10);
+    const state = rolledCombat('combat', [d(5), d(5), d(10), d(1), d(5 + agility('c1') - 7)]);
+    const cs = state.combat!;
+    expect(cs.initiative).toEqual({
+      c1: { roll: 5, bonus: agility('c1') },
+      c2: { roll: 5, bonus: agility('c2') },
+      'cultist-1': { roll: 10, bonus: 4 },
+      'armed-cultist-1': { roll: 1, bonus: 4 },
+      'hound-1': { roll: 5 + agility('c1') - 7, bonus: 7 },
+    });
+    // The cultist rolled 14 and opens; the hound ties with c1 and goes after the party member.
+    expect(cs.order[0]).toBe('cultist-1');
+    expect(cs.order.indexOf('c1')).toBeLessThan(cs.order.indexOf('hound-1'));
+    expect(cs.order.at(-1)).toBe('armed-cultist-1');
+    expect(cs.turn).toBe(0);
+    const view = combatView(ctx, state)!;
+    expect(view.actor).toBeUndefined();
+    expect(view.enemyTurn?.id).toBe('cultist-1');
+    expect(view.order[0]!.initiative).toEqual({ roll: 10, bonus: 4 });
+    expect(() => attackOnly(ctx, state, 'cultist-1')).toThrow(/turn/);
+  });
+
+  it('plays an enemy turn as an action of its own', () => {
+    const state = enterCombat();
+    expect(() => combatEnemyTurn(ctx, state)).toThrow(/turn/);
+    // c1 shoots; the fight then waits on the cultist.
+    const shot = attackOnly(ctx, force(state, low), 'cultist-1');
+    expect(shot.events.filter((e) => e.kind === 'attack')).toHaveLength(1);
+    expect(actingEnemy(shot.state)?.id).toBe('cultist-1');
+    expect(combatView(ctx, shot.state)!.actor).toBeUndefined();
+    const answer = combatEnemyTurn(ctx, force(shot.state, any, any, miss));
+    expect(answer.events.filter((e) => e.kind === 'attack').map((e) => e.kind === 'attack' && e.attacker)).toEqual(['cultist-1']);
+    expect(combatView(ctx, answer.state)!.actor?.id).toBe('c2');
+    expect(actingEnemy(answer.state)).toBeUndefined();
+  });
+
+  it('sets up enemy instances and the first turn', () => {
     const state = enterCombat();
     const cs = state.combat!;
     expect(cs.order).toEqual(['c1', 'cultist-1', 'c2', 'armed-cultist-1', 'hound-1']);

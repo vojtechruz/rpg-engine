@@ -266,6 +266,12 @@ kit's `equipped: true` must name a weapon or armour, at most one per slot; the c
 reports two armours or two melee weapons worn at once. A save from before slots that wore two
 items of one slot keeps the first worn when it is loaded.
 
+**Initiative.** The order of a fight is rolled once as it starts (2026-12-19): d10 plus a tenth
+of an attribute. The universe names the attribute in `settings.combat.initiativeAttribute`
+(lovecraft `agility`, gaslight `dexterity`, drift `reflexes`); an enemy has one number for it,
+`speed`, on the same 0–100 scale (default 50; a hound 70, a cultist 40). Higher goes first and
+the party wins a tie, so the party no longer always opens the fight.
+
 **Ammunition.** A weapon with `weapon.ammo: <type>` fires rounds of that type (2026-12-18,
 after drd-game's A18): an item with `kind: ammo` and `ammo: { type }` is such a round, and it
 must be `stackable`. Each shot uses one round, whatever the roll. A weapon with `ammoMax`

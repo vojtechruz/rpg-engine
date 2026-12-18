@@ -131,8 +131,10 @@ export interface EnemyState {
 export interface CombatState {
   combat: string;
   round: number;
-  /** Participant ids, party members and enemy instances alternating. */
+  /** Participant ids in the order of their turns, by initiative. */
   order: string[];
+  /** What each participant rolled for the order: a d10 and a tenth of their attribute or speed. */
+  initiative?: Record<string, { roll: number; bonus: number }>;
   turn: number;
   enemies: EnemyState[];
   /** Participants guarding until their next turn. */

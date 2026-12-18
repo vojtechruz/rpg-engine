@@ -3,6 +3,7 @@
   name: { cs: "Kultista", en: "Cultist" }
   description: { cs: "Člověk z města v obyčejném kabátě, s nožem v ruce. Útočí zblízka.", en: "A townsman in an ordinary coat, knife in hand. Attacks up close." }
   health: 9
+  speed: 40
   attacks:
     - { name: { cs: "Nůž", en: "Knife" }, chance: 40, damage: 2 }
   countsAs: [cultists-defeated]
@@ -12,6 +13,7 @@
   name: { cs: "Ozbrojený kultista", en: "Armed cultist" }
   description: { cs: "Kultista s revolverem. Střílí z dálky a míří lépe, než by měl.", en: "A cultist with a revolver. Shoots from a distance and aims better than he should." }
   health: 9
+  speed: 45
   attacks:
     - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4 }
   countsAs: [cultists-defeated]
@@ -20,6 +22,7 @@
   name: { cs: "Pes Řádu", en: "Hound of the Order" }
   description: { cs: "Něco mezi psem a tím, co nemá být.", en: "Something between a dog and what should not be." }
   health: 15
+  speed: 70
   armor: 1
   attacks:
     - { name: { cs: "Kousnutí", en: "Bite" }, chance: 55, damage: 3, inflicts: wounded }

@@ -3,6 +3,7 @@
   name: { cs: "Údržbový dron", en: "Maintenance drone" }
   description: { cs: "Svařovací rameno, které už nerozlišuje trup od posádky.", en: "A welding arm that no longer tells hull from crew." }
   health: 6
+  speed: 55
   armor: 1
   attacks:
     - { name: { cs: "Řezací laser", en: "Cutting laser" }, chance: 45, damage: 2 }
@@ -14,6 +15,7 @@
   name: { cs: "Sběrač", en: "Scavenger" }
   description: { cs: "Ozbrojený člověk, který obírá stanici o to, co zbylo. Střílí z pistole, často nese {item:power-cell|energetický článek}.", en: "An armed stranger stripping the station of what is left. Shoots a pistol, often carries a {item:power-cell}." }
   health: 8
+  speed: 50
   attacks:
     - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3 }
   loot: [{ item: power-cell, chance: 60 }]

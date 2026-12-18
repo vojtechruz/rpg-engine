@@ -23,9 +23,10 @@ import type { ActionResult } from './actions.js';
 import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState } from './state.js';
 
 /*
- * Turn-based combat without positions. The order alternates party members and
- * enemies; the player controls every party member, enemies act automatically
- * between player actions. Every action here ends the acting character's turn.
+ * Turn-based combat without positions. Everybody rolls initiative once when the fight starts and
+ * the order holds to its end. The player controls every party member; an enemy's turn is an action
+ * of its own (`combatEnemyTurn`), so whoever shows the fight can stop on it. Every action here ends
+ * the turn of whoever acted.
  */
 
 function requireCombat(state: GameState): CombatState {
@@ -59,7 +60,33 @@ function standingEnemies(combat: CombatState): EnemyState[] {
   return combat.enemies.filter((e) => !e.down);
 }
 
-/** Creates the combat state: enemy instances and the alternating turn order. */
+/** A tenth of the attribute or speed, added to the d10 of initiative. */
+function initiativeBonus(value: number): number {
+  return Math.floor(value / 10);
+}
+
+/**
+ * Rolls initiative: d10 plus a tenth of the universe's initiative attribute for a party member, of
+ * `speed` for an enemy. Higher goes first; the party wins a tie, then whoever was listed earlier.
+ */
+function rollInitiative(ctx: EngineContext, state: GameState, enemies: EnemyState[]): Pick<CombatState, 'order' | 'initiative'> {
+  const attribute = ctx.universe.settings.combat.initiativeAttribute;
+  const entries: { id: string; party: boolean; total: number }[] = [];
+  const initiative: NonNullable<CombatState['initiative']> = {};
+  const roll = (id: string, party: boolean, bonus: number) => {
+    const r = rollDie(state.rng, 10);
+    state.rng = r.state;
+    initiative[id] = { roll: r.value, bonus };
+    entries.push({ id, party, total: r.value + bonus });
+  };
+  for (const c of state.party) roll(c.id, true, initiativeBonus(attribute !== undefined ? (c.attributes[attribute] ?? 50) : 50));
+  for (const e of enemies) roll(e.id, false, initiativeBonus(enemyOf(ctx, e).speed));
+  // Array.prototype.sort is stable: equal totals on one side keep the listed order.
+  entries.sort((a, b) => b.total - a.total || Number(b.party) - Number(a.party));
+  return { order: entries.map((e) => e.id), initiative };
+}
+
+/** Creates the combat state: enemy instances and the turn order by initiative. */
 export function initCombat(ctx: EngineContext, state: GameState, combatId: string): CombatState {
   const def = ctx.combats.get(combatId);
   if (!def) throw new EngineError('unknown-combat', `unknown combat ${combatId}`);
@@ -76,21 +103,9 @@ export function initCombat(ctx: EngineContext, state: GameState, combatId: strin
   }
   // Between fights there is always time to reload.
   for (const c of state.party) reloadAll(ctx, c);
-  const party = state.party.map((c) => c.id);
-  const order: string[] = [];
-  for (let i = 0; i < Math.max(party.length, enemies.length); i++) {
-    const p = party[i];
-    const e = enemies[i];
-    if (p !== undefined) order.push(p);
-    if (e !== undefined) order.push(e.id);
-  }
-  const combat: CombatState = { combat: combatId, round: 1, order, turn: 0, enemies, guarding: [] };
-  // Skip party members who are already down; enemies never act before the first player action.
-  while (combat.turn < order.length && !state.party.some((c) => c.id === order[combat.turn] && !c.down)) {
-    const id = order[combat.turn];
-    if (enemies.some((e) => e.id === id)) break;
-    combat.turn++;
-  }
+  const combat: CombatState = { combat: combatId, round: 1, turn: 0, enemies, guarding: [], ...rollInitiative(ctx, state, enemies) };
+  // A party member who walked in already down is passed over.
+  while (combat.turn < combat.order.length - 1 && state.party.some((c) => c.id === combat.order[combat.turn] && c.down)) combat.turn++;
   log(state, { kind: 'combat', phase: 'start', round: 1 });
   return combat;
 }
@@ -359,7 +374,40 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
   }
 }
 
-/** Advances past the current participant; enemies act until a party member is up or the fight ends. */
+/** The enemy whose turn it is; undefined on a party member's turn and outside a fight. */
+export function actingEnemy(state: GameState): EnemyState | undefined {
+  const combat = state.combat;
+  if (!combat) return undefined;
+  const id = combat.order[combat.turn];
+  return combat.enemies.find((e) => e.id === id && !e.down);
+}
+
+/** The enemy on turn attacks a standing party member picked at random; then the turn passes on. */
+export function combatEnemyTurn(ctx: EngineContext, input: GameState): ActionResult {
+  const state = structuredClone(input);
+  const from = state.log.length;
+  const combat = requireCombat(state);
+  const enemy = actingEnemy(state);
+  if (!enemy) throw new EngineError('not-enemy-turn', `it is ${combat.order[combat.turn]}'s turn`);
+  const target = pick(state, state.party.filter((c) => !c.down));
+  if (target) enemyAttack(ctx, state, combat, enemy, target);
+  endTurn(ctx, state);
+  return { state, events: state.log.slice(from) };
+}
+
+/** Plays enemy turns until a party member is up or the fight is over: for tests and headless play. */
+export function combatEnemyTurns(ctx: EngineContext, input: GameState): ActionResult {
+  let state = input;
+  const events: ActionResult['events'] = [];
+  for (let guard = 0; guard < 100 && state.ending === undefined && actingEnemy(state); guard++) {
+    const step = combatEnemyTurn(ctx, state);
+    state = step.state;
+    events.push(...step.events);
+  }
+  return { state, events };
+}
+
+/** Passes the turn to the next participant still standing; ends the fight when one side is down. */
 function endTurn(ctx: EngineContext, state: GameState): void {
   const combat = state.combat;
   if (!combat) return;
@@ -383,9 +431,7 @@ function endTurn(ctx: EngineContext, state: GameState): void {
       return;
     }
     const enemy = combat.enemies.find((e) => e.id === id);
-    if (!enemy || enemy.down) continue;
-    const target = pick(state, state.party.filter((c) => !c.down));
-    if (target) enemyAttack(ctx, state, combat, enemy, target);
+    if (enemy && !enemy.down) return;
   }
 }
 
@@ -457,7 +503,18 @@ export interface CombatView {
   combat: NonNullable<EngineContext['combats'] extends Map<string, infer C> ? C : never>;
   state: CombatState;
   actor: CharacterState | undefined;
-  order: { id: string; name: LocalizedText; party: boolean; down: boolean; acting: boolean; guarding: boolean }[];
+  /** The enemy on turn, when it is not a party member's: `combatEnemyTurn` plays it. */
+  enemyTurn: EnemyState | undefined;
+  order: {
+    id: string;
+    name: LocalizedText;
+    party: boolean;
+    down: boolean;
+    acting: boolean;
+    guarding: boolean;
+    /** What they rolled for the order; absent in a fight saved before initiative existed. */
+    initiative?: { roll: number; bonus: number } | undefined;
+  }[];
   enemies: EnemyView[];
   items: { item: Item; quantity: number }[];
   /** `missing` names the first resource the actor is short of for an ability they cannot afford. */
@@ -499,6 +556,7 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
       down: member?.down ?? enemy?.down ?? false,
       acting: i === cs.turn,
       guarding: cs.guarding.includes(id),
+      initiative: cs.initiative?.[id],
     };
   });
   const items = actor
@@ -526,7 +584,7 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
         : undefined,
   };
   const reloads = weapons.flatMap((w) => (w.item && w.ammo?.canReload ? [{ item: w.item, ammo: w.ammo }] : []));
-  return { combat: def, state: cs, actor, order, enemies, items, abilities, flee, canAttack: weapons.length > 0, reloads };
+  return { combat: def, state: cs, actor, enemyTurn: actingEnemy(state), order, enemies, items, abilities, flee, canAttack: weapons.length > 0, reloads };
 }
 
 /** Effective skill helper re-exported for UI convenience. */

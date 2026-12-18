@@ -175,6 +175,8 @@ export const Enemy = z.strictObject({
   health: z.number().int().min(1),
   armor: z.number().int().min(0).default(0),
   attacks: z.array(EnemyAttack).min(1),
+  /** How quick it is, on the scale of an attribute: a tenth of it is added to the d10 of initiative. */
+  speed: Percent.default(50),
   /** Modifier applied to the party's flee check. Agile monsters are negative. */
   fleeModifier: Delta.default(0),
   /** Counters incremented on the party when this enemy is defeated. */

@@ -23,6 +23,7 @@ import {
   nextScenario,
   combatAbility,
   combatAttack,
+  combatEnemyTurn,
   combatFlee,
   combatGuard,
   combatReload,
@@ -394,6 +395,11 @@ export class GameSessionService {
 
   combatGuard(): boolean {
     return this.run((ctx, state) => combatGuard(ctx, state));
+  }
+
+  /** Plays the turn of the enemy the fight waits on. */
+  combatEnemyTurn(): boolean {
+    return this.run((ctx, state) => combatEnemyTurn(ctx, state));
   }
 
   combatReload(weaponItemId?: string): boolean {

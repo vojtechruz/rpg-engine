@@ -79,6 +79,14 @@ const SAMPLE: Record<string, string> = {
         </div>
 
         <div class="panel">
+          <div class="row between"><strong>{{ 'set.combat' | ui }}</strong><span class="muted small">{{ 'set.combatHint' | ui }}</span></div>
+          <label class="field">
+            <span>{{ 'set.enemyTurnPause' | ui }}</span>
+            <input type="checkbox" [checked]="s().enemyTurnPause !== false" (change)="settings.update({ enemyTurnPause: checked($event) })" />
+          </label>
+        </div>
+
+        <div class="panel">
           <div class="row between">
             <strong>{{ 'set.narrator' | ui }}</strong>
             <span class="muted small">@if (!fromWorlds) {{{ content.universe()?.narrator?.name | t }} · }{{ 'set.subtitles' | ui }}</span>

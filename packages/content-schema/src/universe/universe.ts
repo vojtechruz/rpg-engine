@@ -35,6 +35,11 @@ export const UniverseSettings = z.strictObject({
       /** Skill used to attack without a weapon; without it an unarmed character cannot attack. */
       unarmedSkill: Id.optional(),
       unarmedDamage: z.number().int().min(0).default(1),
+      /**
+       * Attribute behind initiative: at the start of a fight everybody rolls d10 plus a tenth of
+       * it (an enemy a tenth of its `speed`). Without it a party member counts as 50.
+       */
+      initiativeAttribute: Id.optional(),
       /** Modifier on attacks against a guarding character. */
       guardModifier: Delta.default(-20),
       /** Default chance (percent) of a random event when travelling between places. */

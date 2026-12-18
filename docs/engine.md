@@ -214,9 +214,19 @@ action refuses while something is pending.
 Turn-based, without positions. `startCombat` (from a clue, an effect or an
 event) sets the combat's environment modifiers and builds `state.combat`:
 enemy instances (`cultist-1`, `cultist-2`…, each with its own health) and a
-turn order that alternates party members and enemies (P1, E1, P2, E2, the rest
-appended). The player controls every party member in order; enemies act
-automatically between player actions.
+turn order by initiative. Everybody rolls once as the fight starts: d10 plus a
+tenth (rounded down) of the universe's `combat.initiativeAttribute` for a party
+member (50 when the universe names none), of `speed` for an enemy. Higher goes
+first; on a tie a party member goes before an enemy, then whoever was listed
+earlier. The order holds to the end of the fight and the rolls are kept in
+`state.combat.initiative` (the order row shows them as a tooltip). There is no
+surprise and no ambush yet.
+
+The player controls every party member. An enemy's turn is an action of its own:
+when `combatView().enemyTurn` is set (and `actor` is not), `combatEnemyTurn()`
+plays it and passes the turn on, so the screen can stop on each enemy.
+`combatEnemyTurns()` plays them until a party member is up, for tests and
+headless play.
 
 Actions for the acting character, each ending the turn:
 
@@ -229,7 +239,7 @@ Actions for the acting character, each ending the turn:
 | `combatAbility(ability, target?)` | Pays the ability's resource costs, applies its effects (and script). `useAbility` does the same outside combat. |
 | `combatFlee()` | Refused in a `mandatory` fight. Check on `combat.fleeSkill` with the worst `fleeModifier` among standing enemies; without a flee skill it always succeeds. Success ends the fight with `onFlee`; failure gives the most agile enemy a free attack and the turn passes. |
 
-Enemy turns: a random standing target, a random attack of the enemy, then a
+Enemy turns (`combatEnemyTurn`): a random standing target, a random attack of the enemy, then a
 roll against `chance` + environment (+ guard). Degrees as above; physical
 damage (the universe's `primaryResource`) is reduced by the target's equipped
 armor, other resources are not. A hit applies the attack's `inflicts`

@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
 import { loadScenario, loadUniverse } from '@rpg-engine/content-schema/node';
-import { createContext, rollDie, type EngineContext, type GameState } from '../src/index.js';
+import { combatEnemyTurns, createContext, rollDie, type ActionResult, type EngineContext, type GameState } from '../src/index.js';
 
 const root = resolve(import.meta.dirname, '../../../content');
 
@@ -35,6 +35,35 @@ export const any = () => true;
 /** Returns a copy of the state with the RNG forced so the next rolls go as wanted. */
 export function force(state: GameState, ...wanted: Array<(roll: number) => boolean>): GameState {
   return { ...state, rng: rngFor(...wanted) };
+}
+
+/**
+ * Puts a fight just begun into a fixed order (party and enemies alternating, the party first), so a
+ * test does not hang on the initiative rolls.
+ */
+export function alternating(state: GameState): GameState {
+  const combat = state.combat;
+  if (!combat) return state;
+  const party = state.party.map((c) => c.id);
+  const order: string[] = [];
+  for (let i = 0; i < Math.max(party.length, combat.enemies.length); i++) {
+    const p = party[i];
+    const e = combat.enemies[i];
+    if (p !== undefined) order.push(p);
+    if (e !== undefined) order.push(e.id);
+  }
+  combat.order = order;
+  combat.turn = 0;
+  return state;
+}
+
+/** A combat action followed by the enemies' turns, on one stream of dice. */
+export function settled<A extends unknown[]>(action: (ctx: EngineContext, ...rest: A) => ActionResult) {
+  return (ctx: EngineContext, ...rest: A): ActionResult => {
+    const own = action(ctx, ...rest);
+    const theirs = combatEnemyTurns(ctx, own.state);
+    return { state: theirs.state, events: [...own.events, ...theirs.events] };
+  };
 }
 
 import { Condition, Effect } from '@rpg-engine/content-schema';

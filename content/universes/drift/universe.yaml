@@ -13,7 +13,7 @@ settings:
   oddsDisplay: { investigation: exact, combat: exact }
   showGlimpsedClues: false
   skillGrowth: false
-  combat: { fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
+  combat: { initiativeAttribute: reflexes, fleeSkill: zero-g, unarmedSkill: brawling, unarmedDamage: 1, guardModifier: -15, travelEventChance: 30 }
   # A crew is trained, not built: small adjustments only, and a larger step.
   creation:
     # Names: a custom character starts with one, the dice beside the name field draws another.

@@ -11,14 +11,15 @@ import {
   locationView,
   mapView,
   optionsView,
-  combatAttack,
+  combatAttack as attackOnly,
   start,
   travel,
   useItem,
 } from '../src/index.js';
-import { any, force, fx, high, loadExample, low } from './helpers.js';
+import { alternating, any, force, fx, high, loadExample, low, settled } from './helpers.js';
 
 const ctx = loadExample();
+const combatAttack = settled(attackOnly);
 const noEvent = (r: number) => r > 20;
 
 describe('the missing scholar', () => {
@@ -139,7 +140,7 @@ describe('the missing scholar', () => {
     const sanityBefore = state.party[1]!.resources['sanity']!.current;
     state = travel(ctx, state, 'cellar').state;
     expect(state.party[1]!.resources['sanity']!.current).toBe(sanityBefore - 1);
-    state = interact(ctx, state, 'the-ritual').state;
+    state = alternating(interact(ctx, state, 'the-ritual').state);
     expect(state.pending).toEqual({ type: 'combat', combat: 'cellar-ritual', clue: 'the-ritual' });
     expect(state.environment.map((m) => m.value)).toEqual([-25]);
     expect(state.combat?.order).toEqual(['c1', 'cultist-1', 'c2', 'armed-cultist-1', 'hound-1']);

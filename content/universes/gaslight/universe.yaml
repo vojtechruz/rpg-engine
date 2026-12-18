@@ -21,7 +21,7 @@ settings:
     - { cs: "Téměř jisté", en: "Almost certain" }
   showGlimpsedClues: true
   skillGrowth: true
-  combat: { fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
+  combat: { initiativeAttribute: dexterity, fleeSkill: athletics, unarmedSkill: melee, unarmedDamage: 1, guardModifier: -20 }
   # Weight in kilograms: an Ulster coat, a lantern and a camera add up fast.
   # Money is on: what a custom character does not spend at the start stays in the purse.
   money: { enabled: true, currency: "£" }

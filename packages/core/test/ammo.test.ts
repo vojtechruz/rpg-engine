@@ -17,7 +17,7 @@ import {
   type EngineContext,
   type GameState,
 } from '../src/index.js';
-import { force } from './helpers.js';
+import { alternating, force } from './helpers.js';
 
 // Ammunition after drd-game's A18: a shot uses a round, a revolver holds six and reloading in a
 // fight costs a turn; arrows that miss are picked up after a won fight.
@@ -42,7 +42,7 @@ function enterCombat(c: EngineContext = ctx, prepare?: (s: GameState) => void): 
   prepare?.(state);
   state.flags['cellar-unlocked'] = true;
   state = travel(c, state, 'cellar').state;
-  return interact(c, state, 'the-ritual').state;
+  return alternating(interact(c, state, 'the-ritual').state);
 }
 
 const gun = (s: GameState) => s.party[0]!.inventory.find((e) => e.item === 'revolver')!;
@@ -117,7 +117,8 @@ describe('ammunition', () => {
       e.health = 0;
       e.down = true;
     }
-    // Any action ends the fight once nobody stands; a guard is the simplest.
+    // Any action ends the fight once nobody stands; a guard by the fighter is the simplest.
+    won.combat!.turn = won.combat!.order.indexOf('c2');
     const end = combatGuard(ctx, won).state;
     expect(end.combat).toBeUndefined();
     expect(spareRounds(ctx, end.party[0]!, 'arrow')).toBe(3);

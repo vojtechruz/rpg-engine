@@ -36,6 +36,9 @@ export * from './campaign.js';
 export * from './dev.js';
 export {
   actingCharacter,
+  actingEnemy,
+  combatEnemyTurn,
+  combatEnemyTurns,
   armorOf,
   weaponOptions,
   fleePenalty,

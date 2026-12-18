@@ -2,6 +2,7 @@
   name: { cs: "Člen lóže", en: "Lodge member" }
   description: { cs: "Večerní oblek pod černým hábitem, síťka přes oči, bílé rukavice. Čeká u dveří, jako by mu patřily.", en: "Evening dress under a black robe, a net over the eyes, white gloves. Waits at the door as if it were his." }
   health: 8
+  speed: 40
   attacks:
     - { name: { cs: "Rána holí", en: "Cane blow" }, chance: 40, damage: 2 }
     - { name: { cs: "Derringer", en: "Derringer" }, chance: 30, damage: 3 }
@@ -13,6 +14,7 @@
   name: { cs: "Najatý rváč", en: "Hired bruiser" }
   description: { cs: "Dokař, kterému někdo zaplatil, aby se neptal. Neptá se.", en: "A docker somebody paid not to ask questions. He does not ask." }
   health: 10
+  speed: 45
   attacks:
     - { name: { cs: "Pěst", en: "Fist" }, chance: 45, damage: 2, inflicts: wounded }
     - { name: { cs: "Obušek", en: "Cosh" }, chance: 35, damage: 3 }

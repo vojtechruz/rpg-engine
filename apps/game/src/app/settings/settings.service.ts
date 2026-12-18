@@ -21,6 +21,8 @@ export interface Settings {
   narrator: NarratorSettings;
   /** Interface size in percent of the root font size; undefined scales with the window (bible 05, UI scale). */
   uiScale?: number;
+  /** Stop on each enemy's turn in a fight before it acts; off, enemies act at once. Missing means on. */
+  enemyTurnPause?: boolean;
 }
 
 /** The fixed interface sizes offered next to automatic. */
@@ -99,6 +101,7 @@ function readSettings(): Settings {
     if (typeof parsed.language === 'string') settings.language = parsed.language;
     if (typeof parsed.uiLanguage === 'string') settings.uiLanguage = parsed.uiLanguage;
     if ((UI_SCALES as readonly unknown[]).includes(parsed.uiScale)) settings.uiScale = parsed.uiScale;
+    if (typeof parsed.enemyTurnPause === 'boolean') settings.enemyTurnPause = parsed.enemyTurnPause;
     return settings;
   } catch {
     return defaults;

@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadScenario, loadUniverse } from '@rpg-engine/content-schema/node';
 import { EngineError, choose, clockView, combatFlee, combatView, createContext, goalsView, interact, locationView, start, travel } from '../src/index.js';
-import { force, low } from './helpers.js';
+import { alternating, force, low } from './helpers.js';
 
 // The second universe exists to show the core is world-agnostic: it has no
 // mental resource, other attributes, skills and resources, exact odds and no
@@ -46,8 +46,8 @@ describe('the second universe', () => {
     expect(locationView(ctx, state).clues.map((c) => c.clue.id)).toEqual(['drones']);
 
     // The drones are a fight; the engine builds it from the universe's enemies and lets the party flee on zero-g.
-    const fight = interact(ctx, state, 'drones').state;
-    expect(fight.combat?.order).toEqual(['c1', 'maintenance-drone-1', 'c2', 'maintenance-drone-2']);
+    const fight = alternating(interact(ctx, state, 'drones').state);
+    expect([...fight.combat!.order].sort()).toEqual(['c1', 'c2', 'maintenance-drone-1', 'maintenance-drone-2']);
     expect(new Set(combatView(ctx, fight)!.enemies[0]!.attacks.map((a) => a.weapon.skill))).toEqual(new Set(['brawling']));
     const fled = combatFlee(ctx, force(fight, low)).state;
     expect(fled.combat).toBeUndefined();

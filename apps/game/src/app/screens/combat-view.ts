@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import type { Degree, LocalizedText } from '@rpg-engine/content-schema';
 import type { CheckPreview, EnemyView, WeaponAmmo } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
@@ -13,15 +13,21 @@ import { WhyNot } from '../shell/why-not';
 import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
+import { SettingsService } from '../settings/settings.service';
 import { DigitKeys, typing } from '../shell/digit-keys';
 import { LogLinePipe } from '../session/log-line.pipe';
 import { TipDirective } from '../tip/tip.directive';
+import type { TipTopic } from '../tip/tip';
 
 /**
  * Turn-based combat on the skeleton of the location screen (design bible 06): the turn order and
  * the enemies on the dimmed painting of the place; beside them the acting character's numbered
- * actions with exact odds and the fight log. The party is the shell's strip.
+ * actions with exact odds and the fight log. The party is the shell's strip. On an enemy's turn
+ * the screen stops: the enemy is marked, and it acts after a moment or on Continue.
  */
+
+/** How long the fight stands on an enemy's turn before the enemy acts. */
+export const ENEMY_TURN_MS = 1400;
 @Component({
   selector: 'app-combat-view',
   imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, WhyNot],
@@ -41,7 +47,7 @@ import { TipDirective } from '../tip/tip.directive';
             </div>
             <div class="row gap wrap">
               @for (o of cv.order; track o.id) {
-                <span class="tag" [class.acting]="o.acting" [class.down-tag]="o.down" [class.enemy-tag]="!o.party">
+                <span class="tag" [class.acting]="o.acting" [class.down-tag]="o.down" [class.enemy-tag]="!o.party" [appTip]="initiativeTip(o)">
                   {{ o.name | t }}@if (o.guarding) { · {{ 'combat.guarding' | ui }} }@if (o.down) { · {{ 'common.down' | ui }} }
                 </span>
               }
@@ -49,12 +55,21 @@ import { TipDirective } from '../tip/tip.directive';
           </div>
 
           <div class="combat-stage" [style.background-image]="stageImage()">
+          @if (lastStrike(); as e) {
+            <div [class]="'strike check ' + e.degree" role="status">
+              <span class="small">
+                <strong>{{ session.participantName(e.attacker) | t }}</strong> → <strong>{{ session.participantName(e.target) | t }}</strong> · {{ e.weapon | t }}
+                · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }
+              </span>
+            </div>
+          }
           <div class="enemies">
             @for (e of cv.enemies; track e.state.id) {
               <button
                 type="button"
                 class="card selectable"
-                [class.selected]="target()?.state.id === e.state.id"
+                [class.acting]="cv.enemyTurn?.id === e.state.id"
+                [class.selected]="cv.actor && target()?.state.id === e.state.id"
                 [attr.aria-pressed]="target()?.state.id === e.state.id"
                 [appTip]="{ kind: 'enemy', id: e.enemy.id }"
                 [disabled]="e.state.down"
@@ -128,6 +143,17 @@ import { TipDirective } from '../tip/tip.directive';
               </div>
             </div>
           }
+          @if (cv.enemyTurn; as foe) {
+            <div class="panel focus">
+              <strong class="title">{{ 'combat.enemyTurn' | ui: { name: session.participantName(foe.id) | t } }}</strong>
+              <div class="actions">
+                <button type="button" class="btn opt" (click)="session.combatEnemyTurn()">
+                  <span>{{ 'combat.continue' | ui }}</span>
+                  <span class="muted small">{{ (pauses() ? 'combat.continueHint' : 'combat.enemyTurnHint') | ui }}</span>
+                </button>
+              </div>
+            </div>
+          }
           <div class="panel log play-log">
             <strong>{{ 'combat.log' | ui }}</strong>
             @for (e of recentLog(); track $index) {
@@ -153,7 +179,31 @@ export class CombatView {
   protected readonly session = inject(GameSessionService);
   private readonly content = inject(ContentService);
   private readonly ui = inject(UiTextService);
+  private readonly settings = inject(SettingsService);
   protected readonly targetId = signal<string | undefined>(undefined);
+  protected readonly pauses = computed(() => this.settings.settings().enemyTurnPause !== false);
+  /** The attack the last enemy turn made, kept on the stage until the next action replaces it. */
+  protected readonly lastStrike = computed(() => {
+    const enemies = new Set((this.session.combatView()?.enemies ?? []).map((e) => e.state.id));
+    for (const e of [...this.session.lastEvents()].reverse()) if (e.kind === 'attack' && enemies.has(e.attacker)) return e;
+    return undefined;
+  });
+
+  constructor() {
+    // The fight waits on an enemy: it acts after the pause (at once with the pause off). Every
+    // enemy turn is a new state, so this runs again for the next enemy in the order.
+    effect((onCleanup) => {
+      if (!this.session.combatView()?.enemyTurn) return;
+      const timer = setTimeout(() => this.session.combatEnemyTurn(), this.pauses() ? ENEMY_TURN_MS : 0);
+      onCleanup(() => clearTimeout(timer));
+    });
+  }
+
+  /** Who rolled what for the order, as the tooltip of an order tag. */
+  protected initiativeTip(o: { name: LocalizedText; initiative?: { roll: number; bonus: number } | undefined }): TipTopic | undefined {
+    const i = o.initiative;
+    return i ? { kind: 'text', title: o.name, body: this.ui.t('combat.initiative', { total: i.roll + i.bonus, roll: i.roll, bonus: i.bonus }) } : undefined;
+  }
   protected readonly target = computed<EnemyView | undefined>(() => {
     const cv = this.session.combatView();
     const id = this.targetId();
