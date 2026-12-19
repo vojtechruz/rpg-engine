@@ -20,10 +20,13 @@ import { TipDirective } from '../tip/tip.directive';
 import type { TipTopic } from '../tip/tip';
 
 /**
- * Turn-based combat on the skeleton of the location screen (design bible 06): the turn order and
- * the enemies on the dimmed painting of the place; beside them the acting character's numbered
- * actions with exact odds and the fight log. The party is the shell's strip. On an enemy's turn
- * the screen stops: the enemy is marked, and it acts after a moment or on Continue.
+ * Turn-based combat as a scene on the skeleton of the location screen (design bible 06): the
+ * order of turns as a row of faces, and the enemies standing on the painting of the place as
+ * their cut-out figures, each over a plate with its name, health and what changes its numbers;
+ * beside them the acting character's numbered actions with exact odds and the fight log. The
+ * party is the shell's strip. On an enemy's turn the screen stops: the enemy is marked, and it
+ * acts after a moment or on Continue. Motion is procedural only: figures breathe, one that was
+ * hit shakes, one that struck leans in.
  */
 
 /** How long the fight stands on an enemy's turn before the enemy acts. */
@@ -42,19 +45,22 @@ export const ENEMY_TURN_MS = 1400;
               <span class="muted small">
                 {{ 'combat.round' | ui: { n: cv.state.round } }} · {{ 'combat.perRound' | ui: { n: cv.combat.minutesPerRound } }}
                 @if (cv.combat.mandatory) { · {{ 'combat.mandatory' | ui }} }
-                @for (m of session.state()?.environment ?? []; track $index) { · {{ m.label | t }} {{ m.value }} }
               </span>
+              <div class="chips">
+                @for (m of session.state()?.environment ?? []; track $index) { <span class="tag chip">{{ m.label | t }} {{ signed(m.value) }}</span> }
+              </div>
             </div>
-            <div class="row gap wrap">
+            <ol class="order-row" [attr.aria-label]="'combat.order' | ui">
               @for (o of cv.order; track o.id) {
-                <span class="tag" [class.acting]="o.acting" [class.down-tag]="o.down" [class.enemy-tag]="!o.party" [appTip]="initiativeTip(o)">
-                  {{ o.name | t }}@if (o.guarding) { · {{ 'combat.guarding' | ui }} }@if (o.down) { · {{ 'common.down' | ui }} }
-                </span>
+                <li class="order-token" [class.acting]="o.acting" [class.down]="o.down" [class.foe]="!o.party" [class.guarding]="o.guarding" [appTip]="orderTip(o)" [attr.aria-label]="o.name | t" tabindex="0">
+                  <app-asset-image class="portrait" [src]="orderImage(o)" alt="" />
+                  @if (orderIndex(o.id); as n) { <span class="order-n">{{ n }}</span> }
+                </li>
               }
-            </div>
+            </ol>
           </div>
 
-          <div class="combat-stage" [style.background-image]="stageImage()">
+          <div class="combat-stage combat-scene" [style.background-image]="stageImage()">
           @if (lastReload(); as r) {
             <div class="strike" role="status">
               <span class="small"><strong>{{ 'log.reloads' | ui: { who: session.participantName(r) | t } }}</strong></span>
@@ -67,23 +73,39 @@ export const ENEMY_TURN_MS = 1400;
               </span>
             </div>
           }
-          <div class="enemies">
-            @for (e of cv.enemies; track e.state.id) {
+          <div class="figures" [style.--count]="cv.enemies.length" [style.--fig]="figureHeight(cv.enemies.length)">
+            @for (e of cv.enemies; track e.state.id; let i = $index) {
               <button
                 type="button"
-                class="card selectable"
+                [class]="'figure ' + (motion().of[e.state.id] ?? '')"
                 [class.acting]="cv.enemyTurn?.id === e.state.id"
                 [class.selected]="cv.actor && target()?.state.id === e.state.id"
+                [class.down]="e.state.down"
+                [class.lying]="e.state.down && e.enemy.remains?.image"
+                [style.--phase]="i"
                 [attr.aria-pressed]="target()?.state.id === e.state.id"
                 [appTip]="{ kind: 'enemy', id: e.enemy.id }"
                 [disabled]="e.state.down"
                 (click)="targetId.set(e.state.id)"
               >
-                <app-asset-image class="portrait enemy" [src]="enemyImage(e)" [alt]="e.name | t" />
-                <strong>{{ e.name | t }} @if (sameKind(e) > 1) { {{ e.state.index }} }</strong>
-                <span class="small">{{ 'combat.health' | ui }} {{ e.state.health }} / {{ e.state.maxHealth }}@if (e.enemy.armor) { · {{ 'combat.armor' | ui: { n: e.enemy.armor } }} }@if (e.enemy.fleeModifier) { · {{ 'combat.fleeMod' | ui: { n: e.enemy.fleeModifier } }} }</span>
-                <div [class]="'bar ' + barState(e.state.health, e.state.maxHealth)"><div class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></div></div>
-                @if (e.state.down) { <span class="muted small">{{ 'common.down' | ui }}</span> }
+                <span class="figure-art"><app-asset-image [src]="figureImage(e)" [alt]="e.name | t" /></span>
+                <span class="plate">
+                  <strong class="plate-name">{{ e.name | t }}@if (sameKind(e) > 1) { {{ ' ' + e.state.index }} }</strong>
+                  @if (e.state.down) {
+                    <span class="muted small">{{ 'common.down' | ui }}</span>
+                  } @else {
+                    <span class="plate-health">
+                      <span [class]="'bar ' + barState(e.state.health, e.state.maxHealth)"><span class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></span></span>
+                      <span class="small num">{{ e.state.health }}/{{ e.state.maxHealth }}</span>
+                    </span>
+                    <span class="chips">
+                      @if (cv.enemyTurn?.id === e.state.id) { <span class="tag chip acting">{{ 'combat.acting' | ui }}</span> }
+                      @if (cv.actor && target()?.state.id === e.state.id) { <span class="tag chip aim">{{ 'combat.target' | ui }}</span> }
+                      @if (e.enemy.armor) { <span class="tag chip">{{ 'combat.armor' | ui: { n: e.enemy.armor } }}</span> }
+                      @if (e.enemy.fleeModifier) { <span class="tag chip">{{ 'combat.fleeMod' | ui: { n: signed(e.enemy.fleeModifier) } }}</span> }
+                    </span>
+                  }
+                </span>
               </button>
             }
           </div>
@@ -212,11 +234,65 @@ export class CombatView {
     });
   }
 
-  /** Who rolled what for the order, as the tooltip of an order tag. */
-  protected initiativeTip(o: { name: LocalizedText; initiative?: { roll: number; bonus: number } | undefined }): TipTopic | undefined {
+  /** Who it is, what it rolled for the order and what it is doing, as the tooltip of an order token. */
+  protected orderTip(o: { name: LocalizedText; down: boolean; guarding: boolean; initiative?: { roll: number; bonus: number } | undefined }): TipTopic {
     const i = o.initiative;
-    return i ? { kind: 'text', title: o.name, body: this.ui.t('combat.initiative', { total: i.roll + i.bonus, roll: i.roll, bonus: i.bonus }) } : undefined;
+    const lines = [
+      ...(i ? [this.ui.t('combat.initiative', { total: i.roll + i.bonus, roll: i.roll, bonus: i.bonus })] : []),
+      ...(o.guarding ? [this.ui.t('combat.guarding')] : []),
+      ...(o.down ? [this.ui.t('common.down')] : []),
+    ];
+    return { kind: 'text', title: o.name, body: lines.join(' · ') };
   }
+
+  /** The face of an order token: a member's portrait, an enemy's figure. */
+  protected orderImage(o: { id: string; party: boolean }): string | undefined {
+    const state = this.session.state();
+    if (o.party) {
+      const c = state?.party.find((m) => m.id === o.id);
+      const portrait = c?.portrait ?? (c?.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype)?.portrait : undefined);
+      return assetUrl(this.content.universeDir(), portrait);
+    }
+    const e = this.session.combatView()?.enemies.find((x) => x.state.id === o.id);
+    return e ? this.enemyImage(e) : undefined;
+  }
+
+  /** The number that tells enemies of one kind apart, on the token as on the plate. */
+  protected orderIndex(id: string): number | undefined {
+    const e = this.session.combatView()?.enemies.find((x) => x.state.id === id);
+    return e && this.sameKind(e) > 1 ? e.state.index : undefined;
+  }
+
+  /** How tall a standing figure is, in hundredths of the stage: one enemy is the motif, a crowd is small. */
+  protected figureHeight(count: number): number {
+    return [66, 66, 60, 52, 46][Math.min(count, 4)] ?? 40;
+  }
+
+  /** Standing, its figure; down, what it leaves lying, when the kind has that picture. */
+  protected figureImage(e: EnemyView): string | undefined {
+    return assetUrl(this.content.universeDir(), e.state.down ? (e.enemy.remains?.image ?? e.enemy.image) : e.enemy.image);
+  }
+
+  protected signed(n: number): string {
+    return n > 0 ? `+${n}` : `${n}`;
+  }
+
+  private beat = 0;
+  /**
+   * What the last action did to the figures: one that was hit shakes, one that struck leans in.
+   * The class carries the beat's parity, so the same figure hit twice in a row moves twice.
+   */
+  protected readonly motion = computed(() => {
+    const events = this.session.lastEvents();
+    const tick = ++this.beat % 2;
+    const of: Record<string, string> = {};
+    for (const e of events) {
+      if (e.kind !== 'attack') continue;
+      if (e.damage > 0) of[e.target] = `hit-${tick}`;
+      of[e.attacker] ??= `lunge-${tick}`;
+    }
+    return { of };
+  });
   protected readonly target = computed<EnemyView | undefined>(() => {
     const cv = this.session.combatView();
     const id = this.targetId();
