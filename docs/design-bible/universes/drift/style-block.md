@@ -30,7 +30,7 @@ Appended to the subject prompt by hand (or by a project skill) according to
 - portrait: `Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat hull panel #121820 background.`
 - item: `Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow, no vignette, nothing painted outside the subject.` (run with `--background transparent`)
 - location: `Wide establishing shot, horizon at one third, no characters unless stated.` (size 1536x1024)
-- enemy: `Full body, three-quarter view, facing left, readable silhouette, generous margin, fully transparent background: no glow, no vignette, nothing painted outside the subject.` (run with `--background transparent`)
+- enemy: `Full body, front view, the figure facing the viewer and looking at us, readable silhouette, generous margin, fully transparent background: no glow, no vignette, nothing painted outside the subject.` (run with `--background transparent`)
 - icon sheet: `Icon sheet of six icons in a 3 by 2 grid, equal cells, generous spacing, each icon alone in its cell, one single motif per icon and nothing else, solid filled silhouettes with at most one cut-out, every edge hard and crisp, no glow, no bloom, no blur, no halo; fully transparent background, no discs, no frames, nothing drawn outside the icon shapes.` (run with `--background transparent`, cut with Pillow and an alpha threshold)
 - ui_mock: describe the engine zones in reading order and ask for `blank label bars where text would be`
 

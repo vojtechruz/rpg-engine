@@ -24,7 +24,7 @@ Appended to the subject prompt by hand (or by a project skill) according to
 - portrait: `Bust, three-quarter view, eye level, subject centred with generous margin, no hands. Plain flat slate background #1E2327, no scene.`
 - item: `Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background` (run with `--background transparent`)
 - location: `Wide establishing shot, horizon at one third, no characters unless stated` (size 1536x1024)
-- enemy: `Full body, three-quarter view, facing left, readable silhouette, feet on the ground, generous margin, fully transparent background` (run with `--background transparent`)
+- enemy: `Full body, front view, the figure facing the viewer and looking at us, readable silhouette, feet on the ground, generous margin, fully transparent background` (run with `--background transparent`)
 - icon sheet: `Icon sheet of six icons in a 3 by 2 grid, equal cells, generous spacing, each icon centred in its cell; fully transparent background, no glow, no discs, no frames` (run with `--background transparent`, cut with Pillow)
 - ui_mock: describe the engine zones in reading order and ask for `blank label bars where text would be` (not used in calibration; deferred, see 03)
 

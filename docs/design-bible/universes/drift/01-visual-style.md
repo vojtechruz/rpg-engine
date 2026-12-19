@@ -111,7 +111,7 @@ share the station's materials and the characters' light; they have no face, and 
 signalled by **an extended tool with a lit tip** and by the hazard stripes, never by spikes,
 eyes or size. People (the scavenger) wear a patched suit with the **visor down**, which is the
 one rule that separates them from the crew at a glance. Readability at 64 px: one clear
-silhouette (a box with one arm out; a humanoid with a raised sidearm), facing left, nothing
+silhouette (a box with one arm out; a humanoid with a sidearm held low), facing the viewer, nothing
 behind it.
 Example: [enemy](canon/style/enemy.png).
 
