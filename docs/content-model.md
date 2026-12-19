@@ -290,6 +290,14 @@ a condition can ask for them. The effect `clearRemains` (`location` optional, th
 otherwise) takes them away. Remains last to the end of the scenario and are not carried into
 the next one.
 
+**Enemy rounds.** An enemy's attack with `ammo: { item, rounds }` fires rounds (2026-12-19):
+`item` is the round's item and `rounds` how many the enemy has as the fight starts (a revolver's
+six, a derringer's two). Every use spends one, hit or miss; with none left the attack is out and
+the enemy uses its others. An attack with `fallback: true` is used only when no other can be (the
+butt of the empty revolver). The rounds an enemy did not fire lie with it when it falls, beside
+its `loot`: found by "Search" on its remains, or picked up as a won fight ends when it leaves
+none. The count is not shown; the log says when a shot was the last.
+
 **Ammunition.** A weapon with `weapon.ammo: <type>` fires rounds of that type (2026-12-18,
 after drd-game's A18): an item with `kind: ammo` and `ammo: { type }` is such a round, and it
 must be `stackable`. Each shot uses one round, whatever the roll. A weapon with `ammoMax`

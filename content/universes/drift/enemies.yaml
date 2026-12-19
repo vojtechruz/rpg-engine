@@ -38,7 +38,9 @@
   health: 8
   speed: 50
   attacks:
-    - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3 }
+    # A full magazine of eight; what is not fired lies with the body. Empty, the cutter comes out.
+    - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3, ammo: { item: pulse-charges, rounds: 8 } }
+    - { name: { cs: "Řezák", en: "Cutter" }, chance: 35, damage: 2, fallback: true }
   # He fought with the pistol, so it lies with him.
   loot: [{ item: pulse-pistol, chance: 100 }, { item: power-cell, chance: 60 }]
   remains:

@@ -226,7 +226,10 @@ The player controls every party member. An enemy's turn is an action of its own:
 when `combatView().enemyTurn` is set (and `actor` is not), `combatEnemyTurn()`
 plays it and passes the turn on, so the screen can stop on each enemy.
 `combatEnemyTurns()` plays them until a party member is up, for tests and
-headless play.
+headless play. The enemy picks at random among the attacks it can use: one that
+fires rounds (`ammo`) is out once `EnemyState.spent` reaches its count, and a
+`fallback` attack is picked only when nothing else is left. The shot that
+empties it is logged with `empty`. Rounds not fired join the enemy's loot.
 
 Actions for the acting character, each ending the turn:
 

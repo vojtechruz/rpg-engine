@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEffects, casebook, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
+import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
 import { alternating, force, fx, high, loadExample, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
@@ -33,6 +33,32 @@ const BODY = 'fallen-cellar-ritual-cultist';
 const knives = (s: GameState) => s.party.reduce((n, c) => n + c.inventory.reduce((m, e) => m + (e.item === 'knife' ? e.quantity : 0), 0), 0);
 
 describe('remains', () => {
+  it('leaves the rounds an enemy did not fire, and makes it fight up close once they are out', () => {
+    const scenario = { ...loaded.scenario, combats: loaded.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) };
+    const real = createContext(loaded.universe, scenario);
+    const rounds = (s: GameState) => s.remains?.find((r) => r.enemy === 'armed-cultist')?.loot.find((l) => l.item === 'cartridges')?.quantity;
+    // Nothing fired: the whole cylinder lies with him, beside the revolver.
+    expect(rounds(combatGuard(real, drop(enterCombat(real))).state)).toBe(6);
+
+    // One round only: the shot empties the revolver, the next turn is the butt, and no rounds are left.
+    const one = createContext({ ...loaded.universe, enemies: loaded.universe.enemies.map((e) => (e.id === 'armed-cultist' ? { ...e, attacks: e.attacks.map((a) => (a.ammo ? { ...a, ammo: { ...a.ammo, rounds: 1 } } : a)) } : e)) }, scenario);
+    const turnOf = (s: GameState) => {
+      const next = structuredClone(s);
+      next.combat!.turn = next.combat!.order.indexOf('armed-cultist-1');
+      return combatEnemyTurn(one, next);
+    };
+    const shot = turnOf(enterCombat(one));
+    expect(shot.events.find((e) => e.kind === 'attack')).toMatchObject({ weapon: { en: 'Revolver' }, empty: true });
+    const blow = turnOf(shot.state);
+    const second = blow.events.find((e) => e.kind === 'attack');
+    expect(second).toMatchObject({ weapon: { en: 'Pistol whip' } });
+    expect(second).not.toHaveProperty('empty');
+    const after = structuredClone(blow.state);
+    after.combat!.turn = after.combat!.order.indexOf('c1');
+    for (const c of after.party) c.down = false;
+    expect(rounds(combatGuard(one, drop(after)).state)).toBeUndefined();
+  });
+
   it('has nothing to search on a kind that carries nothing', () => {
     const real = createContext(loaded.universe, { ...loaded.scenario, combats: loaded.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });
     const state = combatGuard(real, drop(enterCombat(real))).state;
@@ -56,8 +82,8 @@ describe('remains', () => {
       result: 'victory',
       fallen: [{ enemy: 'cultist', count: 1 }, { enemy: 'armed-cultist', count: 1 }, { enemy: 'hound', count: 1 }],
       remains: [BODY],
-      // The armed cultist leaves nothing here, so his revolver is picked up as the fight ends.
-      loot: [expect.objectContaining({ item: 'revolver', quantity: 1 })],
+      // The armed cultist leaves nothing here, so his revolver and its six rounds are picked up as the fight ends.
+      loot: [expect.objectContaining({ item: 'revolver', quantity: 1 }), expect.objectContaining({ item: 'cartridges', quantity: 6 })],
       recovered: [],
     });
     // The knife lies with the body, not in anybody's pack yet.

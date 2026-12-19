@@ -342,10 +342,25 @@ function pick<T>(state: GameState, xs: T[]): T | undefined {
   return xs[r.value - 1];
 }
 
+/** Rounds an enemy has left for one of its attacks; undefined for an attack that fires none. */
+function roundsLeft(e: EnemyState, attack: Enemy['attacks'][number], index: number): number | undefined {
+  return attack.ammo ? Math.max(0, attack.ammo.rounds - (e.spent?.[index] ?? 0)) : undefined;
+}
+
 function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, enemyState: EnemyState, target: CharacterState): void {
   const enemy = enemyOf(ctx, enemyState);
-  const attack: Enemy['attacks'][number] | undefined = pick(state, enemy.attacks);
-  if (!attack) return;
+  // Attacks that fire rounds are out once the rounds are; a fallback is used only when nothing else can be.
+  const ready = enemy.attacks.map((attack, index) => ({ attack, index })).filter((a) => roundsLeft(enemyState, a.attack, a.index) !== 0);
+  const main = ready.filter((a) => !a.attack.fallback);
+  const picked = pick(state, main.length > 0 ? main : ready);
+  if (!picked) return;
+  const attack = picked.attack;
+  // The shot leaves the weapon whatever the roll.
+  let empty = false;
+  if (attack.ammo) {
+    (enemyState.spent ??= {})[picked.index] = (enemyState.spent[picked.index] ?? 0) + 1;
+    empty = roundsLeft(enemyState, attack, picked.index) === 0;
+  }
   const breakdown: CheckBreakdownLine[] = [{ label: attack.name, value: attack.chance }];
   for (const m of state.environment) if (m.value !== 0) breakdown.push({ label: m.label, value: m.value });
   if (combat.guarding.includes(target.id)) {
@@ -368,6 +383,7 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
     degree,
     damage,
     resource,
+    ...(empty ? { empty: true as const } : {}),
   });
   if (isSuccess(degree)) {
     if (damage > 0) changeResource(ctx, state, target, resource, -damage);
@@ -475,19 +491,27 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     const kind = fallen.find((f) => f.enemy === e.enemy);
     if (kind) kind.count++;
     else fallen.push({ enemy: e.enemy, count: 1 });
-    for (const l of enemyOf(ctx, e).loot) {
-      const r = rollDie(state.rng, 100);
-      state.rng = r.state;
-      if (r.value > l.chance) continue;
+    const drop = (item: string, quantity: number) => {
       if (stays(e.enemy)) {
         const on = left.get(e.enemy) ?? [];
         left.set(e.enemy, on);
-        tally(on, (x) => x.item === l.item, { item: l.item, quantity: 1 });
+        tally(on, (x) => x.item === item, { item, quantity });
       } else if (result === 'victory') {
-        addItem(ctx, state, receiver, l.item, 1);
-        tally(loot, (x) => x.item === l.item, { who: receiver.id, item: l.item, quantity: 1 });
+        addItem(ctx, state, receiver, item, quantity);
+        tally(loot, (x) => x.item === item, { who: receiver.id, item, quantity });
       }
+    };
+    const kindOf = enemyOf(ctx, e);
+    for (const l of kindOf.loot) {
+      const r = rollDie(state.rng, 100);
+      state.rng = r.state;
+      if (r.value <= l.chance) drop(l.item, 1);
     }
+    // The rounds it did not fire lie with it.
+    kindOf.attacks.forEach((a, i) => {
+      const rounds = roundsLeft(e, a, i);
+      if (a.ammo && rounds) drop(a.ammo.item, rounds);
+    });
   }
   const remains: string[] = [];
   for (const f of fallen) {

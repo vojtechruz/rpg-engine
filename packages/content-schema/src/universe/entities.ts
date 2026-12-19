@@ -169,6 +169,14 @@ export const EnemyAttack = z.strictObject({
   resource: Id.optional(),
   /** Condition applied on hit. */
   inflicts: Id.optional(),
+  /**
+   * The attack fires rounds: `item` is the round (an item of kind `ammo`) and `rounds` how many the
+   * enemy has when the fight starts. Every use spends one, hit or miss; with none left the attack
+   * is out. What is left when the enemy falls lies with it as loot.
+   */
+  ammo: z.strictObject({ item: Id, rounds: z.number().int().min(1) }).optional(),
+  /** Used only when no other attack can be: the blow with the butt once the revolver is empty. */
+  fallback: z.boolean().default(false),
 });
 
 /** A clue on what a fallen enemy leaves: a clue of a location without what only a room's clue needs. */

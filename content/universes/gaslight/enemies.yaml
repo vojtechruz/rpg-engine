@@ -5,7 +5,8 @@
   speed: 40
   attacks:
     - { name: { cs: "Rána holí", en: "Cane blow" }, chance: 40, damage: 2 }
-    - { name: { cs: "Derringer", en: "Derringer" }, chance: 30, damage: 3 }
+    # Two barrels, two shots; then only the cane is left.
+    - { name: { cs: "Derringer", en: "Derringer" }, chance: 30, damage: 3, ammo: { item: cartridges, rounds: 2 } }
   fleeModifier: 0
   # He fought with the derringer, so it lies with him.
   loot: [{ item: derringer, chance: 100 }, { item: lodge-token, chance: 50 }]

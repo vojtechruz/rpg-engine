@@ -190,6 +190,7 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     e.attacks.forEach((a, ai) => {
       ck.ref(`enemies[${i}].attacks[${ai}].resource`, 'resources', a.resource);
       ck.ref(`enemies[${i}].attacks[${ai}].inflicts`, 'conditions', a.inflicts);
+      ck.ref(`enemies[${i}].attacks[${ai}].ammo.item`, 'items', a.ammo?.item);
     });
     e.loot.forEach((l, li) => ck.ref(`enemies[${i}].loot[${li}].item`, 'items', l.item));
   });

@@ -87,7 +87,7 @@ export class LogLinePipe implements PipeTransform {
         return '';
       case 'attack': {
         const name = (id: string) => t(this.session.participantName(id));
-        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} ${vs} ${e.chance} → ${u(`degree.${e.degree}`)}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}${e.rounds !== undefined ? ` (${u('log.roundsLeft', { n: e.rounds })})` : ''}`;
+        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} ${vs} ${e.chance} → ${u(`degree.${e.degree}`)}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}${e.rounds !== undefined ? ` (${u('log.roundsLeft', { n: e.rounds })})` : ''}${e.empty ? ` (${u('log.empty')})` : ''}`;
       }
       case 'flag':
       case 'counter':

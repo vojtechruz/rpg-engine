@@ -59,7 +59,7 @@ export const ENEMY_TURN_MS = 1400;
             <div [class]="'strike check ' + e.degree" role="status">
               <span class="small">
                 <strong>{{ session.participantName(e.attacker) | t }}</strong> → <strong>{{ session.participantName(e.target) | t }}</strong> · {{ e.weapon | t }}
-                · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }
+                · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }
               </span>
             </div>
           }
@@ -161,7 +161,7 @@ export const ENEMY_TURN_MS = 1400;
                 <div [class]="'check ' + e.degree">
                   <span class="small">
                     <strong>{{ session.participantName(e.attacker) | t }}</strong> → {{ session.participantName(e.target) | t }} · {{ e.weapon | t }}
-                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.rounds !== undefined) { · {{ 'log.roundsLeft' | ui: { n: e.rounds } }} }
+                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }@if (e.rounds !== undefined) { · {{ 'log.roundsLeft' | ui: { n: e.rounds } }} }
                   </span>
                 </div>
               } @else if (e | logLine; as line) {
