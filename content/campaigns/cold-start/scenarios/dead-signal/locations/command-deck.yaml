@@ -29,6 +29,16 @@
             failure:
               text: { cs: "Deník je zašifrovaný klíčem, který odletěl s posádkou.", en: "The log is encrypted with a key that left with the crew." }
               narration: { cs: audio/cs/clue-log-terminal-failure.mp3, en: audio/en/clue-log-terminal-failure.mp3 }
+    # Somebody else heard the station go quiet. Optional: the pistol and the charges on the body
+    # are worth having before the drones.
+    - id: stranger
+      label: { cs: "Postava u rozvaděče", en: "The figure at the junction box" }
+      position: { x: 0.78, y: 0.6 }
+      visibleIf: { not: { flag: scavenger-down } }
+      interaction:
+        type: combat
+        text: { cs: "U rozvaděče klečí někdo ve skafandru slepeném ze dvou a páčí ze stěny napájecí lištu. Posádka to není. Otočí se dřív, než stihnete promluvit.", en: "Somebody in a suit pieced together from two kneels at the junction box, prising a power rail off the wall. Not crew. They turn before you can speak." }
+        combat: salvage-claim
 
 - id: reactor-room
   parent: command-deck

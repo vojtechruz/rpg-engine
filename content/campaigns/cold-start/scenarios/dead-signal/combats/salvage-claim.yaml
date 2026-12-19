@@ -1,0 +1,14 @@
+id: salvage-claim
+intro:
+  cs: Postava pustí vypáčený panel a sáhne k boku. Hledí je zamrzlé, pistole ne.
+  en: The figure lets go of the prised-off panel and reaches for the hip. The visor is frosted over; the pistol is not.
+enemies:
+  - { enemy: scavenger, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Nouzové osvětlení", en: "Emergency lighting" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: scavenger-down }
+onDefeat:
+  - { type: endScenario, ending: stripped }

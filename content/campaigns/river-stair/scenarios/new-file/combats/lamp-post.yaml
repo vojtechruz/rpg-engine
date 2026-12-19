@@ -1,0 +1,14 @@
+id: lamp-post
+intro:
+  cs: Vytáhne ruce z kapes. V jedné má obušek, druhou nepotřebuje.
+  en: He takes his hands out of his pockets. One holds a cosh; the other needs nothing.
+enemies:
+  - { enemy: hired-bruiser, count: 1 }
+mandatory: false
+environment:
+  - { label: { cs: "Mokrá dlažba", en: "Wet cobbles" }, value: -10 }
+minutesPerRound: 1
+onVictory:
+  - { type: setFlag, flag: bruiser-down }
+onDefeat:
+  - { type: endScenario, ending: overwhelmed }

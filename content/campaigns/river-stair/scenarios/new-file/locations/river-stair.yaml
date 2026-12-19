@@ -17,6 +17,16 @@
         type: combat
         text: { cs: "Stojí u zábradlí, jako by na někoho čekal. Síťka přes oči, bílé rukavice. Čekal na vás.", en: "He stands at the railing as if waiting for someone. A net over the eyes, white gloves. He was waiting for you." }
         combat: lodge-watch
+    # Paid to keep people off the stair; the party can walk past him. His body carries the one
+    # hint that the lodge's money comes from somebody at a desk.
+    - id: the-lamp-post
+      label: { cs: "Dokař pod lampou", en: "The docker under the lamp" }
+      position: { x: 0.78, y: 0.22 }
+      visibleIf: { not: { flag: bruiser-down } }
+      interaction:
+        type: combat
+        text: { cs: "Pod lampou na nábřeží stojí dokař s rukama v kapsách a dívá se, kdo jde ke schodům. Na práci v docích je moc pozdě a na cestu domů moc trpělivý.", en: "Under the lamp on the Embankment stands a docker with his hands in his pockets, watching who goes to the stair. It is too late for work on the docks, and he is too patient for a man going home." }
+        combat: lamp-post
     - id: the-lower-step
       label: { cs: "Spodní stupeň", en: "The lower step" }
       position: { x: 0.6, y: 0.75 }

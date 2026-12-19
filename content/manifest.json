@@ -111,6 +111,7 @@
           "dir": "campaigns/cold-start/scenarios/dead-signal",
           "files": [
             "combats/drone-guard.yaml",
+            "combats/salvage-claim.yaml",
             "locations/command-deck.yaml",
             "locations/docking-ring.yaml",
             "scenario.yaml"
@@ -127,6 +128,7 @@
           "id": "new-file",
           "dir": "campaigns/river-stair/scenarios/new-file",
           "files": [
+            "combats/lamp-post.yaml",
             "combats/lodge-watch.yaml",
             "locations/reading-room.yaml",
             "locations/river-stair.yaml",
