@@ -86,14 +86,15 @@ export function remainsAreas(ctx: EngineContext, state: GameState, locationId: s
   return out;
 }
 
-/** The clues on the remains lying in a location: the kind's own, the fight's, and "search". */
+/** The clues on the remains lying in a location: the kind's own, the fight's, and "search" where the kind has loot. */
 export function remainsClues(ctx: EngineContext, state: GameState, locationId: string): FoundClue[] {
   const out: FoundClue[] = [];
   for (const { remains: r, enemy } of remainsAreas(ctx, state, locationId)) {
     for (const c of enemy.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'universe' });
     const group = ctx.combats.get(r.combat)?.enemies.find((g) => g.enemy === r.enemy);
     for (const c of group?.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'scenario' });
-    out.push({ clue: searchClue(ctx, r, enemy), locationId, source: 'universe' });
+    // A kind that carries nothing (a beast) has nothing to search; one that might, always can be.
+    if (enemy.loot.length > 0) out.push({ clue: searchClue(ctx, r, enemy), locationId, source: 'universe' });
   }
   return out;
 }

@@ -39,6 +39,27 @@
   attacks:
     - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4 }
   countsAs: [cultists-defeated]
+  # He fought with the revolver, so it lies with him.
+  loot: [{ item: revolver, chance: 100 }]
+  remains:
+    label: { cs: "Tělo ozbrojeného kultisty", en: "Armed cultist's body" }
+    description: { cs: "Leží na zádech, klobouk se odkutálel k hlavě. Pršiplášť se rozevřel a pod ním je jen svetr a kapsy.", en: "He lies on his back, the hat rolled off beside his head. The slicker has fallen open, and under it there is only a jersey and pockets." }
+    image: images/enemies/enemy-armed-cultist-fallen.png
+    closeup: images/enemies/remains-armed-cultist.webp
+    search: { label: { cs: "Prohledat kapsy", en: "Search the pockets" }, position: { x: 0.77, y: 0.53 } }
+    clues:
+      - id: seal
+        label: { cs: "Šňůrka na krku", en: "Cord at the neck" }
+        position: { x: 0.4, y: 0.46 }
+        costMinutes: 1
+        notice:
+          skill: spot
+          difficulty: 10
+          missedText: { cs: "Šňůrka na krku, na ní kousek kovu. Přívěsek, jaký nosí půlka přístavu.", en: "A cord at the neck with a bit of metal on it. A charm like half the harbour wears." }
+          glimpsedText: { cs: "Na šňůrce visí něco olověného a těžkého. Na přívěsek to nevypadá.", en: "Something leaden and heavy hangs on the cord. It does not look like a charm." }
+        interaction:
+          type: describe
+          text: { cs: "Na šňůrce má olověnou plombu, jakou se v přístavu zavírají bedny. Je hladká, razidlo se jí nikdy nedotklo. Nikdo ji nenosí náhodou: je to znamení, podle kterého se poznají lidé, kteří pro Řád vozí náklad.", en: "On the cord hangs a lead seal of the kind that closes crates in the harbour. It is smooth; no die has ever touched it. Nobody wears one by chance: it is the sign by which the men who move cargo for the Order know each other." }
 - id: hound
   image: images/enemies/enemy-hound.png
   name: { cs: "Pes Řádu", en: "Hound of the Order" }
@@ -51,3 +72,21 @@
     - { name: { cs: "Vytí", en: "Howl" }, chance: 50, damage: 1, resource: sanity }
   fleeModifier: -20
   countsAs: [hounds-defeated]
+  remains:
+    label: { cs: "Mrtvý pes Řádu", en: "Dead Hound of the Order" }
+    description: { cs: "Leží na boku a vypadá menší než před chvílí. Zblízka je na něm špatně skoro všechno: lebka, klouby zadních nohou, kůže bez srsti.", en: "It lies on its side and looks smaller than a moment ago. Up close nearly everything about it is wrong: the skull, the joints of the hind legs, the hairless skin." }
+    image: images/enemies/enemy-hound-fallen.png
+    closeup: images/enemies/remains-hound.webp
+    clues:
+      - id: neck
+        label: { cs: "Krk", en: "Neck" }
+        position: { x: 0.5, y: 0.28 }
+        costMinutes: 1
+        notice:
+          skill: spot
+          difficulty: 10
+          missedText: { cs: "Vyhublý krk, kůže napjatá na obratlích.", en: "A wasted neck, the skin tight over the vertebrae." }
+          glimpsedText: { cs: "Kolem krku má pruh světlejší kůže. Jizva, nebo otlak.", en: "There is a band of paler skin around the neck. A scar, or a sore." }
+        interaction:
+          type: describe
+          text: { cs: "Kolem krku má pruh kůže odřené dohola, široký jako dlaň. Takhle vypadá zvíře, které rok táhlo za řetěz. Nezatoulalo se sem. Někdo je držel, krmil a pustil.", en: "Around the neck runs a band of skin rubbed bare, a hand wide. This is what an animal looks like after a year of pulling at a chain. It did not stray here. Somebody kept it, fed it and let it loose." }

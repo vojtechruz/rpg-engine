@@ -7,7 +7,27 @@
     - { name: { cs: "Rána holí", en: "Cane blow" }, chance: 40, damage: 2 }
     - { name: { cs: "Derringer", en: "Derringer" }, chance: 30, damage: 3 }
   fleeModifier: 0
-  loot: [{ item: lodge-token, chance: 50 }]
+  # He fought with the derringer, so it lies with him.
+  loot: [{ item: derringer, chance: 100 }, { item: lodge-token, chance: 50 }]
+  remains:
+    label: { cs: "Tělo člena lóže", en: "Lodge member's body" }
+    description: { cs: "Leží na zádech, kápě se svezla a síťka mu zůstala přes oči. Pod hábitem má večerní oblek, jaký se šije na míru.", en: "He lies on his back, the hood slipped away, the net still over his eyes. Under the robe is evening dress of the kind cut to measure." }
+    image: images/enemies/enemy-lodge-member-fallen.png
+    closeup: images/enemies/remains-lodge-member.webp
+    search: { label: { cs: "Prohledat náprsní kapsu", en: "Search the breast pocket" }, position: { x: 0.22, y: 0.73 } }
+    clues:
+      - id: badge
+        label: { cs: "Odznak na stuze", en: "Badge on the ribbon" }
+        position: { x: 0.38, y: 0.51 }
+        costMinutes: 1
+        notice:
+          skill: search
+          difficulty: 10
+          missedText: { cs: "Fialový smaltovaný kotouček na stuze, hladký, bez znaku.", en: "A violet enamel disc on a ribbon, smooth, without a device." }
+          glimpsedText: { cs: "Kotouček je na rubu poškrábaný, nebo rytý. Chce to světlo.", en: "The back of the disc is scratched, or engraved. It wants light." }
+        interaction:
+          type: describe
+          text: { cs: "Líc odznaku je hladký. Na rubu je jemným rydlem vyryté pořadové číslo a pod ním letopočet přijetí. Lóže si své členy čísluje, takže někde vede knihu, kde u čísla stojí jméno.", en: "The face of the badge is plain. On the back a fine graver has cut a serial number and, under it, the year of admission. The lodge numbers its members, so somewhere it keeps a book with a name beside each number." }
   countsAs: [lodge-members-down]
   image: images/enemies/enemy-lodge-member.png
 - id: hired-bruiser
@@ -20,3 +40,21 @@
     - { name: { cs: "Obušek", en: "Cosh" }, chance: 35, damage: 3 }
   fleeModifier: -10
   image: images/enemies/enemy-hired-bruiser.png
+  remains:
+    label: { cs: "Tělo najatého rváče", en: "Hired bruiser's body" }
+    description: { cs: "Leží na zádech na mokré dlažbě, čepice vedle hlavy. Kapsy má prázdné; kdo ho platil, zaplatí mu až potom.", en: "He lies on his back on the wet cobbles, the cap beside his head. His pockets are empty; whoever paid him pays afterwards." }
+    image: images/enemies/enemy-hired-bruiser-fallen.png
+    closeup: images/enemies/remains-hired-bruiser.webp
+    clues:
+      - id: hand
+        label: { cs: "Ruka", en: "Hand" }
+        position: { x: 0.87, y: 0.84 }
+        costMinutes: 1
+        notice:
+          skill: search
+          difficulty: 10
+          missedText: { cs: "Dokařská ruka: rozbité klouby, mozoly od lan.", en: "A docker's hand: broken knuckles, rope calluses." }
+          glimpsedText: { cs: "Na manžetě košile má tmavou skvrnu. Krev to není, na tu je moc tvrdá.", en: "There is a dark stain on the shirt cuff. Not blood; it is too hard for that." }
+        interaction:
+          type: describe
+          text: { cs: "Na manžetě má zaschlou kapku pečetního vosku. Dokaři dopisy nepečetí. Někdo mu podal čerstvě zapečetěnou obálku, nejspíš s penězi, a ten někdo píše u stolu.", en: "On the cuff is a dried drop of sealing wax. Dockers do not seal letters. Somebody handed him a freshly sealed envelope, most likely with money in it, and that somebody writes at a desk." }

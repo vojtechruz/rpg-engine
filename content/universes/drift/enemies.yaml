@@ -10,6 +10,27 @@
     - { name: { cs: "Náraz", en: "Ram" }, chance: 35, damage: 1, inflicts: suit-breach }
   fleeModifier: 0
   countsAs: [drones-disabled]
+  # What is left in its cell compartment.
+  loot: [{ item: power-cell, chance: 40 }]
+  remains:
+    label: { cs: "Vrak údržbového dronu", en: "Wrecked maintenance drone" }
+    description: { cs: "Leží na boku na roštu, čočka je tmavá a hrot svářecího ramene vychladl. Servisní kryt se nárazem otevřel.", en: "It lies on its side on the grating, the lens dark, the tip of the welding arm gone cold. The service hatch has sprung open in the fall." }
+    image: images/enemies/enemy-maintenance-drone-fallen.png
+    closeup: images/enemies/remains-maintenance-drone.webp
+    search: { label: { cs: "Vyjmout článek", en: "Pull the cell" }, position: { x: 0.8, y: 0.4 } }
+    clues:
+      - id: board
+        label: { cs: "Řídicí deska", en: "Control board" }
+        position: { x: 0.53, y: 0.37 }
+        costMinutes: 1
+        notice:
+          skill: repair
+          difficulty: 10
+          missedText: { cs: "Řídicí deska, zaprášená a omrzlá. Tovární díl.", en: "A control board, dusty and frosted. A factory part." }
+          glimpsedText: { cs: "Na desce sedí něco, co tam z výroby nepatří. Bez nářadí se to nedá říct jistě.", en: "Something sits on the board that did not come from the factory. Without tools there is no telling for sure." }
+        interaction:
+          type: describe
+          text: { cs: "Na řídicí desce je přichycená druhá, menší, připojená ručně vedenými vodiči. Dron se neporouchal. Někdo ho přeprogramoval, aby nerozlišoval trup od posádky, a udělal to tady, na místě.", en: "A second, smaller board is clipped onto the control board and joined to it by hand-run wires. The drone did not break down. Somebody reprogrammed it to stop telling hull from crew, and did it here, on the spot." }
 - id: scavenger
   image: images/enemies/enemy-scavenger.png
   name: { cs: "Sběrač", en: "Scavenger" }
@@ -18,4 +39,24 @@
   speed: 50
   attacks:
     - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3 }
-  loot: [{ item: power-cell, chance: 60 }]
+  # He fought with the pistol, so it lies with him.
+  loot: [{ item: pulse-pistol, chance: 100 }, { item: power-cell, chance: 60 }]
+  remains:
+    label: { cs: "Tělo sběrače", en: "Scavenger's body" }
+    description: { cs: "Leží na zádech na roštu, hledí zůstalo zavřené a zamrzlé. Skafandr je slepený ze dvou různých a opravovaný páskou.", en: "They lie on their back on the grating, the visor still down and frosted over. The suit is pieced together from two others and mended with tape." }
+    image: images/enemies/enemy-scavenger-fallen.png
+    closeup: images/enemies/remains-scavenger.webp
+    search: { label: { cs: "Prohledat brašnu", en: "Search the pouch" }, position: { x: 0.39, y: 0.54 } }
+    clues:
+      - id: plate
+        label: { cs: "Nárameník", en: "Shoulder plate" }
+        position: { x: 0.57, y: 0.31 }
+        costMinutes: 1
+        notice:
+          skill: repair
+          difficulty: 10
+          missedText: { cs: "Oranžový nárameník, odřený. Na stanici je oranžová na všem.", en: "An orange shoulder plate, scuffed. On the station everything is orange." }
+          glimpsedText: { cs: "Nárameník nesedí ke zbytku skafandru a uprostřed má holý kov.", en: "The plate does not match the rest of the suit, and there is bare metal in the middle of it." }
+        interaction:
+          type: describe
+          text: { cs: "Nárameník je ze záchranářského skafandru a ke zbytku ho někdo přišrouboval. Označení posádky je zbroušené až na kov, a to čerstvě. Sběrač nechtěl, aby se poznalo, ze které lodi přišel.", en: "The plate comes from a rescue suit and has been bolted onto the rest. The crew marking is ground down to the metal, and freshly. The scavenger did not want anyone to know which ship they came from." }

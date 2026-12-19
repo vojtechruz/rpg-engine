@@ -1,0 +1,46 @@
+{
+  "generated_at": "2026-12-19T00:58:24+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "transparent"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "The same animal as in the attached reference image, the same drawing: the Hound of the Order, a large gaunt animal the size of a mastiff, long narrow skull with no visible eyes, ears flat, ribs showing under dark skin, hind legs with one joint too many, a thin wet sheen of tide green along the spine as the only colour. Now it lies motionless on its side on the ground, as seen by someone standing a few steps away and looking down at the floor: the whole animal stretched horizontally across the frame, head to the left resting on the ground with the mouth closed, legs lying loosely out towards the viewer, tail limp to the right. Charcoal study on paper, mostly a dark silhouette built from smudged tone with a few ink accents, matte, grainy, no gloss, no slime. Still, like a big dog asleep on its side. No blood, no wounds. Whole animal in frame with a generous margin, fully transparent background: no floor, no fog, no glow, no shadow pool, nothing painted outside the figure.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe same animal as in the attached reference image, the same drawing: the Hound of the Order, a large gaunt animal the size of a mastiff, long narrow skull with no visible eyes, ears flat, ribs showing under dark skin, hind legs with one joint too many, a thin wet sheen of tide green along the spine as the only colour. Now it lies motionless on its side on the ground, as seen by someone standing a few steps away and looking down at the floor: the whole animal stretched horizontally across the frame, head to the left resting on the ground with the mouth closed, legs lying loosely out towards the viewer, tail limp to the right. Charcoal study on paper, mostly a dark silhouette built from smudged tone with a few ink accents, matte, grainy, no gloss, no slime. Still, like a big dog asleep on its side. No blood, no wounds. Whole animal in frame with a generous margin, fully transparent background: no floor, no fog, no glow, no shadow pool, nothing painted outside the figure.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content\\universes\\lovecraft\\images\\enemies\\enemy-hound.png",
+      "sha256": "4d648a3b00d6eb0e6c1a899d7708d2d082fab9539fbe034783d47ba9d52b3f1a"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1840,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 816
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2279
+  },
+  "notes": "",
+  "output": "enemy-hound-fallen.png",
+  "sha256": "b165617cbe28376b1dcc5e9303247daf316b19011b6a47e19b071ed1db15bb6a",
+  "asset_type": "enemy_fallen",
+  "shipped": "png, 512 px resize of the 1024 original cropped to the figure",
+  "sha256_shipped": "38683b6dc32c0dd4ca868173c9e116881b070f21bd88c23e58e641fafd1b615b",
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched (alpha changed on 24.5 % of pixels)",
+    "resized 1024 -> 512 px (Pillow LANCZOS)",
+    "cropped to the figure's bounding box plus 6 px (Pillow), so the mark on the painting is the figure"
+  ]
+}

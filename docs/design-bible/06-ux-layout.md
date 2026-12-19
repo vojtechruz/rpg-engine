@@ -158,7 +158,8 @@ stand-in so nothing has to be drawn before it works:
 2. A click steps up to it exactly as to an area of a place: the close view (`remains_closeup`)
    takes the painting's place, the plate names it ("Cultist's body ×2"), the side tells what the
    party sees, and its clues are the ordinary marks on the close view (a wrist, a pocket). One of
-   them is always "Search", which hands over what the fallen carried. Without a close view the
+   them is "Search", which hands over what the fallen carried (a kind that carries nothing, a beast,
+   has none). Without a close view the
    room's painting is pushed in on the figure. Stepping up costs no time.
 3. A clue there opens like any clue; one worth it has a painting of its own (`remains_detail`).
    A clue found by a roll shows that painting only once the roll has found it (`imageWhen:

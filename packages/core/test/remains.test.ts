@@ -3,8 +3,10 @@ import { applyEffects, casebook, combatGuard, createContext, interact, locationV
 import { alternating, force, fx, high, loadExample, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
-// its own and "search"; the armed cultist and the hound have no `remains` and leave nothing.
-const example = loadExample();
+// its own and "search". The example's other kinds leave remains too; here they are written
+// without, so the tests also cover a kind that leaves nothing.
+const loaded = loadExample();
+const example = { ...loaded, universe: { ...loaded.universe, enemies: loaded.universe.enemies.map((e) => (e.id === 'cultist' ? e : { ...e, remains: undefined })) } };
 /** The cellar fight without its ending, so the party can look around afterwards. */
 const ctx = createContext(example.universe, { ...example.scenario, combats: example.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });
 
@@ -31,6 +33,15 @@ const BODY = 'fallen-cellar-ritual-cultist';
 const knives = (s: GameState) => s.party.reduce((n, c) => n + c.inventory.reduce((m, e) => m + (e.item === 'knife' ? e.quantity : 0), 0), 0);
 
 describe('remains', () => {
+  it('has nothing to search on a kind that carries nothing', () => {
+    const real = createContext(loaded.universe, { ...loaded.scenario, combats: loaded.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });
+    const state = combatGuard(real, drop(enterCombat(real))).state;
+    const ids = locationView(real, state).clues.map((c) => c.clue.id);
+    expect(ids).toContain('fallen-cellar-ritual-hound-neck');
+    expect(ids).not.toContain('fallen-cellar-ritual-hound-search');
+    expect(ids).toContain('fallen-cellar-ritual-armed-cultist-search');
+  });
+
   it('leaves the fallen in the room with what they carried, and tells the aftermath', () => {
     const entered = enterCombat();
     const won = combatGuard(ctx, drop(entered));
@@ -45,7 +56,8 @@ describe('remains', () => {
       result: 'victory',
       fallen: [{ enemy: 'cultist', count: 1 }, { enemy: 'armed-cultist', count: 1 }, { enemy: 'hound', count: 1 }],
       remains: [BODY],
-      loot: [],
+      // The armed cultist leaves nothing here, so his revolver is picked up as the fight ends.
+      loot: [expect.objectContaining({ item: 'revolver', quantity: 1 })],
       recovered: [],
     });
     // The knife lies with the body, not in anybody's pack yet.

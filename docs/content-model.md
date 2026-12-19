@@ -280,7 +280,7 @@ its clues are placed on; without it the room's painting is pushed in), `search` 
 clue without `area`, `blocksProgress` and `repeatable`; its `position` is a point of the close
 view and its `image` is in the universe's folder. `imageWhen: found` on any clue shows its image
 only once its notice roll has found it. The enemy's `loot` is rolled as it falls and lies on the
-remains: "Search" hands it to whoever looks. An enemy without `remains` leaves nothing and its
+remains: "Search" hands it to whoever looks (a kind with no `loot` at all, a beast, has no "Search"). An enemy without `remains` leaves nothing and its
 loot is picked up as a won fight ends. A fight can add to its own fallen in
 `enemies[].remains`: `position` (where they lie on the room's painting; otherwise along the
 floor), `clues` (only theirs; images in the scenario's folder) and `none: true` (nothing stays).
