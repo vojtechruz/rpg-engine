@@ -55,6 +55,7 @@ endings:
       cs: Sběrač vám vzal články, nářadí i rezervní vzduch a nechal vás ležet u rozvaděče. Záchranná loď přiletěla včas jen o hodiny. Jizvy zůstaly.
       en: The scavenger took your cells, your tools and your spare air, and left you lying by the junction box. The rescue ship was in time by hours only. The scars stayed.
     effects: [{ type: addCondition, condition: scar, who: party }]
+    narration: { cs: audio/cs/ending-stripped.mp3, en: audio/en/ending-stripped.mp3 }
   - id: overwhelmed
     outcome: failure
     title: { cs: "Přemoženi", en: "Overwhelmed" }

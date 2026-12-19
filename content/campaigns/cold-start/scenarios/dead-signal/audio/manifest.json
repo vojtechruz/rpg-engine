@@ -113,6 +113,14 @@
       "text": "Světla naskočí jedno po druhém. Vysílač najde domov za čtyři sekundy. Odpověď přijde za šest hodin.",
       "generatedAt": "2026-12-14T22:10:24.847Z"
     },
+    "audio/cs/ending-stripped.mp3": {
+      "key": "ending/stripped",
+      "lang": "cs",
+      "provider": "elevenlabs",
+      "hash": "d88c1703678a151f",
+      "text": "Sběrač vám vzal články, nářadí i rezervní vzduch a nechal vás ležet u rozvaděče. Záchranná loď přiletěla včas jen o hodiny. Jizvy zůstaly.",
+      "generatedAt": "2026-12-19T21:24:07.170Z"
+    },
     "audio/cs/event-air-warning.mp3": {
       "key": "event/air-warning",
       "lang": "cs",
@@ -248,6 +256,14 @@
       "hash": "b820e81dac747ed0",
       "text": "The lights come on one by one. The transmitter finds home in four seconds. The answer takes six hours.",
       "generatedAt": "2026-12-05T22:48:04.356Z"
+    },
+    "audio/en/ending-stripped.mp3": {
+      "key": "ending/stripped",
+      "lang": "en",
+      "provider": "piper",
+      "hash": "7d872e6d7212e59d",
+      "text": "The scavenger took your cells, your tools and your spare air, and left you lying by the junction box. The rescue ship was in time by hours only. The scars stayed.",
+      "generatedAt": "2026-12-19T21:24:11.165Z"
     },
     "audio/en/event-air-warning.mp3": {
       "key": "event/air-warning",
