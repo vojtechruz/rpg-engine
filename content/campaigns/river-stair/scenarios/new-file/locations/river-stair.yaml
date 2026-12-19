@@ -21,7 +21,7 @@
     # hint that the lodge's money comes from somebody at a desk.
     - id: the-lamp-post
       label: { cs: "Dokař pod lampou", en: "The docker under the lamp" }
-      position: { x: 0.78, y: 0.22 }
+      position: { x: 0.14, y: 0.4 }
       visibleIf: { not: { flag: bruiser-down } }
       interaction:
         type: combat

@@ -268,7 +268,8 @@ export class GameSessionService {
     const endingId = result.state.ending;
     if (endingId !== undefined && result.events.some((e) => e.kind === 'ending')) {
       const ending = this.ctx()?.scenario.endings.find((e) => e.id === endingId);
-      if (ending) lines.push({ text: ending.text });
+      // The ending's own recording plays when it has one; without it the text is read by the browser.
+      if (ending) lines.push(ending.narration !== undefined ? { text: ending.text, audio: ending.narration } : { text: ending.text });
     }
     return lines;
   }

@@ -33,7 +33,7 @@
     # are worth having before the drones.
     - id: stranger
       label: { cs: "Postava u rozvaděče", en: "The figure at the junction box" }
-      position: { x: 0.78, y: 0.6 }
+      position: { x: 0.84, y: 0.36 }
       visibleIf: { not: { flag: scavenger-down } }
       interaction:
         type: combat
