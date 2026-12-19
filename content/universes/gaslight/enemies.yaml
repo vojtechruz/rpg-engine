@@ -32,6 +32,7 @@
           text: { cs: "Líc odznaku je hladký. Na rubu je jemným rydlem vyryté pořadové číslo a pod ním letopočet přijetí. Lóže si své členy čísluje, takže někde vede knihu, kde u čísla stojí jméno.", en: "The face of the badge is plain. On the back a fine graver has cut a serial number and, under it, the year of admission. The lodge numbers its members, so somewhere it keeps a book with a name beside each number." }
   countsAs: [lodge-members-down]
   image: images/enemies/enemy-lodge-member.png
+  face: { x: 0.49, y: 0.12, size: 0.24 }
 - id: hired-bruiser
   name: { cs: "Najatý rváč", en: "Hired bruiser" }
   description: { cs: "Dokař, kterému někdo zaplatil, aby se neptal. Neptá se.", en: "A docker somebody paid not to ask questions. He does not ask." }
@@ -42,6 +43,7 @@
     - { name: { cs: "Obušek", en: "Cosh" }, chance: 35, damage: 3 }
   fleeModifier: -10
   image: images/enemies/enemy-hired-bruiser.png
+  face: { x: 0.52, y: 0.09, size: 0.22 }
   remains:
     label: { cs: "Tělo najatého rváče", en: "Hired bruiser's body" }
     description: { cs: "Leží na zádech na mokré dlažbě, čepice vedle hlavy. Kapsy má prázdné; kdo ho platil, zaplatí mu až potom.", en: "He lies on his back on the wet cobbles, the cap beside his head. His pockets are empty; whoever paid him pays afterwards." }

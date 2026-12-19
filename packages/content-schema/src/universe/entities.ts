@@ -210,6 +210,12 @@ export type Remains = z.infer<typeof Remains>;
 export const Enemy = z.strictObject({
   ...Named,
   image: AssetPath.optional(),
+  /**
+   * The part of `image` a round token shows (the order row of a fight): the centre of the head,
+   * lens or whatever stands for its face, and the width of the square cut around it, all as
+   * fractions of the image. Without it the token shows the upper part of the whole figure.
+   */
+  face: z.strictObject({ x: z.number().min(0).max(1), y: z.number().min(0).max(1), size: z.number().min(0.05).max(1) }).optional(),
   health: z.number().int().min(1),
   armor: z.number().int().min(0).default(0),
   attacks: z.array(EnemyAttack).min(1),

@@ -568,6 +568,9 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
   transition: border-color var(--motion-fast) var(--motion-easing), opacity var(--motion-fast) var(--motion-easing);
   .portrait { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
   &.foe { border-style: dashed; .portrait { background: color-mix(in srgb, var(--color-text) 22%, var(--color-surface)); } .portrait img { object-fit: cover; object-position: 50% 0; transform: scale(1.5); transform-origin: 50% 8%; } }
+  /* A kind that names its face shows that cut of the figure, not the figure's upper half. */
+  &.foe.faced .portrait { position: relative; }
+  &.foe.faced .portrait img { position: absolute; left: var(--face-x); top: var(--face-y); width: var(--face-w); height: var(--face-w); max-width: none; object-fit: fill; transform: none; }
   &.acting { border-color: var(--color-accent); border-style: solid; box-shadow: 0 0 0 2px var(--color-accent); }
   &.guarding:not(.acting) { box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 60%, transparent); }
   &.down { opacity: 0.4; filter: grayscale(1); }

@@ -1,5 +1,6 @@
 - id: maintenance-drone
   image: images/enemies/enemy-maintenance-drone.png
+  face: { x: 0.51, y: 0.36, size: 0.36 }
   name: { cs: "Údržbový dron", en: "Maintenance drone" }
   description: { cs: "Svařovací rameno, které už nerozlišuje trup od posádky.", en: "A welding arm that no longer tells hull from crew." }
   health: 6
@@ -33,6 +34,7 @@
           text: { cs: "Na řídicí desce je přichycená druhá, menší, připojená ručně vedenými vodiči. Dron se neporouchal. Někdo ho přeprogramoval, aby nerozlišoval trup od posádky, a udělal to tady, na místě.", en: "A second, smaller board is clipped onto the control board and joined to it by hand-run wires. The drone did not break down. Somebody reprogrammed it to stop telling hull from crew, and did it here, on the spot." }
 - id: scavenger
   image: images/enemies/enemy-scavenger.png
+  face: { x: 0.49, y: 0.09, size: 0.22 }
   name: { cs: "Sběrač", en: "Scavenger" }
   description: { cs: "Ozbrojený člověk, který obírá stanici o to, co zbylo. Střílí z pistole, často nese {item:power-cell|energetický článek}.", en: "An armed stranger stripping the station of what is left. Shoots a pistol, often carries a {item:power-cell}." }
   health: 8

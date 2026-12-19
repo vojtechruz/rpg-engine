@@ -269,7 +269,10 @@ items of one slot keeps the first worn when it is loaded.
 **Enemy figures.** An enemy's `image` is the cut-out that stands in the combat scene. Whatever
 the party fights, a person, a beast or a machine, is drawn facing the viewer; the rule and its
 wording for the generator are in the design bible (03 "Enemies face the viewer" and each
-universe's style block).
+universe's style block). `face: { x, y, size }` names the part of the image a round token
+shows in the order row of a fight: the centre of the head (a machine's lens) and the width of
+the square cut around it, as fractions of the image. Without it the token shows the upper part
+of the whole figure, where a face is a few pixels.
 
 **Initiative.** The order of a fight is rolled once as it starts (2026-12-19): d10 plus a tenth
 of an attribute. The universe names the attribute in `settings.combat.initiativeAttribute`

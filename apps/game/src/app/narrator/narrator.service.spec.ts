@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import type { LogEntry } from '@rpg-engine/core';
 import { SettingsService } from '../settings/settings.service';
-import { NarratorService, narrationLines } from './narrator.service';
+import { NarratorService, linesAfterAction, narrationLines } from './narrator.service';
 
 class FakeUtterance {
   lang = '';
@@ -50,6 +50,26 @@ describe('NarratorService', () => {
       { text: { cs: 'a' }, audio: 'audio/a.mp3' },
       { text: { cs: 'b' } },
     ]);
+  });
+
+  it('reads an ending last, with the recording the ending names', () => {
+    const endings = [
+      { id: 'won', text: { cs: 'konec' }, narration: { cs: 'audio/cs/ending-won.mp3', en: 'audio/en/ending-won.mp3' } },
+      { id: 'lost', text: { cs: 'prohra' } },
+    ];
+    const entries = [
+      { t: 0, kind: 'narration', text: { cs: 'a' }, audio: 'audio/a.mp3' },
+      { t: 0, kind: 'ending', ending: 'won' },
+    ] as LogEntry[];
+    // The recording goes with the text: without it the browser's voice would read a recorded ending.
+    expect(linesAfterAction(entries, 'won', endings)).toEqual([
+      { text: { cs: 'a' }, audio: 'audio/a.mp3' },
+      { text: { cs: 'konec' }, audio: { cs: 'audio/cs/ending-won.mp3', en: 'audio/en/ending-won.mp3' } },
+    ]);
+    // An ending without a recording is still read, from its text.
+    expect(linesAfterAction([{ t: 0, kind: 'ending', ending: 'lost' }] as LogEntry[], 'lost', endings)).toEqual([{ text: { cs: 'prohra' } }]);
+    // An action after the scenario has ended does not read the ending again.
+    expect(linesAfterAction([{ t: 0, kind: 'narration', text: { cs: 'b' } }] as LogEntry[], 'won', endings)).toEqual([{ text: { cs: 'b' } }]);
   });
 
   it('reads lines in order with the voice for the current language', async () => {

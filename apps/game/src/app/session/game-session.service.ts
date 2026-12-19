@@ -47,7 +47,7 @@ import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { UiTextService } from '../i18n/ui-text.service';
 import { ROLL_MS, rollPlays } from './roll-timing';
-import { NarratorService, narrationLines, type NarrationLine } from '../narrator/narrator.service';
+import { NarratorService, linesAfterAction, type NarrationLine } from '../narrator/narrator.service';
 import { AUTOSAVE_ID, DEV_AUTOSAVE_ID, SaveService, type SaveRecord } from './save.service';
 
 /**
@@ -264,14 +264,7 @@ export class GameSessionService {
 
   /** What the narrator reads after an action: narration lines, and the ending text when the scenario just ended. */
   private narration(result: ActionResult): NarrationLine[] {
-    const lines = narrationLines(result.events);
-    const endingId = result.state.ending;
-    if (endingId !== undefined && result.events.some((e) => e.kind === 'ending')) {
-      const ending = this.ctx()?.scenario.endings.find((e) => e.id === endingId);
-      // The ending's own recording plays when it has one; without it the text is read by the browser.
-      if (ending) lines.push(ending.narration !== undefined ? { text: ending.text, audio: ending.narration } : { text: ending.text });
-    }
-    return lines;
+    return linesAfterAction(result.events, result.state.ending, this.ctx()?.scenario.endings ?? []);
   }
 
   /** A game the developer console touched autosaves apart, so it never replaces the player's autosave. */

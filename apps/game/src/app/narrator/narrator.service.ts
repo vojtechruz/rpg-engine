@@ -22,6 +22,26 @@ export function narrationLines(entries: readonly LogEntry[]): NarrationLine[] {
   return lines;
 }
 
+/** A scenario's ending as the narrator needs it. */
+export interface SpokenEnding {
+  id: string;
+  text: LocalizedText;
+  narration?: LocalizedAsset | undefined;
+}
+
+/**
+ * What the narrator reads after an action: the narration lines among its log entries and, when
+ * the scenario ended in it, the ending's text last, with the ending's own recording when the
+ * content ships one (without it the browser's speech synthesis reads the text).
+ */
+export function linesAfterAction(entries: readonly LogEntry[], endingId: string | undefined, endings: readonly SpokenEnding[]): NarrationLine[] {
+  const lines = narrationLines(entries);
+  if (endingId === undefined || !entries.some((e) => e.kind === 'ending')) return lines;
+  const ending = endings.find((e) => e.id === endingId);
+  if (ending) lines.push(ending.narration !== undefined ? { text: ending.text, audio: ending.narration } : { text: ending.text });
+  return lines;
+}
+
 /**
  * Reads narration aloud. Audio files referenced by the content play first;
  * when a line has none (or the file is missing) the browser's speech

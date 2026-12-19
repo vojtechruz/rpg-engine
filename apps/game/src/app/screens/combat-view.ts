@@ -52,7 +52,7 @@ export const ENEMY_TURN_MS = 1400;
             </div>
             <ol class="order-row" [attr.aria-label]="'combat.order' | ui">
               @for (o of cv.order; track o.id) {
-                <li class="order-token" [class.acting]="o.acting" [class.down]="o.down" [class.foe]="!o.party" [class.guarding]="o.guarding" [appTip]="orderTip(o)" [attr.aria-label]="o.name | t" tabindex="0">
+                <li class="order-token" [class.acting]="o.acting" [class.down]="o.down" [class.foe]="!o.party" [class.guarding]="o.guarding" [class.faced]="orderFace(o)" [style.--face-w]="orderFace(o)?.w" [style.--face-x]="orderFace(o)?.x" [style.--face-y]="orderFace(o)?.y" [appTip]="orderTip(o)" [attr.aria-label]="o.name | t" tabindex="0">
                   <app-asset-image class="portrait" [src]="orderImage(o)" alt="" />
                   @if (orderIndex(o.id); as n) { <span class="order-n">{{ n }}</span> }
                 </li>
@@ -255,6 +255,18 @@ export class CombatView {
     }
     const e = this.session.combatView()?.enemies.find((x) => x.state.id === o.id);
     return e ? this.enemyImage(e) : undefined;
+  }
+
+  /**
+   * The cut of an enemy's figure its token shows, when the kind names its `face`: the image's
+   * width and offset in the token, in percent of the token.
+   */
+  protected orderFace(o: { id: string; party: boolean }): { w: string; x: string; y: string } | undefined {
+    if (o.party) return undefined;
+    const face = this.session.combatView()?.enemies.find((x) => x.state.id === o.id)?.enemy.face;
+    if (!face) return undefined;
+    const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
+    return { w: pct(1 / face.size), x: pct(-(face.x - face.size / 2) / face.size), y: pct(-(face.y - face.size / 2) / face.size) };
   }
 
   /** The number that tells enemies of one kind apart, on the token as on the plate. */
