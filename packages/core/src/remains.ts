@@ -39,8 +39,17 @@ export function remainsId(state: GameState, combatId: string, enemyId: string): 
 /** Where the next remains lie on the room's painting when the fight does not say: along the floor. */
 export function remainsSpot(state: GameState, locationId: string): { x: number; y: number } {
   const n = (state.remains ?? []).filter((r) => r.location === locationId).length;
-  const xs = [0.5, 0.3, 0.7, 0.4, 0.6, 0.2, 0.8];
-  return { x: xs[n % xs.length]!, y: 0.84 };
+  // A lying figure is about a quarter of the painting wide: three fit side by side, the next lie a row behind.
+  const spots = [
+    { x: 0.5, y: 0.84 },
+    { x: 0.2, y: 0.84 },
+    { x: 0.8, y: 0.84 },
+    { x: 0.35, y: 0.72 },
+    { x: 0.65, y: 0.72 },
+    { x: 0.08, y: 0.72 },
+    { x: 0.92, y: 0.72 },
+  ];
+  return spots[n % spots.length]!;
 }
 
 function fromRemains(r: RemainsState, c: RemainsClue): Clue {

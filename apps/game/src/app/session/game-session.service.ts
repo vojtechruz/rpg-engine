@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import type { Ending, Location } from '@rpg-engine/content-schema';
+import type { Ending, LocalizedText, Location } from '@rpg-engine/content-schema';
 import {
   EngineError,
   choose,
@@ -508,12 +508,35 @@ export class GameSessionService {
     return this.ctx()?.items.get(id)?.name ?? id;
   }
 
-  /** Name of a party member or of an enemy instance in the running fight. */
-  participantName(id: string) {
+  /** Enemy kinds the log has met more than one of at once (`cultist-2`), so their names carry a number. */
+  private readonly crowds = computed(() => {
+    const kinds = new Set<string>();
+    const see = (id: string | undefined) => {
+      const m = id === undefined ? null : /^(.+)-(\d+)$/.exec(id);
+      if (m && Number(m[2]) > 1) kinds.add(m[1]!);
+    };
+    for (const e of this.log()) {
+      if (e.kind === 'attack') (see(e.attacker), see(e.target));
+      else if (e.kind === 'combat') see(e.who);
+    }
+    for (const e of this.state()?.combat?.enemies ?? []) see(e.id);
+    return kinds;
+  });
+
+  /**
+   * Name of a party member or of an enemy instance (`cultist-2`), in the running fight and in the
+   * log after it: the kind's name, with its number where several of the kind stood together.
+   */
+  participantName(id: string): LocalizedText {
     const member = this.state()?.party.find((c) => c.id === id);
     if (member) return member.name;
-    const enemy = this.state()?.combat?.enemies.find((e) => e.id === id);
-    return enemy ? (this.ctx()?.enemies.get(enemy.enemy)?.name ?? id) : id;
+    const m = /^(.+)-(\d+)$/.exec(id);
+    const kind = this.state()?.combat?.enemies.find((e) => e.id === id)?.enemy ?? m?.[1];
+    const name = kind !== undefined ? this.ctx()?.enemies.get(kind)?.name : undefined;
+    if (name === undefined || kind === undefined) return id;
+    if (!m || !this.crowds().has(kind)) return name;
+    const n = m[2]!;
+    return typeof name === 'string' ? `${name} ${n}` : Object.fromEntries(Object.entries(name).map(([lang, text]) => [lang, `${text} ${n}`]));
   }
 
   /**
