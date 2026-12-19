@@ -64,7 +64,7 @@ asset_types:
   item: { inherit: item, display_sizes: [20, 32], shipped_px: 256, owner: [universe] }
   location: { inherit: location, display_sizes: [960, 1536], format: webp, owner: [scenario], calm_regions: 2, clues_at_positions: true }
   map: { inherit: map, display_sizes: [1536], format: webp, owner: [scenario], overlay: node_cards, optional: true }
-  enemy: { inherit: enemy, display_sizes: [120], shipped_px: 512, owner: [universe] }
+  enemy: { inherit: enemy, display_sizes: [120], shipped_px: 512, owner: [universe], composition: "facing the viewer and looking at us; animals and machines come towards us with the head or lens on the viewer; nothing aimed at the viewer" }
   icon_attribute: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
   icon_skill: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }
   icon_status: { inherit: icon, sheet: true, tile_px: 64, display_sizes: [14, 20], owner: [universe] }

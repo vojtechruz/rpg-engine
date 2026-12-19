@@ -40,7 +40,8 @@ blocks and fog-green river, very low contrast, no letters, no compass, no routes
 frame language and stays in `canon/ui/` as the reference for the first themed screenshot,
 which will sit next to it.
 
-Shared camera and light: portraits and enemies share eye level, the three-quarter view, the
+Shared camera and light: portraits and enemies share eye level (portraits in three-quarter
+view, enemies facing the viewer, engine 03), the
 lamp from the lower left and the umber ground, so a combat screen reads as one room; items
 share the ground and the lamp but take a slight top-down view so they sit on any panel;
 locations carry the same lamp inside the scene. The hotspot rings of the UI (02,

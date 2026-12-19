@@ -77,9 +77,29 @@ missing (05); the content test checks that every declared image file exists.
 ### Shared camera and light
 
 Portrait, item and enemy share the key-light side the universe picks (`visual_style.key_light`)
-so they sit together in a party card next to an inventory and in a combat row facing enemies.
+so they sit together in a party card next to an inventory and in the combat scene.
 Location and map share the universe's default time of day. Icons share the palette, never the
 rendering (they may be an EXCEPTION in the style block, 10).
+
+### Enemies face the viewer (2026-12-19)
+
+Everything the party fights is drawn facing the viewer. The combat scene (06) is seen from the
+party's side, so an opponent who looks out of the picture reads as a plate from a bestiary and
+not as somebody coming at us.
+
+- **People** stand square to us, chest and both shoulders to the front, and look at the viewer
+  (from under a hat brim, through a veil, through a lowered visor).
+- **Animals and creatures** come towards us: chest and forelegs to the front, the body angled
+  only as far as the silhouette needs, the head pointed at the viewer.
+- **Machines** turn their lens, sensor or front face on the viewer.
+- A weapon or tool is held low or out to the side. Nothing is aimed at the viewer.
+- No profile and no three-quarter view turned away. This holds for every universe, for every
+  new enemy kind, and for each universe's canon `style-enemy` reference, which is what the next
+  enemy is generated from.
+- `enemy_fallen` and the remains views are not bound by it: a body lies as it fell.
+
+The rule replaced "facing left towards the party column", which came from the layout where the
+party stood in a column on the left. All seven kinds of v1 follow the new rule.
 
 ### Where the UI needs calm areas
 

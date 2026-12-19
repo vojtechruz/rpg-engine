@@ -41,7 +41,8 @@ Dropped for this universe: `ui_frame`
 (the theme is CSS, 05), `ui_mock` (not generated in calibration; deferred until the first
 themed screenshot of the location screen replaces it in `canon/ui/`).
 
-Shared camera and light: portraits and enemies share eye level, the three-quarter view, the
+Shared camera and light: portraits and enemies share eye level (portraits in three-quarter
+view, enemies facing the viewer, engine 03), the
 lamp from the lower left and the cold tint, so a combat screen reads as one room; items share
 the tint and the lamp but take a slight top-down view so they sit on any panel; locations
 carry the same lamp inside the scene. The hotspot rings of the UI (02, `semantic.clue.*`)

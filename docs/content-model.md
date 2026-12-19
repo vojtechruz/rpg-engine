@@ -266,6 +266,11 @@ kit's `equipped: true` must name a weapon or armour, at most one per slot; the c
 reports two armours or two melee weapons worn at once. A save from before slots that wore two
 items of one slot keeps the first worn when it is loaded.
 
+**Enemy figures.** An enemy's `image` is the cut-out that stands in the combat scene. Whatever
+the party fights, a person, a beast or a machine, is drawn facing the viewer; the rule and its
+wording for the generator are in the design bible (03 "Enemies face the viewer" and each
+universe's style block).
+
 **Initiative.** The order of a fight is rolled once as it starts (2026-12-19): d10 plus a tenth
 of an attribute. The universe names the attribute in `settings.combat.initiativeAttribute`
 (lovecraft `agility`, gaslight `dexterity`, drift `reflexes`); an enemy has one number for it,
