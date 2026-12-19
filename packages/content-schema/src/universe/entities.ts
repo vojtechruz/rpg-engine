@@ -170,11 +170,13 @@ export const EnemyAttack = z.strictObject({
   /** Condition applied on hit. */
   inflicts: Id.optional(),
   /**
-   * The attack fires rounds: `item` is the round (an item of kind `ammo`) and `rounds` how many the
-   * enemy has when the fight starts. Every use spends one, hit or miss; with none left the attack
-   * is out. What is left when the enemy falls lies with it as loot.
+   * The attack fires rounds: `item` is the round (an item of kind `ammo`), `rounds` how many the
+   * weapon holds, loaded as the fight starts, and `reserve` how many more the enemy carries. Every
+   * use spends one, hit or miss. Empty with a reserve, the enemy spends a turn reloading; with
+   * nothing left the attack is out. What is left when the enemy falls, loaded and carried, lies
+   * with it as loot.
    */
-  ammo: z.strictObject({ item: Id, rounds: z.number().int().min(1) }).optional(),
+  ammo: z.strictObject({ item: Id, rounds: z.number().int().min(1), reserve: z.number().int().min(0).default(0) }).optional(),
   /** Used only when no other attack can be: the blow with the butt once the revolver is empty. */
   fallback: z.boolean().default(false),
 });
@@ -217,7 +219,8 @@ export const Enemy = z.strictObject({
   fleeModifier: Delta.default(0),
   /** Counters incremented on the party when this enemy is defeated. */
   countsAs: z.array(Id).default([]),
-  loot: z.array(z.strictObject({ item: Id, chance: Percent.default(100) })).default([]),
+  /** What it carries: each entry is found with `chance`, `quantity` pieces of it at once. */
+  loot: z.array(z.strictObject({ item: Id, chance: Percent.default(100), quantity: z.number().int().min(1).default(1) })).default([]),
   remains: Remains.optional(),
 });
 export type Enemy = z.infer<typeof Enemy>;

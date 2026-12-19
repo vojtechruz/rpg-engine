@@ -228,8 +228,11 @@ plays it and passes the turn on, so the screen can stop on each enemy.
 `combatEnemyTurns()` plays them until a party member is up, for tests and
 headless play. The enemy picks at random among the attacks it can use: one that
 fires rounds (`ammo`) is out once `EnemyState.spent` reaches its count, and a
-`fallback` attack is picked only when nothing else is left. The shot that
-empties it is logged with `empty`. Rounds not fired join the enemy's loot.
+`fallback` attack is picked only when nothing else is left. An empty weapon with
+a `reserve` is filled first: the enemy's turn is the reload (`combat` entry,
+phase `reload`, `who` the enemy; `EnemyState.drawn` counts what left the
+reserve). The shot that leaves nothing to reload from is logged with `empty`.
+Rounds not fired, loaded and carried, join the enemy's loot.
 
 Actions for the acting character, each ending the turn:
 

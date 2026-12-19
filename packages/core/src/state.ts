@@ -107,7 +107,7 @@ export type LogEntry = { t: number } & (
       resource: string;
       /** Rounds the attacker has left for this weapon after the shot, when it fires ammunition. */
       rounds?: number;
-      /** An enemy's shot that was its last: the count itself is not told. */
+      /** An enemy's shot that was its last, with nothing to reload from: the count itself is not told. */
       empty?: true;
     }
   /** How a fight ended, for the screen after it: who fell, what they left and what was picked up at once. */
@@ -139,8 +139,10 @@ export interface EnemyState {
   health: number;
   maxHealth: number;
   down: boolean;
-  /** Rounds spent in this fight, by the index of the attack that fires them. */
+  /** Rounds fired since the weapon was last filled, by the index of the attack that fires them. */
   spent?: Record<number, number>;
+  /** Rounds taken from the reserve to reload, by the index of the attack. */
+  drawn?: Record<number, number>;
 }
 
 /** A running fight. Present only while `pending` is a combat. */

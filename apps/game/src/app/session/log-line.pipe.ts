@@ -70,7 +70,7 @@ export class LogLinePipe implements PipeTransform {
           case 'guard':
             return u('log.guards', { who: who(e.who ?? '') });
           case 'reload':
-            return u('log.reloads', { who: who(e.who ?? '') });
+            return u('log.reloads', { who: t(this.session.participantName(e.who ?? '')) });
           case 'enemy-down':
             return u('log.isDown', { who: t(this.session.participantName(e.who ?? '')) });
           case 'fled':

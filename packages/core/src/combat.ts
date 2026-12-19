@@ -342,13 +342,31 @@ function pick<T>(state: GameState, xs: T[]): T | undefined {
   return xs[r.value - 1];
 }
 
-/** Rounds an enemy has left for one of its attacks; undefined for an attack that fires none. */
+/** Rounds loaded in an enemy's weapon for one of its attacks; undefined for an attack that fires none. */
 function roundsLeft(e: EnemyState, attack: Enemy['attacks'][number], index: number): number | undefined {
   return attack.ammo ? Math.max(0, attack.ammo.rounds - (e.spent?.[index] ?? 0)) : undefined;
 }
 
+/** Rounds an enemy still carries for one of its attacks beside those loaded. */
+function reserveLeft(e: EnemyState, attack: Enemy['attacks'][number], index: number): number {
+  return attack.ammo ? Math.max(0, attack.ammo.reserve - (e.drawn?.[index] ?? 0)) : 0;
+}
+
+/** An empty weapon the enemy has rounds for is filled from its reserve; that is its turn. */
+function enemyReload(state: GameState, enemyState: EnemyState, enemy: Enemy): boolean {
+  const index = enemy.attacks.findIndex((a, i) => roundsLeft(enemyState, a, i) === 0 && reserveLeft(enemyState, a, i) > 0);
+  const attack = enemy.attacks[index];
+  if (!attack?.ammo) return false;
+  const taken = Math.min(attack.ammo.rounds, reserveLeft(enemyState, attack, index));
+  (enemyState.drawn ??= {})[index] = (enemyState.drawn[index] ?? 0) + taken;
+  (enemyState.spent ??= {})[index] = attack.ammo.rounds - taken;
+  log(state, { kind: 'combat', phase: 'reload', who: enemyState.id });
+  return true;
+}
+
 function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, enemyState: EnemyState, target: CharacterState): void {
   const enemy = enemyOf(ctx, enemyState);
+  if (enemyReload(state, enemyState, enemy)) return;
   // Attacks that fire rounds are out once the rounds are; a fallback is used only when nothing else can be.
   const ready = enemy.attacks.map((attack, index) => ({ attack, index })).filter((a) => roundsLeft(enemyState, a.attack, a.index) !== 0);
   const main = ready.filter((a) => !a.attack.fallback);
@@ -359,7 +377,7 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
   let empty = false;
   if (attack.ammo) {
     (enemyState.spent ??= {})[picked.index] = (enemyState.spent[picked.index] ?? 0) + 1;
-    empty = roundsLeft(enemyState, attack, picked.index) === 0;
+    empty = roundsLeft(enemyState, attack, picked.index) === 0 && reserveLeft(enemyState, attack, picked.index) === 0;
   }
   const breakdown: CheckBreakdownLine[] = [{ label: attack.name, value: attack.chance }];
   for (const m of state.environment) if (m.value !== 0) breakdown.push({ label: m.label, value: m.value });
@@ -505,11 +523,11 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     for (const l of kindOf.loot) {
       const r = rollDie(state.rng, 100);
       state.rng = r.state;
-      if (r.value <= l.chance) drop(l.item, 1);
+      if (r.value <= l.chance) drop(l.item, l.quantity);
     }
-    // The rounds it did not fire lie with it.
+    // The rounds it did not fire lie with it: those in the weapon and those it carried.
     kindOf.attacks.forEach((a, i) => {
-      const rounds = roundsLeft(e, a, i);
+      const rounds = (roundsLeft(e, a, i) ?? 0) + reserveLeft(e, a, i);
       if (a.ammo && rounds) drop(a.ammo.item, rounds);
     });
   }

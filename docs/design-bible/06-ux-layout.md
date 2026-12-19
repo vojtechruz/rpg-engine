@@ -166,8 +166,9 @@ stand-in so nothing has to be drawn before it works:
    found`), so the picture never gives away what the look might miss; until then the close view
    is pushed in on the clue's mark.
 
-What lies on them is theirs: the rounds an enemy did not fire lie with its weapon, so a fight
-won quickly leaves more of them. The weapon an enemy fought with is in its loot and is found by
+What lies on them is theirs: the rounds an enemy did not fire, loaded and carried, lie with its
+weapon, so a fight won quickly leaves more of them. An enemy that reloads spends its turn on it;
+the line over the stage then reads "<enemy> reloads" in place of a strike. The weapon an enemy fought with is in its loot and is found by
 "Search", not handed over as the fight ends. The kind says what it leaves (a body, a wreck,
 nothing) and the clues every one of the kind carries; a fight adds clues only its own fallen
 carry and says where they lie. Time does not change remains. They are one level deep, like

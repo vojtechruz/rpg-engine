@@ -33,12 +33,13 @@
 - id: armed-cultist
   image: images/enemies/enemy-armed-cultist.png
   name: { cs: "Ozbrojený kultista", en: "Armed cultist" }
-  description: { cs: "Kultista s revolverem. Střílí z dálky a míří lépe, než by měl. V bubínku má šest ran.", en: "A cultist with a revolver. Shoots from a distance and aims better than he should. Six rounds in the cylinder." }
+  description: { cs: "Kultista s revolverem. Střílí z dálky a míří lépe, než by měl. V bubínku má šest ran a v kapse dalších šest.", en: "A cultist with a revolver. Shoots from a distance and aims better than he should. Six rounds in the cylinder and six more in his pocket." }
   health: 9
   speed: 45
   attacks:
-    # Six in the cylinder; what he does not fire lies with him. Empty, he swings the butt.
-    - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4, ammo: { item: cartridges, rounds: 6 } }
+    # Six in the cylinder and six in the pocket: one reload, which costs him a turn. What he does
+    # not fire lies with him. With nothing left he swings the butt.
+    - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4, ammo: { item: cartridges, rounds: 6, reserve: 6 } }
     - { name: { cs: "Rána pažbou", en: "Pistol whip" }, chance: 35, damage: 2, fallback: true }
   countsAs: [cultists-defeated]
   # He fought with the revolver, so it lies with him.

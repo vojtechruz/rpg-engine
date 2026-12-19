@@ -290,11 +290,13 @@ a condition can ask for them. The effect `clearRemains` (`location` optional, th
 otherwise) takes them away. Remains last to the end of the scenario and are not carried into
 the next one.
 
-**Enemy rounds.** An enemy's attack with `ammo: { item, rounds }` fires rounds (2026-12-19):
-`item` is the round's item and `rounds` how many the enemy has as the fight starts (a revolver's
-six, a derringer's two). Every use spends one, hit or miss; with none left the attack is out and
-the enemy uses its others. An attack with `fallback: true` is used only when no other can be (the
-butt of the empty revolver). The rounds an enemy did not fire lie with it when it falls, beside
+**Enemy rounds.** An enemy's attack with `ammo: { item, rounds, reserve }` fires rounds
+(2026-12-19): `item` is the round's item, `rounds` how many the weapon holds, loaded as the fight
+starts (a revolver's six, a derringer's two), and `reserve` how many more the enemy carries
+(default 0). Every use spends one, hit or miss. Empty with a reserve, the enemy spends its turn
+reloading, as a party member does; with nothing left the attack is out and the enemy uses its
+others. A `loot` entry takes `quantity` (default 1) for a thing carried in several pieces. An attack with `fallback: true` is used only when no other can be (the
+butt of the empty revolver). The rounds an enemy did not fire, in the weapon and in the reserve, lie with it when it falls, beside
 its `loot`: found by "Search" on its remains, or picked up as a won fight ends when it leaves
 none. The count is not shown; the log says when a shot was the last.
 

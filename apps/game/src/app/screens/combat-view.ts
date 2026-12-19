@@ -55,7 +55,11 @@ export const ENEMY_TURN_MS = 1400;
           </div>
 
           <div class="combat-stage" [style.background-image]="stageImage()">
-          @if (lastStrike(); as e) {
+          @if (lastReload(); as r) {
+            <div class="strike" role="status">
+              <span class="small"><strong>{{ 'log.reloads' | ui: { who: session.participantName(r) | t } }}</strong></span>
+            </div>
+          } @else if (lastStrike(); as e) {
             <div [class]="'strike check ' + e.degree" role="status">
               <span class="small">
                 <strong>{{ session.participantName(e.attacker) | t }}</strong> → <strong>{{ session.participantName(e.target) | t }}</strong> · {{ e.weapon | t }}
@@ -186,6 +190,15 @@ export class CombatView {
   protected readonly lastStrike = computed(() => {
     const enemies = new Set((this.session.combatView()?.enemies ?? []).map((e) => e.state.id));
     for (const e of [...this.session.lastEvents()].reverse()) if (e.kind === 'attack' && enemies.has(e.attacker)) return e;
+    return undefined;
+  });
+  /** The enemy that spent the last enemy turn reloading; shown in place of a strike. */
+  protected readonly lastReload = computed(() => {
+    const enemies = new Set((this.session.combatView()?.enemies ?? []).map((e) => e.state.id));
+    for (const e of [...this.session.lastEvents()].reverse()) {
+      if (e.kind === 'attack') return undefined;
+      if (e.kind === 'combat' && e.phase === 'reload' && e.who !== undefined && enemies.has(e.who)) return e.who;
+    }
     return undefined;
   });
 
