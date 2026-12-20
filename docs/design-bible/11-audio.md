@@ -110,8 +110,8 @@ without sound loses nothing.
   generation record beside it. Short MP3; nobody but a listener can accept a sound, so a new
   one is listened to before it ships.
 
-Open: nobody has listened to the first set yet (26 files, generated 2026-12-20); the hound's
-howl plays the bite's sound; a machine that falls sounds like a body.
+The first set (27 files, generated 2026-12-20) was listened to and accepted by the author the
+same day. Open: the hound's howl plays the bite's sound; a machine that falls sounds like a body.
 
 ### Universe chapters
 
