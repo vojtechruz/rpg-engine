@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-20T00:17:47+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A very close view from above of the neck of a large gaunt dead animal lying on its side on dark worn floorboards, something between a dog and what should not be: the base of a long narrow skull at the left edge, the shoulder at the right, dark tight skin over the vertebrae. Around the neck runs a band as wide as a hand where the skin is rubbed completely bare and pale, callused and shiny with old thickened ridges at both edges, the mark left by a collar and chain pulled against for a long time. No collar and no chain are there now, only the worn band, in the middle of the picture. Clean, no blood, no open wounds, mouth out of frame. Warm kerosene lamp light from the lower left across the neck, the rest falling into blue-grey shadow. The same animal as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA very close view from above of the neck of a large gaunt dead animal lying on its side on dark worn floorboards, something between a dog and what should not be: the base of a long narrow skull at the left edge, the shoulder at the right, dark tight skin over the vertebrae. Around the neck runs a band as wide as a hand where the skin is rubbed completely bare and pale, callused and shiny with old thickened ridges at both edges, the mark left by a collar and chain pulled against for a long time. No collar and no chain are there now, only the worn band, in the middle of the picture. Clean, no blood, no open wounds, mouth out of frame. Warm kerosene lamp light from the lower left across the neck, the rest falling into blue-grey shadow. The same animal as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content\\universes\\lovecraft\\images\\enemies\\enemy-hound.png",
+      "sha256": "d015b9221feb0b14ad27d4efdcb1bc73af8f00e0e9616301483d249476512aec"
+    },
+    {
+      "path": "the painting or close view rem-hound.png (as PNG)",
+      "sha256": "5fa390a2ccbdd610a4ca7e80b74c5734c5200c9b9e364f2e164b52fb6dffb5af"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3363,
+    "input_tokens_details": {
+      "image_tokens": 2560,
+      "text_tokens": 803
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3706
+  },
+  "notes": "Detail of the clue \"neck\" on the hound's remains, 2026-12-20: the band of skin rubbed bare by a collar. Accepted at first generation.",
+  "output": "remains-hound-neck.webp",
+  "sha256": "cec99bcd6be8aa905a7a73e216d7634ca52ee11d12da10b8dc86606e55eb4ba0",
+  "asset_type": "remains_detail",
+  "post_processing": [
+    "converted png -> webp quality 86 (Pillow)"
+  ],
+  "shipped": "webp 1536x1024, quality 86",
+  "sha256_shipped": "eefa89bc1f26f8e92b325e4d36713c6ea5b1fceb7452bf483cc3a2a50bdfb747"
+}

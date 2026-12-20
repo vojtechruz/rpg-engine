@@ -21,6 +21,8 @@
       - id: badge
         label: { cs: "Odznak na stuze", en: "Badge on the ribbon" }
         position: { x: 0.38, y: 0.51 }
+        image: images/enemies/remains-lodge-member-badge.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: search
@@ -53,6 +55,8 @@
       - id: hand
         label: { cs: "Ruka", en: "Hand" }
         position: { x: 0.87, y: 0.84 }
+        image: images/enemies/remains-hired-bruiser-hand.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: search

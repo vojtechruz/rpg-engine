@@ -56,6 +56,8 @@
       - id: seal
         label: { cs: "Šňůrka na krku", en: "Cord at the neck" }
         position: { x: 0.4, y: 0.46 }
+        image: images/enemies/remains-armed-cultist-seal.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: spot
@@ -87,6 +89,8 @@
       - id: neck
         label: { cs: "Krk", en: "Neck" }
         position: { x: 0.5, y: 0.28 }
+        image: images/enemies/remains-hound-neck.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: spot

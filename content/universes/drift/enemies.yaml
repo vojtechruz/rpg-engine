@@ -23,6 +23,8 @@
       - id: board
         label: { cs: "Řídicí deska", en: "Control board" }
         position: { x: 0.53, y: 0.37 }
+        image: images/enemies/remains-maintenance-drone-board.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: repair
@@ -56,6 +58,8 @@
       - id: plate
         label: { cs: "Nárameník", en: "Shoulder plate" }
         position: { x: 0.57, y: 0.31 }
+        image: images/enemies/remains-scavenger-plate.webp
+        imageWhen: found
         costMinutes: 1
         notice:
           skill: repair

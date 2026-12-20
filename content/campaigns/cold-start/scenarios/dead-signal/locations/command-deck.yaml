@@ -34,6 +34,7 @@
     - id: stranger
       label: { cs: "Postava u rozvaděče", en: "The figure at the junction box" }
       position: { x: 0.84, y: 0.36 }
+      image: images/clue-stranger.webp
       visibleIf: { not: { flag: scavenger-down } }
       interaction:
         type: combat

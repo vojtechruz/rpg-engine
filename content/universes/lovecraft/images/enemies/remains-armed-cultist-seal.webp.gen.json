@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-20T00:17:46+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content\\universes\\lovecraft\\images\\enemies\\enemy-armed-cultist.png",
+      "sha256": "8a9bbbaf322f1ec6f7c0c55430c9697fb803d9f762ee17cc34a4b9f6258a592d"
+    },
+    {
+      "path": "the painting or close view rem-armed-cultist.png (as PNG)",
+      "sha256": "2bc44d19dffbe1ad3b5027aa51e6c753b7b247d69005a12651a3fb63a19c0e10"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3383,
+    "input_tokens_details": {
+      "image_tokens": 2560,
+      "text_tokens": 823
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3726
+  },
+  "notes": "Detail of the clue \"seal\" on the armed cultist's remains, 2026-12-20. The seal came out as a round lead lump on a cord, blank on its face; accepted at first generation.",
+  "output": "remains-armed-cultist-seal.webp",
+  "sha256": "9a5b5357e11b99073b37d5c58c07106d854485457e40aa1a813d491019f63921",
+  "asset_type": "remains_detail",
+  "post_processing": [
+    "converted png -> webp quality 86 (Pillow)"
+  ],
+  "shipped": "webp 1536x1024, quality 86",
+  "sha256_shipped": "5204af0abda313cf7277b21ce3c27be0687276c866a421e326a2b54e82d1d3a9"
+}

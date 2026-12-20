@@ -1,0 +1,47 @@
+{
+  "generated_at": "2026-12-20T00:17:49+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
+  "params": {
+    "size": "1536x1024",
+    "quality": "medium",
+    "output_format": "png"
+  },
+  "style_file": "docs\\design-bible\\universes\\drift\\style-block.md",
+  "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "subject": "A very close view into the open service hatch of a wrecked boxy maintenance drone lying on its side on a metal floor grating: inside, a dusty frosted factory control board with neat rows of plain components, and clipped on top of it a second, smaller board that does not belong, a rough hand-made add-on held by two spring clips and joined to the factory board by several hand-run wires of different colours, twisted and taped, with small blobs of hand-applied solder. The add-on board is in the middle of the picture; the scuffed pale-grey alloy edge of the hatch with a plain orange hazard stripe frames it. Cool white work-lamp light from the upper left, deep blue-black shadow inside the hatch, frost on the metal. The same machine as in the reference images. Landscape composition. No text, letters or numbers anywhere. Every component, chip and label is blank.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA very close view into the open service hatch of a wrecked boxy maintenance drone lying on its side on a metal floor grating: inside, a dusty frosted factory control board with neat rows of plain components, and clipped on top of it a second, smaller board that does not belong, a rough hand-made add-on held by two spring clips and joined to the factory board by several hand-run wires of different colours, twisted and taped, with small blobs of hand-applied solder. The add-on board is in the middle of the picture; the scuffed pale-grey alloy edge of the hatch with a plain orange hazard stripe frames it. Cool white work-lamp light from the upper left, deep blue-black shadow inside the hatch, frost on the metal. The same machine as in the reference images. Landscape composition. No text, letters or numbers anywhere. Every component, chip and label is blank.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "refs": [
+    {
+      "path": "content\\universes\\drift\\images\\enemies\\enemy-maintenance-drone.png",
+      "sha256": "e5f456430ed85f4691f07c606b6fdfdb089534af29207a7f6a76166e4d8d9383"
+    },
+    {
+      "path": "the painting or close view rem-maintenance-drone.png (as PNG)",
+      "sha256": "18e889130fe325df4ad39d031bc6c097338da916e94bc433e7e3c6ca39474bfe"
+    }
+  ],
+  "usage": {
+    "input_tokens": 3347,
+    "input_tokens_details": {
+      "image_tokens": 2560,
+      "text_tokens": 787
+    },
+    "output_tokens": 343,
+    "output_tokens_details": {
+      "image_tokens": 343,
+      "text_tokens": 0
+    },
+    "total_tokens": 3690
+  },
+  "notes": "Detail of the clue \"board\" on the maintenance drone's wreck, 2026-12-20: the hand-wired add-on board clipped onto the factory board; components blank, checked enlarged. Accepted at first generation.",
+  "output": "remains-maintenance-drone-board.webp",
+  "sha256": "26da4794b81ca63e52d2034bf869dbcab3d28bcdc18b7d407ddcb5cdbfb32913",
+  "asset_type": "remains_detail",
+  "post_processing": [
+    "converted png -> webp quality 86 (Pillow)"
+  ],
+  "shipped": "webp 1536x1024, quality 86",
+  "sha256_shipped": "07168591b8d17e05083c4569c2ea5fcf7f42123ccb9b8fdbc5558c88446247e2"
+}
