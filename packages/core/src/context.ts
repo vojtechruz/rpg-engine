@@ -8,6 +8,7 @@ import type {
   Enemy,
   Item,
   Location,
+  Merchant,
   Perk,
   RandomEvent,
   Resource,
@@ -36,6 +37,7 @@ export interface EngineContext {
   clues: Map<string, { clue: Clue; locationId: string }>;
   dialogues: Map<string, Dialogue>;
   combats: Map<string, Combat>;
+  merchants: Map<string, Merchant>;
 }
 
 const byId = <T extends { id: string }>(xs: T[]): Map<string, T> => new Map(xs.map((x) => [x.id, x]));
@@ -60,5 +62,6 @@ export function createContext(universe: Universe, scenario: Scenario, scripts = 
     clues: new Map(scenario.locations.flatMap((l) => l.clues.map((c) => [c.id, { clue: c, locationId: l.id }] as const))),
     dialogues: byId(scenario.dialogues),
     combats: byId(scenario.combats),
+    merchants: byId(scenario.merchants),
   };
 }

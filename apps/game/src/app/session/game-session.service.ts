@@ -34,6 +34,11 @@ import {
   start,
   travel,
   useItem,
+  leaveTrade,
+  trade,
+  tradeQuote,
+  tradeView,
+  type TradeBasket,
   dropItem,
   giveItem,
   settleEquipment,
@@ -118,6 +123,7 @@ export class GameSessionService {
   });
   readonly dialogue = computed(() => this.derive((ctx, state) => dialogueView(ctx, state)));
   readonly pending = computed(() => this.state()?.pending);
+  readonly trade = computed(() => this.derive((ctx, state) => tradeView(ctx, state)));
   readonly combatView = computed(() => this.derive((ctx, state) => combatView(ctx, state)));
   readonly inCombat = computed(() => this.state()?.combat !== undefined);
   readonly ending = computed<Ending | undefined>(() => {
@@ -447,6 +453,19 @@ export class GameSessionService {
     return this.run((ctx, state) => equip(ctx, state, ownerId, itemId, equipped));
   }
 
+  /** What a basket of the open trade comes to, and what stands in its way. */
+  tradeQuote(basket: TradeBasket) {
+    return this.derive((ctx, state) => tradeQuote(ctx, state, basket));
+  }
+
+  strikeDeal(basket: TradeBasket, toId?: string): boolean {
+    return this.run((ctx, state) => trade(ctx, state, basket, toId));
+  }
+
+  leaveTrade(): boolean {
+    return this.run((ctx, state) => leaveTrade(ctx, state));
+  }
+
   options(source: { clue?: string; event?: string }, actorId?: string) {
     return this.derive((ctx, state) => optionsView(ctx, state, source, actorId));
   }
@@ -456,7 +475,7 @@ export class GameSessionService {
   }
 
   /** An amount with the universe's currency sign. */
-  moneyText(amount: number): string {
+  moneyText(amount: number | string): string {
     const currency = this.universe()?.settings.money.currency;
     return currency ? `${currency} ${amount}` : String(amount);
   }
@@ -496,6 +515,10 @@ export class GameSessionService {
 
   characterName(id: string) {
     return this.state()?.party.find((c) => c.id === id)?.name ?? id;
+  }
+
+  merchantName(id: string) {
+    return this.ctx()?.merchants.get(id)?.npc.name ?? id;
   }
 
   itemName(id: string) {

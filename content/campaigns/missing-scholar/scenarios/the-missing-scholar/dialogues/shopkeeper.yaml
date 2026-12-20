@@ -1,0 +1,39 @@
+id: shopkeeper
+npc:
+  name: { cs: "Hokynář", en: "Shopkeeper" }
+start: counter
+nodes:
+  - id: counter
+    text: { cs: '"Co to bude?"', en: '"What will it be?"' }
+    options:
+      # Trade from a conversation: leaving the trade comes back to this node.
+      - label: { cs: "Ukažte mi, co máte", en: "Show me what you have" }
+        trade: grocer
+        next: counter
+      - label: { cs: "Zeptat se na profesora", en: "Ask about the professor" }
+        check:
+          skill: persuasion
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: salt
+        nextOnFailure: shrug
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: salt
+    text: { cs: "Kupoval sůl. Pytle soli. A svíčky.", en: "He bought salt. Sacks of it. And candles." }
+    audio: { cs: audio/cs/clue-counter-gossip-success.mp3, en: audio/en/clue-counter-gossip-success.mp3 }
+    effects: [{ type: setFlag, flag: salt-and-candles }]
+    options:
+      - label: { cs: "Ještě něco", en: "One more thing" }
+        next: counter
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: shrug
+    text: { cs: "Prodavač pokrčí rameny.", en: "The shopkeeper shrugs." }
+    audio: { cs: audio/cs/clue-counter-gossip-failure.mp3, en: audio/en/clue-counter-gossip-failure.mp3 }
+    options:
+      - label: { cs: "Ještě něco", en: "One more thing" }
+        next: counter
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end

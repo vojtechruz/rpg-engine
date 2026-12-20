@@ -40,6 +40,7 @@ content/
       locations/*.yaml   one place per file, with its rooms (a list or a single location)
       dialogues/*.yaml   NPC dialogue trees
       combats/*.yaml     encounter definitions
+      merchants/*.yaml   who sells and buys, and what
       images/ audio/     generated assets, referenced by relative path: `<location id>.webp`,
                          `map-<act id>.webp`, NPC portraits, narrator recordings
 ```
@@ -121,22 +122,21 @@ the engine:
 
 `setFlag`, `changeResource`, `addItem`, `removeItem`, `changeMoney`, `addCondition`,
 `removeCondition`, `incrementCounter`, `passTime`, `revealClue`, `resolveClue`,
-`progressGoal`, `moveTo`, `startCombat`, `clearRemains`, `startDialogue`, `narrate`,
+`progressGoal`, `moveTo`, `startCombat`, `clearRemains`, `startDialogue`, `startTrade`, `narrate`,
 `endScenario`, `script`.
 
 `changeMoney` takes a `delta` and `who`. A gain goes to the actor, or with
 `who: party` to the leader. A cost comes from the actor alone, or with
 `who: party` from the actor first and then from the others. A purse never
 goes below zero, so an option that costs money carries a `money` condition
-for the same amount (and an `unavailableText`, and the price in its `hint`):
+for the same amount (and an `unavailableText`, and the price in its `hint`). This is for a
+one-off cost (a bribe, a fare); a place that sells things is a merchant (below), not a list
+of such options:
 
 ```yaml
-- id: whisky
-  label: { cs: "Whisky", en: "Whisky" }
-  hint: { cs: "$ 2", en: "$ 2" }
-  condition: { money: party, gte: 2 }
-  unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
-  effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: whisky, who: party }]
+- label: { cs: "Dát mu tři dolary na láhev", en: "Give him three dollars for a bottle" }
+  condition: { money: party, gte: 3 }
+  effects: [{ type: changeMoney, delta: -3, who: party }]
 ```
 
 ### Check
@@ -152,7 +152,7 @@ and no time cost.
 
 What a clue, event or NPC does when engaged: `describe` (flavor and effects),
 `check`, `choice` (options with condition, time cost, check or effects),
-`dialogue`, `combat`. Flat by design: longer flows chain through flags and
+`dialogue`, `trade` (opens a merchant), `combat`. Flat by design: longer flows chain through flags and
 revealed clues.
 
 ## Scenario structure
@@ -189,6 +189,24 @@ revealed clues.
   An option whose `condition` fails stays listed, greyed, with a reason under it: its
   `unavailableText` when written, else what the party is short of (money, an item, a skill,
   attribute or resource below its `gte`), else a general line.
+- **Merchant** (`merchants/*.yaml`, 2026-12-20): somebody who sells and buys. `npc` (`name`,
+  optional `portrait`), a `greeting` and a `dealText`; `sells` lists items, each with an
+  optional `stock` (purchases for the scenario; left out, there is always more); `buys` says
+  what is taken back: `kinds` of items, a `ratio` of their price (default 0.5) and a `purse`.
+  - **Prices** are the items' `price`. One purchase is one pack (`packOf`), as in the starting
+    shop; a thing sold is priced by the piece, so a bandage worth 1 goes for 0.5.
+  - **A deal is a basket**: things bought and things sold together. Only its balance is
+    rounded, against the party: it pays up to the whole coin and is paid down to it. One
+    bandage alone goes for nothing and can still be sold; two make a coin.
+  - **What a merchant takes**: only the `kinds` it names, never an item of kind `clue` or one
+    without a price. The grocer takes tools and consumables, not the revolver off a dead man.
+  - **The purse** is what the merchant can pay out in the scenario. What the party pays for
+    goods goes into it. Empty, the merchant only sells.
+  - **Opening it**: a dialogue option with `trade: <merchant>` (leaving the trade comes back to
+    the node the option stands in; a failed check on the option goes to `nextOnFailure`), a
+    clue with `interaction: { type: trade, merchant }`, or the effect `startTrade`. A trade
+    costs no time of its own; the clue that leads to it does.
+  - **State**: `state.merchants[id]` keeps the purse and what was sold, for the scenario.
 - **Combat**: enemies with counts, `mandatory`, environment modifiers,
   minutes per round, `onVictory`, `onDefeat`, `onFlee`.
 - **Ending**: outcome (`success`, `partial`, `failure`), texts and
@@ -352,13 +370,17 @@ meaning belongs to the story).
 1. **Shape**: Zod schemas, strict objects, defaults applied. Errors name the
    file and path.
 2. **References**: every id used exists in the universe or scenario (skills,
-   items, locations, clues, goals, acts, endings, dialogues, combats, dialogue
-   nodes, enemies). Errors.
+   items, locations, clues, goals, acts, endings, dialogues, combats, merchants,
+   dialogue nodes, enemies). Errors.
 3. **Lint**: playability rules as warnings. A clue with `blocksProgress` is a
    `choice` with at least two options; every goal has an effect that can
    complete it; rooms have a place as parent and acts list places only; the
    start location is available in act one; every location is reachable from
-   the start; some effect ends the scenario.
+   the start; some effect ends the scenario. Merchants: everything on sale has a
+   price; a merchant does not buy back at full price what it sells; and the
+   purses of a scenario's merchants together (what the party can earn by
+   selling) do not exceed what the scenario gives to spend money on (goods on
+   sale, counted by their stock or once, and every cost in an effect).
 4. **Files** (Node loader only): every image the content declares exists in
    its folder; a missing one is a warning, the game shows the placeholder
    frame for it.

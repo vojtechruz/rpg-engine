@@ -2,7 +2,7 @@ import { parse } from 'yaml';
 import * as z from 'zod';
 import { validateUniverseLinks } from '../common/links.js';
 import { Location } from '../scenario/location.js';
-import { Combat, Dialogue, Scenario, ScenarioManifest } from '../scenario/scenario.js';
+import { Combat, Dialogue, Merchant, Scenario, ScenarioManifest } from '../scenario/scenario.js';
 import { Universe, UniverseManifest, universeEntityFiles, universeFileToKey } from '../universe/universe.js';
 import { hasErrors, zodIssues, type Issue } from './issues.js';
 import { lintScenario } from './lint.js';
@@ -85,8 +85,9 @@ export function assembleScenario(sources: Sources, universe?: Universe): LoadRes
   const locations = collect('locations', Location);
   const dialogues = collect('dialogues', Dialogue);
   const combats = collect('combats', Combat);
+  const merchants = collect('merchants', Merchant);
   if (!manifest || hasErrors(issues)) return { data: undefined, issues };
-  const whole = Scenario.safeParse({ ...manifest, locations, dialogues, combats });
+  const whole = Scenario.safeParse({ ...manifest, locations, dialogues, combats, merchants });
   if (!whole.success) {
     issues.push(...zodIssues('scenario.yaml', whole.error));
     return { data: undefined, issues };

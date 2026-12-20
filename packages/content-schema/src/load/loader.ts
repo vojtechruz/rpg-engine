@@ -35,7 +35,7 @@ export function loadUniverse(dir: string): LoadResult<Universe> {
   return assembleUniverse(readSources(dir));
 }
 
-/** Loads `scenario.yaml` plus `locations/`, `dialogues/` and `combats/`. */
+/** Loads `scenario.yaml` plus `locations/`, `dialogues/`, `combats/` and `merchants/`. */
 export function loadScenario(dir: string, universe?: Universe): LoadResult<Scenario> {
   return assembleScenario(readSources(dir), universe);
 }

@@ -198,6 +198,9 @@
                     "const": "end"
                   }
                 ]
+              },
+              "trade": {
+                "$ref": "#/$defs/__schema0"
               }
             },
             "required": [
@@ -570,6 +573,23 @@
             "required": [
               "type",
               "dialogue"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "startTrade"
+              },
+              "merchant": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "merchant"
             ],
             "additionalProperties": false
           },

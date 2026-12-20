@@ -4,7 +4,7 @@ import * as z from 'zod';
 import { GameManifest } from './game/game.js';
 import { Campaign } from './scenario/campaign.js';
 import { Location } from './scenario/location.js';
-import { Combat, Dialogue, ScenarioManifest } from './scenario/scenario.js';
+import { Combat, Dialogue, Merchant, ScenarioManifest } from './scenario/scenario.js';
 import { UniverseManifest, universeEntityFiles } from './universe/universe.js';
 
 /** Writes JSON Schema files, used as the contract for AI content generation. */
@@ -16,6 +16,7 @@ const schemas: Record<string, z.ZodType> = {
   'location.schema.json': Location,
   'dialogue.schema.json': Dialogue,
   'combat.schema.json': Combat,
+  'merchant.schema.json': Merchant,
   'campaign.schema.json': Campaign,
   'game.schema.json': GameManifest,
   ...Object.fromEntries(Object.entries(universeEntityFiles).map(([f, s]) => [f.replace('.yaml', '.schema.json'), s])),

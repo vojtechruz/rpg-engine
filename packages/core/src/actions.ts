@@ -23,6 +23,7 @@ import {
   extendClueRecord,
   startCombat,
   startDialogue,
+  startTrade,
 } from './effects.js';
 import { isSuccess, performCheck } from './check.js';
 import { bestRoller } from './character.js';
@@ -241,6 +242,10 @@ export function triggerEvent(ctx: EngineContext, state: GameState, eventId: stri
       log(state, { kind: 'event', event: eventId });
       startDialogue(ctx, state, inter.dialogue);
       return;
+    case 'trade':
+      log(state, { kind: 'event', event: eventId });
+      startTrade(ctx, state, inter.merchant);
+      return;
     case 'combat':
       log(state, inter.text !== undefined ? { kind: 'event', event: eventId, text: inter.text } : { kind: 'event', event: eventId });
       startCombat(ctx, state, inter.combat);
@@ -365,6 +370,9 @@ export function interact(ctx: EngineContext, input: GameState, clueId: string, a
     case 'dialogue':
       startDialogue(ctx, state, inter.dialogue, clueId);
       break;
+    case 'trade':
+      startTrade(ctx, state, inter.merchant, clueId);
+      break;
     case 'combat':
       if (inter.text !== undefined) log(state, { kind: 'text', text: inter.text });
       startCombat(ctx, state, inter.combat, clueId);
@@ -443,13 +451,17 @@ export function dialogueChoose(ctx: EngineContext, input: GameState, optionIndex
   if (!evaluate(ctx, state, option.condition, { actorId })) throw new EngineError('unavailable', 'option is not available');
 
   let next = option.next;
+  let passed = true;
   if (option.check) {
     const record = runCheck(ctx, state, option.check, actorId);
-    if (!isSuccess(record.degree)) next = option.nextOnFailure ?? option.next;
+    passed = isSuccess(record.degree);
+    if (!passed) next = option.nextOnFailure ?? option.next;
   }
   if (state.ending === undefined) applyEffects(ctx, state, option.effects, { actorId });
-  if (state.ending === undefined) {
-    if (next === 'end') closeDialogue(state);
+  // An effect may have opened something of its own (a fight); then the option's way on is dropped.
+  if (state.ending === undefined && state.pending === pending) {
+    if (option.trade !== undefined && passed) startTrade(ctx, state, option.trade, pending.clue, { dialogue: pending.dialogue, node: pending.node });
+    else if (next === 'end') closeDialogue(state);
     else enterDialogueNode(ctx, state, next);
   }
   extendClueRecord(state, pending.clue);

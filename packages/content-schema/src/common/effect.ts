@@ -33,6 +33,8 @@ export const Effect = z.discriminatedUnion('type', [
   /** Takes away what fallen enemies left in a location (the current one when not named): somebody cleaned up. */
   z.strictObject({ type: z.literal('clearRemains'), location: Id.optional() }),
   z.strictObject({ type: z.literal('startDialogue'), dialogue: Id }),
+  /** Opens a merchant's trade (`merchants/`). */
+  z.strictObject({ type: z.literal('startTrade'), merchant: Id }),
   z.strictObject({ type: z.literal('narrate'), text: LocalizedText, audio: LocalizedAsset.optional() }),
   z.strictObject({ type: z.literal('endScenario'), ending: Id }),
   z.strictObject({ type: z.literal('script'), script: ScriptId, args: ScriptArgs.optional() }),

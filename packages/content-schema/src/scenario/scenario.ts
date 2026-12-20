@@ -6,7 +6,7 @@ import { Effects } from '../common/effect.js';
 import { AssetPath, Id, LocalizedAsset, Minutes } from '../common/ids.js';
 import { LocalizedText } from '../common/text.js';
 import { ImagePosition, Location } from './location.js';
-import { RemainsClue } from '../universe/entities.js';
+import { ItemKind, RemainsClue } from '../universe/entities.js';
 
 /** What an act needs. Counter goals are advanced by `progressGoal` effects. */
 export const Goal = z.discriminatedUnion('type', [
@@ -74,6 +74,11 @@ export const DialogueOption = z.strictObject({
   /** Next node; `end` closes the dialogue. On a check, success goes to `next`, failure to `nextOnFailure`. */
   next: z.union([Id, z.literal('end')]).default('end'),
   nextOnFailure: z.union([Id, z.literal('end')]).optional(),
+  /**
+   * Opens the trade with this merchant instead of moving on (a failed check still goes to
+   * `nextOnFailure`). Leaving the trade comes back to the node the option stands in.
+   */
+  trade: Id.optional(),
 });
 
 export const DialogueNode = z.strictObject({
@@ -92,6 +97,31 @@ export const Dialogue = z.strictObject({
   nodes: z.array(DialogueNode).min(1),
 });
 export type Dialogue = z.infer<typeof Dialogue>;
+
+/**
+ * Somebody who sells and buys (`merchants/*.yaml`): opened from a dialogue option (`trade`), a
+ * clue (`interaction: { type: trade }`) or an effect (`startTrade`). Prices come from the items'
+ * `price`; a deal is a basket of things bought and sold at once, and only its balance is rounded.
+ */
+export const Merchant = z
+  .strictObject({
+    id: Id,
+    npc: z.strictObject({ name: LocalizedText, portrait: AssetPath.optional() }),
+    /** What the merchant says as the trade opens. */
+    greeting: LocalizedText.optional(),
+    /** What the merchant says when a deal is struck. */
+    dealText: LocalizedText.optional(),
+    /** What is for sale. One purchase is one pack (`packOf`), as in the starting shop. `stock` is how many purchases there are for the scenario; left out, there is always more. */
+    sells: z.array(z.strictObject({ item: Id, stock: z.number().int().min(1).optional() })).default([]),
+    /**
+     * What the merchant takes from the party: items of these kinds, for `ratio` of their price, as
+     * long as the `purse` lasts (what the party pays for goods goes into it). An item of kind
+     * `clue` or without a price is never taken. Left out, the merchant only sells.
+     */
+    buys: z.strictObject({ kinds: z.array(ItemKind).min(1), ratio: z.number().min(0).max(1).default(0.5), purse: z.number().int().min(0) }).optional(),
+  })
+  .refine((m) => m.sells.length > 0 || m.buys !== undefined, { message: 'a merchant sells something or buys something' });
+export type Merchant = z.infer<typeof Merchant>;
 
 export const Combat = z.strictObject({
   id: Id,
@@ -128,7 +158,7 @@ export const StartTime = z.strictObject({
   minute: z.number().int().min(0).max(59).default(0),
 });
 
-/** The `scenario.yaml` file. Locations, dialogues and combats may live in sibling files. */
+/** The `scenario.yaml` file. Locations, dialogues, combats and merchants live in sibling folders. */
 export const ScenarioManifest = z.strictObject({
   id: Id,
   universe: Id,
@@ -150,5 +180,6 @@ export const Scenario = ScenarioManifest.extend({
   locations: z.array(Location).min(1),
   dialogues: z.array(Dialogue).default([]),
   combats: z.array(Combat).default([]),
+  merchants: z.array(Merchant).default([]),
 });
 export type Scenario = z.infer<typeof Scenario>;

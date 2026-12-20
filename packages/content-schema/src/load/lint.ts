@@ -96,6 +96,29 @@ export function lintScenario(u: Universe, s: Scenario, file = 'scenario'): Issue
     if (!reachable.has(l.id)) warn(`locations[${li}]`, `location "${l.id}" is not reachable from the start`);
   });
 
+  // Merchants: what they sell must have a price, and selling to them must not outgrow what money is for.
+  const itemById = new Map(u.items.map((i) => [i.id, i]));
+  let earn = 0;
+  let spend = nodes.effects.reduce((sum, e) => sum + (e.value.type === 'changeMoney' && e.value.delta < 0 ? -e.value.delta : 0), 0);
+  s.merchants.forEach((m, mi) => {
+    const path = `merchants[${mi}]`;
+    m.sells.forEach((g, gi) => {
+      const price = itemById.get(g.item)?.price;
+      if (price === undefined) warn(`${path}.sells[${gi}]`, `item "${g.item}" has no price: the merchant cannot sell it`);
+      // Goods that never run out count once: the linter cannot know how many the party wants.
+      else spend += price * (g.stock ?? 1);
+    });
+    if (!m.buys) return;
+    if (m.buys.purse === 0) warn(`${path}.buys.purse`, 'a merchant with an empty purse buys nothing until the party has bought something');
+    if (m.buys.ratio >= 1 && m.sells.some((g) => m.buys!.kinds.includes(itemById.get(g.item)?.kind ?? 'misc'))) {
+      warn(`${path}.buys.ratio`, 'the merchant buys back for the full price what it sells: money for nothing');
+    }
+    earn += m.buys.purse;
+  });
+  if (earn > spend) {
+    warn('merchants', `the party can earn ${earn} by selling but the scenario gives only ${spend} to spend it on (goods and costs): money would pile up`);
+  }
+
   // The scenario must be able to end.
   const ends = nodes.effects.some((e) => e.value.type === 'endScenario');
   if (!ends) warn('acts', 'no effect ends the scenario (endScenario)');

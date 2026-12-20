@@ -45,6 +45,7 @@ export type DevIdKind =
   | 'goal'
   | 'combat'
   | 'dialogue'
+  | 'merchant'
   | 'ending'
   | 'act'
   | 'event'
@@ -62,6 +63,7 @@ export function devIds(ctx: EngineContext): Record<DevIdKind, string[]> {
     goal: ctx.scenario.acts.flatMap((a) => a.goals.map((g) => g.id)),
     combat: [...ctx.combats.keys()],
     dialogue: [...ctx.dialogues.keys()],
+    merchant: [...ctx.merchants.keys()],
     ending: ctx.scenario.endings.map((e) => e.id),
     act: ctx.scenario.acts.map((a) => a.id),
     event: [...ctx.events.keys()],
@@ -98,10 +100,11 @@ export const DEV_COMMANDS: readonly DevCommandHelp[] = [
   { name: 'heal', usage: 'heal', about: 'everyone up, resources full' },
   { name: 'roll', usage: 'roll <n> [n…]', about: 'the next d100 results (1 = best), "roll clear" empties the queue' },
   { name: 'talk', usage: 'talk <dialogue>', about: 'start a dialogue', id: 'dialogue' },
+  { name: 'trade', usage: 'trade <merchant>', about: 'open a merchant\'s trade', id: 'merchant' },
   { name: 'fight', usage: 'fight <combat>', about: 'start a fight', id: 'combat' },
   { name: 'win', usage: 'win', about: 'win the running fight' },
   { name: 'event', usage: 'event <event>', about: 'fire a random event', id: 'event' },
-  { name: 'free', usage: 'free', about: 'drop the pending dialogue, event or fight' },
+  { name: 'free', usage: 'free', about: 'drop the pending dialogue, trade, event or fight' },
   { name: 'end', usage: 'end <ending>', about: 'end the scenario', id: 'ending' },
   { name: 'effect', usage: 'effect <json>', about: 'any content effect, e.g. effect {"type":"setFlag","flag":"x"}' },
 ];
@@ -220,6 +223,8 @@ export function parseDevCommand(ctx: EngineContext, state: GameState, line: stri
     }
     case 'talk':
       return effect({ type: 'startDialogue', dialogue: a });
+    case 'trade':
+      return effect({ type: 'startTrade', merchant: a });
     case 'fight':
       return effect({ type: 'startCombat', combat: a });
     case 'win':

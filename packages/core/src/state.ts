@@ -80,6 +80,8 @@ export type LogEntry = { t: number } & (
   | { kind: 'check'; check: CheckRecord; text?: LocalizedText }
   | { kind: 'item'; who: string; item: string; delta: number }
   | { kind: 'money'; who: string; delta: number; current: number }
+  /** A deal with a merchant: pieces bought and sold, and what the party paid (below zero: was paid). */
+  | { kind: 'trade'; merchant: string; bought: { item: string; quantity: number }[]; sold: { who: string; item: string; quantity: number }[]; paid: number }
   | { kind: 'resource'; who: string; resource: string; delta: number; current: number }
   | { kind: 'condition'; who: string; condition: string; added: boolean }
   | { kind: 'perk'; who: string; perk: string }
@@ -130,7 +132,15 @@ export type LogEntry = { t: number } & (
 export type Pending =
   | { type: 'dialogue'; dialogue: string; node: string; clue?: string }
   | { type: 'event'; event: string }
-  | { type: 'combat'; combat: string; clue?: string };
+  | { type: 'combat'; combat: string; clue?: string }
+  /** A merchant's trade; `dialogue` is the node to come back to when it was opened from a conversation. */
+  | { type: 'trade'; merchant: string; clue?: string; dialogue?: { dialogue: string; node: string } };
+
+/** A merchant in the running scenario: what is left in its purse and how many purchases of each item it has sold. */
+export interface MerchantState {
+  purse: number;
+  sold: Record<string, number>;
+}
 
 export interface EnemyState {
   /** Instance id, e.g. `cultist-2`. */
@@ -221,6 +231,8 @@ export interface GameState {
   combat?: CombatState;
   /** What fallen enemies left in the rooms of this scenario. */
   remains?: RemainsState[];
+  /** The merchants the party has dealt with in this scenario, by id. */
+  merchants?: Record<string, MerchantState>;
   ending?: string;
   /**
    * Present once the developer console changed the game (`dev.ts`): such a state did not come from play

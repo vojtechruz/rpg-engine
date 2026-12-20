@@ -37,6 +37,12 @@ export class LogLinePipe implements PipeTransform {
         return `${who(e.who)}: ${e.delta > 0 ? '+' : ''}${e.delta} ${t(this.session.itemName(e.item))}`;
       case 'money':
         return `${who(e.who)}: ${e.delta > 0 ? '+' : '−'}${this.session.moneyText(Math.abs(e.delta))} (${this.session.moneyText(e.current)})`;
+      case 'trade': {
+        const merchant = t(this.session.merchantName(e.merchant));
+        if (e.paid > 0) return u('log.tradePaid', { merchant, sum: this.session.moneyText(e.paid) });
+        if (e.paid < 0) return u('log.tradeGot', { merchant, sum: this.session.moneyText(-e.paid) });
+        return u('log.tradeEven', { merchant });
+      }
       case 'resource':
         return `${who(e.who)}: ${e.resource} ${e.delta > 0 ? '+' : ''}${e.delta} (${e.current})`;
       case 'condition':

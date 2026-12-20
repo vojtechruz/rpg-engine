@@ -79,33 +79,5 @@
       image: images/clue-counter.webp
       repeatable: true
       costMinutes: 10
-      interaction:
-        type: choice
-        text: { cs: "Co to bude?", en: "What will it be?" }
-        options:
-          - id: bandages
-            label: { cs: "Obvazy", en: "Bandages" }
-            hint: { cs: "dva kusy · $ 2", en: "two · $ 2" }
-            condition: { money: party, gte: 2 }
-            unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
-            text: { cs: "Čisté, aspoň podle obalu.", en: "Clean, according to the wrapper at least." }
-            effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: bandage, quantity: 2, who: party }]
-          - id: whisky
-            label: { cs: "Whisky", en: "Whisky" }
-            hint: { cs: "$ 2", en: "$ 2" }
-            condition: { money: party, gte: 2 }
-            unavailableText: { cs: "Na to nemáte.", en: "You cannot afford it." }
-            text: { cs: "Lék na všechno, co nelze vyléčit.", en: "A cure for everything that cannot be cured." }
-            effects: [{ type: changeMoney, delta: -2, who: party }, { type: addItem, item: whisky, who: party }]
-          - id: gossip
-            label: { cs: "Zeptat se na profesora", en: "Ask about the professor" }
-            check:
-              skill: persuasion
-              outcomes:
-                success:
-                  text: { cs: "Kupoval sůl. Pytle soli. A svíčky.", en: "He bought salt. Sacks of it. And candles." }
-                  effects: [{ type: setFlag, flag: salt-and-candles }]
-                  narration: { cs: audio/cs/clue-counter-gossip-success.mp3, en: audio/en/clue-counter-gossip-success.mp3 }
-                failure:
-                  text: { cs: "Prodavač pokrčí rameny.", en: "The shopkeeper shrugs." }
-                  narration: { cs: audio/cs/clue-counter-gossip-failure.mp3, en: audio/en/clue-counter-gossip-failure.mp3 }
+      # The shopkeeper talks and trades: the trade opens from the conversation (merchants/grocer.yaml).
+      interaction: { type: dialogue, dialogue: shopkeeper }

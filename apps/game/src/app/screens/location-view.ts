@@ -18,6 +18,8 @@ import { DigitKeys } from '../shell/digit-keys';
 import { LogLinePipe } from '../session/log-line.pipe';
 import type { TipTopic } from '../tip/tip';
 import { TipDirective } from '../tip/tip.directive';
+import { TradePanel } from '../trade/trade-panel';
+import { TradeTable } from '../trade/trade-table';
 
 /**
  * The investigation screen (design bible 06, variant B): the location painting whole in 3:2 with
@@ -79,7 +81,7 @@ export function nearPosition(x: number, y: number): string {
 
 @Component({
   selector: 'app-location-view',
-  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot, ClueRecordView],
+  imports: [TextPipe, UiPipe, LogLinePipe, AssetImage, TipDirective, DigitKeys, CheckRoll, WhyNot, ClueRecordView, TradePanel, TradeTable],
   host: { '(document:keydown.escape)': 'leaveClue($event)' },
   template: `
     @if (session.view(); as view) {
@@ -87,7 +89,9 @@ export function nearPosition(x: number, y: number): string {
         <section class="play-main">
           <div class="scene-box">
           <app-asset-image class="image-frame scene-frame" [class.clue-open]="!!open() || !!area()" [class.scene-a]="change().turn === 'a'" [class.scene-b]="change().turn === 'b'" [class.scene-far]="change().far" [style.background-image]="change().from" [src]="imageUrl()" [alt]="view.location.name | t" [label]="view.location.image ?? ('loc.noImage' | ui)">
-            @if (open(); as o) {
+            @if (session.trade()) {
+              <app-trade-table />
+            } @else if (open(); as o) {
               <span class="clue-near" [class.crop]="nearGround(o).crop" aria-hidden="true" [style.background-image]="nearGround(o).image" [style.background-position]="nearGround(o).position"></span>
               <button type="button" class="btn clue-back" (click)="closeClue()">← {{ 'clue.back' | ui: { place: (backName(view) | t) } }} <kbd>Esc</kbd></button>
               <span class="clue-inset" aria-hidden="true" [style.background-image]="inset(o).image"><i [style.left.%]="inset(o).x * 100" [style.top.%]="inset(o).y * 100"></i></span>
@@ -219,6 +223,9 @@ export function nearPosition(x: number, y: number): string {
                     }
                   </div>
                 }
+              }
+              @case ('trade') {
+                <app-trade-panel />
               }
               @case ('event') {
                 @if (session.options({ event: pending.event }); as opts) {

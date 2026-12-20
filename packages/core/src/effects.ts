@@ -241,6 +241,9 @@ function applyEffect(ctx: EngineContext, state: GameState, e: Effect, scope: Sco
     case 'startDialogue':
       startDialogue(ctx, state, e.dialogue);
       return;
+    case 'startTrade':
+      startTrade(ctx, state, e.merchant);
+      return;
     case 'narrate':
       log(state, e.audio !== undefined ? { kind: 'narration', text: e.text, audio: e.audio } : { kind: 'narration', text: e.text });
       return;
@@ -270,6 +273,14 @@ export function startDialogue(ctx: EngineContext, state: GameState, dialogueId: 
   if (!dialogue) throw new EngineError('unknown-dialogue', `unknown dialogue ${dialogueId}`);
   state.pending = clue !== undefined ? { type: 'dialogue', dialogue: dialogueId, node: dialogue.start, clue } : { type: 'dialogue', dialogue: dialogueId, node: dialogue.start };
   enterDialogueNode(ctx, state, dialogue.start);
+}
+
+/** Opens a merchant's trade: from a clue, an effect, or a dialogue node to come back to. */
+export function startTrade(ctx: EngineContext, state: GameState, merchantId: string, clue?: string, dialogue?: { dialogue: string; node: string }): void {
+  const merchant = ctx.merchants.get(merchantId);
+  if (!merchant) throw new EngineError('unknown-merchant', `unknown merchant ${merchantId}`);
+  state.pending = { type: 'trade', merchant: merchantId, ...(clue !== undefined ? { clue } : {}), ...(dialogue ? { dialogue } : {}) };
+  if (merchant.greeting !== undefined) log(state, { kind: 'text', text: merchant.greeting });
 }
 
 export function enterDialogueNode(ctx: EngineContext, state: GameState, nodeId: string): void {

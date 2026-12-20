@@ -99,6 +99,18 @@ describe('reference validation', () => {
 });
 
 describe('lint', () => {
+  it('warns when merchants pay out more than the scenario lets the party spend', () => {
+    const u = loadUniverse(universeDir).data!;
+    const s = structuredClone(loadScenario(scenarioDir, u).data!);
+    expect(lintScenario(u, s).some((i) => i.path.startsWith('merchants'))).toBe(false);
+    const grocer = s.merchants.find((m) => m.id === 'grocer')!;
+    grocer.buys!.purse = 500;
+    grocer.sells.push({ item: 'study-key' });
+    const messages = lintScenario(u, s).filter((i) => i.path.startsWith('merchants')).map((i) => i.message);
+    expect(messages.some((m) => m.includes('can earn 500'))).toBe(true);
+    expect(messages.some((m) => m.includes('"study-key" has no price'))).toBe(true);
+  });
+
   it('warns about a blocking clue with a single option', () => {
     const u = loadUniverse(universeDir).data!;
     const s = structuredClone(loadScenario(scenarioDir, u).data!);

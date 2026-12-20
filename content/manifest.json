@@ -67,9 +67,11 @@
           "files": [
             "combats/cellar-ritual.yaml",
             "dialogues/librarian.yaml",
+            "dialogues/shopkeeper.yaml",
             "dialogues/witness.yaml",
             "locations/professors-house.yaml",
             "locations/town.yaml",
+            "merchants/grocer.yaml",
             "scenario.yaml"
           ]
         },

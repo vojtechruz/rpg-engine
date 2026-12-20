@@ -206,8 +206,16 @@ called with `{ event }`.
 
 `state.pending` holds the one thing the player must finish first: a
 `dialogue` (current node; `dialogueChoose` follows `next` or, after a failed
-check, `nextOnFailure`), an `event` (above) or a `combat` (below). Every other
+check, `nextOnFailure`), a `trade`, an `event` (above) or a `combat` (below). Every other
 action refuses while something is pending.
+
+A `trade` (`trade.ts`) is a merchant's shop held open: `tradeView` lists the goods and the
+party's packs with what the merchant gives for each, `tradeQuote(basket)` prices a basket and
+names what stands in its way (stock, the party's money, the merchant's purse, a thing the
+merchant does not take), `trade(basket, to?)` strikes the deal whole or refuses it, and
+`leaveTrade` goes back to the dialogue node the trade was opened from, or out to the room.
+A basket's balance is the only rounded figure. `state.merchants` keeps each merchant's purse
+and sales for the scenario.
 
 ## Combat
 
@@ -323,7 +331,7 @@ that browser and `?dev=0` off again. Three ways in, one set of commands:
   `help()`; browser tests drive the game through it.
 
 Most commands are content effects under a short name (`goto`, `time`, `flag`, `counter`, `clue`,
-`goal`, `give`, `take`, `money`, `res`, `cond`, `uncond`, `talk`, `fight`, `end`), and
+`goal`, `give`, `take`, `money`, `res`, `cond`, `uncond`, `talk`, `trade`, `fight`, `end`), and
 `effect <json>` takes any effect or a list of them, checked by the content schema. So whatever
 content can do, the console can do, and a new effect needs no console work. The rest reach
 where effects do not: `act <id>` (makes an act current without completing the ones before),

@@ -26,6 +26,7 @@ export interface RefIndex {
   endings: Set<string>;
   dialogues: Set<string>;
   combats: Set<string>;
+  merchants: Set<string>;
 }
 
 const ids = <T extends { id: string }>(xs: T[]): Set<string> => new Set(xs.map((x) => x.id));
@@ -50,6 +51,7 @@ export function indexUniverse(u: Universe): RefIndex {
     endings: new Set(),
     dialogues: new Set(),
     combats: new Set(),
+    merchants: new Set(),
   };
 }
 
@@ -63,6 +65,7 @@ export function indexScenario(base: RefIndex, s: Scenario): RefIndex {
     endings: ids(s.endings),
     dialogues: ids(s.dialogues),
     combats: ids(s.combats),
+    merchants: ids(s.merchants),
   };
 }
 
@@ -148,6 +151,7 @@ class Checker {
       case 'startCombat': this.ref(path, 'combats', e.combat); break;
       case 'clearRemains': if (e.location !== undefined) this.ref(path, 'locations', e.location); break;
       case 'startDialogue': this.ref(path, 'dialogues', e.dialogue); break;
+      case 'startTrade': this.ref(path, 'merchants', e.merchant); break;
       case 'endScenario': this.ref(path, 'endings', e.ending); break;
       default: break;
     }
@@ -255,6 +259,7 @@ export function validateScenarioRefs(u: Universe, s: Scenario, file = 'scenario'
       ck.ref(`locations[${i}].clues[${ci}].notice.skill`, 'skills', c.notice?.skill);
       if (c.interaction.type === 'dialogue') ck.ref(`locations[${i}].clues[${ci}].interaction.dialogue`, 'dialogues', c.interaction.dialogue);
       if (c.interaction.type === 'combat') ck.ref(`locations[${i}].clues[${ci}].interaction.combat`, 'combats', c.interaction.combat);
+      if (c.interaction.type === 'trade') ck.ref(`locations[${i}].clues[${ci}].interaction.merchant`, 'merchants', c.interaction.merchant);
     });
   });
   s.acts.forEach((a, i) => {
@@ -276,10 +281,12 @@ export function validateScenarioRefs(u: Universe, s: Scenario, file = 'scenario'
       n.options.forEach((o, oi) => {
         node(`dialogues[${i}].nodes[${ni}].options[${oi}].next`, o.next);
         node(`dialogues[${i}].nodes[${ni}].options[${oi}].nextOnFailure`, o.nextOnFailure);
+        ck.ref(`dialogues[${i}].nodes[${ni}].options[${oi}].trade`, 'merchants', o.trade);
       }),
     );
   });
   s.combats.forEach((c, i) => c.enemies.forEach((e, ei) => ck.ref(`combats[${i}].enemies[${ei}].enemy`, 'enemies', e.enemy)));
+  s.merchants.forEach((m, i) => m.sells.forEach((g, gi) => ck.ref(`merchants[${i}].sells[${gi}].item`, 'items', g.item)));
   s.events.include.forEach((e, i) => ck.ref(`events.include[${i}]`, 'events', e));
   s.events.exclude.forEach((e, i) => ck.ref(`events.exclude[${i}]`, 'events', e));
   ck.nodes(collectScenarioNodes(s));

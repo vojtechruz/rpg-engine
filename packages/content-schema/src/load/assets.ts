@@ -63,5 +63,6 @@ export function scenarioAssetIssues(scenario: Scenario, dir: string): Issue[] {
   scenario.locations.forEach((l) => l.clues.forEach((c) => check('locations/*.yaml', `${l.id}.clues.${c.id}.image`, c.image)));
   scenario.combats.forEach((c) => c.enemies.forEach((g) => g.remains?.clues.forEach((k) => check('combats/*.yaml', `${c.id}.enemies.${g.enemy}.remains.clues.${k.id}.image`, k.image))));
   scenario.dialogues.forEach((d) => check('dialogues/*.yaml', `${d.id}.npc.portrait`, d.npc.portrait));
+  scenario.merchants.forEach((m) => check('merchants/*.yaml', `${m.id}.npc.portrait`, m.npc.portrait));
   return issues;
 }

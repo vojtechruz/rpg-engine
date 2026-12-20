@@ -55,6 +55,7 @@ export function addInteraction(out: ContentNodes, path: string, it: Interaction)
       break;
     case 'dialogue':
     case 'combat':
+    case 'trade':
       break;
   }
 }

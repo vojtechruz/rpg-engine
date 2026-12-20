@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "npc": {
+      "$ref": "#/$defs/__schema1"
+    },
+    "greeting": {
+      "$ref": "#/$defs/__schema3"
+    },
+    "dealText": {
+      "$ref": "#/$defs/__schema4"
+    },
+    "sells": {
+      "$ref": "#/$defs/__schema5"
+    },
+    "buys": {
+      "$ref": "#/$defs/__schema6"
+    }
+  },
+  "required": [
+    "id",
+    "npc"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "portrait": {
+          "type": "string",
+          "pattern": "^[^/\\\\][^\\\\]*$"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      ]
+    },
+    "__schema3": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema4": {
+      "$ref": "#/$defs/__schema2"
+    },
+    "__schema5": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "stock": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "item"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "__schema6": {
+      "type": "object",
+      "properties": {
+        "kinds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema7"
+          }
+        },
+        "ratio": {
+          "default": 0.5,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "purse": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "kinds",
+        "purse"
+      ],
+      "additionalProperties": false
+    },
+    "__schema7": {
+      "type": "string",
+      "enum": [
+        "weapon",
+        "armor",
+        "ammo",
+        "consumable",
+        "tool",
+        "clue",
+        "misc"
+      ]
+    }
+  }
+}

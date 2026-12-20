@@ -719,6 +719,23 @@
             "properties": {
               "type": {
                 "type": "string",
+                "const": "startTrade"
+              },
+              "merchant": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type",
+              "merchant"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
                 "const": "narrate"
               },
               "text": {

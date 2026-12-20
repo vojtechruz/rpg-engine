@@ -40,6 +40,8 @@ export const Interaction = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('choice'), text: LocalizedText.optional(), options: z.array(Option).min(1) }),
   /** Opens a dialogue defined in the scenario. */
   z.strictObject({ type: z.literal('dialogue'), dialogue: Id }),
+  /** Opens the trade with a merchant defined in the scenario. */
+  z.strictObject({ type: z.literal('trade'), merchant: Id }),
   /** Starts a combat defined in the scenario. */
   z.strictObject({ type: z.literal('combat'), text: LocalizedText.optional(), combat: Id }),
 ]);

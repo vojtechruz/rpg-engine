@@ -117,9 +117,14 @@ export const FALL_SOUNDS = ['body', 'machine'] as const;
 export const FallSound = z.enum(FALL_SOUNDS);
 export type FallSound = z.infer<typeof FallSound>;
 
+/** What an item is: decides where it is worn, how it is used, and which merchant takes it. */
+export const ITEM_KINDS = ['weapon', 'armor', 'ammo', 'consumable', 'tool', 'clue', 'misc'] as const;
+export const ItemKind = z.enum(ITEM_KINDS);
+export type ItemKind = z.infer<typeof ItemKind>;
+
 export const Item = z.strictObject({
   ...Named,
-  kind: z.enum(['weapon', 'armor', 'ammo', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
+  kind: ItemKind.default('misc'),
   image: AssetPath.optional(),
   /** The item in use, shown on the character sheet's stage while its tile is picked (design bible 03 `item_scene`). */
   scene: AssetPath.optional(),
@@ -157,7 +162,7 @@ export const Item = z.strictObject({
   /** Modifiers while equipped or carried (`carried: true`). */
   modifiers: z.array(PassiveModifier.extend({ carried: z.boolean().default(false) })).default([]),
   scripts: z.strictObject({ onUse: ScriptId.optional(), onEquip: ScriptId.optional() }).default({}),
-  /** What the item costs, in the universe's money. Only the starting shop of a custom character uses it so far. */
+  /** What the item costs, in the universe's money: in the starting shop and at a merchant. An item without a price is not for sale either way. */
   price: z.number().int().min(0).optional(),
   /** Whether a custom character may buy the item before the game (`settings.creation.custom`). Needs a `price`. */
   buyableAtStart: z.boolean().default(false),

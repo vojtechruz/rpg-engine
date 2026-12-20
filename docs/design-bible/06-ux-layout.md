@@ -217,6 +217,29 @@ without clues says only that nothing is known there yet; a mark for "nothing lef
 be a setting of the universe and is not drawn. The bar icon is a line drawing until the
 universes have theirs painted like the other bar icons.
 
+### Trade (decided 2026-12-20)
+
+Trade is a mode of a conversation, not a screen of its own. The merchant's panel stands where
+the conversation's panel stood, with the same portrait and name and the label "trade"; the
+merchant still speaks (a greeting, a line on a deal). A conversation option opens it and
+"Back to the conversation" returns to the line it was opened from; a counter with nobody to
+talk to opens it straight from its clue and leaves to the room.
+
+- **The table** lies over the room's painting, dimmed: the merchant's goods on the left, what
+  the party carries on the right, by member. Tiles are the item tiles of the character sheet,
+  with the same tooltips.
+- **A basket, not single purchases.** A click on a tile puts one piece into the deal, the
+  minus on it takes one back. The panel shows what is bought for, what is sold for and what
+  the party pays or gets; only that last figure is whole. Prices by the piece may be
+  fractions (0,5) and say "/pc" on a stack.
+- **A refusal says why, on the tile**: "does not take such things", "not for sale", "sold
+  out". The option that strikes the deal names what stops it (the party's money, the
+  merchant's purse, the stock).
+- **Both purses are in sight** under the table: the party's and the merchant's.
+- **Who takes the goods**: the leader, or a member picked on the panel when the party is more
+  than one.
+- **Keys** as everywhere in play: digits pick the panel's options.
+
 ### Responsiveness
 
 | Breakpoint | Width | Layout |

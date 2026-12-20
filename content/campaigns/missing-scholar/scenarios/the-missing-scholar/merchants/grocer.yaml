@@ -1,0 +1,17 @@
+# The general store's counter. He sells what a household needs and takes back only the same:
+# a revolver off a dead man is nothing he wants on his shelf. His till is small.
+id: grocer
+npc:
+  name: { cs: "Hokynář", en: "Shopkeeper" }
+greeting:
+  cs: Hokynář postaví na pult krabici a mlčky čeká.
+  en: The shopkeeper sets a box on the counter and waits without a word.
+dealText:
+  cs: '"Platí." Přepočítá to dvakrát.'
+  en: '"Done." He counts it twice.'
+sells:
+  - { item: bandage }
+  - { item: whisky }
+  - { item: cartridges, stock: 3 }
+  - { item: lantern, stock: 1 }
+buys: { kinds: [consumable, tool], ratio: 0.5, purse: 6 }
