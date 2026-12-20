@@ -86,8 +86,9 @@ The first sound effects the engine plays. A fight is told in three places at onc
 the last strike, the motion of the one struck (09) and a sound. None stands alone, so play
 without sound loses nothing.
 
-- **Families, not weapons.** An attack belongs to one of six families: `blade`, `blunt`,
-  `unarmed`, `firearm`, `energy`, `creature`. A weapon (`items.yaml -> weapon.sound`) or an
+- **Families, not weapons.** An attack belongs to one of seven families: `blade`, `blunt`,
+  `unarmed`, `firearm`, `energy`, `creature`, `voice` (a howl or a scream that harms by being
+  heard; added 2026-12-20, when the hound's howl played the bite's sound). A weapon (`items.yaml -> weapon.sound`) or an
   enemy's attack (`enemies.yaml -> attacks[].sound`) names its family; left out, a weapon that
   shoots is a `firearm` and any other a `blade`, and the attack without a weapon is `unarmed`.
   A new weapon joins a family and needs no sound of its own; a new family (burst fire) is added
@@ -96,8 +97,9 @@ without sound loses nothing.
   `<family>-miss` when it did none: the miss is its own sound (the swing in the air, the shot
   into the wall), because an attack that did nothing must still be heard to have happened.
   Two takes of each; the same take never plays twice in a row.
-- **Two sounds outside the families.** `fall` when anybody goes down, `reload` when anybody
-  reloads.
+- **Sounds outside the families.** `fall` when anybody goes down, `reload` when anybody
+  reloads. An enemy that is a machine (`enemies.yaml -> fall: machine`) goes down with
+  `fall-machine` instead: a motor dying and a clatter, not a body.
 - **One shared set.** The files are the engine's (`apps/game/public/sfx/`), not a universe's: a
   fist sounds the same in every world. A universe replaces a key with its own files in
   `universe.yaml -> sounds` only where its world sounds different (drift's `reload` is an

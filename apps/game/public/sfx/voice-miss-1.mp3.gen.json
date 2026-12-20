@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T17:41:30+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A large hound starting to howl and failing: a short hoarse howl that cracks and dies away into a low rattling growl. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "voice-miss-1.mp3",
+  "sha256_raw": "ca0415f7cb5a1febd3e6a8f2a85448d51c9b37e1c7d8b39ec1f08cbcba912977",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 1.28,
+  "sha256_shipped": "a702d47124ee8c0214eb85a2281b29e45bd8b99dfdd074dc2e72caa942dda112"
+}

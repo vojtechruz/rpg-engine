@@ -6,6 +6,7 @@
   health: 6
   speed: 55
   armor: 1
+  fall: machine
   attacks:
     - { name: { cs: "Řezací laser", en: "Cutting laser" }, chance: 45, damage: 2, sound: energy }
     - { name: { cs: "Náraz", en: "Ram" }, chance: 35, damage: 1, inflicts: suit-breach, sound: unarmed }

@@ -68,6 +68,13 @@
         "default": 0,
         "$ref": "#/$defs/__schema6"
       },
+      "fall": {
+        "type": "string",
+        "enum": [
+          "body",
+          "machine"
+        ]
+      },
       "countsAs": {
         "default": [],
         "type": "array",
@@ -412,7 +419,8 @@
             "unarmed",
             "firearm",
             "energy",
-            "creature"
+            "creature",
+            "voice"
           ]
         }
       },

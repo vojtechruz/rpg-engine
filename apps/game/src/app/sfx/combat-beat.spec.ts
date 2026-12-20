@@ -34,6 +34,13 @@ describe('combatBeat', () => {
     expect(beat.motion['investigator']).toBe('hit');
   });
 
+  it('lets a machine fall with its own sound', () => {
+    const events = [{ t: 0, kind: 'combat', phase: 'enemy-down', who: 'drone-1', fall: 'machine' }] as LogEntry[];
+    expect(combatBeat(events).sounds).toEqual(['fall-machine']);
+    expect(soundFiles('fall-machine', undefined, undefined)).toEqual(['sfx/fall-machine-1.mp3']);
+    expect(soundFiles('voice-hit', undefined, undefined)).toEqual(['sfx/voice-hit-1.mp3', 'sfx/voice-hit-2.mp3']);
+  });
+
   it('plays an attack from an older save, which names no family, as a blade', () => {
     expect(combatBeat([attack('a', 'b', 1)]).sounds).toEqual(['blade-hit']);
   });

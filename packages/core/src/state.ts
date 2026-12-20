@@ -1,4 +1,4 @@
-import type { Degree, LocalizedAsset, LocalizedText, Modifier, SoundGroup } from '@rpg-engine/content-schema';
+import type { Degree, FallSound, LocalizedAsset, LocalizedText, Modifier, SoundGroup } from '@rpg-engine/content-schema';
 
 export interface InventoryEntry {
   item: string;
@@ -93,7 +93,7 @@ export type LogEntry = { t: number } & (
   | { kind: 'ending'; ending: string }
   | { kind: 'down'; who: string; resource: string }
   | { kind: 'ability'; who: string; ability: string }
-  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'reload' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number }
+  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'reload' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number; /** With `enemy-down`: what the fall sounds like, when not a body's (content `fall`). */ fall?: FallSound }
   | {
       kind: 'attack';
       attacker: string;

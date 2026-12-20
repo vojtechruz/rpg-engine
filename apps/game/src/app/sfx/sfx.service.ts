@@ -23,6 +23,7 @@ export const SHARED_SOUNDS: Record<string, string[]> = {
     ]),
   ),
   fall: ['fall-1.mp3'],
+  'fall-machine': ['fall-machine-1.mp3'],
   reload: ['reload-1.mp3'],
 };
 

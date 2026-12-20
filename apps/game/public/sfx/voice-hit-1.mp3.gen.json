@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T17:41:27+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 2.0,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One long unearthly howl of a large gaunt hound, close and loud, rising and breaking, raw and wrong, chilling. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "voice-hit-1.mp3",
+  "sha256_raw": "2f0c4b77d092335ca43edd23a61d6dd716601328bc9afd342810823a2ad96c3b",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 1.83,
+  "sha256_shipped": "5b0d62f013f909991a4d28321f76f5e32f9575c44fef54c59087f8fb2c43f978"
+}

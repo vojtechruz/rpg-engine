@@ -15,6 +15,9 @@
     { "key": "energy-miss", "takes": 2, "seconds": 1.1, "prompt": "One single shot of a science fiction pulse pistol: a short hard electric zap, then a faint fizzle dying against a distant metal wall." },
     { "key": "creature-hit", "takes": 2, "seconds": 1.0, "prompt": "A large gaunt hound lunging and biting: a short vicious snarl and the wet crunching snap of jaws closing on flesh." },
     { "key": "creature-miss", "takes": 2, "seconds": 1.2, "prompt": "A large hound lunging and missing: a short angry snarling growl, then its jaws snapping shut on empty air with a hard clack of teeth." },
+    { "key": "voice-hit", "takes": 2, "seconds": 2.0, "prompt": "One long unearthly howl of a large gaunt hound, close and loud, rising and breaking, raw and wrong, chilling." },
+    { "key": "voice-miss", "takes": 2, "seconds": 1.6, "prompt": "A large hound starting to howl and failing: a short hoarse howl that cracks and dies away into a low rattling growl." },
+    { "key": "fall-machine", "takes": 1, "seconds": 1.4, "prompt": "A small hovering maintenance robot losing power and crashing onto a metal deck: a motor whining down, then one hard metallic clatter and a short spark crackle." },
     { "key": "fall", "takes": 1, "seconds": 1.2, "prompt": "A heavy body in a coat collapsing onto a hard floor: one heavy thud and a slump of cloth." },
     { "key": "reload", "takes": 1, "seconds": 1.6, "prompt": "A revolver being reloaded: cartridges pushed into the cylinder and the cylinder snapped shut, a few quick metallic clicks." },
     { "key": "reload", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 1.4, "prompt": "A science fiction energy cell slotted into a pistol with a solid click, then a short rising charge whine." }

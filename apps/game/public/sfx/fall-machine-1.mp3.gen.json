@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T17:41:31+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.4,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A small hovering maintenance robot losing power and crashing onto a metal deck: a motor whining down, then one hard metallic clatter and a short spark crackle. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "fall-machine-1.mp3",
+  "sha256_raw": "9506a87d1457e3d9971ba7494f1b4b10a2fff5055dc761185705d039ccb6cb11",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 1.38,
+  "sha256_shipped": "80471d61f4efaec39f1d962c91317721a7dca726374678f3dcc222159c7725f5"
+}

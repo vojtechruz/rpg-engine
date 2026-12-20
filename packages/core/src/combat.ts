@@ -172,8 +172,8 @@ function damageEnemy(ctx: EngineContext, state: GameState, combat: CombatState, 
   target.health = Math.max(0, target.health - amount);
   if (target.health === 0 && !target.down) {
     target.down = true;
-    log(state, { kind: 'combat', phase: 'enemy-down', who: target.id });
     const def = enemyOf(ctx, target);
+    log(state, { kind: 'combat', phase: 'enemy-down', who: target.id, ...(def.fall && def.fall !== 'body' ? { fall: def.fall } : {}) });
     for (const counter of def.countsAs) {
       state.counters[counter] = (state.counters[counter] ?? 0) + 1;
       log(state, { kind: 'counter', counter, value: state.counters[counter] ?? 0 });

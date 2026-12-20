@@ -105,9 +105,17 @@ export type Perk = z.infer<typeof Perk>;
  * an enemy's attack plays on a hit and on a miss. A new weapon joins a family; it needs no sound
  * of its own.
  */
-export const SOUND_GROUPS = ['blade', 'blunt', 'unarmed', 'firearm', 'energy', 'creature'] as const;
+export const SOUND_GROUPS = ['blade', 'blunt', 'unarmed', 'firearm', 'energy', 'creature', 'voice'] as const;
 export const SoundGroup = z.enum(SOUND_GROUPS);
 export type SoundGroup = z.infer<typeof SoundGroup>;
+
+/**
+ * What an enemy sounds like going down (design bible 11): a `body` drops, a `machine` clatters
+ * and dies. A party member always falls as a body.
+ */
+export const FALL_SOUNDS = ['body', 'machine'] as const;
+export const FallSound = z.enum(FALL_SOUNDS);
+export type FallSound = z.infer<typeof FallSound>;
 
 export const Item = z.strictObject({
   ...Named,
@@ -236,6 +244,8 @@ export const Enemy = z.strictObject({
   speed: Percent.default(50),
   /** Modifier applied to the party's flee check. Agile monsters are negative. */
   fleeModifier: Delta.default(0),
+  /** What it sounds like going down; left out, a `body`. */
+  fall: FallSound.optional(),
   /** Counters incremented on the party when this enemy is defeated. */
   countsAs: z.array(Id).default([]),
   /** What it carries: each entry is found with `chance`, `quantity` pieces of it at once. */
