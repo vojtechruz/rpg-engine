@@ -1,0 +1,22 @@
+{
+  "dir": "apps/game/public/sfx",
+  "style": "One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "influence": 0.6,
+  "sounds": [
+    { "key": "blade-hit", "takes": 2, "seconds": 0.8, "prompt": "A knife stabbing through a heavy wool coat into a body: one quick dull wet thud with a short rip of cloth." },
+    { "key": "blade-miss", "takes": 2, "seconds": 0.6, "prompt": "A short blade slashed fast through empty air: one sharp thin whoosh, nothing is hit." },
+    { "key": "blunt-hit", "takes": 2, "seconds": 0.8, "prompt": "A heavy wooden club striking a man's body through a thick coat: one dull heavy thump with a muffled crack." },
+    { "key": "blunt-miss", "takes": 2, "seconds": 0.7, "prompt": "A heavy wooden stick swung hard through empty air: one low heavy whoosh, nothing is hit." },
+    { "key": "unarmed-hit", "takes": 2, "seconds": 0.7, "prompt": "A bare fist punching a body: one meaty smack of knuckles on flesh and cloth." },
+    { "key": "unarmed-miss", "takes": 2, "seconds": 0.6, "prompt": "A punch thrown and missing: a short soft whoosh of an arm with a rustle of a coat sleeve, nothing is hit." },
+    { "key": "firearm-hit", "takes": 2, "seconds": 1.3, "prompt": "One single shot from an old revolver fired indoors, a sharp loud crack, and at once the bullet thudding into a body." },
+    { "key": "firearm-miss", "takes": 2, "seconds": 1.4, "prompt": "One single shot from an old revolver fired indoors, a sharp loud crack, then the bullet smacking into a wooden wall with splinters." },
+    { "key": "energy-hit", "takes": 2, "seconds": 1.1, "prompt": "One single shot of a science fiction pulse pistol: a short hard electric zap, then a sizzling burn as it strikes metal and fabric." },
+    { "key": "energy-miss", "takes": 2, "seconds": 1.1, "prompt": "One single shot of a science fiction pulse pistol: a short hard electric zap, then a faint fizzle dying against a distant metal wall." },
+    { "key": "creature-hit", "takes": 2, "seconds": 1.0, "prompt": "A large gaunt hound lunging and biting: a short vicious snarl and the wet crunching snap of jaws closing on flesh." },
+    { "key": "creature-miss", "takes": 2, "seconds": 1.2, "prompt": "A large hound lunging and missing: a short angry snarling growl, then its jaws snapping shut on empty air with a hard clack of teeth." },
+    { "key": "fall", "takes": 1, "seconds": 1.2, "prompt": "A heavy body in a coat collapsing onto a hard floor: one heavy thud and a slump of cloth." },
+    { "key": "reload", "takes": 1, "seconds": 1.6, "prompt": "A revolver being reloaded: cartridges pushed into the cylinder and the cylinder snapped shut, a few quick metallic clicks." },
+    { "key": "reload", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 1.4, "prompt": "A science fiction energy cell slotted into a pistol with a solid click, then a short rising charge whine." }
+  ]
+}

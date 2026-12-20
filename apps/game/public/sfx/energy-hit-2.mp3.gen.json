@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:41+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.1,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One single shot of a science fiction pulse pistol: a short hard electric zap, then a sizzling burn as it strikes metal and fabric. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "energy-hit-2.mp3",
+  "sha256_raw": "9aac60f7bf78a3feaab2a426956ebadfc632222ab66820de165238af3f085e8e",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.57,
+  "sha256_shipped": "d0561989d045dbe91de7cdc28fc3b24d8d003ab92338e3542ac5c4d2eba541cb"
+}

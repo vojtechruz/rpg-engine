@@ -308,6 +308,13 @@ butt of the empty revolver). The rounds an enemy did not fire, in the weapon and
 its `loot`: found by "Search" on its remains, or picked up as a won fight ends when it leaves
 none. The count is not shown; the log says when a shot was the last.
 
+**Sounds of attacks.** `weapon.sound` on an item and `sound` on an enemy's attack name the
+family of sounds the attack plays (`blade`, `blunt`, `unarmed`, `firearm`, `energy`,
+`creature`; design bible 11 "Sounds of a fight"). Left out, a weapon that shoots or an attack
+with `ammo` is a `firearm` and any other a `blade`. The engine ships one set of sounds for all
+universes; `universe.yaml -> sounds` replaces a key (`firearm-hit`, `blade-miss`, `fall`,
+`reload`) with the universe's own files, paths relative to the universe folder.
+
 **Ammunition.** A weapon with `weapon.ammo: <type>` fires rounds of that type (2026-12-18,
 after drd-game's A18): an item with `kind: ammo` and `ammo: { type }` is such a round, and it
 must be `stackable`. Each shot uses one round, whatever the roll. A weapon with `ammoMax`

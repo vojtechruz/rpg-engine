@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:49+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A heavy body in a coat collapsing onto a hard floor: one heavy thud and a slump of cloth. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "fall-1.mp3",
+  "sha256_raw": "bf757082b28c0dd7dba0d6e2a2e14c6184b0d6edbb6132c9e528e13bb8613b85",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.73,
+  "sha256_shipped": "4aec5ff765e4eaf79b6e4cdcf68a8e769d8fcab06864d2e3ae30da525490a795"
+}

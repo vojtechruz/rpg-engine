@@ -80,6 +80,39 @@ language, rate; lines pre-generated per content language). A universe decides th
 identity in its `narrator` block and its 11; the engine shows the text, the Stop button and
 the toggle in the topbar.
 
+### Sounds of a fight (decided 2026-12-20)
+
+The first sound effects the engine plays. A fight is told in three places at once: the line of
+the last strike, the motion of the one struck (09) and a sound. None stands alone, so play
+without sound loses nothing.
+
+- **Families, not weapons.** An attack belongs to one of six families: `blade`, `blunt`,
+  `unarmed`, `firearm`, `energy`, `creature`. A weapon (`items.yaml -> weapon.sound`) or an
+  enemy's attack (`enemies.yaml -> attacks[].sound`) names its family; left out, a weapon that
+  shoots is a `firearm` and any other a `blade`, and the attack without a weapon is `unarmed`.
+  A new weapon joins a family and needs no sound of its own; a new family (burst fire) is added
+  when the first weapon needs it.
+- **A hit and a miss per family.** `<family>-hit` plays when the attack did damage,
+  `<family>-miss` when it did none: the miss is its own sound (the swing in the air, the shot
+  into the wall), because an attack that did nothing must still be heard to have happened.
+  Two takes of each; the same take never plays twice in a row.
+- **Two sounds outside the families.** `fall` when anybody goes down, `reload` when anybody
+  reloads.
+- **One shared set.** The files are the engine's (`apps/game/public/sfx/`), not a universe's: a
+  fist sounds the same in every world. A universe replaces a key with its own files in
+  `universe.yaml -> sounds` only where its world sounds different (drift's `reload` is an
+  energy cell, not cartridges).
+- **Mix.** The effects channel: its own volume in Settings (default 0.8, zero is off), files at
+  -14 LUFS. Sounds of one action play 300 ms apart in the order things happened; the next
+  action drops what had not started.
+- **Production.** `python tools/sfx/generate_sfx.py` (ElevenLabs sound effects), from the list
+  `tools/sfx/sounds.json`: a prompt, a length and the number of takes per key. Each file has a
+  generation record beside it. Short MP3; nobody but a listener can accept a sound, so a new
+  one is listened to before it ships.
+
+Open: nobody has listened to the first set yet (26 files, generated 2026-12-20); the hound's
+howl plays the bite's sound; a machine that falls sounds like a body.
+
 ### Universe chapters
 
 - [lovecraft 11](universes/lovecraft/11-audio.md)

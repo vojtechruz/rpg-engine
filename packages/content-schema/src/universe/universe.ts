@@ -266,6 +266,12 @@ export const UniverseManifest = z.strictObject({
   barIcons: UniverseBarIcons.optional(),
   hotspotMarks: UniverseHotspotMarks.optional(),
   slotIcons: UniverseSlotIcons.optional(),
+  /**
+   * The universe's own sound effects (design bible 11): for a sound's key (`firearm-hit`,
+   * `blade-miss`, `fall`, `reload`) the files to pick from, relative to the universe folder. A key
+   * left out plays the engine's shared sound.
+   */
+  sounds: z.record(z.string().min(1), z.array(z.string().min(1)).min(1)).optional(),
 });
 export type UniverseManifest = z.infer<typeof UniverseManifest>;
 

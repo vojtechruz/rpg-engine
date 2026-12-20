@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:38+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.4,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One single shot from an old revolver fired indoors, a sharp loud crack, then the bullet smacking into a wooden wall with splinters. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "firearm-miss-1.mp3",
+  "sha256_raw": "f5ec28dd45d5358d7ae361a6bb5d15808486200dc3e8cf2699b0c06a709a1776",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.44,
+  "sha256_shipped": "186cf4c2194b0e1083334b3dbdb8fdccd2958f8a6319e80f89c9e3b7787555e7"
+}

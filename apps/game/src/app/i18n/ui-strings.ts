@@ -354,6 +354,9 @@ export const EN = {
     "No {lang} voice is installed. Browsers use the system's voices: install the language's speech pack in the operating system (Windows: Settings → Time & language → Speech) and reload.",
   'set.rate': 'Rate',
   'set.volume': 'Volume',
+  'set.effects': 'Sound effects',
+  'set.effectsHint': 'blows, shots and falls in a fight',
+  'set.tryEffect': 'Try a sound',
   'set.tryVoice': 'Try the voice',
   'set.stop': 'Stop',
   'set.audioNote':
@@ -776,6 +779,9 @@ export const CS: Record<UiKey, string> = {
     'Pro jazyk {lang} není nainstalovaný žádný hlas. Prohlížeče používají hlasy systému: nainstalujte jazykový balíček řeči v operačním systému (Windows: Nastavení → Čas a jazyk → Řeč) a obnovte stránku.',
   'set.rate': 'Rychlost',
   'set.volume': 'Hlasitost',
+  'set.effects': 'Zvukové efekty',
+  'set.effectsHint': 'rány, výstřely a pády v boji',
+  'set.tryEffect': 'Zkusit zvuk',
   'set.tryVoice': 'Vyzkoušet hlas',
   'set.stop': 'Stop',
   'set.audioNote':

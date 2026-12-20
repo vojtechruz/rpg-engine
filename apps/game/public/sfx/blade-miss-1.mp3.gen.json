@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:28+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A short blade slashed fast through empty air: one sharp thin whoosh, nothing is hit. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "blade-miss-1.mp3",
+  "sha256_raw": "89afda300feae6afb1fedc6bce8afde5d2c1421efad767d6d6318b0c87dac243",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.5,
+  "sha256_shipped": "7714048684c4cba786454545a2332be908c5a76b5c1847abc8af9942e95684cf"
+}

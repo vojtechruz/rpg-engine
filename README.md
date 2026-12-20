@@ -19,6 +19,7 @@ scenarios are plugged.
 apps/game                 Angular application: menu with party pick and saves, settings, narrator, location, map, combat, party screens
 packages/core             game engine as a pure TS library: state, actions, checks, time, acts, combat
 tools/narrator-tts        CLI that generates the narrator's audio files per narration line (ElevenLabs, Google, Azure, Piper)
+tools/sfx                 script that generates the sound effects of a fight from a list of prompts (ElevenLabs)
 tools/scenario-gen        CLI that writes a scenario from a brief with Claude and repairs it against the content loader
 packages/content-schema   Zod schemas, loader, reference validation, lint, JSON Schema export
 content/                  two universes (lovecraft, drift) with a campaign each (YAML) plus generated manifest.json

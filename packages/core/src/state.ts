@@ -1,4 +1,4 @@
-import type { Degree, LocalizedAsset, LocalizedText, Modifier } from '@rpg-engine/content-schema';
+import type { Degree, LocalizedAsset, LocalizedText, Modifier, SoundGroup } from '@rpg-engine/content-schema';
 
 export interface InventoryEntry {
   item: string;
@@ -105,6 +105,8 @@ export type LogEntry = { t: number } & (
       degree: Degree;
       damage: number;
       resource: string;
+      /** The family of sounds the attack belongs to (content `sound`); missing in logs of older saves. */
+      sound?: SoundGroup;
       /** Rounds the attacker has left for this weapon after the shot, when it fires ammunition. */
       rounds?: number;
       /** An enemy's shot that was its last, with nothing to reload from: the count itself is not told. */

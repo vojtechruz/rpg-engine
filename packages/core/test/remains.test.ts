@@ -82,8 +82,8 @@ describe('remains', () => {
     step = turn(step.state);
     expect(told(step)).toMatchObject({ kind: 'combat', phase: 'reload' });
     step = turn(step.state);
-    expect(told(step)).toMatchObject({ kind: 'attack', weapon: { en: 'Revolver' }, empty: true });
-    expect(told(turn(step.state))).toMatchObject({ kind: 'attack', weapon: { en: 'Pistol whip' } });
+    expect(told(step)).toMatchObject({ kind: 'attack', weapon: { en: 'Revolver' }, empty: true, sound: 'firearm' });
+    expect(told(turn(step.state))).toMatchObject({ kind: 'attack', weapon: { en: 'Pistol whip' }, sound: 'blunt' });
   });
 
   it('hands over as many pieces of loot as the kind carries', () => {

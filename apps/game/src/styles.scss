@@ -543,7 +543,7 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
 }
 
 /* The party medallions (06): the portrait in a ring per resource. */
-.medal { position: relative; width: 4.25rem; height: 4.25rem; flex-shrink: 0; display: block; }
+.medal { position: relative; width: 4.25rem; height: 4.25rem; flex-shrink: 0; display: block; border-radius: 50%; }
 .medal-rings { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg);
   circle { fill: none; stroke-width: 3; }
   .ring-track { stroke: color-mix(in srgb, var(--color-background) 70%, black); }
@@ -585,8 +585,28 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
   .figure.hit-1:not(.down) .figure-art { animation: figure-hit-b 420ms ease-out 1, figure-breathe 3.2s ease-in-out 420ms infinite; }
   .figure.lunge-0:not(.down) .figure-art { animation: figure-lunge-a 460ms ease-out 1, figure-breathe 3.2s ease-in-out 460ms infinite; }
   .figure.lunge-1:not(.down) .figure-art { animation: figure-lunge-b 460ms ease-out 1, figure-breathe 3.2s ease-in-out 460ms infinite; }
+  .figure.dodge-0:not(.down) .figure-art { animation: figure-dodge-a 340ms ease-out 1, figure-breathe 3.2s ease-in-out 340ms infinite; }
+  .figure.dodge-1:not(.down) .figure-art { animation: figure-dodge-b 340ms ease-out 1, figure-breathe 3.2s ease-in-out 340ms infinite; }
   .figure.down .figure-art { animation: figure-fall 380ms ease-out 1; }
+  /* The party has no figures: a member hit or missed shows it on the medallion and on the order token, as an enemy's token does. */
+  .medal-card.hit-0 .medal, .order-token.hit-0 { animation: token-hit-a 420ms ease-out 1; }
+  .medal-card.hit-1 .medal, .order-token.hit-1 { animation: token-hit-b 420ms ease-out 1; }
+  .medal-card.dodge-0 .medal, .order-token.dodge-0 { animation: token-dodge-a 340ms ease-out 1; }
+  .medal-card.dodge-1 .medal, .order-token.dodge-1 { animation: token-dodge-b 340ms ease-out 1; }
 }
+/* Without motion a hit is still told: the ring turns the colour of harm for a moment and nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .medal-card.hit-0 .medal, .order-token.hit-0 { animation: token-flash-a 600ms linear 1; }
+  .medal-card.hit-1 .medal, .order-token.hit-1 { animation: token-flash-b 600ms linear 1; }
+}
+@keyframes figure-dodge-a { 0% { transform: translateX(0); } 40% { transform: translateX(2.2%) rotate(1deg); } 100% { transform: translateX(0); } }
+@keyframes figure-dodge-b { 0% { transform: translateX(0); } 40% { transform: translateX(2.2%) rotate(1deg); } 100% { transform: translateX(0); } }
+@keyframes token-hit-a { 0% { transform: translateX(0); box-shadow: 0 0 0 3px var(--color-negative); } 20% { transform: translateX(-7%); } 45% { transform: translateX(6%); } 70% { transform: translateX(-3%); box-shadow: 0 0 0 3px var(--color-negative); } 100% { transform: translateX(0); box-shadow: 0 0 0 3px transparent; } }
+@keyframes token-hit-b { 0% { transform: translateX(0); box-shadow: 0 0 0 3px var(--color-negative); } 20% { transform: translateX(-7%); } 45% { transform: translateX(6%); } 70% { transform: translateX(-3%); box-shadow: 0 0 0 3px var(--color-negative); } 100% { transform: translateX(0); box-shadow: 0 0 0 3px transparent; } }
+@keyframes token-dodge-a { 0% { transform: translateX(0); } 40% { transform: translateX(9%); } 100% { transform: translateX(0); } }
+@keyframes token-dodge-b { 0% { transform: translateX(0); } 40% { transform: translateX(9%); } 100% { transform: translateX(0); } }
+@keyframes token-flash-a { 0%, 70% { box-shadow: 0 0 0 3px var(--color-negative); } 100% { box-shadow: 0 0 0 3px transparent; } }
+@keyframes token-flash-b { 0%, 70% { box-shadow: 0 0 0 3px var(--color-negative); } 100% { box-shadow: 0 0 0 3px transparent; } }
 @keyframes figure-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012, 1.018); } }
 @keyframes figure-hit-a { 0% { transform: translateX(0); filter: brightness(2.2); } 20% { transform: translateX(-1.2%); } 45% { transform: translateX(1%); filter: brightness(1.3); } 70% { transform: translateX(-0.5%); } 100% { transform: translateX(0); filter: none; } }
 @keyframes figure-hit-b { 0% { transform: translateX(0); filter: brightness(2.2); } 20% { transform: translateX(-1.2%); } 45% { transform: translateX(1%); filter: brightness(1.3); } 70% { transform: translateX(-0.5%); } 100% { transform: translateX(0); filter: none; } }

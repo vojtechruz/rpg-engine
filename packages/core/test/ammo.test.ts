@@ -67,6 +67,7 @@ describe('ammunition', () => {
     const after = combatAttack(ctx, s, 'cultist-1');
     const shot = after.events.find((e) => e.kind === 'attack' && e.attacker === 'c1');
     expect(shot?.kind === 'attack' && shot.weapon).toEqual({ cs: 'Beze zbraně', en: 'Unarmed' });
+    expect(shot?.kind === 'attack' && shot.sound).toBe('unarmed');
     expect(shot?.kind === 'attack' && shot.rounds).toBeUndefined();
   });
 

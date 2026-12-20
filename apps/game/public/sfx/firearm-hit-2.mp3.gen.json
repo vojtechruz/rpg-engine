@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:37+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.3,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One single shot from an old revolver fired indoors, a sharp loud crack, and at once the bullet thudding into a body. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "firearm-hit-2.mp3",
+  "sha256_raw": "6c409fd866d582538f60f738e49c1dd1e395afeaf1e53cc18c240c84648889b8",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.78,
+  "sha256_shipped": "6ead346465ff21252ede9b100424ed088d98f2407dcbef52c63ec3487df7b78d"
+}

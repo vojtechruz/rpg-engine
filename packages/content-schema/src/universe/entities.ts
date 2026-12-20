@@ -100,6 +100,15 @@ export const Perk = z.strictObject({
 });
 export type Perk = z.infer<typeof Perk>;
 
+/**
+ * What an attack sounds like (design bible 11, combat effects): the family of sounds a weapon or
+ * an enemy's attack plays on a hit and on a miss. A new weapon joins a family; it needs no sound
+ * of its own.
+ */
+export const SOUND_GROUPS = ['blade', 'blunt', 'unarmed', 'firearm', 'energy', 'creature'] as const;
+export const SoundGroup = z.enum(SOUND_GROUPS);
+export type SoundGroup = z.infer<typeof SoundGroup>;
+
 export const Item = z.strictObject({
   ...Named,
   kind: z.enum(['weapon', 'armor', 'ammo', 'consumable', 'tool', 'clue', 'misc']).default('misc'),
@@ -123,6 +132,8 @@ export const Item = z.strictObject({
       ammo: Id.optional(),
       /** Rounds it holds when loaded (a revolver's six); reloading in combat costs a turn. Needs `ammo`. */
       ammoMax: z.number().int().min(1).optional(),
+      /** Its family of sounds; left out, a ranged weapon is a `firearm` and any other a `blade`. */
+      sound: SoundGroup.optional(),
     })
     .optional(),
   armor: z.strictObject({ value: z.number().int().min(0) }).optional(),
@@ -179,6 +190,8 @@ export const EnemyAttack = z.strictObject({
   ammo: z.strictObject({ item: Id, rounds: z.number().int().min(1), reserve: z.number().int().min(0).default(0) }).optional(),
   /** Used only when no other attack can be: the blow with the butt once the revolver is empty. */
   fallback: z.boolean().default(false),
+  /** Its family of sounds; left out, an attack that fires rounds is a `firearm` and any other a `blade`. */
+  sound: SoundGroup.optional(),
 });
 
 /** A clue on what a fallen enemy leaves: a clue of a location without what only a room's clue needs. */

@@ -843,6 +843,22 @@
             "properties": {
               "type": {
                 "type": "string",
+                "const": "clearRemains"
+              },
+              "location": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
                 "const": "startDialogue"
               },
               "dialogue": {

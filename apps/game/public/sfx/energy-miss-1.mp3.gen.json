@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:42+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.1,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One single shot of a science fiction pulse pistol: a short hard electric zap, then a faint fizzle dying against a distant metal wall. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "energy-miss-1.mp3",
+  "sha256_raw": "a9c94dd0d9221cb2cadf666f542c9e84c21dbc474a67a9ab6f296211bb55b01c",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.47,
+  "sha256_shipped": "da496f9fdfb4e7c4a123a7ee1cdd0b61b222bd43046a0d52e50047309ac374a4"
+}

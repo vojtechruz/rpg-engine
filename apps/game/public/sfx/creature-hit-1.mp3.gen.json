@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:45+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.0,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A large gaunt hound lunging and biting: a short vicious snarl and the wet crunching snap of jaws closing on flesh. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "creature-hit-1.mp3",
+  "sha256_raw": "80038edbf4a87514b972fe43185eb6388ebcc89f2d34681e1304db65e3d4cd25",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.78,
+  "sha256_shipped": "e7d3ce3d537d8095172e124b46bb34c38de966a21b247d599604552ae7a031ea"
+}

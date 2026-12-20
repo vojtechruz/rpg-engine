@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:56:13+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.2,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A large hound lunging and missing: a short angry snarling growl, then its jaws snapping shut on empty air with a hard clack of teeth. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "creature-miss-1.mp3",
+  "sha256_raw": "4cb0549c3268f0fa2cd6d6a3defa487319f99526d40de8f8f0238d793b714726",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 1.04,
+  "sha256_shipped": "675604c0d2ce4a7fa249c241bc70ea6359ec3ce63a6e8433e501a781feb0500c"
+}

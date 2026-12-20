@@ -14,6 +14,7 @@ import { barState } from '../theme/bar-state';
 import type { UiKey } from '../i18n/ui-strings';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
+import { SfxService } from '../sfx/sfx.service';
 import { DigitKeys, typing } from '../shell/digit-keys';
 import { LogLinePipe } from '../session/log-line.pipe';
 import { TipDirective } from '../tip/tip.directive';
@@ -52,7 +53,7 @@ export const ENEMY_TURN_MS = 1400;
             </div>
             <ol class="order-row" [attr.aria-label]="'combat.order' | ui">
               @for (o of cv.order; track o.id) {
-                <li class="order-token" [class.acting]="o.acting" [class.down]="o.down" [class.foe]="!o.party" [class.guarding]="o.guarding" [class.faced]="orderFace(o)" [style.--face-w]="orderFace(o)?.w" [style.--face-x]="orderFace(o)?.x" [style.--face-y]="orderFace(o)?.y" [appTip]="orderTip(o)" [attr.aria-label]="o.name | t" tabindex="0">
+                <li class="order-token" [class]="motion().of[o.id] ?? ''" [class.acting]="o.acting" [class.down]="o.down" [class.foe]="!o.party" [class.guarding]="o.guarding" [class.faced]="orderFace(o)" [style.--face-w]="orderFace(o)?.w" [style.--face-x]="orderFace(o)?.x" [style.--face-y]="orderFace(o)?.y" [appTip]="orderTip(o)" [attr.aria-label]="o.name | t" tabindex="0">
                   <app-asset-image class="portrait" [src]="orderImage(o)" alt="" />
                   @if (orderIndex(o.id); as n) { <span class="order-n">{{ n }}</span> }
                 </li>
@@ -203,6 +204,7 @@ export const ENEMY_TURN_MS = 1400;
 export class CombatView {
   protected readonly barState = barState;
   protected readonly session = inject(GameSessionService);
+  private readonly sfx = inject(SfxService);
   private readonly content = inject(ContentService);
   private readonly ui = inject(UiTextService);
   private readonly settings = inject(SettingsService);
@@ -289,22 +291,11 @@ export class CombatView {
     return n > 0 ? `+${n}` : `${n}`;
   }
 
-  private beat = 0;
   /**
-   * What the last action did to the figures: one that was hit shakes, one that struck leans in.
-   * The class carries the beat's parity, so the same figure hit twice in a row moves twice.
+   * What the last action did to the figures and the tokens: one that was hit shakes, one that was
+   * missed sways aside, one that struck leans in (the sounds of the same action play beside it).
    */
-  protected readonly motion = computed(() => {
-    const events = this.session.lastEvents();
-    const tick = ++this.beat % 2;
-    const of: Record<string, string> = {};
-    for (const e of events) {
-      if (e.kind !== 'attack') continue;
-      if (e.damage > 0) of[e.target] = `hit-${tick}`;
-      of[e.attacker] ??= `lunge-${tick}`;
-    }
-    return { of };
-  });
+  protected readonly motion = this.sfx.motion;
   protected readonly target = computed<EnemyView | undefined>(() => {
     const cv = this.session.combatView();
     const id = this.targetId();

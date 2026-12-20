@@ -23,6 +23,8 @@ export interface Settings {
   uiScale?: number;
   /** Stop on each enemy's turn in a fight before it acts; off, enemies act at once. Missing means on. */
   enemyTurnPause?: boolean;
+  /** Volume of sound effects, 0–1; zero is off. Missing means the default (design bible 11). */
+  effectsVolume?: number;
 }
 
 /** The fixed interface sizes offered next to automatic. */
@@ -102,6 +104,7 @@ function readSettings(): Settings {
     if (typeof parsed.uiLanguage === 'string') settings.uiLanguage = parsed.uiLanguage;
     if ((UI_SCALES as readonly unknown[]).includes(parsed.uiScale)) settings.uiScale = parsed.uiScale;
     if (typeof parsed.enemyTurnPause === 'boolean') settings.enemyTurnPause = parsed.enemyTurnPause;
+    if (typeof parsed.effectsVolume === 'number') settings.effectsVolume = clamp(parsed.effectsVolume, 0, 1, 0.8);
     return settings;
   } catch {
     return defaults;

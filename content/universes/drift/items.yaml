@@ -7,7 +7,7 @@
   weight: 1.2
   price: 55
   buyableAtStart: true
-  weapon: { skill: firearms, damage: 3, ranged: true, ammo: pulse-charge, ammoMax: 8 }
+  weapon: { skill: firearms, damage: 3, ranged: true, ammo: pulse-charge, ammoMax: 8, sound: energy }
 - id: pulse-charges
   image: images/items/item-pulse-charges.png
   scene: images/items/scene-item-pulse-charges.webp
@@ -29,7 +29,7 @@
   weight: 1.5
   price: 10
   buyableAtStart: true
-  weapon: { skill: brawling, damage: 2 }
+  weapon: { skill: brawling, damage: 2, sound: blunt }
 - id: stun-baton
   name: { cs: "Paralyzér", en: "Stun baton" }
   description: { cs: "Zranění 2 zblízka, používá {skill:brawling|rvačku}. Standardní výbava ostrahy stanice.", en: "Damage 2 in melee, uses {skill:brawling}. Standard station security issue." }
@@ -39,7 +39,7 @@
   weight: 0.8
   price: 30
   buyableAtStart: true
-  weapon: { skill: brawling, damage: 2 }
+  weapon: { skill: brawling, damage: 2, sound: blunt }
 - id: vac-suit
   image: images/items/item-vac-suit.png
   scene: images/items/scene-item-vac-suit.webp

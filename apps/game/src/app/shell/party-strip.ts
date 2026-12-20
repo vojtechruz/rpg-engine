@@ -12,6 +12,7 @@ import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
 import { GameSessionService } from '../session/game-session.service';
 import { barState } from '../theme/bar-state';
+import { SfxService } from '../sfx/sfx.service';
 import { TipDirective } from '../tip/tip.directive';
 
 /**
@@ -25,7 +26,7 @@ import { TipDirective } from '../tip/tip.directive';
   host: { class: 'party-strip' },
   template: `
     @for (c of session.party(); track c.id) {
-      <a class="medal-card" routerLink="/play/party" [queryParams]="{ who: c.id }" [class.selected]="sheetOf() === c.id" [class.down]="c.down" [class.acting]="actingId() === c.id"
+      <a class="medal-card" [class]="sfx.motion().of[c.id] ?? ''" routerLink="/play/party" [queryParams]="{ who: c.id }" [class.selected]="sheetOf() === c.id" [class.down]="c.down" [class.acting]="actingId() === c.id"
         [attr.aria-label]="(c.name | t) + ' · ' + resourceLine(c) + ' · ' + ('shell.sheet' | ui)" [appTip]="{ kind: 'text', title: c.name, body: resourceLine(c) }">
         <span class="medal">
           <svg class="medal-rings" viewBox="0 0 72 72" aria-hidden="true">
@@ -55,6 +56,8 @@ import { TipDirective } from '../tip/tip.directive';
 })
 export class PartyStrip {
   protected readonly session = inject(GameSessionService);
+  /** A member hit or missed in a fight shows it on the medallion (design bible 09). */
+  protected readonly sfx = inject(SfxService);
   private readonly content = inject(ContentService);
   private readonly language = inject(LanguageService);
   protected readonly barState = barState;

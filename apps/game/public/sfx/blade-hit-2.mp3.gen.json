@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:27+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.8,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A knife stabbing through a heavy wool coat into a body: one quick dull wet thud with a short rip of cloth. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "blade-hit-2.mp3",
+  "sha256_raw": "419c2822f44018020b0e4cadc64f82ff5e5d35804c7dcc9c3e362ed26dadcfba",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.24,
+  "sha256_shipped": "70b986ee438e5be1b72339c9d39374ceaa551cbb5edc63d6f0a32f3b1ed72800"
+}

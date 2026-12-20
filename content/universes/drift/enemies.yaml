@@ -7,8 +7,8 @@
   speed: 55
   armor: 1
   attacks:
-    - { name: { cs: "Řezací laser", en: "Cutting laser" }, chance: 45, damage: 2 }
-    - { name: { cs: "Náraz", en: "Ram" }, chance: 35, damage: 1, inflicts: suit-breach }
+    - { name: { cs: "Řezací laser", en: "Cutting laser" }, chance: 45, damage: 2, sound: energy }
+    - { name: { cs: "Náraz", en: "Ram" }, chance: 35, damage: 1, inflicts: suit-breach, sound: unarmed }
   fleeModifier: 0
   countsAs: [drones-disabled]
   # What is left in its cell compartment.
@@ -44,7 +44,7 @@
   attacks:
     # A magazine of eight and a spare one: one reload, which costs a turn. What is not fired lies
     # with the body. With nothing left the cutter comes out.
-    - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3, ammo: { item: pulse-charges, rounds: 8, reserve: 8 } }
+    - { name: { cs: "Pistole", en: "Pistol" }, chance: 40, damage: 3, ammo: { item: pulse-charges, rounds: 8, reserve: 8 }, sound: energy }
     - { name: { cs: "Řezák", en: "Cutter" }, chance: 35, damage: 2, fallback: true }
   # He fought with the pistol, so it lies with him.
   loot: [{ item: pulse-pistol, chance: 100 }, { item: power-cell, chance: 60 }]

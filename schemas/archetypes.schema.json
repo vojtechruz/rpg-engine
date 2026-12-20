@@ -14,8 +14,29 @@
         "$ref": "#/$defs/__schema2"
       },
       "portrait": {
-        "type": "string",
-        "pattern": "^[^/\\\\][^\\\\]*$"
+        "$ref": "#/$defs/__schema3"
+      },
+      "looks": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "portrait": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "name": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "description": {
+              "$ref": "#/$defs/__schema1"
+            }
+          },
+          "required": [
+            "portrait"
+          ],
+          "additionalProperties": false
+        }
       },
       "attributes": {
         "type": "object",
@@ -23,7 +44,7 @@
           "$ref": "#/$defs/__schema0"
         },
         "additionalProperties": {
-          "$ref": "#/$defs/__schema3"
+          "$ref": "#/$defs/__schema4"
         }
       },
       "skills": {
@@ -32,7 +53,7 @@
           "$ref": "#/$defs/__schema0"
         },
         "additionalProperties": {
-          "$ref": "#/$defs/__schema3"
+          "$ref": "#/$defs/__schema4"
         }
       },
       "perks": {
@@ -53,7 +74,7 @@
         "default": [],
         "type": "array",
         "items": {
-          "$ref": "#/$defs/__schema4"
+          "$ref": "#/$defs/__schema5"
         }
       },
       "kits": {
@@ -75,7 +96,7 @@
               "default": [],
               "type": "array",
               "items": {
-                "$ref": "#/$defs/__schema4"
+                "$ref": "#/$defs/__schema5"
               }
             }
           },
@@ -141,11 +162,15 @@
       "$ref": "#/$defs/__schema1"
     },
     "__schema3": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "__schema4": {
       "type": "integer",
       "minimum": 0,
       "maximum": 100
     },
-    "__schema4": {
+    "__schema5": {
       "type": "object",
       "properties": {
         "item": {
@@ -154,6 +179,12 @@
         "equipped": {
           "default": false,
           "type": "boolean"
+        },
+        "quantity": {
+          "default": 1,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
         }
       },
       "required": [

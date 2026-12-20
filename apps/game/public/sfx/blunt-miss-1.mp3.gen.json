@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:30+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.7,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A heavy wooden stick swung hard through empty air: one low heavy whoosh, nothing is hit. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "blunt-miss-1.mp3",
+  "sha256_raw": "361e3acd7ccb25f84fe0fd2902e6a04f8811360d0af7df1919e0021cb6bfac25",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.21,
+  "sha256_shipped": "9ca7c0d62b94103ae555b857b0875473222efa78303993c580a8e931c482e032"
+}

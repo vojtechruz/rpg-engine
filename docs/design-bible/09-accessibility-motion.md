@@ -65,7 +65,8 @@ Under `prefers-reduced-motion` all transitions are cut to 0 ms; nothing is conve
 alone, so nothing is lost. The needle of a check (06) stands on the roll at once and the outcome
 is not held back; the needle and its number are hidden from assistive technology, the words of
 the outcome carry the result. Living stills (below) rest too: a loop shows its poster, ambience
-shows the still.
+shows the still. In a fight nothing shakes or sways: a hit turns the edge of the medallion and
+of the token the colour of harm for 600 ms, a miss is told by the line of the strike alone.
 
 ### Screen readers
 
@@ -91,6 +92,14 @@ Durations fast 120 ms (hover, focus), normal 200 ms (panel focus, selection), sl
 the focus panel appearing, bar fills, the ending screen. What never animates: text, layout
 shifts, portraits, items, icons, the map. Paintings move only as living stills below, never
 as UI. Damage numbers and effects are deferred to a universe that wants them.
+
+**The fight's own motion (2026-12-19, party 2026-12-20).** Procedural only, no drawn frames. An
+enemy's figure breathes, leans in when it strikes, shakes and flashes when it is hit (420 ms),
+sways aside when it is missed (340 ms) and drops when it falls. The party has no figures in the
+scene, so a member shows the same on the medallion in the party strip and on the token in the
+order row: hit, the round shakes and its edge turns the colour of harm; missed, it sways aside.
+A miss moves because an attack that did nothing must still be seen to have happened; each
+motion has its sound (11). The same participant hit twice in a row moves twice.
 
 ### Living stills (0.5.0, decided 2026-12-07)
 

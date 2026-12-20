@@ -12,6 +12,7 @@ import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SaveService } from '../session/save.service';
 import { SettingsService, UI_SCALES } from '../settings/settings.service';
+import { SfxService } from '../sfx/sfx.service';
 import { ThemeService } from '../theme/theme.service';
 import { ScreenNav } from '../shell/screen-nav';
 import { SceneScreen } from './scene-screen';
@@ -140,6 +141,15 @@ const SAMPLE: Record<string, string> = {
         </div>
 
         <div class="panel">
+          <div class="row between"><strong>{{ 'set.effects' | ui }}</strong><span class="muted small">{{ 'set.effectsHint' | ui }}</span></div>
+          <label class="field">
+            <span>{{ 'set.volume' | ui }} <span class="muted">{{ (sfx.volume() * 100).toFixed(0) }}%</span></span>
+            <input type="range" min="0" max="1" step="0.05" [value]="sfx.volume()" (input)="settings.update({ effectsVolume: num($event) })" />
+          </label>
+          <div class="row"><button type="button" class="btn" [disabled]="sfx.volume() <= 0" (click)="sfx.play(['blunt-hit'])">{{ 'set.tryEffect' | ui }}</button></div>
+        </div>
+
+        <div class="panel">
           <div class="row between"><strong>{{ 'set.saves' | ui }}</strong><span class="muted small">{{ 'set.savesHint' | ui }}</span></div>
           <p class="small">{{ 'set.savedCount' | ui: { n: saves.saves().length, names: saveNames() } }}</p>
           <div class="row"><button type="button" class="btn subtle" [disabled]="saves.saves().length === 0" (click)="deleteAll()">{{ 'set.deleteAll' | ui }}</button></div>
@@ -152,6 +162,7 @@ export class SettingsView {
   protected readonly language = inject(LanguageService);
   protected readonly settings = inject(SettingsService);
   protected readonly narrator = inject(NarratorService);
+  protected readonly sfx = inject(SfxService);
   protected readonly session = inject(GameSessionService);
   protected readonly saves = inject(SaveService);
   protected readonly ui = inject(UiTextService);

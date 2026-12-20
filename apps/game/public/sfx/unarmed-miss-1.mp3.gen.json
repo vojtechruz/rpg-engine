@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:34+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A punch thrown and missing: a short soft whoosh of an arm with a rustle of a coat sleeve, nothing is hit. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "unarmed-miss-1.mp3",
+  "sha256_raw": "9c7771f47da6f06407b539e057c20c7f59e05d3a275273182263686e7ae83e0f",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.37,
+  "sha256_shipped": "445ba2f4f92758f01bb5a42e8e6c1f21d72f5485808086ede4ac693d31f3e440"
+}

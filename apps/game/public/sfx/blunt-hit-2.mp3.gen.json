@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-20T15:55:17+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.8,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A heavy wooden club striking a man's body through a thick coat: one dull heavy thump with a muffled crack. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "blunt-hit-2.mp3",
+  "sha256_raw": "3edd7234f8cfa845257d16f45c7c6f0a9d54d7a9c8e7cc30f5a987b92ddc85f9",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.39,
+  "sha256_shipped": "fb2a57a70c644c6a3073c50122d89a9dfe6be2676bfe30ebd3bcab265f3b435f"
+}

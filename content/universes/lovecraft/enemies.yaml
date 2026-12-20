@@ -42,7 +42,7 @@
     # Six in the cylinder and six in the pocket: one reload, which costs him a turn. What he does
     # not fire lies with him. With nothing left he swings the butt.
     - { name: { cs: "Revolver", en: "Revolver" }, chance: 45, damage: 4, ammo: { item: cartridges, rounds: 6, reserve: 6 } }
-    - { name: { cs: "Rána pažbou", en: "Pistol whip" }, chance: 35, damage: 2, fallback: true }
+    - { name: { cs: "Rána pažbou", en: "Pistol whip" }, chance: 35, damage: 2, fallback: true, sound: blunt }
   countsAs: [cultists-defeated]
   # He fought with the revolver, so it lies with him.
   loot: [{ item: revolver, chance: 100 }]
@@ -76,8 +76,8 @@
   speed: 70
   armor: 1
   attacks:
-    - { name: { cs: "Kousnutí", en: "Bite" }, chance: 55, damage: 3, inflicts: wounded }
-    - { name: { cs: "Vytí", en: "Howl" }, chance: 50, damage: 1, resource: sanity }
+    - { name: { cs: "Kousnutí", en: "Bite" }, chance: 55, damage: 3, inflicts: wounded, sound: creature }
+    - { name: { cs: "Vytí", en: "Howl" }, chance: 50, damage: 1, resource: sanity, sound: creature }
   fleeModifier: -20
   countsAs: [hounds-defeated]
   remains:

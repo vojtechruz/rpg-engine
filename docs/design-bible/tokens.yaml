@@ -154,7 +154,13 @@ audio_platform:
   duck_music_under_voice_db: -8
   duck_release_ms: 500
   default_volume: { master: 0.8, music: 0.6, ambience: 0.6, effects: 0.8, voice: 1.0 }
-  formats: { voice: [mp3], music: [ogg, m4a], effects: [ogg, m4a] }
+  formats: { voice: [mp3], music: [ogg, m4a], effects: [mp3, ogg, m4a] }
+  combat_sounds:
+    families: [blade, blunt, unarmed, firearm, energy, creature]
+    per_family: [hit, miss]
+    takes: 2
+    shared: [fall, reload]
+    gap_ms: 300
   start_on: first_interaction
   budget_mb: { per_track: 3, per_universe: 40 }
   captions: narrator_bar

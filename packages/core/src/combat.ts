@@ -1,4 +1,4 @@
-import type { Enemy, Item, LocalizedText, Modifier } from '@rpg-engine/content-schema';
+import type { Enemy, Item, LocalizedText, Modifier, SoundGroup } from '@rpg-engine/content-schema';
 import { effectiveSkill } from './character.js';
 import { degreeOf, isSuccess, performCheck, previewCheck, rollD100, type CheckPreview } from './check.js';
 import { evaluate, findCharacter } from './condition.js';
@@ -129,6 +129,17 @@ export interface WeaponOption {
   ammo?: WeaponAmmo | undefined;
 }
 
+/** The family of sounds a character's attack plays: the weapon's own, else by what kind of weapon it is. */
+export function weaponSound(weapon: Pick<WeaponOption, 'item' | 'ranged'>): SoundGroup {
+  if (!weapon.item) return 'unarmed';
+  return weapon.item.weapon?.sound ?? (weapon.ranged ? 'firearm' : 'blade');
+}
+
+/** The family of sounds an enemy's attack plays. */
+export function attackSound(attack: Enemy['attacks'][number]): SoundGroup {
+  return attack.sound ?? (attack.ammo ? 'firearm' : 'blade');
+}
+
 /** Equipped weapons of a character plus the unarmed option when the universe has one. */
 export function weaponOptions(ctx: EngineContext, c: CharacterState): WeaponOption[] {
   const options: WeaponOption[] = [];
@@ -215,6 +226,7 @@ export function combatAttack(ctx: EngineContext, input: GameState, targetId: str
     degree: record.degree,
     damage,
     resource: ctx.universe.settings.primaryResource,
+    sound: weaponSound(weapon),
     ...(rounds !== undefined ? { rounds } : {}),
   });
   damageEnemy(ctx, state, combat, target, damage);
@@ -401,6 +413,7 @@ function enemyAttack(ctx: EngineContext, state: GameState, combat: CombatState, 
     degree,
     damage,
     resource,
+    sound: attackSound(attack),
     ...(empty ? { empty: true as const } : {}),
   });
   if (isSuccess(degree)) {

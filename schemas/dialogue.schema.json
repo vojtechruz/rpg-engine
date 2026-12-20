@@ -99,6 +99,9 @@
               "condition": {
                 "$ref": "#/$defs/__schema12"
               },
+              "unavailableText": {
+                "$ref": "#/$defs/__schema1"
+              },
               "check": {
                 "type": "object",
                 "properties": {
@@ -534,6 +537,22 @@
             "required": [
               "type",
               "combat"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "clearRemains"
+              },
+              "location": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "type"
             ],
             "additionalProperties": false
           },
