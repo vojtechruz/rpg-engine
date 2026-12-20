@@ -8,6 +8,7 @@
   mapPosition: { x: 0.72, y: 0.55 }
   exits:
     - { to: reading-room, costMinutes: 25, label: { cs: "Zpět na katedru", en: "Back to the department" } }
+    - { to: pawnshop, costMinutes: 10, label: { cs: "Do zastavárny", en: "To the pawnshop" } }
   clues:
     - id: the-watcher
       label: { cs: "Muž u zábradlí", en: "The man at the railing" }

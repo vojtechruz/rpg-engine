@@ -1,0 +1,27 @@
+id: pawnbroker
+npc:
+  name: { cs: "Zastavárník", en: "Pawnbroker" }
+  portrait: images/pawnbroker.png
+start: grille
+nodes:
+  - id: grille
+    text: { cs: '"Zastavit, nebo vyplatit?"', en: '"To pledge or to redeem?"' }
+    options:
+      # Trade from a conversation: leaving the trade comes back to this node.
+      - label: { cs: "Ukázat, co nesete", en: "Show what you carry" }
+        trade: pawnbroker
+        next: grille
+      - label: { cs: "Položit na pult smaltovou známku", en: "Lay the enamel token on the counter" }
+        condition: { item: lodge-token }
+        next: token
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end
+  - id: token
+    text:
+      cs: Podívá se na smalt lupou a posune ho zpátky pod mříž dřív, než byste čekali. "Tohle sem nikdo nenosí. Kdo to má, ten nezastavuje. A kdo to našel, ať to vrátí k řece."
+      en: He looks at the enamel through his glass and slides it back under the grille sooner than you expected. "Nobody brings these here. A man who has one does not pledge. And a man who found one had best take it back to the river."
+    options:
+      - label: { cs: "Ještě něco", en: "One more thing" }
+        next: grille
+      - label: { cs: "Odejít", en: "Leave" }
+        next: end

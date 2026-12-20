@@ -8,6 +8,7 @@
   mapPosition: { x: 0.3, y: 0.45 }
   exits:
     - { to: river-stair, costMinutes: 25, label: { cs: "Drožkou k řece", en: "By cab to the river" } }
+    - { to: pawnshop, costMinutes: 15, label: { cs: "Do zastavárny u nábřeží", en: "To the pawnshop by the Embankment" } }
   clues:
     - id: case-index
       label: { cs: "Rejstřík případů", en: "Case index" }

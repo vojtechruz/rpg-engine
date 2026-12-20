@@ -1,0 +1,21 @@
+# He takes what can be hung on a hook or laid on a shelf (arms, coats, instruments), for a
+# quarter of its worth, and asks nobody where it came from. What he sells is what others never
+# redeemed, so there is one of most things. His cash box is small.
+id: pawnbroker
+npc:
+  name: { cs: "Zastavárník", en: "Pawnbroker" }
+  portrait: images/pawnbroker.png
+greeting:
+  cs: Zastavárník odsune pod mříží mosaznou misku a čeká, co do ní položíte.
+  en: The pawnbroker pushes a brass dish out under the grille and waits for what you put in it.
+dealText:
+  cs: '"Lístek nedávám. Tohle se vyplácet nebude."'
+  en: '"No ticket. This one will not be redeemed."'
+sells:
+  - { item: cartridges, stock: 2 }
+  - { item: magnesium-flash, stock: 2 }
+  - { item: bandage, stock: 3 }
+  - { item: bullseye-lantern, stock: 1 }
+  - { item: lock-picks, stock: 1 }
+  - { item: sword-cane, stock: 1 }
+buys: { kinds: [weapon, armor, tool], ratio: 0.25, purse: 5 }

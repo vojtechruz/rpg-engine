@@ -71,3 +71,14 @@ the melee sword-cane and the intimidation cane thin to a slanted line.
 ## Machine block
 
 `tokens.yaml` → `asset_types` lists the used types as `name: {inherit: default, overrides…}`.
+
+### Produced (2026-12-20): the pawnshop
+
+A third place of `river-stair/new-file`, the pawnshop by the Embankment, for the scenario's
+merchant: the location painting (`pawnshop.webp`: one oil lamp behind a brass grille, the
+pawnbroker small behind the bars, the older thing a floor of worn churchyard slabs), the
+close view of the grille (`clue-the-grille.webp`, the location painting as the second
+reference) and the pawnbroker's portrait (`pawnbroker.png`: skullcap and a jeweller's loupe
+as the silhouette, the same man as in the painting). All three accepted at the first
+generation. The district map was not repainted; the place's node lies on a plain block of
+terraces north of the stair.

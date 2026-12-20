@@ -132,8 +132,11 @@
           "files": [
             "combats/lamp-post.yaml",
             "combats/lodge-watch.yaml",
+            "dialogues/pawnbroker.yaml",
+            "locations/pawnshop.yaml",
             "locations/reading-room.yaml",
             "locations/river-stair.yaml",
+            "merchants/pawnbroker.yaml",
             "scenario.yaml"
           ]
         }
