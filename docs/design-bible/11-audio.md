@@ -113,7 +113,9 @@ without sound loses nothing.
   one is listened to before it ships.
 
 The first set (27 files, generated 2026-12-20) was listened to and accepted by the author the
-same day. Open: the hound's howl plays the bite's sound; a machine that falls sounds like a body.
+same day. The two gaps it left (the hound's howl played the bite's sound; a machine fell like a
+body) were closed the same day with the `voice` family and `fall-machine`: five more files,
+listened to and accepted too.
 
 ### Universe chapters
 
