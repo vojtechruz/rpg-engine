@@ -208,6 +208,8 @@ export interface TradeView {
   merchant: string;
   npc: { name: LocalizedText; portrait?: string | undefined };
   greeting?: LocalizedText | undefined;
+  /** What the merchant says on a deal; the panel shows it in place of the greeting once one is struck. */
+  dealText?: LocalizedText | undefined;
   /** Whether leaving goes back to a conversation. */
   fromDialogue: boolean;
   goods: TradeGoodView[];
@@ -244,6 +246,7 @@ export function tradeView(ctx: EngineContext, state: GameState): TradeView | und
     merchant: merchant.id,
     npc: merchant.npc,
     greeting: merchant.greeting,
+    dealText: merchant.dealText,
     fromDialogue: open.dialogue !== undefined,
     goods,
     pack,

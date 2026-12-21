@@ -221,7 +221,8 @@ universes have theirs painted like the other bar icons.
 
 Trade is a mode of a conversation, not a screen of its own. The merchant's panel stands where
 the conversation's panel stood, with the same portrait and name and the label "trade"; the
-merchant still speaks (a greeting, a line on a deal). A conversation option opens it and
+merchant still speaks: a greeting, and after a deal the line on a deal in its place, until
+the party leaves. A conversation option opens it and
 "Back to the conversation" returns to the line it was opened from; a counter with nobody to
 talk to opens it straight from its clue and leaves to the room.
 

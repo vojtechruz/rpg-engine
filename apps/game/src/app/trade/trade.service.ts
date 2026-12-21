@@ -14,15 +14,20 @@ export class TradeService {
   readonly counts = signal<BasketCounts>(EMPTY_BASKET);
   /** Who takes what is bought; the leader when nobody was picked. */
   readonly receiver = signal<string | undefined>(undefined);
+  /** A deal was struck in this visit: the merchant's line on a deal stands in place of the greeting. */
+  readonly struck = signal(false);
 
   readonly quote = computed(() => this.session.tradeQuote(toBasket(this.counts())));
   readonly empty = computed(() => Object.keys(this.counts().buy).length + Object.keys(this.counts().sell).length === 0);
   readonly issue = computed(() => blocking(this.quote()?.issues ?? []));
 
   constructor() {
+    // By the merchant's id, not the view: the view is a new object after every deal.
+    const merchant = computed(() => this.view()?.merchant);
     effect(() => {
-      this.view()?.merchant;
+      merchant();
       this.counts.set(EMPTY_BASKET);
+      this.struck.set(false);
     });
   }
 
@@ -39,7 +44,9 @@ export class TradeService {
   }
 
   strike(): void {
-    if (this.session.strikeDeal(toBasket(this.counts()), this.receiver())) this.clear();
+    if (!this.session.strikeDeal(toBasket(this.counts()), this.receiver())) return;
+    this.clear();
+    this.struck.set(true);
   }
 
   leave(): void {

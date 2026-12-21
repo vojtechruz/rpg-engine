@@ -26,7 +26,7 @@ import { TradeService } from './trade.service';
           </span>
           <span class="muted small">{{ 'loc.trade' | ui }}</span>
         </div>
-        @if (v.greeting; as g) { <p>{{ g | t }}</p> }
+        @if ((trade.struck() ? (v.dealText ?? v.greeting) : v.greeting); as g) { <p>{{ g | t }}</p> }
         @if (trade.quote(); as q) {
           @if (!trade.empty()) {
             <dl class="trade-sum">
