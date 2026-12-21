@@ -1,6 +1,7 @@
 id: shopkeeper
 npc:
   name: { cs: "Hokynář", en: "Shopkeeper" }
+  portrait: images/shopkeeper.png
 start: counter
 nodes:
   - id: counter

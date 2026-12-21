@@ -80,5 +80,5 @@ pawnbroker small behind the bars, the older thing a floor of worn churchyard sla
 close view of the grille (`clue-the-grille.webp`, the location painting as the second
 reference) and the pawnbroker's portrait (`pawnbroker.png`: skullcap and a jeweller's loupe
 as the silhouette, the same man as in the painting). All three accepted at the first
-generation. The district map was not repainted; the place's node lies on a plain block of
-terraces north of the stair.
+generation. The district map was repainted from itself with one change: a lit shop window
+on the corner between the church and the railway, under the place's node.

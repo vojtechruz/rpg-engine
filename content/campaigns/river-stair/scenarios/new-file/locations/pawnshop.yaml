@@ -7,7 +7,7 @@
     cs: Úzký krám, který má otevřeno, dokud chodí dokaři ze směny. Za mosaznou mříží pultu hoří jedna olejová lampa a police zastavených věcí sahají ke stropu. Podlaha je z desek starého hřbitova, ošlapaných do hladka.
     en: A narrow shop that stays open as long as dockers come off the shift. Behind the brass grille of the counter burns one oil lamp, and the shelves of pledged things reach the ceiling. The floor is laid with slabs from an old churchyard, worn smooth.
   image: images/pawnshop.webp
-  mapPosition: { x: 0.52, y: 0.3 }
+  mapPosition: { x: 0.49, y: 0.25 }
   exits:
     - { to: reading-room, costMinutes: 15, label: { cs: "Zpět na katedru", en: "Back to the department" } }
     - { to: river-stair, costMinutes: 10, label: { cs: "Dolů k řece", en: "Down to the river" } }

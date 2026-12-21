@@ -3,6 +3,7 @@
 id: grocer
 npc:
   name: { cs: "Hokynář", en: "Shopkeeper" }
+  portrait: images/shopkeeper.png
 greeting:
   cs: Hokynář postaví na pult krabici a mlčky čeká.
   en: The shopkeeper sets a box on the counter and waits without a word.
