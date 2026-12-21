@@ -142,8 +142,7 @@ the screen shows anyway.
   blip and click) in its `universe.yaml -> sounds`; it has no merchant yet, so `coins` waits
   for one.
 
-Twelve files, generated 2026-12-21; they play in the right places, but the author has not
-listened to them yet.
+Twelve files, generated 2026-12-21, listened to and accepted by the author the same day.
 
 ### Universe chapters
 
