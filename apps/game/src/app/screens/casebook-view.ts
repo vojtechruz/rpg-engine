@@ -8,6 +8,7 @@ import { UiPipe } from '../i18n/ui.pipe';
 import type { UiKey } from '../i18n/ui-strings';
 import { UiTextService } from '../i18n/ui-text.service';
 import { GameSessionService } from '../session/game-session.service';
+import { SfxService } from '../sfx/sfx.service';
 import { ClueRecordView } from './clue-record';
 import { cropPosition } from './location-view';
 
@@ -104,6 +105,11 @@ export class CasebookView {
   private readonly content = inject(ContentService);
   private readonly router = inject(Router);
   private readonly ui = inject(UiTextService);
+
+  constructor() {
+    // The casebook opens like a notebook (design bible 11).
+    inject(SfxService).play(['page']);
+  }
 
   protected readonly chosenId = signal<string | undefined>(undefined);
   protected readonly chosen = computed<Chosen | undefined>(() => {

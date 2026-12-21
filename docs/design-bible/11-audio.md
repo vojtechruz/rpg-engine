@@ -117,6 +117,34 @@ same day. The two gaps it left (the hound's howl played the bite's sound; a mach
 body) were closed the same day with the `voice` family and `fall-machine`: five more files,
 listened to and accepted too.
 
+### Sounds outside a fight (decided 2026-12-21)
+
+Four quiet sounds for the rest of the game, which was silent until then. Each tells something
+the screen shows anyway.
+
+| Key | Plays when | Shared sound | Seen as |
+| --- | --- | --- | --- |
+| `steps` | the party moves to another place | a few steps on floorboards | the new place |
+| `coins` | a deal with a merchant is struck | coins counted onto a counter | the purses, the log line |
+| `note` | a clue is resolved (once per action) | a pencil's short line | the clue's record |
+| `page` | the casebook is opened | a notebook page turned | the casebook |
+
+- **What stays silent.** Clues only glimpsed or noticed on the way into a room, opening and
+  closing a clue, buttons, hover. A sound marks that something changed, not that something was
+  pressed.
+- **Quieter than a fight.** The files are levelled lower than the -14 LUFS of the fight's
+  sounds (`steps` -22, `coins` -20, `note` and `page` -24; `lufs` in `tools/sfx/sounds.json`), so a
+  turned page never competes with the narrator or a shot. They share the effects volume.
+- **Order.** Sounds of the world come before the fight's sounds of the same action, 300 ms apart
+  like them.
+- **A universe's own.** The shared set is paper, wood and coin, which fits lovecraft and
+  gaslight. Drift replaces `steps` (boots on a deck plate), `note` and `page` (a suit display's
+  blip and click) in its `universe.yaml -> sounds`; it has no merchant yet, so `coins` waits
+  for one.
+
+Twelve files, generated 2026-12-21; they play in the right places, but the author has not
+listened to them yet.
+
 ### Universe chapters
 
 - [lovecraft 11](universes/lovecraft/11-audio.md)

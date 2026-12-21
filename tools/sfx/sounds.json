@@ -20,6 +20,13 @@
     { "key": "fall-machine", "takes": 1, "seconds": 1.4, "prompt": "A small hovering maintenance robot losing power and crashing onto a metal deck: a motor whining down, then one hard metallic clatter and a short spark crackle." },
     { "key": "fall", "takes": 1, "seconds": 1.2, "prompt": "A heavy body in a coat collapsing onto a hard floor: one heavy thud and a slump of cloth." },
     { "key": "reload", "takes": 1, "seconds": 1.6, "prompt": "A revolver being reloaded: cartridges pushed into the cylinder and the cylinder snapped shut, a few quick metallic clicks." },
-    { "key": "reload", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 1.4, "prompt": "A science fiction energy cell slotted into a pistol with a solid click, then a short rising charge whine." }
+    { "key": "reload", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 1.4, "prompt": "A science fiction energy cell slotted into a pistol with a solid click, then a short rising charge whine." },
+    { "key": "steps", "takes": 2, "seconds": 1.6, "lufs": -22, "prompt": "Three unhurried footsteps of one person in leather shoes walking across old wooden floorboards, a faint creak of a board." },
+    { "key": "coins", "takes": 2, "seconds": 1.0, "lufs": -20, "prompt": "A few small coins counted down onto a wooden shop counter: three or four short dull metallic clinks, the last coin settling." },
+    { "key": "note", "takes": 2, "seconds": 0.8, "lufs": -24, "prompt": "A pencil writing one short quick line in a paper notebook: a brief dry scratch of graphite on paper." },
+    { "key": "page", "takes": 2, "seconds": 0.8, "lufs": -24, "prompt": "One single page of a paper notebook turned over: a short soft dry rustle of paper." },
+    { "key": "steps", "dir": "content/universes/drift/audio/sfx", "takes": 2, "seconds": 1.6, "lufs": -22, "prompt": "Three unhurried footsteps of one person in heavy magnetic boots walking on a metal deck plate inside a space station: dull hollow metallic clunks." },
+    { "key": "note", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 0.6, "lufs": -24, "prompt": "A helmet display logging an entry: one short soft low two-tone electronic blip, plain and muted, like an old terminal." },
+    { "key": "page", "dir": "content/universes/drift/audio/sfx", "takes": 1, "seconds": 0.6, "lufs": -24, "prompt": "A wrist terminal screen switched to another page: one short soft relay click with a faint low electronic tick." }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:59+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A helmet display logging an entry: one short soft low two-tone electronic blip, plain and muted, like an old terminal. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "note-1.mp3",
+  "sha256_raw": "ad4d3e2aa110a173fe0be7f31ace2a8e2a8830749a0edbe6f2676aa05f085069",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -24 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.16,
+  "sha256_shipped": "46e414370a77fe6508a4f0015310b7cc146b2f974348d6f9182441bd9cdff538"
+}

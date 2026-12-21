@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:54+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.8,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A pencil writing one short quick line in a paper notebook: a brief dry scratch of graphite on paper. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "note-1.mp3",
+  "sha256_raw": "7c8961d1c721c79d2bb8c90ec04af4dca8dceecf921bf186b85f18e760651fab",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -24 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.78,
+  "sha256_shipped": "b333ee1b67fb43df751800048209ab9c995f5d8e7c8ae36bdd69182ed4810407"
+}

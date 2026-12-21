@@ -4,6 +4,7 @@ import { ContentService } from '../content/content.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
 import { combatBeat } from './combat-beat';
+import { worldSounds } from './world-beat';
 
 /** The volume of sound effects when the player has not set one (design bible 11, channels). */
 export const DEFAULT_EFFECTS_VOLUME = 0.8;
@@ -25,6 +26,11 @@ export const SHARED_SOUNDS: Record<string, string[]> = {
   fall: ['fall-1.mp3'],
   'fall-machine': ['fall-machine-1.mp3'],
   reload: ['reload-1.mp3'],
+  // Outside a fight, and quieter than it: the files themselves are levelled lower.
+  steps: ['steps-1.mp3', 'steps-2.mp3'],
+  coins: ['coins-1.mp3', 'coins-2.mp3'],
+  note: ['note-1.mp3', 'note-2.mp3'],
+  page: ['page-1.mp3', 'page-2.mp3'],
 };
 
 /** The files a key plays: the universe's own when it names them, else the shared ones. */
@@ -73,7 +79,7 @@ export class SfxService {
 
   constructor() {
     effect(() => {
-      const sounds = this.beat().sounds;
+      const sounds = [...worldSounds(this.session.lastEvents()), ...this.beat().sounds];
       untracked(() => this.play(sounds));
     });
   }

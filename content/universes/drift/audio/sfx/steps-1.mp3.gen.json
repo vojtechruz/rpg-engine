@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:57+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "Three unhurried footsteps of one person in heavy magnetic boots walking on a metal deck plate inside a space station: dull hollow metallic clunks. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "steps-1.mp3",
+  "sha256_raw": "a0fc69c9fdc17f59fead23d7f9ca9844c6fd3918770ece7d9f5914fa06f8fb3e",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -22 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.47,
+  "sha256_shipped": "6bf391fa656dfd741ea7fbb4dfcfe6baa791d18f14d6214bf3f659a06550d363"
+}

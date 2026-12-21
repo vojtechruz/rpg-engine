@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:49+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "Three unhurried footsteps of one person in leather shoes walking across old wooden floorboards, a faint creak of a board. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "steps-1.mp3",
+  "sha256_raw": "7c44e15172afc82b2c758b21304659f943306fabb7be1324f1de49edc2f45c51",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -22 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 1.25,
+  "sha256_shipped": "c859b10b1c0eb2eca3008b4f3f00c277036fd4b7e594aabd2d4331965013e5d1"
+}

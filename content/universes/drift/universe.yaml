@@ -114,6 +114,10 @@ slotIcons:
   hand: images/icons/icon-slot-hand.png
   ranged: images/icons/icon-slot-ranged.png
   armor: images/icons/icon-slot-armor.png
-# The station's weapons take cells, not cartridges: its reload sounds its own. Every other sound is the engine's.
+# What sounds different on the station: cells instead of cartridges, a metal deck underfoot and
+# a suit's display instead of a paper notebook. Every other sound is the engine's.
 sounds:
   reload: [audio/sfx/reload-1.mp3]
+  steps: [audio/sfx/steps-1.mp3, audio/sfx/steps-2.mp3]
+  note: [audio/sfx/note-1.mp3]
+  page: [audio/sfx/page-1.mp3]

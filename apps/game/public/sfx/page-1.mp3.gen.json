@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:56+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.8,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "One single page of a paper notebook turned over: a short soft dry rustle of paper. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "page-1.mp3",
+  "sha256_raw": "85fe9b8519b72842f0886ab5440d533708bd26766d05cc370e837c11fb79d801",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -24 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.63,
+  "sha256_shipped": "17c41a9f394e1fcba213665e1abb0567539b19ac6596b5ceb0ac29481debe303"
+}

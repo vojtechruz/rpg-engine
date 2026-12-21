@@ -330,7 +330,7 @@ none. The count is not shown; the log says when a shot was the last.
 family of sounds the attack plays (`blade`, `blunt`, `unarmed`, `firearm`, `energy`,
 `creature`, `voice`; design bible 11 "Sounds of a fight"). Left out, a weapon that shoots or an attack
 with `ammo` is a `firearm` and any other a `blade`. The engine ships one set of sounds for all
-universes; `universe.yaml -> sounds` replaces a key (`firearm-hit`, `blade-miss`, `fall`,
+universes; `universe.yaml -> sounds` replaces a key (`firearm-hit`, `blade-miss`, `fall`, `steps`, `coins`, `note`, `page`,
 `reload`) with the universe's own files, paths relative to the universe folder. An enemy with
 `fall: machine` goes down with the key `fall-machine` instead of `fall` (a drone clatters, it
 does not drop like a body).

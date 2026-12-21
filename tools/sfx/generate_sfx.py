@@ -8,7 +8,7 @@ Usage:
   python tools/sfx/generate_sfx.py --dry-run          # list what would be generated, no cost
 
 `tools/sfx/sounds.json` lists the sounds: for each key the prompt, the length in seconds, how
-many takes and the folder the files go to. A take is written as <key>-<n>.mp3 with a
+many takes, the folder the files go to and, for a quiet sound, its loudness (`lufs`). A take is written as <key>-<n>.mp3 with a
 <file>.gen.json record beside it (design bible 10, 11). The raw answer is trimmed of silence,
 brought to one loudness and given a short fade at the end by ffmpeg; the record says so.
 
@@ -31,8 +31,9 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 URL = "https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128"
 MODELS = ["eleven_text_to_sound_v3", "eleven_text_to_sound_v2"]
-# Design bible 11: effects sit at -14 LUFS.
-FILTER = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.01,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={fade_at}:d=0.06"
+# Design bible 11: effects sit at -14 LUFS; a sound that must stay under the others names its own (`lufs`).
+DEFAULT_LUFS = -14
+FILTER = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.01,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,loudnorm=I={lufs}:TP=-1.5:LRA=11,afade=t=out:st={fade_at}:d=0.06"
 
 
 def api_key() -> str:
@@ -68,14 +69,14 @@ def duration(path: pathlib.Path) -> float:
     return float(out.stdout.strip())
 
 
-def finish(raw: pathlib.Path, out: pathlib.Path) -> None:
+def finish(raw: pathlib.Path, out: pathlib.Path, lufs: float = DEFAULT_LUFS) -> None:
     """Trim, level and fade the raw take into the shipped file."""
     with tempfile.TemporaryDirectory() as tmp:
         trimmed = pathlib.Path(tmp) / "trimmed.wav"
         trim = FILTER.split(",loudnorm")[0]
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", trim, str(trimmed)], check=True)
         fade_at = max(0.0, duration(trimmed) - 0.06)
-        rest = "loudnorm" + FILTER.split(",loudnorm")[1].format(fade_at=f"{fade_at:.3f}")
+        rest = "loudnorm" + FILTER.split(",loudnorm")[1].format(fade_at=f"{fade_at:.3f}", lufs=lufs)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(trimmed), "-af", rest, "-ar", "44100", "-b:a", "128k", str(out)], check=True)
 
 
@@ -103,12 +104,13 @@ def main() -> None:
     for s, out in jobs:
         prompt = f"{s['prompt']} {spec['style']}"
         influence = s.get("influence", spec.get("influence", 0.6))
+        lufs = s.get("lufs", DEFAULT_LUFS)
         data, model = request(key, prompt, s["seconds"], influence)
         out.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory() as tmp:
             raw = pathlib.Path(tmp) / "raw.mp3"
             raw.write_bytes(data)
-            finish(raw, out)
+            finish(raw, out, lufs)
         record = {
             "generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "tool": "elevenlabs-sound-effects",
@@ -119,7 +121,7 @@ def main() -> None:
             "asset_type": "sfx",
             "output": out.name,
             "sha256_raw": hashlib.sha256(data).hexdigest(),
-            "post_processing": ["silence trimmed at both ends (ffmpeg silenceremove, -45 dB)", "loudness to -14 LUFS, true peak -1.5 dB (ffmpeg loudnorm)", "60 ms fade out"],
+            "post_processing": ["silence trimmed at both ends (ffmpeg silenceremove, -45 dB)", f"loudness to {lufs} LUFS, true peak -1.5 dB (ffmpeg loudnorm)", "60 ms fade out"],
             "seconds_shipped": round(duration(out), 2),
             "sha256_shipped": hashlib.sha256(out.read_bytes()).hexdigest(),
         }

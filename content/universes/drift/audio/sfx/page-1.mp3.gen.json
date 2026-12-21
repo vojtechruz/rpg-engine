@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:07:00+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 0.6,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A wrist terminal screen switched to another page: one short soft relay click with a faint low electronic tick. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "page-1.mp3",
+  "sha256_raw": "774712bd15cd9b0d14db171d94adcae033795fb8af7866ad37794c23b5ae0273",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -24 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.42,
+  "sha256_shipped": "6796f9c66f5309d3c74d80186fc6cf7a8d30403fd49f1a0075f3315d1f0f38a9"
+}

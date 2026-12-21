@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-12-21T19:06:51+00:00",
+  "tool": "elevenlabs-sound-effects",
+  "endpoint": "POST /v1/sound-generation",
+  "model": "eleven_text_to_sound_v3",
+  "params": {
+    "duration_seconds": 1.0,
+    "prompt_influence": 0.6,
+    "output_format": "mp3_44100_128"
+  },
+  "prompt": "A few small coins counted down onto a wooden shop counter: three or four short dull metallic clinks, the last coin settling. One single isolated sound effect, recorded close and dry in a small room, realistic foley, no music, no voice, no speech, no ambience, no echo tail.",
+  "asset_type": "sfx",
+  "output": "coins-1.mp3",
+  "sha256_raw": "3dc5ba550db535fa1e041f3df139c59941eaa4e0dd8e1bf93e2a7ed5144b94d7",
+  "post_processing": [
+    "silence trimmed at both ends (ffmpeg silenceremove, -45 dB)",
+    "loudness to -20 LUFS, true peak -1.5 dB (ffmpeg loudnorm)",
+    "60 ms fade out"
+  ],
+  "seconds_shipped": 0.81,
+  "sha256_shipped": "2cd2f1a1dd89a3097833d665643d086594a70f85a19842625300cd96229352b0"
+}
