@@ -13,3 +13,6 @@ tools/scenario-gen/runs/
 
 # Themes built from the design bible by apps/game/scripts/build-themes.ts
 apps/game/public/themes/
+
+# wrangler dev state
+.wrangler/

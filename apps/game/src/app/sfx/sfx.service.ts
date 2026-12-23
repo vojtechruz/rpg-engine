@@ -1,5 +1,6 @@
 import { Injectable, computed, effect, inject, untracked } from '@angular/core';
 import { SOUND_GROUPS } from '@rpg-engine/content-schema';
+import { served } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { GameSessionService } from '../session/game-session.service';
 import { SettingsService } from '../settings/settings.service';
@@ -100,7 +101,7 @@ export class SfxService {
     if (files.length === 0) return;
     const take = nextTake(files.length, this.last.get(key), Math.random());
     this.last.set(key, take);
-    const audio = new Audio(files[take]);
+    const audio = new Audio(served(files[take]!));
     audio.volume = this.volume();
     // A sound that cannot play (a missing file, a browser that still blocks audio) is only a sound less.
     audio.play().catch(() => undefined);

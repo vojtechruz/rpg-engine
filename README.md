@@ -74,7 +74,8 @@ on every push to `main`. Saves and settings stay in the player's browser.
 
 The game is a static site. `wrangler.jsonc` at the root describes an
 assets-only Cloudflare Worker serving `apps/game/dist/game/browser`;
-`npm run build:web` produces it and `npm run deploy` pushes it by hand (needs
+`npm run build:web` produces it (and fingerprints its pictures and sounds so
+browsers keep them, see docs/engine.md "Loading and cache") and `npm run deploy` pushes it by hand (needs
 `npx wrangler login` once).
 
 Automatic deploys use Workers Builds (already connected): in the Cloudflare

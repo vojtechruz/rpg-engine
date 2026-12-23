@@ -231,6 +231,35 @@ runtime is the engine's.
   the IP: **not yet verified** against Kuaishou's terms. fal's API terms exclude training on
   client content except endpoints marked otherwise.
 
+### Loading and cache (decided 2026-12-23)
+
+The game's paintings and recordings are large and a web game fetches them one screen at a time.
+Without care a place opens with an empty frame and the narrator's line comes late or not at all.
+Three rules, cheapest first.
+
+- **A file is fetched once.** The build gives every picture and sound an address with a hash of
+  its content (`m/<hash>/<name>`) and serves those as never changing; the app asks the build's
+  map for the address (`served()`). A changed file has a new address, so nothing is ever stale
+  and a returning player's browser does not ask the server about a single painting. The plain
+  address still works and is what a save keeps, because a save outlives a build.
+- **What comes next is fetched ahead.** The content says what a place can show: its clues, the
+  people and fights met there, the lines read there, and the places one step away. The app
+  fetches them in the background, nearest first, a few at a time: the place, then the sound
+  effects, then its neighbours. Only recordings in the language played. On a connection that
+  saves data or is very slow the neighbours are left out.
+- **The first screen waits for what makes it.** When a game opens, the screen and the narrator
+  wait for the place's painting and the acts' opening lines, behind a short "Loading" with a
+  progress bar, at most six seconds; then the game shows with what has come. Nothing else ever
+  blocks: a file that is late is a frame that fills in, not a stop.
+
+Not done, on purpose: fetching a whole scenario before play (tens of megabytes nobody may
+see), and a service worker (play without a connection, "download this scenario"). The second
+is the next step if the three rules prove not enough.
+
+A game with content the app does not read as data (a hand-written screen, a style sheet with an
+image) names its files to the same two mechanisms: through `served()` and, if they matter
+early, in what the first screen waits for.
+
 ## Machine block
 
 `tokens.yaml -> production` here (tool, model, folders, name pattern) and

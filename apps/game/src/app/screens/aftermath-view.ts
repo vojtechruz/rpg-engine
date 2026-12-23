@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import type { Enemy } from '@rpg-engine/content-schema';
 import { AssetImage } from '../content/asset-image';
-import { assetUrl } from '../content/assets';
+import { assetUrl, served } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { TextPipe } from '../content/text.pipe';
 import { UiPipe } from '../i18n/ui.pipe';
@@ -99,7 +99,8 @@ export class AftermathView {
 
   /** The painting of the place the fight was in, dimmed as during the fight. */
   protected readonly stageImage = computed(() => {
-    const url = this.session.locationThumb();
+    const plain = this.session.locationThumb();
+    const url = plain === undefined ? undefined : served(plain);
     return url ? `url("${url}")` : null;
   });
 

@@ -2,7 +2,7 @@ import { Component, ElementRef, computed, effect, inject, input, signal, untrack
 import { ActivatedRoute, Router } from '@angular/router';
 import { formatIssue, resolveText } from '@rpg-engine/content-schema';
 import { AssetImage } from '../content/asset-image';
-import { assetUrl } from '../content/assets';
+import { assetUrl, served } from '../content/assets';
 import { ContentService, type CampaignChoice, type UniverseChoice } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { pickScene, scenePool, sceneUrl } from '../content/scenes';
@@ -211,7 +211,7 @@ export class TitleScreen {
   /** Back to the game: the current location's picture, else the running campaign's cover. */
   protected readonly backCover = computed(() => {
     const thumb = this.session.locationThumb();
-    if (thumb) return thumb;
+    if (thumb) return served(thumb);
     const id = this.session.scenario()?.id;
     const list = this.campaigns();
     const i = id ? list.findIndex((c) => c.scenarioIds.includes(id)) : -1;
@@ -252,7 +252,7 @@ export class TitleScreen {
 
   /** The location the save was made in, else a title painting of the save's universe. */
   protected thumbOf(record: SaveRecord): string | undefined {
-    return record.thumb ?? this.fallbackScene(this.content.universes().find((u) => u.id === record.summary.universeId), 0);
+    return record.thumb !== undefined ? served(record.thumb) : this.fallbackScene(this.content.universes().find((u) => u.id === record.summary.universeId), 0);
   }
 
   /** A menu card's picture from `universe.yaml -> scenes`, else a title painting. */

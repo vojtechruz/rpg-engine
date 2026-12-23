@@ -82,11 +82,16 @@ export class GameSessionService {
   readonly error = signal<string | undefined>(undefined);
 
   readonly running = computed(() => this.ctx() !== undefined && this.state() !== undefined);
-  /** The painting of the location the party stands in: the thumbnail of a save and of "Back to the game". */
+  /**
+   * The painting of the location the party stands in: the thumbnail of a save and of "Back to
+   * the game". The plain address, not the fingerprinted one: a save outlives the build it was made in.
+   */
   readonly locationThumb = computed(() => {
     const ctx = this.ctx();
     const state = this.state();
-    return ctx && state ? assetUrl(this.scenarioDir(), ctx.locations.get(state.locationId)?.image) : undefined;
+    const dir = this.scenarioDir();
+    const image = ctx && state ? ctx.locations.get(state.locationId)?.image : undefined;
+    return dir !== undefined && image !== undefined ? `content/${dir}/${image}` : undefined;
   });
   /**
    * The folder of the scenario the game plays. The content service's folder follows what the

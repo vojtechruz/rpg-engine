@@ -9,6 +9,7 @@ import type { UiKey } from '../i18n/ui-strings';
 import { AftermathView } from '../screens/aftermath-view';
 import { CombatView } from '../screens/combat-view';
 import { ContentService } from '../content/content.service';
+import { served } from '../content/assets';
 import { sceneUrl } from '../content/scenes';
 import { NarratorService } from '../narrator/narrator.service';
 import { GameSessionService } from '../session/game-session.service';
@@ -234,7 +235,7 @@ export class GameShell {
     const out: Partial<Record<BarIcon, string>> = {};
     for (const key of BAR_ICONS) {
       const path = world?.barIcons?.[key];
-      if (world && path) out[key] = `url("content/${world.dir}/${path}")`;
+      if (world && path) out[key] = `url("${served(`content/${world.dir}/${path}`)}")`;
     }
     return out;
   });

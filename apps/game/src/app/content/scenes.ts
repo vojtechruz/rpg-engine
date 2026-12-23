@@ -1,4 +1,5 @@
 import type { Scene, UniverseScenes } from '@rpg-engine/content-schema';
+import { served } from './assets';
 
 /** The screens outside play that stand on a scene painting (design bible 06). */
 export type SceneKind = 'title' | 'settings' | 'picker';
@@ -30,12 +31,12 @@ export function scenePool(scenes: UniverseScenes | undefined, kind: SceneKind): 
 
 /** URL of a scene image: scene paths are relative to the universe folder under `content/`. */
 export function sceneUrl(universeDir: string, scene: Scene): string {
-  return `content/${universeDir}/${scene.image}`;
+  return served(`content/${universeDir}/${scene.image}`);
 }
 
 /** URL of a game-level scene (`content/game.yaml`): its paths are relative to `content/`. */
 export function gameSceneUrl(scene: Scene): string {
-  return `content/${scene.image}`;
+  return served(`content/${scene.image}`);
 }
 
 /** Forgets this opening's picks (tests). */

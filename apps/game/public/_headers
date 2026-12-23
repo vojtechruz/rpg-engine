@@ -1,0 +1,4 @@
+# Pictures and sounds under /m/ carry a hash of their content in the address (scripts/fingerprint.mjs):
+# a changed file has a new address, so a browser may keep each for good and never ask again.
+/m/*
+  Cache-Control: public, max-age=31556952, immutable

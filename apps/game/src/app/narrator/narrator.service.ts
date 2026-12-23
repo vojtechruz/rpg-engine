@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { resolveAsset, resolveText, type LocalizedAsset, type LocalizedText } from '@rpg-engine/content-schema';
 import type { LogEntry } from '@rpg-engine/core';
+import { served } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { SettingsService } from '../settings/settings.service';
@@ -61,6 +62,12 @@ export class NarratorService {
   readonly speaking = computed(() => this.current() !== undefined);
   readonly enabled = computed(() => this.settings.settings().narrator.audio);
 
+  /**
+   * What the narrator waits for before a batch of lines: the preloader holds the first line of a
+   * game until its recording has come (design bible 10 "Loading and cache").
+   */
+  before: (() => Promise<void>) | undefined;
+
   private queue: NarrationLine[] = [];
   private busy = false;
   private audio: HTMLAudioElement | undefined;
@@ -81,7 +88,11 @@ export class NarratorService {
     this.stop();
     if (!this.enabled() || lines.length === 0) return;
     this.queue = [...lines];
-    void this.next();
+    const generation = this.generation;
+    if (!this.before) return void this.next();
+    void this.before().then(() => {
+      if (generation === this.generation) void this.next();
+    });
   }
 
   /** Reads one plain sentence now (the settings screen's voice test). */
@@ -149,7 +160,7 @@ export class NarratorService {
     const dir = this.content.scenarioDir();
     if (dir === undefined || typeof Audio === 'undefined') return Promise.resolve(false);
     return new Promise((resolve) => {
-      const audio = new Audio(`content/${dir}/${path}`);
+      const audio = new Audio(served(`content/${dir}/${path}`));
       audio.volume = this.settings.settings().narrator.volume;
       audio.playbackRate = this.settings.settings().narrator.rate;
       this.audio = audio;

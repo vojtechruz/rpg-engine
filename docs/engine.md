@@ -285,6 +285,27 @@ carry it, so `interact`, `choose` and the casebook treat both alike.
 (exact chance and damage after armor), usable items and abilities, and the
 flee preview.
 
+## Loading and cache
+
+Design bible 10 "Loading and cache" has the rules; this is where they live.
+
+- `apps/game/scripts/fingerprint.mjs` runs after the build (`postbuild`): every picture and sound
+  under `content/` and `sfx/` of the built game is copied to `m/<hash>/<name>` and listed in
+  `asset-map.json`. `apps/game/public/_headers` marks `/m/*` as immutable for a year.
+- `content/assets.ts`: `loadAssetMap()` reads the map before the first screen (an app
+  initializer), `served(url)` turns a plain address into the fingerprinted one. Every address of
+  a media file goes through it (`assetUrl`, `sceneUrl`, the narrator, the effects). The dev server
+  has no map and serves plain addresses.
+- `preload/asset-walk.ts`: `needsOf()` reads the loaded scenario as plain data and lists what a
+  place needs: `first` (its painting, the acts' opening lines), `here` (its clues, and the
+  dialogues, merchants, fights and enemies it names) and `near` (the places its exits lead to).
+- `preload/preloader.service.ts`: plans on every change of place or language, fetches three
+  files at a time into the browser's cache, and holds the first screen of a game (`waiting`,
+  shown by the app root; the narrator's `before`) for `first`, at most `FIRST_SCREEN_WAIT_MS`.
+
+To try the built game as it is served, with the headers: `npx wrangler dev` at the root after
+`npm run build:web`.
+
 ## Saves
 
 `GameState` is plain data, so a save is the state itself. `serializeState`

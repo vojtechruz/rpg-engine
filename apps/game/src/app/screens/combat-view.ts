@@ -2,7 +2,7 @@ import { Component, computed, effect, inject, signal } from '@angular/core';
 import type { Degree, LocalizedText } from '@rpg-engine/content-schema';
 import type { CheckPreview, EnemyView, WeaponAmmo } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
-import { assetUrl } from '../content/assets';
+import { assetUrl, served } from '../content/assets';
 import { ContentService } from '../content/content.service';
 import { LanguageService } from '../content/language.service';
 import { oddsText } from '../content/odds';
@@ -310,7 +310,8 @@ export class CombatView {
 
   /** The painting of the place the fight is in, behind the enemies. */
   protected readonly stageImage = computed(() => {
-    const url = this.session.locationThumb();
+    const plain = this.session.locationThumb();
+    const url = plain === undefined ? undefined : served(plain);
     return url ? `url("${url}")` : null;
   });
 
