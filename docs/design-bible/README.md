@@ -1,6 +1,6 @@
 ---
 game: rpg-engine
-framework_version: 0.9.2
+framework_version: 0.10.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
 last_updated: 2026-12-11
 ---
@@ -152,12 +152,13 @@ get their state in the universe README.
 | P07 Acceptance | engine | decided, [10](10-production.md) |
 | P08 Post-processing | engine | decided, [10](10-production.md) |
 | P09 Calibration | universe | see universe bibles |
-| P10 framework_version and adoption row | engine | decided: 0.9.2 (2026-12-21: a tool change with no topic, `generate_nb.py` for Nano Banana 3; 0.9.1 on 2026-12-20: likewise, `generate.py` sends `moderation: low`; 0.9.0 on 2026-12-18: U31 ammunition, built here the same day; 0.8.0 the same day: V29, V30 and U30, all three already built here; 0.7.2 on 2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
+| P10 framework_version and adoption row | engine | decided: 0.10.0 (2026-12-23: P16 delivery, its origin here; 0.9.2 on 2026-12-21: a tool change with no topic, `generate_nb.py` for Nano Banana 3; 0.9.1 on 2026-12-20: likewise, `generate.py` sends `moderation: low`; 0.9.0 on 2026-12-18: U31 ammunition, built here the same day; 0.8.0 the same day: V29, V30 and U30, all three already built here; 0.7.2 on 2026-12-12; 0.7.2 is the U11 rule that only tooltips with somewhere to go have the pin, built the same day), row in `framework/adoption.md` |
 | P11 Per-type exceptions | universe | see universe bibles |
 | P12 Shipped format and size | engine | decided, [03](03-asset-types.md) (origin) |
 | P13 Refusal wording | engine | decided, [10](10-production.md) (origin) |
 | P14 Objects at decided positions | engine | decided, [10](10-production.md) (origin) |
 | P15 Motion production | engine | decided, [10](10-production.md): fal.ai queue, Kling 2.6 Pro with the shipped still as first and last frame for loops, Kling 3.0 standard without end frame plus xfade for visible fire and water indoors, ffmpeg post-processing, record per the framework's *Motion* section; fal licence line marked unverified; `tokens.yaml` -> `production.motion` |
+| P16 Delivery: loading and cache | engine | decided, [10](10-production.md) "Loading and cache" (origin): content-hash addresses served immutable, the place and its neighbours fetched ahead, a game's first screen and the narrator wait up to 6 s; no service worker yet (2026-12-23) |
 
 ## Known gaps between the bible and the app
 
