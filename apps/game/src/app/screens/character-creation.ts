@@ -3,7 +3,7 @@ import { creationKey } from './creation-keys';
 import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
 import { EQUIP_SLOTS, itemSlot, resolveText, type Archetype, type Attribute, type EquipSlot, type LocalizedText } from '@rpg-engine/content-schema';
-import { CUSTOM_ARCHETYPE, archetypeLook, archetypePortraits, buyableTwice, carryBudget, carryLoad, customArchetype, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
+import { CUSTOM_ARCHETYPE, archetypeLook, archetypePortraits, buyableTwice, carryBudget, carryLoad, creationRules, customArchetype, isBuilt, sheetBudget, sheetItems, type CarryState, type CharacterSheet, type SheetBudget, type SheetIssue } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -30,7 +30,12 @@ interface MemberView {
   carry: CarryState;
   /** A custom character: built from the universe's template, with its own portrait, perks and bought items. */
   custom: boolean;
-  /** The archetype's perks and the picked ones. */
+  /**
+   * Built by the custom character's rules: the custom character itself, or an archetype with a
+   * background, which is such a sheet filled in. It picks a background and perks and buys its kit.
+   */
+  built: boolean;
+  /** The archetype's or the background's perks and the picked ones. */
   perks: string[];
   /** The campaign put this member here: not removable, not changeable. */
   locked: boolean;
@@ -42,8 +47,12 @@ interface MemberView {
   typedName: string;
 }
 
+/** What the showcase can put on its stage: the row or card under the pointer. */
+type Focus = 'attribute' | 'skill' | 'item' | 'background' | 'perk';
+const FOCUS_STEP: Record<Focus, Step> = { attribute: 'attributes', skill: 'skills', item: 'kit', background: 'background', perk: 'perk' };
+
 /** The steps of one member's creation, in order; digits jump to them. A fixed party has no origin to pick. */
-const STEPS = ['origin', 'who', 'attributes', 'skills', 'perk', 'kit'] as const;
+const STEPS = ['origin', 'who', 'background', 'attributes', 'skills', 'perk', 'kit'] as const;
 type Step = (typeof STEPS)[number];
 
 /**
@@ -94,7 +103,7 @@ type Step = (typeof STEPS)[number];
             </div>
             @if (stage(); as st) {
               <div class="stack stage-caption" aria-live="polite">
-                <strong>@if (st.icon) { <img class="icon" [src]="st.icon" alt="" /> }{{ st.name | t }} @if (st.kind !== 'item') { <span class="value">{{ st.kind === 'attribute' ? m.budget.attributes[st.id] : m.budget.skills[st.id] }}</span> }</strong>
+                <strong>@if (st.icon) { <img class="icon" [src]="st.icon" alt="" /> }{{ st.name | t }} @if (st.kind === 'attribute' || st.kind === 'skill') { <span class="value">{{ st.kind === 'attribute' ? m.budget.attributes[st.id] : m.budget.skills[st.id] }}</span> }</strong>
                 @if (st.description) { <span class="small">{{ st.description | t }}</span> }
                 @if (st.related) { <span class="muted small">{{ st.related }}</span> }
               </div>
@@ -109,8 +118,9 @@ type Step = (typeof STEPS)[number];
                 <div class="row between small"><span>{{ 'create.attributes' | ui }}</span><span [class.todo]="m.budget.attributePointsLeft > 0">{{ 'create.left' | ui: { n: m.budget.attributePointsLeft } }}</span></div>
                 <div class="row between small"><span>{{ 'party.skills' | ui }}</span><span [class.todo]="m.budget.skillPointsLeft > 0">{{ 'create.left' | ui: { n: m.budget.skillPointsLeft } }}</span></div>
               }
-              @if (m.custom) {
-                <div class="row between small"><span>{{ 'create.stepPerk' | ui }}</span><span [class.todo]="m.budget.perkPicksLeft > 0">{{ m.budget.perkPicksLeft > 0 ? ('create.notPicked' | ui) : perkNames(m) }}</span></div>
+              @if (m.built) {
+                @if (backgrounds().length) { <div class="row between small"><span>{{ 'create.stepBackground' | ui }}</span><span [class.todo]="!m.budget.background">{{ m.budget.background ? (backgroundName(m.budget.background) | t) : ('create.notPicked' | ui) }}</span></div> }
+                <div class="row between small"><span>{{ stepLabel('perk') }}</span><span [class.todo]="m.budget.perkPicksLeft > 0">{{ m.budget.perkPicksLeft > 0 ? ('create.notPicked' | ui) : perkNames(m) }}</span></div>
                 <div class="row between small"><span>{{ 'create.money' | ui }}</span><span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span></div>
               }
               <div class="row between small"><span>{{ 'create.equipment' | ui }}</span><span>{{ kitName(m) }}</span></div>
@@ -212,7 +222,7 @@ type Step = (typeof STEPS)[number];
                     }
                   </div>
                 }
-                @for (id of m.custom ? [] : m.perks; track id) {
+                @for (id of m.built ? [] : m.perks; track id) {
                   <div class="card">
                     <strong><span class="tag perk">{{ perkName(id) | t }}</span></strong>
                     @if (perkText(id); as d) { <span class="small">{{ d | t }}</span> }
@@ -220,8 +230,8 @@ type Step = (typeof STEPS)[number];
                 }
                 @if (!m.editable) {
                   <p class="muted small">{{ (m.locked ? 'create.lockedHint' : 'create.originHintAsWritten') | ui }}</p>
-                } @else if (m.custom) {
-                  <p class="muted small">{{ 'create.customRules' | ui: { a: customTemplate()?.attributePoints ?? 0, s: customTemplate()?.skillPoints ?? 0, base: customTemplate()?.attributes ?? 0 } }}</p>
+                } @else if (m.built) {
+                  <p class="muted small">{{ (backgrounds().length ? 'create.builtRules' : 'create.customRules') | ui: { a: template()?.attributePoints ?? 0, s: template()?.skillPoints ?? 0, base: template()?.attributes ?? 0 } }}</p>
                 } @else if (rules(); as r) {
                   <p class="muted small">
                     @if (r.enabled) {
@@ -231,6 +241,22 @@ type Step = (typeof STEPS)[number];
                     }
                   </p>
                 }
+              }
+              @case ('background') {
+                <div class="row between">
+                  <strong>{{ stepLabel('background') }}</strong>
+                  @if (!m.budget.background) { <span class="small todo">{{ 'create.notPicked' | ui }}</span> }
+                </div>
+                <p class="muted small">{{ 'create.backgroundHint' | ui }}</p>
+                <div class="kit-cards">
+                  @for (b of backgrounds(); track b.id) {
+                    <button type="button" class="card selectable" [class.selected]="m.budget.background === b.id" [attr.aria-pressed]="m.budget.background === b.id" [disabled]="!m.editable" (click)="setBackground(m, b.id)" (mouseenter)="focusOn('background', b.id)" (focusin)="focusOn('background', b.id)">
+                      <strong>@if (universeAsset(b.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ b.name | t }}</strong>
+                      @if (b.flavor) { <span class="small">{{ b.flavor | t }}</span> }
+                      @if (b.description) { <span class="muted small">{{ b.description | t }}</span> }
+                    </button>
+                  }
+                </div>
               }
               @case ('attributes') {
                 <div class="row between">
@@ -289,10 +315,11 @@ type Step = (typeof STEPS)[number];
                   <span class="small" [class.todo]="m.budget.perkPicksLeft > 0">{{ 'create.perkPicks' | ui: { n: perkPicks() } }}</span>
                 </div>
                 <div class="kit-cards">
-                  @for (id of customTemplate()?.perks ?? []; track id) {
-                    <button type="button" class="card selectable" [class.selected]="m.perks.includes(id)" [attr.aria-pressed]="m.perks.includes(id)" (click)="togglePerk(m, id)">
-                      <strong>{{ perkName(id) | t }}</strong>
-                      @if (perkText(id); as d) { <span class="small">{{ d | t }}</span> }
+                  @for (k of perkChoices(); track k.id) {
+                    <button type="button" class="card selectable" [class.selected]="m.budget.picks.includes(k.id)" [attr.aria-pressed]="m.budget.picks.includes(k.id)" [disabled]="!m.editable" (click)="togglePerk(m, k.id)" (mouseenter)="focusOn('perk', k.id)" (focusin)="focusOn('perk', k.id)">
+                      <strong>@if (universeAsset(k.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ k.name | t }}</strong>
+                      @if (k.flavor) { <span class="small">{{ k.flavor | t }}</span> }
+                      @if (k.description) { <span class="muted small">{{ k.description | t }}</span> }
                     </button>
                   }
                 </div>
@@ -302,7 +329,7 @@ type Step = (typeof STEPS)[number];
                 <div class="row between">
                   <strong>{{ stepLabel('kit') }}</strong>
                   <span class="small">
-                    @if (m.custom) { <span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span>@if (m.carry.enabled) { · } }
+                    @if (m.built) { <span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span>@if (m.carry.enabled) { · } }
                     @if (m.carry.enabled) { <span [class.error]="m.carry.overloaded">{{ 'carry.load' | ui: { load: m.carry.load, capacity: m.carry.capacity, unit: m.carry.unit ?? '' } }}@if (m.carry.overloaded) { · {{ 'carry.overloaded' | ui }} }</span> }
                   </span>
                 </div>
@@ -316,7 +343,7 @@ type Step = (typeof STEPS)[number];
                             <strong class="tip-term" [appTip]="{ kind: 'item', id: it.id, scene: false }">{{ it.name }}</strong>
                             <span class="muted small">{{ slotLabel(s.slot) }}</span>
                           </span>
-                          @if (m.custom) { <button type="button" class="tile-x" [attr.aria-label]="('create.sell' | ui) + ' ' + it.name" [title]="'create.sell' | ui" (click)="sell(m, it.id)">×</button> }
+                          @if (shops(m)) { <button type="button" class="tile-x" [attr.aria-label]="('create.sell' | ui) + ' ' + it.name" [title]="'create.sell' | ui" (click)="sell(m, it.id)">×</button> }
                         </div>
                       } @else {
                         <div class="ware slot-tile empty">
@@ -327,10 +354,10 @@ type Step = (typeof STEPS)[number];
                     }
                   </div>
                   @if (lo.pack.length) {
-                    <span class="muted small">{{ 'create.pack' | ui }}@if (m.custom && lo.wearable) { · {{ 'create.wearHint' | ui }} }</span>
+                    <span class="muted small">{{ 'create.pack' | ui }}@if (shops(m) && lo.wearable) { · {{ 'create.wearHint' | ui }} }</span>
                     <div class="item-tiles">
                       @for (p of lo.pack; track p.id) {
-                        <button type="button" class="ware item-tile" [class.static]="!m.custom || !p.slot" [attr.aria-disabled]="!m.custom || !p.slot" (click)="wear(m, p.id, p.slot)" (mouseenter)="focusOn('item', p.id)" (focusin)="focusOn('item', p.id)">
+                        <button type="button" class="ware item-tile" [class.static]="!shops(m) || !p.slot" [attr.aria-disabled]="!shops(m) || !p.slot" (click)="wear(m, p.id, p.slot)" (mouseenter)="focusOn('item', p.id)" (focusin)="focusOn('item', p.id)">
                           @if (p.icon) { <img class="ware-icon" [src]="p.icon" alt="" /> } @else { <span class="ware-icon"></span> }
                           <span class="ware-body"><strong>{{ p.name }}@if (p.count > 1) { ×{{ p.count }} }</strong>@if (p.slot) { <span class="muted small">{{ slotLabel(p.slot) }}</span> }</span>
                         </button>
@@ -339,7 +366,7 @@ type Step = (typeof STEPS)[number];
                   }
                 </div>
                 @for (w of lo.dry; track w) { <p class="small error">{{ 'create.noRounds' | ui: { weapon: w } }}</p> }
-                @if (m.custom) {
+                @if (shops(m)) {
                   <p class="muted small">{{ (content.universe()?.settings?.money?.enabled ? 'create.shopHintKept' : 'create.shopHint') | ui }}</p>
                   @for (g of wareGroups(m); track g.key) {
                   <span class="muted small shop-group">{{ g.key | ui }}</span>
@@ -360,7 +387,7 @@ type Step = (typeof STEPS)[number];
                     }
                   </div>
                   } @empty { <span class="muted small">{{ 'create.nothing' | ui }}</span> }
-                } @else {
+                } @else if (!m.built) {
                 <div class="kit-cards">
                   <button type="button" class="card selectable" [class.selected]="m.sheet.kit === undefined" [attr.aria-pressed]="m.sheet.kit === undefined" [disabled]="!m.editable" (click)="setKit(m.index, undefined)">
                     <strong>{{ 'create.asWritten' | ui }}</strong>
@@ -374,7 +401,7 @@ type Step = (typeof STEPS)[number];
                   @for (k of m.editable ? m.archetype.kits : []; track k.id) {
                     <button type="button" class="card selectable" [class.selected]="m.sheet.kit === k.id" [attr.aria-pressed]="m.sheet.kit === k.id" (click)="setKit(m.index, k.id)">
                       <strong>{{ k.name | t }}</strong>
-                      @if (k.description) { <span class="small">{{ k.description | t }}</span> }
+                      @if (k.description) { <span class="muted small">{{ k.description | t }}</span> }
                       <span class="kit-items">
                         @for (it of kitItems(k.items); track it.id) {
                           <span class="tip-term" [appTip]="{ kind: 'item', id: it.id, scene: false }" (mouseenter)="focusOn('item', it.id)">@if (it.icon) { <img class="icon" [src]="it.icon" alt="" /> }{{ it.name }}@if (it.count > 1) { ×{{ it.count }} }</span>
@@ -445,13 +472,13 @@ export class CharacterCreation {
     const u = this.content.universe();
     return u ? partyRules(u, this.content.campaign(), this.content.scenario()) : { min: 1, max: 4, mode: 'custom', locked: [], recommended: [], custom: false };
   });
-  /** The steps of the shown slot: a fixed party has no origin to pick, only a custom character picks a perk. */
+  /** The steps of the shown slot: a fixed party has no origin to pick, only a built character has a background and picks perks. */
   protected readonly steps = computed<readonly Step[]>(() => {
-    const custom = this.shown()?.custom ?? false;
-    return STEPS.filter((s) => (s !== 'origin' || this.party().mode !== 'fixed') && (s !== 'perk' || custom));
+    const built = this.shown()?.built ?? false;
+    return STEPS.filter((s) => (s !== 'origin' || this.party().mode !== 'fixed') && (s !== 'perk' || built) && (s !== 'background' || (built && this.backgrounds().length > 0)));
   });
   /** The attribute or skill row the player last pointed at or tabbed into. */
-  private readonly focus = signal<{ kind: 'attribute' | 'skill' | 'item'; id: string } | undefined>(undefined);
+  private readonly focus = signal<{ kind: Focus; id: string } | undefined>(undefined);
   /**
    * The showcase as a stage: on the Attributes and Skills steps the focused row's scene takes
    * the portrait's place (the portrait shrinks to a medallion) and its description the
@@ -462,7 +489,14 @@ export class CharacterCreation {
     const f = this.focus();
     const u = this.content.universe();
     const step = this.activeStep();
-    if (!f || !u || step !== (f.kind === 'attribute' ? 'attributes' : f.kind === 'skill' ? 'skills' : 'kit')) return undefined;
+    if (!f || !u || step !== FOCUS_STEP[f.kind]) return undefined;
+    if (f.kind === 'background' || f.kind === 'perk') {
+      // A background or a perk with a picture of its own: its story stands under it.
+      const card = f.kind === 'background' ? u.backgrounds.find((b) => b.id === f.id) : u.perks.find((p) => p.id === f.id);
+      const image = this.universeAsset(card?.scene);
+      if (!card || !image) return undefined;
+      return { kind: f.kind, id: f.id, name: card.name, description: card.flavor ?? card.description, icon: this.universeAsset(card.icon), image, related: '' };
+    }
     if (f.kind === 'item') {
       const item = u.items.find((i) => i.id === f.id);
       const image = this.universeAsset(item?.scene);
@@ -482,9 +516,21 @@ export class CharacterCreation {
   protected readonly customId = CUSTOM_ARCHETYPE;
   /** The custom character's template, while this party may hold one. */
   protected readonly customTemplate = computed(() => (this.party().custom ? this.content.universe()?.settings.creation.custom : undefined));
+  /** The template every built character follows, whether or not this party takes a custom one. */
+  protected readonly template = computed(() => this.content.universe()?.settings.creation.custom);
   protected readonly perkPicks = computed(() => {
-    const t = this.customTemplate();
+    const t = this.template();
     return t ? Math.min(t.perkPicks, t.perks.length) : 0;
+  });
+  /** The backgrounds a built character picks one of, in the template's order. */
+  protected readonly backgrounds = computed(() => {
+    const u = this.content.universe();
+    return (this.template()?.backgrounds ?? []).flatMap((id) => u?.backgrounds.find((b) => b.id === id) ?? []);
+  });
+  /** The perks a built character picks from. */
+  protected readonly perkChoices = computed(() => {
+    const u = this.content.universe();
+    return (this.template()?.perks ?? []).flatMap((id) => u?.perks.find((p) => p.id === id) ?? []);
   });
   protected readonly step = signal<Step>('origin');
   /** Index of the slot on the stage; one past the last member is the free slot being filled. */
@@ -527,11 +573,11 @@ export class CharacterCreation {
         const carry = carryBudget(universe, budget.attributes, sheetItems(archetype, sheet, universe));
         const locked = isLocked(this.party(), index);
         const editable = !locked && this.party().mode === 'custom';
-        const perks = [...archetype.perks, ...(sheet.perks ?? [])];
+        const built = isBuilt(universe, archetype);
         // The name and description follow the face picked for the archetype (its looks).
         const look = archetypeLook(archetype, sheet.portrait);
         const worn: Archetype = { ...archetype, name: look.name, ...(look.description !== undefined ? { description: look.description } : {}) };
-        return { index, archetype: worn, sheet, budget, carry, custom, perks, locked, editable, tunable: editable && (custom || universe.settings.creation.enabled), typedName: this.typedName(sheet) };
+        return { index, archetype: worn, sheet, budget, carry, custom, built, perks: budget.perks, locked, editable, tunable: editable && (built || universe.settings.creation.enabled), typedName: this.typedName(sheet) };
       })
       .filter((m): m is MemberView => m !== undefined);
   });
@@ -552,7 +598,8 @@ export class CharacterCreation {
 
   protected stepLabel(step: Step): string {
     if (step === 'origin') return this.ui.t('create.stepOrigin');
-    if (step === 'perk') return this.ui.t('create.stepPerk');
+    if (step === 'perk') return this.ui.t(this.perkPicks() > 1 ? 'create.stepPerks' : 'create.stepPerk');
+    if (step === 'background') return this.ui.t('create.stepBackground');
     if (step === 'who' && this.shown()?.custom) return this.ui.t('create.stepLooks');
     return this.ui.t(step === 'who' ? 'create.stepWho' : step === 'attributes' ? 'create.attributes' : step === 'skills' ? 'party.skills' : 'create.equipment');
   }
@@ -596,7 +643,7 @@ export class CharacterCreation {
     return taken(this.draft.value(), id);
   }
 
-  protected focusOn(kind: 'attribute' | 'skill' | 'item', id: string): void {
+  protected focusOn(kind: Focus, id: string): void {
     const f = this.focus();
     if (f?.kind !== kind || f.id !== id) this.focus.set({ kind, id });
   }
@@ -610,6 +657,7 @@ export class CharacterCreation {
   protected issueText(issue: SheetIssue): string {
     if (issue.kind === 'portrait' && issue.id === undefined) return this.ui.t('create.todoPortrait');
     if (issue.kind === 'perk' && issue.id === undefined) return this.ui.t('create.todoPerk');
+    if (issue.kind === 'background' && issue.id === undefined) return this.ui.t('create.todoBackground');
     if (issue.kind === 'money') return this.ui.t('create.todoMoney');
     return issue.message;
   }
@@ -647,12 +695,26 @@ export class CharacterCreation {
   }
 
   protected perkNames(m: MemberView): string {
-    return (m.sheet.perks ?? []).map((id) => resolveText(this.perkName(id), this.language.current(), this.language.fallback())).join(', ');
+    return m.budget.picks.map((id) => resolveText(this.perkName(id), this.language.current(), this.language.fallback())).join(', ');
+  }
+
+  protected backgroundName(id: string): LocalizedText {
+    return this.content.universe()?.backgrounds.find((b) => b.id === id)?.name ?? id;
+  }
+
+  /** Another background: the starting numbers move with it, what was set by hand stays. */
+  protected setBackground(m: MemberView, background: string): void {
+    this.draft.update(m.index, (s) => ({ ...s, background }));
+  }
+
+  /** Whether the member buys its kit in the starting shop: a built character the campaign lets change. */
+  protected shops(m: MemberView): boolean {
+    return m.built && m.editable;
   }
 
   /** A perk card: with one pick another card replaces it, with more a picked one is dropped and a new one joins while there is room. */
   protected togglePerk(m: MemberView, id: string): void {
-    const picked = m.sheet.perks ?? [];
+    const picked = m.budget.picks;
     const picks = this.perkPicks();
     const next = picked.includes(id) ? picked.filter((p) => p !== id) : picks <= 1 ? [id] : picked.length < picks ? [...picked, id] : picked;
     this.draft.update(m.index, (s) => ({ ...s, perks: next }));
@@ -668,7 +730,7 @@ export class CharacterCreation {
   protected wares(m: MemberView): { id: string; name: string; icon: string | undefined; price: number; weight: string; count: number; pieces: number; reason: string }[] {
     const u = this.content.universe();
     if (!u) return [];
-    const bought = m.sheet.items ?? [];
+    const bought = m.budget.purchases;
     return u.items
       .filter((i) => i.buyableAtStart && i.price !== undefined)
       .map((i) => {
@@ -737,9 +799,9 @@ export class CharacterCreation {
 
   /** Wears a bought item from the pack: it moves before the others, and what held its slot goes to the pack. */
   protected wear(m: MemberView, id: string, slot: EquipSlot | undefined): void {
-    if (!m.custom || !slot) return;
+    if (!this.shops(m) || !slot) return;
     this.draft.update(m.index, (s) => {
-      const items = [...(s.items ?? [])];
+      const items = [...(s.items ?? m.budget.purchases)];
       const at = items.indexOf(id);
       if (at < 0) return s;
       items.splice(at, 1);
@@ -757,13 +819,13 @@ export class CharacterCreation {
   }
 
   protected buy(m: MemberView, id: string): void {
-    this.draft.update(m.index, (s) => ({ ...s, items: [...(s.items ?? []), id] }));
+    this.draft.update(m.index, (s) => ({ ...s, items: [...(s.items ?? m.budget.purchases), id] }));
   }
 
   /** Returns one piece of a bought item for its full price. */
   protected sell(m: MemberView, id: string): void {
     this.draft.update(m.index, (s) => {
-      const items = [...(s.items ?? [])];
+      const items = [...(s.items ?? m.budget.purchases)];
       const at = items.lastIndexOf(id);
       if (at >= 0) items.splice(at, 1);
       return { ...s, items };
@@ -840,7 +902,7 @@ export class CharacterCreation {
   }
 
   protected kitName(m: MemberView): string {
-    if (m.custom) return this.ui.t('create.itemsCount', { n: (m.sheet.items ?? []).length });
+    if (m.built) return this.ui.t('create.itemsCount', { n: m.budget.purchases.length });
     const kit = m.archetype.kits.find((k) => k.id === m.sheet.kit);
     return kit ? resolveText(kit.name, this.language.current(), this.language.fallback()) : this.ui.t('create.asWritten');
   }
@@ -888,7 +950,7 @@ export class CharacterCreation {
   }
 
   protected canMoveAttribute(m: MemberView, id: string, direction: 1 | -1): boolean {
-    const r = this.rules();
+    const r = this.rulesOf(m);
     if (!r?.enabled) return false;
     const next = (m.budget.attributes[id] ?? 0) + direction * r.step;
     const base = m.budget.baseAttributes[id] ?? 0;
@@ -897,14 +959,14 @@ export class CharacterCreation {
   }
 
   protected moveAttribute(m: MemberView, id: string, direction: 1 | -1): void {
-    const r = this.rules();
+    const r = this.rulesOf(m);
     if (!r || !this.canMoveAttribute(m, id, direction)) return;
     const next = (m.budget.attributes[id] ?? 0) + direction * r.step;
     this.draft.update(m.index, (s) => ({ ...s, attributes: { ...s.attributes, [id]: next } }));
   }
 
   protected canMoveSkill(m: MemberView, id: string, direction: 1 | -1): boolean {
-    const r = this.rules();
+    const r = this.rulesOf(m);
     if (!r?.enabled) return false;
     const next = (m.budget.skills[id] ?? 0) + direction * r.step;
     const base = m.budget.baseSkills[id] ?? 0;
@@ -913,10 +975,16 @@ export class CharacterCreation {
   }
 
   protected moveSkill(m: MemberView, id: string, direction: 1 | -1): void {
-    const r = this.rules();
+    const r = this.rulesOf(m);
     if (!r || !this.canMoveSkill(m, id, direction)) return;
     const next = (m.budget.skills[id] ?? 0) + direction * r.step;
     this.draft.update(m.index, (s) => ({ ...s, skills: { ...s.skills, [id]: next } }));
+  }
+
+  /** The rules the member's numbers move by: a built character's are the template's. */
+  private rulesOf(m: MemberView) {
+    const u = this.content.universe();
+    return u ? creationRules(u, m.archetype) : undefined;
   }
 
   /** Throws away what the player changed on a member, after asking: the points are gone with it. */

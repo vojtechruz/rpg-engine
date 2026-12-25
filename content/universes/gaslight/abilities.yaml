@@ -4,3 +4,9 @@
   usableIn: both
   effects:
     - { type: addCondition, condition: aiming, who: actor }
+- id: vanish-in-crowd
+  name: { cs: "Zmizet v davu", en: "Vanish in the crowd" }
+  description: { cs: "Plížení +20 do konce scény.", en: "Stealth +20 until the end of the scene." }
+  usableIn: both
+  effects:
+    - { type: addCondition, condition: unseen, who: actor }

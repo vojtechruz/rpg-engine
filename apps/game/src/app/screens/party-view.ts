@@ -41,7 +41,7 @@ import { TipDirective } from '../tip/tip.directive';
           }
           <div class="row between">
             <strong class="title">{{ c.name | t }} @if (c.main) { <span class="tag">{{ 'common.main' | ui }}</span> } @if (c.down) { <span class="tag">{{ 'common.down' | ui }}</span> }</strong>
-            <span class="muted small">{{ archetypeName(c) | t }}</span>
+            <span class="muted small">{{ archetypeName(c) | t }}@if (backgroundOf(c); as b) { · <span [title]="b.flavor | t">{{ b.name | t }}</span> }</span>
           </div>
           <div class="stack">
             @for (r of resources(); track r.id) {
@@ -108,6 +108,7 @@ import { TipDirective } from '../tip/tip.directive';
                   <strong class="tip-term" [appTip]="{ kind: 'perk', id: k.id }">{{ k.name | t }}</strong>
                   @if (k.locked) { <span class="muted small">{{ 'party.locked' | ui }}@if (k.need) { · {{ k.need }} }</span> }
                 </span>
+                @if (k.flavor && !k.locked) { <span class="muted small">{{ k.flavor | t }}</span> }
                 @if (k.description) { <span class="small"><app-rich-text [text]="k.description" /></span> }
               </div>
             } @empty { <span class="muted small">{{ 'party.noPerks' | ui }}</span> }
@@ -288,6 +289,11 @@ export class PartyView {
     return this.universeAsset(this.session.ctx()?.items.get(id)?.image);
   }
 
+  /** Where the member comes from: the background picked at creation, if any. */
+  protected backgroundOf(c: CharacterState) {
+    return c.background !== undefined ? this.session.universe()?.backgrounds.find((b) => b.id === c.background) : undefined;
+  }
+
   protected archetypeName(c: CharacterState) {
     const archetype = c.archetype !== undefined ? this.session.ctx()?.archetypes.get(c.archetype) : undefined;
     return archetype ? archetypeLook(archetype, c.portrait).name : (c.archetype ?? '');
@@ -323,8 +329,8 @@ export class PartyView {
     // A perk without a requirement is never earned in play (archetype or creation pick only).
     const locked = perks.filter((p) => !c.perks.includes(p.id) && !p.hidden && p.requirement !== undefined);
     return [
-      ...owned.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: false, need: '' })),
-      ...locked.map((p) => ({ id: p.id, name: p.name, description: p.description, locked: true, need: p.requirement ? this.need(c, p.requirement) : '' })),
+      ...owned.map((p) => ({ id: p.id, name: p.name, description: p.description, flavor: p.flavor, locked: false, need: '' })),
+      ...locked.map((p) => ({ id: p.id, name: p.name, description: p.description, flavor: p.flavor, locked: true, need: p.requirement ? this.need(c, p.requirement) : '' })),
     ];
   }
 

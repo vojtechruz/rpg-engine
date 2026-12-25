@@ -63,13 +63,16 @@ settings:
     # so the points say what the character is good at.
     custom:
       name: { cs: "Vlastní postava", en: "Your own character" }
-      description: { cs: "Nový člověk katedry: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "A new hand of the department: you choose the looks, the numbers, one perk and the kit." }
+      description: { cs: "Nový člověk katedry: podobu, minulost, čísla, dva perky i výbavu si určíte sami.", en: "A new hand of the department: you choose the looks, the past, the numbers, two perks and the kit." }
       attributes: 45
       skills: { search: 20, occult-lore: 20, archive: 20, medicine: 20, persuasion: 20, intimidation: 20, firearms: 20, melee: 20, evasion: 20, locks: 20, stealth: 20, athletics: 20 }
       attributePoints: 60
       skillPoints: 200
-      perks: [department-reader, sickroom-hands, street-bred]
-      perkPicks: 1
+      # One background (backgrounds.yaml), then two small perks. The archetypes are sheets of
+      # this template filled in beforehand: they obey the same budget.
+      backgrounds: [reading-room, colonial-nco, asylum-doctor, street-child, fleet-street]
+      perks: [sickroom-hands, steady-hand, light-step, latin-and-greek, sergeants-stare, hard-to-kill, cool-head, aunts-allowance]
+      perkPicks: 2
       # Spare portraits of nobody in particular; one worn by another member of the party is off.
       image: images/portraits/portrait-custom-blank.png
       portraits: [images/portraits/portrait-custom-1.png, images/portraits/portrait-custom-2.png, images/portraits/portrait-custom-3.png, images/portraits/portrait-custom-4.png]

@@ -13,6 +13,9 @@
       "description": {
         "$ref": "#/$defs/__schema2"
       },
+      "background": {
+        "$ref": "#/$defs/__schema0"
+      },
       "portrait": {
         "$ref": "#/$defs/__schema3"
       },

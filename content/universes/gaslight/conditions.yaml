@@ -36,3 +36,8 @@
   duration: rest
   modifiers: [{ skill: all, value: -10 }]
   icon: images/icons/icon-status-sedated.png
+- id: unseen
+  name: { cs: "Nenápadný", en: "Unseen" }
+  description: { cs: "{skill:stealth} +20 do konce scény.", en: "{skill:stealth} +20 until the end of the scene." }
+  duration: scene
+  modifiers: [{ skill: stealth, value: 20 }]

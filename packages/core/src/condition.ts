@@ -101,6 +101,7 @@ export function evaluate(ctx: EngineContext, state: GameState, cond: Condition |
   }
   if ('hasCondition' in cond) return boolHolds(state, scope, cond.who, (c) => c.conditions.includes(cond.hasCondition));
   if ('perk' in cond) return boolHolds(state, scope, cond.who, (c) => c.perks.includes(cond.perk));
+  if ('background' in cond) return boolHolds(state, scope, cond.who, (c) => c.background === cond.background);
   if ('clue' in cond) {
     const s = state.clues[cond.clue];
     if (s === undefined) return false;

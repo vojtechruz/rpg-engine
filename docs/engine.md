@@ -62,6 +62,20 @@ the template's `money` (`money`, `moneyLeft`, `perkPicksLeft` on the budget).
 On an ordinary archetype those three sheet fields are an issue. A party may
 hold the custom character more than once.
 
+**Backgrounds and built characters.** Where the template lists `backgrounds`,
+a sheet also carries `background`: its attribute and skill bonuses move the
+values the points are counted from, its perks, abilities, resource max deltas
+and items join the character (`CharacterState.background` keeps the id; the
+`background` condition atom reads it), and its `money` and a picked perk's
+`startingMoney` add to the starting money. An archetype with a `background`
+is built the same way (`isBuilt`): `sheetBudget` holds it to the template's
+rules (`creationRules`), with the archetype's own numbers, perks and items
+(`presetPurchases`) standing wherever the sheet is silent, so an empty sheet
+is the archetype as written and any change is checked like a custom
+character's. The budget also returns `background`, `perks`, `picks` and
+`purchases`, which is what the screen draws from. A perk's
+`resourceMaxDelta` applies at creation and when the perk is earned in play.
+
 **The campaign's party rule.** `start` takes `partyRule` (the campaign's
 `party`: `mode` and `members`) and refuses a party that breaks it with
 `party-rule`: an archetype twice, a member of the campaign missing or

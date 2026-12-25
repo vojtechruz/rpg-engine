@@ -226,6 +226,13 @@
                   "minimum": 0,
                   "maximum": 9007199254740991
                 },
+                "backgrounds": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
                 "perks": {
                   "default": [],
                   "type": "array",
@@ -846,6 +853,22 @@
           },
           "required": [
             "perk"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "background": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "who": {
+              "default": "party-any",
+              "$ref": "#/$defs/__schema12"
+            }
+          },
+          "required": [
+            "background"
           ],
           "additionalProperties": false
         },

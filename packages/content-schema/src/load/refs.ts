@@ -15,6 +15,7 @@ export interface RefIndex {
   conditions: Set<string>;
   abilities: Set<string>;
   perks: Set<string>;
+  backgrounds: Set<string>;
   items: Set<string>;
   enemies: Set<string>;
   archetypes: Set<string>;
@@ -40,6 +41,7 @@ export function indexUniverse(u: Universe): RefIndex {
     conditions: ids(u.conditions),
     abilities: ids(u.abilities),
     perks: ids(u.perks),
+    backgrounds: ids(u.backgrounds),
     items: ids(u.items),
     enemies: ids(u.enemies),
     archetypes: ids(u.archetypes),
@@ -132,6 +134,7 @@ class Checker {
       else if ('item' in atom) this.ref(path, 'items', atom.item);
       else if ('hasCondition' in atom) this.ref(path, 'conditions', atom.hasCondition);
       else if ('perk' in atom) this.ref(path, 'perks', atom.perk);
+      else if ('background' in atom) this.ref(path, 'backgrounds', atom.background);
       else if ('clue' in atom) this.ref(path, 'clues', atom.clue);
       else if ('act' in atom) this.ref(path, 'acts', atom.act);
     }
@@ -185,6 +188,16 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
   u.perks.forEach((p, i) => {
     p.modifiers.forEach((m, mi) => ck.skillOrAll(`perks[${i}].modifiers[${mi}].skill`, m.skill));
     p.grantsAbilities.forEach((a, ai) => ck.ref(`perks[${i}].grantsAbilities[${ai}]`, 'abilities', a));
+    p.resourceMaxDelta.forEach((d, di) => ck.ref(`perks[${i}].resourceMaxDelta[${di}].resource`, 'resources', d.resource));
+  });
+  u.backgrounds.forEach((b, i) => {
+    Object.keys(b.attributes).forEach((k) => ck.ref(`backgrounds[${i}].attributes.${k}`, 'attributes', k));
+    Object.keys(b.skills).forEach((k) => ck.ref(`backgrounds[${i}].skills.${k}`, 'skills', k));
+    b.perks.forEach((p, pi) => ck.ref(`backgrounds[${i}].perks[${pi}]`, 'perks', p));
+    b.abilities.forEach((a, ai) => ck.ref(`backgrounds[${i}].abilities[${ai}]`, 'abilities', a));
+    b.resourceMaxDelta.forEach((d, di) => ck.ref(`backgrounds[${i}].resourceMaxDelta[${di}].resource`, 'resources', d.resource));
+    b.items.forEach((it, ii) => ck.ref(`backgrounds[${i}].items[${ii}].item`, 'items', it.item));
+    ck.issues.push(...pieces(u, b.items, `backgrounds[${i}].items`, ck.file));
   });
   u.items.forEach((it, i) => {
     ck.ref(`items[${i}].weapon.skill`, 'skills', it.weapon?.skill);
@@ -218,12 +231,34 @@ export function validateUniverseRefs(u: Universe, file = 'universe'): Issue[] {
     Object.keys(custom.skills).forEach((k) => ck.ref(`settings.creation.custom.skills.${k}`, 'skills', k));
     Object.keys(custom.resources).forEach((k) => ck.ref(`settings.creation.custom.resources.${k}`, 'resources', k));
     custom.perks.forEach((p, pi) => ck.ref(`settings.creation.custom.perks[${pi}]`, 'perks', p));
+    custom.backgrounds.forEach((b, bi) => ck.ref(`settings.creation.custom.backgrounds[${bi}]`, 'backgrounds', b));
   }
   u.archetypes.forEach((a, i) => {
     Object.keys(a.attributes).forEach((k) => ck.ref(`archetypes[${i}].attributes.${k}`, 'attributes', k));
     Object.keys(a.skills).forEach((k) => ck.ref(`archetypes[${i}].skills.${k}`, 'skills', k));
     Object.keys(a.resources).forEach((k) => ck.ref(`archetypes[${i}].resources.${k}`, 'resources', k));
     a.perks.forEach((p, pi) => ck.ref(`archetypes[${i}].perks[${pi}]`, 'perks', p));
+    ck.ref(`archetypes[${i}].background`, 'backgrounds', a.background);
+    if (a.background !== undefined) {
+      // A filled-in sheet of the custom character: it may hold only what such a sheet can.
+      const at = `archetypes[${i}]`;
+      const no = (path: string, message: string) => ck.issues.push({ level: 'error', file: ck.file, path: `${at}.${path}`, message: `"${a.id}" has a background, so ${message}` });
+      if (!custom) no('background', 'the universe needs settings.creation.custom');
+      else {
+        if (!custom.backgrounds.includes(a.background)) no('background', `it must be one of settings.creation.custom.backgrounds`);
+        a.perks.forEach((p, pi) => {
+          if (!custom.perks.includes(p)) no(`perks[${pi}]`, `"${p}" must be one of settings.creation.custom.perks`);
+        });
+      }
+      if (a.abilities.length > 0) no('abilities', 'its abilities come from the background and the perks');
+      if (Object.keys(a.resources).length > 0) no('resources', 'its resource maxima come from the background and the perks');
+      if (a.kits.length > 0) no('kits', 'its equipment is bought, not picked as a kit');
+      if (a.money > 0) no('money', 'its money is what the starting money leaves');
+      a.items.forEach((it, ii) => {
+        const item = u.items.find((x) => x.id === it.item);
+        if (item && (!item.buyableAtStart || item.price === undefined)) no(`items[${ii}].item`, `"${it.item}" must be buyable at the start`);
+      });
+    }
     a.abilities.forEach((ab, ai) => ck.ref(`archetypes[${i}].abilities[${ai}]`, 'abilities', ab));
     a.items.forEach((it, ii) => ck.ref(`archetypes[${i}].items[${ii}].item`, 'items', it.item));
     a.kits.forEach((kit, ki) => kit.items.forEach((it, ii) => ck.ref(`archetypes[${i}].kits[${ki}].items[${ii}].item`, 'items', it.item)));

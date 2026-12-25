@@ -25,6 +25,7 @@
         "abilities.yaml",
         "archetypes.yaml",
         "attributes.yaml",
+        "backgrounds.yaml",
         "conditions.yaml",
         "enemies.yaml",
         "events.yaml",
