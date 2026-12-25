@@ -2,6 +2,8 @@
 # numbers by the same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one
 # thing the points cannot buy.
 - id: reading-room
+  icon: images/icons/icon-background-reading-room.png
+  scene: images/backgrounds/scene-background-reading-room.webp
   name: { cs: "Člověk z čítárny", en: "Reading-room hand" }
   flavor:
     cs: Deset let mezi rejstříky a farními knihami. Katedra si vás všimla, když jste našli svazek, který podle katalogu neexistoval.
@@ -14,6 +16,8 @@
   perks: [department-reader]
   items: [{ item: notebook }]
 - id: colonial-nco
+  icon: images/icons/icon-background-colonial-nco.png
+  scene: images/backgrounds/scene-background-colonial-nco.webp
   name: { cs: "Poddůstojník koloniálního pluku", en: "Colonial regiment NCO" }
   flavor:
     cs: Vrátili jste se s penzí, jizvou a zvykem sedět čelem ke dveřím. Londýn je tišší než hranice. Ne o moc.
@@ -26,6 +30,8 @@
   abilities: [steady-aim]
   items: [{ item: bandage, quantity: 2 }]
 - id: asylum-doctor
+  icon: images/icons/icon-background-asylum-doctor.png
+  scene: images/backgrounds/scene-background-asylum-doctor.webp
   name: { cs: "Lékař z útulku", en: "Asylum doctor" }
   flavor:
     cs: Roky jste poslouchali lidi, kterým nikdo nevěřil. Někteří měli pravdu, a to vám nedává spát.
@@ -38,6 +44,8 @@
   resourceMaxDelta: [{ resource: composure, delta: 2 }]
   items: [{ item: chloral }]
 - id: street-child
+  icon: images/icons/icon-background-street-child.png
+  scene: images/backgrounds/scene-background-street-child.webp
   name: { cs: "Dítě ulice", en: "Street-bred" }
   flavor:
     cs: Vyrostli jste tam, kam plynové lampy nedosvítí. Znáte každý průchod, každý dvorek a cenu každého mlčení.
@@ -50,6 +58,8 @@
   abilities: [vanish-in-crowd]
   items: [{ item: lock-picks }]
 - id: fleet-street
+  icon: images/icons/icon-background-fleet-street.png
+  scene: images/backgrounds/scene-background-fleet-street.webp
   name: { cs: "Novinář z Fleet Street", en: "Fleet Street reporter" }
   flavor:
     cs: Psali jste o vraždách za řádkové. Pak jste vyfotografovali něco, co redaktor odmítl otisknout, a katedra vám nabídla místo.

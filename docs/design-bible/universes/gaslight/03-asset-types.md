@@ -82,3 +82,22 @@ reference) and the pawnbroker's portrait (`pawnbroker.png`: skullcap and a jewel
 as the silhouette, the same man as in the painting). All three accepted at the first
 generation. The district map was repainted from itself with one change: a lit shop window
 on the corner between the church and the railway, under the place's node.
+
+### Produced (2026-12-26): backgrounds and perks
+
+The five backgrounds and the eight perks a player can meet in character creation have an icon
+and a scene each (`icon_background`, `icon_perk`, `background_scene`, `perk_scene` of the
+engine's 03). **Scenes by Nano Banana** (`framework/tools/generate_nb.py`, 1K, the style block,
+`light-block-nb.md` and one ability scene as `--mood-ref`), after a pilot of twelve images on
+2026-12-25: it refused nothing in the direct wording OpenAI refuses (a service revolver, a
+set of lock picks, a lock picked on a house door, a drawn sword-cane against a man with a
+cudgel, a rifle fired from a parapet), follows the subject more closely, and with the light
+block sits next to the OpenAI ability scenes. All thirteen passed at the first call; two were
+redone for period detail (roll film on the reporter's line, green banknotes in the aunt's
+envelope). A rank or trade word paints its uniform: "a sergeant's stare" came back twice as a
+constable in a helmet, so the perk's subject says "a plain-clothes man ... no uniform, not a
+policeman". **Icons by OpenAI** as before (three sheets with the canon sheet and
+`icons-skill.png` as references, all first try): Nano Banana's ornaments are thinner line
+drawings and its cut-out items sharper and more rendered than painted, so icons and items
+stay where they were. Cost: about 5 to 7 cents per Nano Banana scene against roughly 2 to 3
+for an OpenAI one at medium.

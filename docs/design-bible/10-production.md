@@ -149,6 +149,14 @@ figure or on an icon sheet. A "stun baton" was refused five times and passed onl
 insulated crew-control rod with a cap". Papers and documents need "blank, no handwriting, no
 lines of script" or the model writes on them.
 
+Nano Banana (`framework/tools/generate_nb.py`, 2026-12-25): a pilot in Gaslight sent the plain
+first wordings refused above (a service revolver with holster wear, a set of lock picks, a
+lock picked on a house door at night, a drawn blade against an attacker, a rifle fired at
+attackers) and all passed at `safety_tolerance` 4, twenty-seven calls without a refusal. A
+scene with a weapon, a break-in or a fight is therefore written plainly and sent there, with
+the universe's light block and a mood reference (Gaslight: `light-block-nb.md`); icons and
+cut-out items stay with OpenAI and its antique-object register.
+
 ### Hotspots and generated locations (learnt 2026-12-07)
 
 When the scenario YAML comes before the image (the scenario generator), the location prompt

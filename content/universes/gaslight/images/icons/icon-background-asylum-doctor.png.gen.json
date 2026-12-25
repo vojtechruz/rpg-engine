@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-25T23:11:02+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/gaslight/images/icons/icons-background.png",
+  "source_record": "content/universes/gaslight/images/icons/icons-background.png.gen.json",
+  "source_sha256": "535f05bf8c3bb020b1f87383a57834a692708fb422db471f8504244e31334ab3",
+  "cell": {
+    "index": 2,
+    "box": [
+      681,
+      159,
+      996,
+      404
+    ]
+  },
+  "params": {
+    "grid": "3x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_background",
+  "canon_id": "style-icon",
+  "output": "icon-background-asylum-doctor.png",
+  "sha256": "2aebdb541286747b4aceb6657f0be32f3f1402feeef568cc782d94b968e1c044"
+}
