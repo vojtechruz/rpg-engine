@@ -52,7 +52,7 @@ narrator audio with `npm run narrator:generate -- --provider piper --scenario
 | `--example <scenario>` | the example shown to the model; default: the first scenario folder of the campaign |
 | `--acts`, `--locations`, `--hours` | size hints |
 | `--provider claude|mock` | `mock` copies the example under the new id, for trying the pipeline without a key |
-| `--model`, `--effort` | default `claude-fable-5-2` (`claude-opus-5-5` is about a third of the cost and writes leaner scenarios), effort `high`, adaptive thinking, 64k output tokens, streaming |
+| `--model`, `--effort` | default `claude-fable-5-2` (`claude-opus-5-6` is the cheaper choice: same price as `claude-opus-5-5`, which cost about a third of Fable and wrote a leaner scenario; 5.6 itself is not measured here yet), effort `high`, adaptive thinking, 64k output tokens, streaming |
 | `--rounds`, `--strict`, `--force`, `--dry-run`, `--content` | see above |
 
 ## First live run
@@ -74,7 +74,8 @@ letters, the study key, the escaped hound) and tied its archivist to the
 "man with a street in Arkham" the professor whispers about in the harbor.
 Opus wrote a leaner, equally playable scenario at roughly a third of the
 cost. The Fable version was kept and Fable became the default model;
-`--model claude-opus-5-5` is the switch for a cheaper, leaner scenario.
+`--model claude-opus-5-6`, the successor of the Opus measured above at the same
+price, is the switch for a cheaper scenario; it has not been run here yet.
 
 Fable's notes also pointed out that the prompt shipped only the scenario
 schema and left locations, dialogues and combats to be inferred from the
