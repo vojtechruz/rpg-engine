@@ -2,12 +2,13 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadScenario, loadUniverse, type Universe } from '@rpg-engine/content-schema/node';
 import { EngineError, createContext, sheetBudget, sheetItems, start } from '../src/index.js';
+import { exampleUniverse } from './helpers.js';
 
 // Character creation: the archetype is the starting point, the universe's
 // `settings.creation` says how far the player may move from it, and the core
 // is the one place that decides whether a sheet is valid.
 const root = resolve(import.meta.dirname, '../../../content');
-const universe = loadUniverse(resolve(root, 'universes/lovecraft')).data!;
+const universe = exampleUniverse();
 const scenario = loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-missing-scholar'), universe).data!;
 const ctx = createContext(universe, scenario);
 const investigator = ctx.archetypes.get('investigator')!;

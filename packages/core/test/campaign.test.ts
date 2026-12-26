@@ -17,7 +17,7 @@ import {
   travel,
   type GameState,
 } from '../src/index.js';
-import { force, low } from './helpers.js';
+import { exampleUniverse, force, low } from './helpers.js';
 
 // A campaign is a graph of scenarios: the ending of one picks the next, and
 // the party walks on with everything it has become. The example campaign has
@@ -26,7 +26,7 @@ import { force, low } from './helpers.js';
 const root = resolve(import.meta.dirname, '../../../content');
 const content = loadContentRoot(root);
 const campaign = content.campaigns.get('missing-scholar')!;
-const universe = loadUniverse(resolve(root, 'universes/lovecraft')).data!;
+const universe = exampleUniverse();
 const first = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-missing-scholar'), universe).data!);
 const harbor = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-old-harbor'), universe).data!);
 const archive = createContext(universe, loadScenario(resolve(root, 'campaigns/missing-scholar/scenarios/the-orders-archive'), universe).data!);

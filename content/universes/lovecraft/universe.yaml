@@ -60,13 +60,16 @@ settings:
     # so the points say what the character is good at.
     custom:
       name: { cs: "Vlastní postava", en: "Your own character" }
-      description: { cs: "Nepopsaný list: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "A blank sheet: you choose the looks, the numbers, one perk and the kit." }
+      description: { cs: "Nepopsaný list: podobu, minulost, čísla, dva perky i výbavu si určíte sami.", en: "A blank sheet: you choose the looks, the past, the numbers, two perks and the kit." }
       attributes: 45
       skills: { spot: 20, occultism: 20, library-use: 20, lockpicking: 20, persuasion: 20, intimidation: 20, firearms: 20, melee: 20, dodge: 20, stealth: 20, medicine: 20, athletics: 20 }
       attributePoints: 60
       skillPoints: 200
-      perks: [bookworm, old-soldier, good-listener]
-      perkPicks: 1
+      # One background (backgrounds.yaml), then two small perks. The archetypes are sheets of
+      # this template filled in beforehand: they obey the same budget.
+      backgrounds: [detective-agency, war-veteran, seance-circle, miskatonic, rum-runner, country-doctor]
+      perks: [keen-eye, dead-languages, good-listener, quiet-step, hard-look, tough-as-roots, strong-stomach, aunts-bequest]
+      perkPicks: 2
       # Spare portraits of nobody in particular; one worn by another member of the party is off.
       image: images/portraits/portrait-custom-blank.png
       portraits: [images/portraits/portrait-custom-1.png, images/portraits/portrait-custom-2.png, images/portraits/portrait-custom-3.png, images/portraits/portrait-custom-4.png]

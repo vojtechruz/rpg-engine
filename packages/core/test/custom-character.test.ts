@@ -2,11 +2,12 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadScenario, loadUniverse, type Universe } from '@rpg-engine/content-schema/node';
 import { CUSTOM_ARCHETYPE, EngineError, createContext, customArchetype, sheetBudget, sheetItems, start } from '../src/index.js';
+import { exampleUniverse } from './helpers.js';
 
 // The custom character: a blank archetype from `settings.creation.custom`. The player picks a
 // portrait and perks from the template's lists and buys items flagged `buyableAtStart`.
 const root = resolve(import.meta.dirname, '../../../content');
-const loaded = loadUniverse(resolve(root, 'universes/lovecraft')).data!;
+const loaded = exampleUniverse();
 const { custom: _shipped, ...creationWithout } = loaded.settings.creation;
 /** The universe with no template of its own, whatever the content ships. */
 const bare: Universe = { ...loaded, settings: { ...loaded.settings, creation: creationWithout } };

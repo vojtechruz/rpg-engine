@@ -1,0 +1,70 @@
+# Where one of the crew comes from: one per character. Each moves the starting numbers by the
+# same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one thing the points
+# cannot buy.
+- id: shipyard
+  name: { cs: "Loděnice", en: "Shipyard" }
+  flavor:
+    cs: Deset let v suchém doku. Poznáte podle zvuku, který ventil lže.
+    en: Ten years in dry dock. You can tell by the sound which valve is lying.
+  description:
+    cs: "Mysl +10, Smysly +5. {skill:repair} +10, {skill:systems} +10, {skill:zero-g} +5. Schopnost Přetaktovat."
+    en: "Mind +10, Senses +5. {skill:repair} +10, {skill:systems} +10, {skill:zero-g} +5. The ability Overclock."
+  attributes: { mind: 10, senses: 5 }
+  skills: { repair: 10, systems: 10, zero-g: 5 }
+  abilities: [overclock]
+- id: boarding-infantry
+  name: { cs: "Výsadková pěchota", en: "Boarding infantry" }
+  flavor:
+    cs: Tři výsadky na cizí trup. O dvou se smí mluvit.
+    en: Three boardings of someone else's hull. Two of them may be talked about.
+  description:
+    cs: "Tělo +10, Nervy +5. {skill:firearms} +10, {skill:brawling} +10, {skill:zero-g} +5. Lékárnička."
+    en: "Body +10, Nerve +5. {skill:firearms} +10, {skill:brawling} +10, {skill:zero-g} +5. A medkit."
+  attributes: { body: 10, nerve: 5 }
+  skills: { firearms: 10, brawling: 10, zero-g: 5 }
+  items: [{ item: medkit }]
+- id: station-infirmary
+  name: { cs: "Staniční ošetřovna", en: "Station infirmary" }
+  flavor:
+    cs: Jediný zdravotník na devět měsíců letu. Naučili jste se šít i lhát, že to nebude bolet.
+    en: The only medic for nine months of flight. You learned to stitch, and to lie that it would not hurt.
+  description:
+    cs: "Mysl +10, Vystupování +5. {skill:medic} +10, {skill:composure} +10, {skill:negotiation} +5. Dvě lékárničky."
+    en: "Mind +10, Presence +5. {skill:medic} +10, {skill:composure} +10, {skill:negotiation} +5. Two medkits."
+  attributes: { mind: 10, presence: 5 }
+  skills: { medic: 10, composure: 10, negotiation: 5 }
+  items: [{ item: medkit }, { item: medkit }]
+- id: ring-born
+  name: { cs: "Dítě prstence", en: "Ring-born" }
+  flavor:
+    cs: Narodili jste se na stanici a zem jste viděli jen oknem. Chodit jste se učili po stěnách.
+    en: You were born on a station and saw the ground only through a window. You learned to walk on the walls.
+  description:
+    cs: "Reflexy +10, Smysly +5. {skill:zero-g} +10, {skill:stealth} +10, {skill:repair} +5. Energie obleku +2."
+    en: "Reflexes +10, Senses +5. {skill:zero-g} +10, {skill:stealth} +10, {skill:repair} +5. Suit power +2."
+  attributes: { reflexes: 10, senses: 5 }
+  skills: { zero-g: 10, stealth: 10, repair: 5 }
+  resourceMaxDelta: [{ resource: power, delta: 2 }]
+- id: data-courier
+  name: { cs: "Datový kurýr", en: "Data courier" }
+  flavor:
+    cs: Vozili jste v hlavě cizí hesla mezi stanicemi. Některá jste si nechali.
+    en: You carried other people's passwords between stations in your head. Some of them you kept.
+  description:
+    cs: "Mysl +10, Nervy +5. {skill:hacking} +10, {skill:systems} +10, {skill:stealth} +5. Energetický článek a 20 cr."
+    en: "Mind +10, Nerve +5. {skill:hacking} +10, {skill:systems} +10, {skill:stealth} +5. A power cell and 20 cr."
+  attributes: { mind: 10, nerve: 5 }
+  skills: { hacking: 10, systems: 10, stealth: 5 }
+  items: [{ item: power-cell }]
+  money: 20
+- id: company-agent
+  name: { cs: "Agent společnosti", en: "Company agent" }
+  flavor:
+    cs: Společnost vás posílala tam, kde smlouva nestačila. Ještě máte její odznak a její dluhy.
+    en: The company sent you where a contract was not enough. You still have its badge and its debts.
+  description:
+    cs: "Vystupování +10, Nervy +5. {skill:negotiation} +10, {skill:composure} +10, {skill:firearms} +5. 40 cr."
+    en: "Presence +10, Nerve +5. {skill:negotiation} +10, {skill:composure} +10, {skill:firearms} +5. 40 cr."
+  attributes: { presence: 10, nerve: 5 }
+  skills: { negotiation: 10, composure: 10, firearms: 5 }
+  money: 40

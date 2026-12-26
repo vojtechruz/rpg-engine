@@ -1,3 +1,6 @@
+# Each archetype is a sheet of the custom character (universe.yaml, settings.creation.custom)
+# filled in beforehand: a background, two picked perks, the points spent and the kit bought.
+# The numbers are final values and must fit the same budget the player has.
 - id: investigator
   portrait: images/portraits/portrait-investigator.png
   name: { cs: "Vyšetřovatelka", en: "Investigator" }
@@ -5,28 +8,15 @@
   looks:
     - portrait: images/portraits/portrait-investigator-2.png
       name: { cs: "Vyšetřovatel", en: "Investigator" }
-  money: 8
-  attributes: { strength: 40, agility: 55, intellect: 70, will: 60, perception: 65, charisma: 50 }
-  skills: { spot: 55, occultism: 60, library-use: 55, lockpicking: 45, persuasion: 50, intimidation: 20, firearms: 50, melee: 30, dodge: 40, stealth: 35, medicine: 25, athletics: 30 }
-  perks: [bookworm]
-  abilities: [steady-aim]
+  attributes: { strength: 45, agility: 55, intellect: 70, will: 60, perception: 65, charisma: 50 }
+  skills: { spot: 55, occultism: 60, library-use: 50, lockpicking: 45, persuasion: 50, intimidation: 20, firearms: 45, melee: 20, dodge: 40, stealth: 35, medicine: 20, athletics: 25 }
+  background: detective-agency
+  perks: [keen-eye, quiet-step]
   items:
     - { item: revolver, equipped: true }
     - { item: cartridges, quantity: 12 }
     - { item: wool-coat, equipped: true }
-    - { item: lockpick-set }
     - { item: lantern }
-  kits:
-    - id: quiet-hands
-      name: { cs: "Tiché ruce", en: "Quiet hands" }
-      description: { cs: "Bez revolveru. Nůž, paklíče, lucerna a dva obvazy.", en: "No revolver. A knife, the picks, a lantern and two bandages." }
-      items:
-        - { item: knife, equipped: true }
-        - { item: wool-coat, equipped: true }
-        - { item: lockpick-set }
-        - { item: lantern }
-        - { item: bandage }
-        - { item: bandage }
 - id: fighter
   portrait: images/portraits/portrait-fighter.png
   name: { cs: "Bojovník", en: "Fighter" }
@@ -35,23 +25,15 @@
     - portrait: images/portraits/portrait-fighter-2.png
       name: { cs: "Bojovnice", en: "Fighter" }
       description: { cs: "Vrátila se z války a zjistila, že neskončila.", en: "Came back from the war and found it had not ended." }
-  money: 4
-  attributes: { strength: 70, agility: 60, intellect: 40, will: 55, perception: 50, charisma: 40 }
-  skills: { spot: 40, occultism: 10, library-use: 15, lockpicking: 15, persuasion: 30, intimidation: 55, firearms: 55, melee: 60, dodge: 50, stealth: 30, medicine: 35, athletics: 60 }
+  attributes: { strength: 75, agility: 65, intellect: 45, will: 60, perception: 55, charisma: 45 }
+  skills: { spot: 45, occultism: 10, library-use: 15, lockpicking: 15, persuasion: 30, intimidation: 55, firearms: 55, melee: 60, dodge: 50, stealth: 35, medicine: 35, athletics: 60 }
+  background: war-veteran
+  perks: [tough-as-roots, hard-look]
   items:
     - { item: knife, equipped: true }
-    - { item: bandage }
-    - { item: bandage }
-  kits:
-    - id: service-revolver
-      name: { cs: "Služební revolver", en: "Service revolver" }
-      description: { cs: "Revolver z války místo nože. Jeden obvaz.", en: "The revolver from the war instead of the knife. One bandage." }
-      items:
-        - { item: revolver, equipped: true }
-        - { item: cartridges, quantity: 12 }
-        - { item: wool-coat, equipped: true }
-        - { item: bandage }
-  resources: { health: 12 }
+    - { item: revolver, equipped: true }
+    - { item: cartridges, quantity: 12 }
+    - { item: wool-coat, equipped: true }
 - id: mystic
   portrait: images/portraits/portrait-mystic.png
   name: { cs: "Mystička", en: "Mystic" }
@@ -60,15 +42,12 @@
     - portrait: images/portraits/portrait-mystic-2.png
       name: { cs: "Mystik", en: "Mystic" }
       description: { cs: "Čte, co by číst neměl.", en: "Reads what should not be read." }
-  money: 6
-  attributes: { strength: 35, agility: 45, intellect: 65, will: 75, perception: 55, charisma: 55 }
-  skills: { spot: 45, occultism: 70, library-use: 60, lockpicking: 20, persuasion: 45, intimidation: 25, firearms: 30, melee: 25, dodge: 35, stealth: 40, medicine: 30, athletics: 25 }
+  attributes: { strength: 40, agility: 50, intellect: 65, will: 75, perception: 60, charisma: 55 }
+  skills: { spot: 50, occultism: 70, library-use: 60, lockpicking: 20, persuasion: 50, intimidation: 25, firearms: 30, melee: 25, dodge: 35, stealth: 40, medicine: 35, athletics: 25 }
+  background: seance-circle
+  perks: [dead-languages, strong-stomach]
   items:
     - { item: whisky }
-  kits:
-    - id: lantern-bearer
-      name: { cs: "Nositelka lucerny", en: "Lantern bearer" }
-      description: { cs: "Lucerna a nůž místo whisky. Střízlivá cesta.", en: "A lantern and a knife instead of the whisky. The sober road." }
-      items:
-        - { item: lantern }
-        - { item: knife, equipped: true }
+    - { item: lantern }
+    - { item: knife, equipped: true }
+    - { item: wool-coat, equipped: true }

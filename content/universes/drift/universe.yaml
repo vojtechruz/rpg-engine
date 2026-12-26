@@ -43,13 +43,16 @@ settings:
     # so the points say what the character is good at.
     custom:
       name: { cs: "Vlastní postava", en: "Your own character" }
-      description: { cs: "Další člen posádky: podobu, čísla, jeden perk i výbavu si určíte sami.", en: "One more of the crew: you choose the looks, the numbers, one perk and the kit." }
+      description: { cs: "Další člen posádky: podobu, minulost, čísla, dva perky i výbavu si určíte sami.", en: "One more of the crew: you choose the looks, the past, the numbers, two perks and the kit." }
       attributes: 45
       skills: { systems: 20, hacking: 20, repair: 20, medic: 20, zero-g: 20, stealth: 20, firearms: 20, brawling: 20, negotiation: 20, composure: 20 }
       attributePoints: 60
       skillPoints: 200
-      perks: [tinkerer, spacer, field-medic]
-      perkPicks: 1
+      # One background (backgrounds.yaml), then two small perks. The archetypes are sheets of
+      # this template filled in beforehand: they obey the same budget.
+      backgrounds: [shipyard, boarding-infantry, station-infirmary, ring-born, data-courier, company-agent]
+      perks: [tinkerer, spacer, field-medic, back-door, slow-pulse, scarred-hide, spare-cell, severance]
+      perkPicks: 2
       # Spare portraits of nobody in particular; one worn by another member of the party is off.
       image: images/portraits/portrait-custom-blank.png
       portraits: [images/portraits/portrait-custom-1.png, images/portraits/portrait-custom-2.png, images/portraits/portrait-custom-3.png, images/portraits/portrait-custom-4.png]

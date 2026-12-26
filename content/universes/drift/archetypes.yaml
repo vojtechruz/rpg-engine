@@ -1,3 +1,6 @@
+# Each archetype is a sheet of the custom character (universe.yaml, settings.creation.custom)
+# filled in beforehand: a background, two picked perks, the points spent and the kit bought.
+# The numbers are final values and must fit the same budget the player has.
 - id: engineer
   portrait: images/portraits/portrait-engineer.png
   name: { cs: "Inženýrka", en: "Engineer" }
@@ -5,10 +8,10 @@
   looks:
     - portrait: images/portraits/portrait-engineer-2.png
       name: { cs: "Inženýr", en: "Engineer" }
-  attributes: { body: 45, reflexes: 50, mind: 70, nerve: 55, senses: 60, presence: 40 }
-  skills: { systems: 65, hacking: 55, repair: 70, medic: 30, zero-g: 45, stealth: 35, firearms: 30, brawling: 35, negotiation: 30, composure: 50 }
-  perks: [tinkerer]
-  abilities: [overclock]
+  attributes: { body: 50, reflexes: 55, mind: 70, nerve: 60, senses: 65, presence: 45 }
+  skills: { systems: 65, hacking: 55, repair: 70, medic: 25, zero-g: 45, stealth: 30, firearms: 25, brawling: 30, negotiation: 30, composure: 50 }
+  background: shipyard
+  perks: [tinkerer, spare-cell]
   items:
     - { item: vac-suit, equipped: true }
     - { item: wrench, equipped: true }
@@ -22,23 +25,14 @@
     - portrait: images/portraits/portrait-marine-2.png
       name: { cs: "Mariňačka", en: "Marine" }
       description: { cs: "Zvyklá na to, že první výstřel rozhoduje.", en: "Used to the first shot deciding things." }
-  attributes: { body: 70, reflexes: 65, mind: 40, nerve: 65, senses: 55, presence: 45 }
-  skills: { systems: 20, hacking: 10, repair: 30, medic: 35, zero-g: 55, stealth: 40, firearms: 65, brawling: 60, negotiation: 25, composure: 60 }
+  attributes: { body: 70, reflexes: 65, mind: 45, nerve: 65, senses: 55, presence: 45 }
+  skills: { systems: 25, hacking: 10, repair: 35, medic: 40, zero-g: 55, stealth: 45, firearms: 65, brawling: 60, negotiation: 30, composure: 60 }
+  background: boarding-infantry
+  perks: [scarred-hide, spacer]
   items:
     - { item: vac-suit, equipped: true }
     - { item: pulse-pistol, equipped: true }
     - { item: pulse-charges, quantity: 16 }
-    - { item: medkit }
-  kits:
-    - id: boarding-party
-      name: { cs: "Výsadek", en: "Boarding party" }
-      description: { cs: "Obušek a dvě lékárničky místo pistole.", en: "A stun baton and two medkits instead of the pistol." }
-      items:
-        - { item: vac-suit, equipped: true }
-        - { item: stun-baton, equipped: true }
-        - { item: medkit }
-        - { item: medkit }
-  resources: { health: 10 }
 - id: medic
   portrait: images/portraits/portrait-medic.png
   name: { cs: "Lékař", en: "Medic" }
@@ -47,10 +41,10 @@
     - portrait: images/portraits/portrait-medic-2.png
       name: { cs: "Lékařka", en: "Medic" }
       description: { cs: "Pracovala na stanicích, kde nejbližší nemocnice byla devět měsíců daleko.", en: "Worked stations where the nearest hospital was nine months away." }
-  attributes: { body: 50, reflexes: 55, mind: 65, nerve: 60, senses: 60, presence: 60 }
-  skills: { systems: 40, hacking: 25, repair: 35, medic: 70, zero-g: 50, stealth: 40, firearms: 35, brawling: 30, negotiation: 55, composure: 65 }
+  attributes: { body: 50, reflexes: 55, mind: 65, nerve: 60, senses: 60, presence: 55 }
+  skills: { systems: 40, hacking: 20, repair: 30, medic: 70, zero-g: 50, stealth: 40, firearms: 30, brawling: 25, negotiation: 55, composure: 65 }
+  background: station-infirmary
+  perks: [field-medic, slow-pulse]
   items:
     - { item: vac-suit, equipped: true }
     - { item: stun-baton, equipped: true }
-    - { item: medkit }
-    - { item: medkit }
