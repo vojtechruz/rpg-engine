@@ -1,4 +1,4 @@
-import { Component, ElementRef, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal } from '@angular/core';
 import { creationKey } from './creation-keys';
 import { misfits, randomName } from '../session/party-names';
 import { Router } from '@angular/router';
@@ -123,7 +123,7 @@ type Step = (typeof STEPS)[number];
                 <div class="row between small"><span>{{ stepLabel('perk') }}</span><span [class.todo]="m.budget.perkPicksLeft > 0">{{ m.budget.perkPicksLeft > 0 ? ('create.notPicked' | ui) : perkNames(m) }}</span></div>
                 <div class="row between small"><span>{{ 'create.money' | ui }}</span><span [class.error]="m.budget.moneyLeft < 0">{{ 'create.moneyLeft' | ui: { left: money(m.budget.moneyLeft), all: money(m.budget.money) } }}</span></div>
               }
-              <div class="row between small"><span>{{ 'create.equipment' | ui }}</span><span>{{ kitName(m) }}</span></div>
+              <div class="row between small"><span>{{ 'create.equipment' | ui }}</span><span [class.todo]="kitUnseen(m)">{{ kitUnseen(m) ? ('create.notSeen' | ui) : kitName(m) }}</span></div>
               @if (m.carry.enabled) {
                 <div class="row between small"><span>{{ 'create.load' | ui }}</span><span [class.error]="m.carry.overloaded">{{ m.carry.load }} / {{ m.carry.capacity }} {{ m.carry.unit ?? '' }}</span></div>
               }
@@ -594,11 +594,26 @@ export class CharacterCreation {
   /** The step on the right: a free slot has only its origin to pick; a fixed party has none. */
   protected readonly activeStep = computed<Step>(() => (!this.shown() ? 'origin' : this.steps().includes(this.step()) ? this.step() : 'who'));
   protected readonly canRecommend = computed(() => this.canAdd() && this.party().recommended.some((id) => !this.draft.archetypes().includes(id)));
-  protected readonly canStart = computed(() => this.content.ready() && sizeFits(this.party(), this.draft.value()) && this.members().every((m) => m.budget.issues.length === 0));
+  /**
+   * Slots whose Kit step has been opened. A custom character arrives with its money unspent and
+   * nothing bought, so Begin waits until its shop has been seen; leaving it empty is then a choice.
+   */
+  private readonly kitSeen = signal<readonly number[]>([]);
+  protected readonly kitPending = computed(() => this.members().some((m) => this.kitUnseen(m)));
+  protected readonly canStart = computed(() => this.content.ready() && sizeFits(this.party(), this.draft.value()) && this.members().every((m) => m.budget.issues.length === 0) && !this.kitPending());
 
   constructor() {
     // Landing here without a draft (a reload, a typed URL) goes back to the menu.
     if (!this.draft.active()) void this.router.navigateByUrl('/menu');
+    effect(() => {
+      const m = this.shown();
+      if (m && this.activeStep() === 'kit') this.kitSeen.update((seen) => (seen.includes(m.index) ? seen : [...seen, m.index]));
+    });
+  }
+
+  /** A custom character the player may still change, whose Kit step has not been opened yet. */
+  protected kitUnseen(m: MemberView): boolean {
+    return m.custom && m.editable && !this.kitSeen().includes(m.index);
   }
 
   protected stepLabel(step: Step): string {
@@ -636,12 +651,14 @@ export class CharacterCreation {
     if (m.tunable && (m.budget.attributePointsLeft > 0 || m.budget.skillPointsLeft > 0)) {
       return this.ui.t('create.pointsLeft', { a: m.budget.attributePointsLeft, s: m.budget.skillPointsLeft });
     }
+    if (this.kitUnseen(m)) return this.ui.t('create.todoKit');
     return this.ui.t('create.ready');
   }
 
   protected beginLabel(): string {
     if (!sizeFits(this.party(), this.draft.value())) return this.ui.t('create.needMembers', { min: this.party().min });
-    return this.ui.t(this.canStart() ? 'create.begin' : 'create.fixFirst');
+    if (this.canStart()) return this.ui.t('create.begin');
+    return this.ui.t(this.kitPending() && this.members().every((m) => m.budget.issues.length === 0) ? 'create.kitFirst' : 'create.fixFirst');
   }
 
   protected inParty(id: string): boolean {
@@ -849,7 +866,11 @@ export class CharacterCreation {
     const m = this.shown();
     if (m?.archetype.id === id) return;
     const at = m ? m.index : this.members().length;
-    this.draft.set(m ? replaceMember(this.party(), this.draft.value(), m.index, id) : addMember(this.party(), this.draft.value(), id));
+    const before = this.draft.value();
+    const after = m ? replaceMember(this.party(), before, m.index, id) : addMember(this.party(), before, id);
+    this.draft.set(after);
+    // Whoever stands in the slot now has a Kit step nobody has opened.
+    if (after !== before) this.kitSeen.update((seen) => seen.filter((i) => i !== at));
     this.who.set(at);
     // A custom character has no name of its own to fall back on: it starts with one from the lists.
     if (id === CUSTOM_ARCHETYPE && this.draft.archetypes()[at] === id && this.draft.sheets()[at]?.name === undefined) this.nameFromLists(at, undefined);
@@ -875,12 +896,18 @@ export class CharacterCreation {
   }
 
   protected remove(index: number): void {
-    this.draft.set(removeMember(this.party(), this.draft.value(), index));
+    const before = this.draft.value();
+    const after = removeMember(this.party(), before, index);
+    this.draft.set(after);
+    if (after !== before) this.kitSeen.update((seen) => seen.filter((i) => i !== index).map((i) => (i > index ? i - 1 : i)));
     this.who.set(Math.max(0, Math.min(index, this.members().length - 1)));
   }
 
   protected lead(index: number): void {
-    this.draft.set(makeLead(this.party(), this.draft.value(), index));
+    const before = this.draft.value();
+    const after = makeLead(this.party(), before, index);
+    this.draft.set(after);
+    if (after !== before) this.kitSeen.update((seen) => seen.map((i) => (i === index ? 0 : i < index ? i + 1 : i)));
     this.who.set(0);
   }
 
