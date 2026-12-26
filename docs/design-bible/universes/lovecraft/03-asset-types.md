@@ -69,3 +69,19 @@ of the canon status sheet transferred to the other families without change.
 ## Machine block
 
 `tokens.yaml` → `asset_types` lists the used types as `name: {inherit: default, overrides…}`.
+
+### Produced (2026-12-26): backgrounds and perks
+
+The six backgrounds have an icon and a scene, the nine perks a card can show have a scene
+(`icon_background`, `background_scene`, `perk_scene` of the engine's 03; a perk has no icon).
+**Scenes by Nano Banana** (`framework/tools/generate_nb.py`, 1K, the style block,
+`light-block-nb.md` and one ability scene as `--mood-ref`), after a pilot of thirteen images
+the same day: nothing was refused in the direct wording OpenAI refuses here (a revolver aimed
+at bottles, refused four times for `scene-skill-firearms`; a lock picked on a house door; a
+rifle fired from a trench; a guard with a shotgun; a body under a sheet in a dissecting room;
+a knife against a cultist's club). Without the block the pictures are light ink and
+watercolour; with it they come down to the dark and grain of the OpenAI scenes, with a
+cleaner contour line left. All fifteen were accepted at the first call. **Icons by OpenAI**
+as before (one sheet, the canon status sheet and `icons-skill.png` as references, first
+try); cut-out items stay with OpenAI too (Nano Banana's revolver is more exact but sharper,
+less of a charcoal study).

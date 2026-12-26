@@ -49,6 +49,12 @@ variants) produced the canon sheet.
     heart with one crack), nightmares (a closed eye, one lid cut), aiming (a revolver),
     overloaded (a bent figure under a sack as one shape). New conditions join the family
     with the same rules: one shape, at most two cuts.
+  - `background` (six, `backgrounds.yaml`), added 2026-12-26, one silhouette each:
+    detective-agency (a fedora), war-veteran (a medal on its ribbon), seance-circle (a round
+    pedestal table), miskatonic (a mortarboard with its tassel), rum-runner (a wooden dory loaded with two crates;
+    the first sheet's motor launch read as too modern and was replaced from
+    `icons-background-2.png`), country-doctor (a doctor's bag). Sheet `icons-background.png`. There is no `perk` family
+    (engine 03).
   - `clue` (three): the hotspot glyphs for glimpsed (no glyph, the dashed ring alone),
     available (a question mark drawn as a stamped shape, the one exception to "no letters"
     because it is punctuation inside the UI, not in an image), resolved (a check mark). The

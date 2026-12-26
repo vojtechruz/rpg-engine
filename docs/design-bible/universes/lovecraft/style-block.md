@@ -32,3 +32,11 @@ Always add `--ref docs/design-bible/universes/lovecraft/canon/style/<type>.png` 
 matching type, plus the object's own canon image when it has one (`canon/README.md`). Every
 subject prompt names the *one wrong thing* for locations and creatures and says where the lamp
 is; portraits name the hat, the collar and the expression, never a pose.
+
+## Nano Banana
+
+Scenes and locations drawn with `framework/tools/generate_nb.py` take this block as
+`--style-file` and, in addition, `light-block-nb.md` as `--light-file` and one finished scene
+of the universe as `--mood-ref`; without them the picture comes out as a light ink and
+watercolour illustration. Items and icons are not made on Nano Banana (03, Produced
+2026-12-26).
