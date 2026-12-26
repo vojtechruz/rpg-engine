@@ -102,3 +102,11 @@ policeman". **Icons by OpenAI** as before (three sheets with the canon sheet and
 drawings and its cut-out items sharper and more rendered than painted, so icons and items
 stay where they were. Cost: about 5 to 7 cents per Nano Banana scene against roughly 2 to 3
 for an OpenAI one at medium.
+
+**Ability scenes moved to Nano Banana (2026-12-26).** The six attribute and twelve skill scenes were
+repainted from their recorded subjects, unchanged, with a background scene of another theme as
+`--mood-ref`; the file names stayed. Nano Banana frames wider than OpenAI did on the same words:
+three scenes (bearing, observation, intimidation) showed the figures too small and were redone
+with a sentence in front ("Close medium shot, the figure fills about half of the picture").
+A subject naming only a trade ("a pawnbroker") came back as a youth; age and build are now
+stated. 21 calls, 1.29 USD.
