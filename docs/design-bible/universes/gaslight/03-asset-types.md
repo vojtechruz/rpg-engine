@@ -102,3 +102,26 @@ policeman". **Icons by OpenAI** as before (three sheets with the canon sheet and
 drawings and its cut-out items sharper and more rendered than painted, so icons and items
 stay where they were. Cost: about 5 to 7 cents per Nano Banana scene against roughly 2 to 3
 for an OpenAI one at medium.
+
+**Ability scenes moved to Nano Banana (2026-12-26).** The six attribute and twelve skill scenes were
+repainted from their recorded subjects; the file names stayed. A first set with the light block
+of the day before and a Nano Banana background scene as `--mood-ref` came out grey-green and
+lighter than the brown and orange originals and was not kept. What brought the colour back, in
+order of effect: three of the original scenes as references (`canon/style/nb-warm-*.webp`, two as
+`--ref`, one as `--mood-ref`), `style-block-nb.md` (the style block without its cool fog), and the
+light block rewritten to name the colour first. A colour sentence in the subject alone did
+nothing. A scene whose own original is among the references comes back as a copy of it, so the
+references are always scenes of other subjects (the fourth file of each group stands in).
+Nano Banana also frames wider than OpenAI on the same words: bearing, observation and intimidation
+carry "Close medium shot, the figure fills about half of the picture" in front. A trade word alone
+("a pawnbroker") came back as a youth; age and build are stated. Details the words left out are
+lost: the runaway cab came without a horse until the subject named it, the roof jumper's coat
+flies only when the subject says so. About 6.5 cents a call; the whole round with its trials
+cost 3.36 USD. Five subjects were then rewritten after the author's review, each to say the one thing the
+picture has to show: a bare head when the hat is handed over, the table the vase falls from,
+flame and curtain blown the same way, the leap itself with the horse an arm's length away, a
+crouch for stealth (0.33 USD). Dexterity and nerve then got new motifs, picked by the author from four numbered
+proposals each: a cat knocks the vase off the mantelpiece (the cause of the fall is in the
+picture), and tea poured under a levelled revolver, the gunman standing face to face across
+the table (the seance read as a ghost story and repeated the cool-head perk). A scene needs
+its cause inside the frame; a threat the figure cannot see reads as an ambush, not as nerve.
