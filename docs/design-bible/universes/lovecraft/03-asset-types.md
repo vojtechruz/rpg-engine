@@ -98,4 +98,6 @@ originals only as references the ten were redone and sit in the neutral grey-bro
 Subjects carry "Close medium shot, the main figure fills about half of the picture height" in
 front (Nano Banana frames wider), except the two where scale is the point (will, agility).
 Dodge was rewritten to a leap in mid-air: a figure thrown against a wall reads as leaning on it.
-30 calls, 1.87 USD.
+30 calls, 1.87 USD. After the author's review agility became a leap between roofs and the dodged cargo net
+swings on a slanted rope with a barrel tumbling out: motion has to be drawn, a hanging net and a
+walk along a ridge read as standing still.

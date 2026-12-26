@@ -89,4 +89,7 @@ The six attribute and ten skill scenes were repainted from their recorded subjec
 kept as `canon/style/nb-ref-*.webp`). All sixteen were accepted at the first call; with
 references of other subjects nothing was copied. The pictures are a little greyer and lower in
 contrast than the OpenAI ones and show the crew member from the front more often (visor dark).
-16 calls, 1.01 USD.
+16 calls, 1.01 USD. After the author's review three were rewritten: reflexes (the body stretched in mid-air, the
+case spilling tools), composure (sparks and two crew in panic around the calm one, so the
+picture shows what the calm is against) and marksmanship (four cans far apart on a near crate:
+small targets in a tight row read as one block).
