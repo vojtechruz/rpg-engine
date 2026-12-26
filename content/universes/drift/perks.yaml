@@ -1,7 +1,11 @@
+# Perks without a `requirement` are picked at creation (two small ones,
+# `settings.creation.custom.perks`); the others are earned in play. A picked perk is smaller than
+# a background and no stronger than an earned one.
 - id: tinkerer
   name: { cs: "Kutilka", en: "Tinkerer" }
-  description: { cs: "{skill:repair} +10.", en: "{skill:repair} +10." }
-  modifiers: [{ skill: repair, value: 10 }]
+  flavor: { cs: "Co nemá náhradní díl, má pásku a drát.", en: "What has no spare part has tape and wire." }
+  description: { cs: "{skill:repair} +5.", en: "{skill:repair} +5." }
+  modifiers: [{ skill: repair, value: 5 }]
 - id: drone-whisperer
   name: { cs: "Zná drony", en: "Knows the drones" }
   description: { cs: "{skill:hacking} +5 po třech vyřazených dronech.", en: "{skill:hacking} +5 after three drones disabled." }
@@ -9,9 +13,36 @@
   modifiers: [{ skill: hacking, value: 5 }]
 - id: spacer
   name: { cs: "Zvyklá na beztíži", en: "Spacer" }
-  description: { cs: "{skill:zero-g} +10.", en: "{skill:zero-g} +10." }
-  modifiers: [{ skill: zero-g, value: 10 }]
+  flavor: { cs: "Nahoře je tam, kam se zrovna díváte.", en: "Up is wherever you happen to be looking." }
+  description: { cs: "{skill:zero-g} +5.", en: "{skill:zero-g} +5." }
+  modifiers: [{ skill: zero-g, value: 5 }]
 - id: field-medic
   name: { cs: "Polní ošetřovatel", en: "Field medic" }
-  description: { cs: "{skill:medic} +10.", en: "{skill:medic} +10." }
-  modifiers: [{ skill: medic, value: 10 }]
+  flavor: { cs: "Turniket zvládnete jednou rukou a potmě.", en: "You can do a tourniquet one-handed and in the dark." }
+  description: { cs: "{skill:medic} +5.", en: "{skill:medic} +5." }
+  modifiers: [{ skill: medic, value: 5 }]
+- id: back-door
+  name: { cs: "Zadní vrátka", en: "Back door" }
+  flavor: { cs: "Každý systém psal někdo, kdo spěchal domů.", en: "Every system was written by someone in a hurry to get home." }
+  description: { cs: "{skill:hacking} +5.", en: "{skill:hacking} +5." }
+  modifiers: [{ skill: hacking, value: 5 }]
+- id: slow-pulse
+  name: { cs: "Klidný tep", en: "Slow pulse" }
+  flavor: { cs: "Alarm je jen zvuk.", en: "An alarm is only a sound." }
+  description: { cs: "{skill:composure} +5.", en: "{skill:composure} +5." }
+  modifiers: [{ skill: composure, value: 5 }]
+- id: scarred-hide
+  name: { cs: "Zjizvená kůže", en: "Scarred hide" }
+  flavor: { cs: "Dekomprese vás už jednou měla. Pustila.", en: "Decompression had you once already. It let go." }
+  description: { cs: "Zdraví +2.", en: "Health +2." }
+  resourceMaxDelta: [{ resource: health, delta: 2 }]
+- id: spare-cell
+  name: { cs: "Rezervní článek", en: "Spare cell" }
+  flavor: { cs: "Ve skafandru máte kapsu, o které výrobce neví.", en: "Your suit has a pocket the maker does not know about." }
+  description: { cs: "Energie obleku +2.", en: "Suit power +2." }
+  resourceMaxDelta: [{ resource: power, delta: 2 }]
+- id: severance
+  name: { cs: "Odstupné", en: "Severance pay" }
+  flavor: { cs: "Poslední výplata od lodi, která už neletí.", en: "The last pay from a ship that no longer flies." }
+  description: { cs: "40 cr navíc do začátku.", en: "40 cr more to start with." }
+  startingMoney: 40

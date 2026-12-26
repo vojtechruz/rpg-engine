@@ -1,0 +1,71 @@
+# Where an investigator comes from: one per character. Each moves the starting numbers by the
+# same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one thing the points
+# cannot buy.
+- id: detective-agency
+  name: { cs: "Detektivní kancelář", en: "Detective agency" }
+  flavor:
+    cs: Tři roky jste sledovali cizí manžely a zpronevěřené účty. Naučilo vás to dívat se na ruce, ne do tváře.
+    en: Three years of following other people's husbands and embezzled accounts. It taught you to watch the hands, not the face.
+  description:
+    cs: "Vnímání +10, Obratnost +5. {skill:spot} +10, {skill:lockpicking} +10, {skill:firearms} +5. Sada paklíčů."
+    en: "Perception +10, Agility +5. {skill:spot} +10, {skill:lockpicking} +10, {skill:firearms} +5. A lockpick set."
+  attributes: { perception: 10, agility: 5 }
+  skills: { spot: 10, lockpicking: 10, firearms: 5 }
+  items: [{ item: lockpick-set }]
+- id: war-veteran
+  name: { cs: "Veterán Velké války", en: "Veteran of the Great War" }
+  flavor:
+    cs: Z Argonne jste si přivezli medaili a zvyk sedat zády ke zdi. Medaile leží v šuplíku.
+    en: You brought a medal home from the Argonne, and the habit of sitting with your back to the wall. The medal is in a drawer.
+  description:
+    cs: "Síla +10, Vůle +5. {skill:firearms} +10, {skill:melee} +10, {skill:athletics} +5. Schopnost Pevná ruka. Dva obvazy."
+    en: "Strength +10, Will +5. {skill:firearms} +10, {skill:melee} +10, {skill:athletics} +5. The ability Steady aim. Two bandages."
+  attributes: { strength: 10, will: 5 }
+  skills: { firearms: 10, melee: 10, athletics: 5 }
+  abilities: [steady-aim]
+  items: [{ item: bandage, quantity: 2 }]
+- id: seance-circle
+  name: { cs: "Spiritistický kroužek", en: "Séance circle" }
+  flavor:
+    cs: Stolečky se v salónu paní Whitlockové hýbaly na provázku. Jednou se pohnul i ten, na který nikdo nesahal.
+    en: The tables in Mrs Whitlock's parlour moved on a string. Once the one nobody was touching moved too.
+  description:
+    cs: "Vůle +10, Charisma +5. {skill:occultism} +10, {skill:persuasion} +10, {skill:spot} +5. Rozum +2."
+    en: "Will +10, Charisma +5. {skill:occultism} +10, {skill:persuasion} +10, {skill:spot} +5. Sanity +2."
+  attributes: { will: 10, charisma: 5 }
+  skills: { occultism: 10, persuasion: 10, spot: 5 }
+  resourceMaxDelta: [{ resource: sanity, delta: 2 }]
+- id: miskatonic
+  name: { cs: "Miskatonická univerzita", en: "Miskatonic University" }
+  flavor:
+    cs: Asistent bez stolu, zato s klíčem od fondu, kam se studenti nepouštějí. Některé svazky tam mají řetěz.
+    en: An assistant without a desk, but with the key to the stacks students are not let into. Some of the volumes there are chained.
+  description:
+    cs: "Intelekt +10, Vnímání +5. {skill:library-use} +10, {skill:occultism} +10, {skill:medicine} +5. Perk Knihomol."
+    en: "Intellect +10, Perception +5. {skill:library-use} +10, {skill:occultism} +10, {skill:medicine} +5. The perk Bookworm."
+  attributes: { intellect: 10, perception: 5 }
+  skills: { library-use: 10, occultism: 10, medicine: 5 }
+  perks: [bookworm]
+- id: rum-runner
+  name: { cs: "Pašerák z pobřeží", en: "Rum-runner" }
+  flavor:
+    cs: Za prohibice se v Kingsportu vykládá v noci a bez světel. Znáte každou zátoku a každého, kdo se nedívá.
+    en: Under Prohibition, Kingsport unloads at night and without lights. You know every cove and everyone who looks the other way.
+  description:
+    cs: "Obratnost +10, Síla +5. {skill:stealth} +10, {skill:intimidation} +10, {skill:dodge} +5. Dvě láhve whisky a 10 $."
+    en: "Agility +10, Strength +5. {skill:stealth} +10, {skill:intimidation} +10, {skill:dodge} +5. Two bottles of whisky and $10."
+  attributes: { agility: 10, strength: 5 }
+  skills: { stealth: 10, intimidation: 10, dodge: 5 }
+  items: [{ item: whisky }, { item: whisky }]
+  money: 10
+- id: country-doctor
+  name: { cs: "Venkovský lékař", en: "Country doctor" }
+  flavor:
+    cs: Dvacet mil mezi pacienty, v brašně éter a jehly. Lidé vám řeknou, co knězi ne.
+    en: Twenty miles between patients, ether and needles in the bag. People tell you what they do not tell the priest.
+  description:
+    cs: "Intelekt +10, Charisma +5. {skill:medicine} +10, {skill:persuasion} +10, {skill:spot} +5. Tři obvazy."
+    en: "Intellect +10, Charisma +5. {skill:medicine} +10, {skill:persuasion} +10, {skill:spot} +5. Three bandages."
+  attributes: { intellect: 10, charisma: 5 }
+  skills: { medicine: 10, persuasion: 10, spot: 5 }
+  items: [{ item: bandage, quantity: 3 }]

@@ -5,7 +5,7 @@ import { loadScenario, loadUniverse } from '@rpg-engine/content-schema/node';
 import { CUSTOM_ARCHETYPE, createContext, customArchetype, evaluate, isBuilt, presetPurchases, sheetBudget, sheetItems, start } from '../src/index.js';
 
 // Backgrounds: one per built character. An archetype with a background is a sheet of the custom
-// character filled in beforehand, held to the same budget (gaslight is built this way).
+// character filled in beforehand, held to the same budget (every shipped universe is built this way).
 const root = resolve(import.meta.dirname, '../../../content');
 const universe = loadUniverse(resolve(root, 'universes/gaslight')).data!;
 const scenario = loadScenario(resolve(root, 'campaigns/river-stair/scenarios/new-file'), universe).data!;

@@ -284,7 +284,7 @@ sheet it plays exactly as written; the player may change the background, the num
 and the purchases by the template's rules. The loader refuses `abilities`, `resources`, `kits`
 and `money` on it, a perk or background the template does not offer and an item the shop does
 not sell; `packages/core/test/background.test.ts` checks that every shipped one fits the budget
-with every point spent. Gaslight is built this way; an archetype without a background keeps the
+with every point spent. Every shipped universe is built this way; an archetype without a background keeps the
 older rules (`creation.attributePoints` and the shifts on top of the archetype).
 
 **Starting shop.** An item with `buyableAtStart: true` and a `price` is sold to a custom
