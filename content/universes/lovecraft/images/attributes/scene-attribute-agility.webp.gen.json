@@ -1,40 +1,47 @@
 {
-  "generated_at": "2026-12-09T20:21:35+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-26T20:32:42+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1024x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
+  "light_file": "docs/design-bible/universes/lovecraft/light-block-nb.md",
+  "light": "MEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
   "subject": "Agility at work: a figure crosses a narrow wet roof ridge between two gabled houses in fog, arms slightly out for balance, one foot placed exactly on the ridge tiles, a dark drop into an alley below. A lit attic window at the lower left throws warm light along the slates. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the situation is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, no other characters unless stated, nothing supernatural.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nAgility at work: a figure crosses a narrow wet roof ridge between two gabled houses in fog, arms slightly out for balance, one foot placed exactly on the ridge tiles, a dark drop into an alley below. A lit attic window at the lower left throws warm light along the slates. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the situation is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, no other characters unless stated, nothing supernatural.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nAgility at work: a figure crosses a narrow wet roof ridge between two gabled houses in fog, arms slightly out for balance, one foot placed exactly on the ridge tiles, a dark drop into an alley below. A lit attic window at the lower left throws warm light along the slates. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the situation is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, no other characters unless stated, nothing supernatural.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nMEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.\n\nThe LAST attached image is a LIGHTING AND MOOD reference only: match its darkness, light, contrast and paint handling exactly, but do NOT copy its content or composition.",
   "refs": [
     {
-      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\location.png",
-      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-1.webp",
+      "sha256": "c33960e725ad44c778ffd9d63d6c6f9864a7472b80c6bde1040ecbd380e9f5f0",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-4.webp",
+      "sha256": "fbef15aef06800f3cc8667c4a18311d0339dc9ee88038a03ebe3820509c71180",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-2.webp",
+      "sha256": "d0f08f0eaaca5e7f9e673ba497a9ec58a3b30620b32cd96db5eae68e6b98e0a2",
+      "role": "mood"
     }
   ],
   "usage": {
-    "input_tokens": 2262,
-    "input_tokens_details": {
-      "image_tokens": 1536,
-      "text_tokens": 726
-    },
-    "output_tokens": 439,
-    "output_tokens_details": {
-      "image_tokens": 439,
-      "text_tokens": 0
-    },
-    "total_tokens": 2701
+    "input_tokens": 4365,
+    "output_text_tokens": 1440,
+    "output_image_tokens": 1120,
+    "cost": 0.05993426
   },
-  "notes": "Ability scene for character creation's stage (agility): crossing a wet roof ridge in fog; an anonymous figure with the face hidden. Accepted at first generation.",
+  "notes": "Ability scene for character creation's stage (attribute agility); an anonymous figure with the face hidden. Nano Banana take that replaces the OpenAI one of 2026-12-09 (sha256 e9c4ae2b2b4b), with original scenes of other subjects as colour references. Second call: the first, with the light block's blue-grey wording, came out steel blue; this one uses the warm-grey block.",
   "output": "scene-attribute-agility.webp",
-  "sha256": "e9c4ae2b2b4b5137eee45b7f00501ce90ae6def454209b6b879cf990e7e7bc9c",
-  "sha256_generated": "34319d82314d2c0e2073f034c1e58457e6a689b46ea9f3ae9534c82b7130fc22",
+  "sha256": "134907e78475bb8ecbef204af4b07d3178e051e5acf279239645eb5724fa304d",
+  "sha256_generated": "af30f8e54bb12bd6af33a2ab86d7064f8d762e110db841c49c10da9907186de4",
   "post_processing": [
     "converted PNG -> WebP quality 85 (Pillow), 1024 x 1024 kept"
   ],

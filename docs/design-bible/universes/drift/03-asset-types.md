@@ -80,3 +80,13 @@ came back once as a drawn illustration and passed with another mood reference, t
 figure had to be told to stand with the boot soles on the wall. **Icons by OpenAI** as before
 (the canon status sheet and `icons-skill.png` as references); cut-out items stay with OpenAI
 too.
+
+### Produced (2026-12-26): ability scenes moved to Nano Banana
+
+The six attribute and ten skill scenes were repainted from their recorded subjects with
+`generate_nb.py`; the file names stayed. References: `location.png` and one original scene as
+`--ref`, another original as `--mood-ref`, always scenes of other subjects (four originals are
+kept as `canon/style/nb-ref-*.webp`). All sixteen were accepted at the first call; with
+references of other subjects nothing was copied. The pictures are a little greyer and lower in
+contrast than the OpenAI ones and show the crew member from the front more often (visor dark).
+16 calls, 1.01 USD.

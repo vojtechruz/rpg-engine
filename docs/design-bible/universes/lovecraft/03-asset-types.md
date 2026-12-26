@@ -85,3 +85,17 @@ cleaner contour line left. All fifteen were accepted at the first call. **Icons 
 as before (one sheet, the canon status sheet and `icons-skill.png` as references, first
 try); cut-out items stay with OpenAI too (Nano Banana's revolver is more exact but sharper,
 less of a charcoal study).
+
+### Produced (2026-12-26): ability scenes moved to Nano Banana
+
+The six attribute and twelve skill scenes were repainted from their recorded subjects with
+`generate_nb.py`; the file names stayed. References are four of the original OpenAI scenes kept
+as `canon/style/nb-ref-*.webp`, never the scene's own original. The first set used
+`location.png` plus one original and the light block as it was: the eight indoor scenes matched,
+the ten outdoor ones came out steel blue, because the block itself said "deep blue-grey" and
+"cold slate grey". The block now says warm charcoal grey and rules blue out; with it and
+originals only as references the ten were redone and sit in the neutral grey-brown key.
+Subjects carry "Close medium shot, the main figure fills about half of the picture height" in
+front (Nano Banana frames wider), except the two where scale is the point (will, agility).
+Dodge was rewritten to a leap in mid-air: a figure thrown against a wall reads as leaning on it.
+30 calls, 1.87 USD.
