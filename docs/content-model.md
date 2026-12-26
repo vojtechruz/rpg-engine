@@ -218,7 +218,7 @@ revealed clues.
 Attributes (with an `icon` tile), skill groups, skills (`icon`), resources (with
 `onDepleted` and a trauma condition), status conditions (modifiers, duration, resource
 max deltas, `icon`), abilities, perks (`requirement` condition, modifiers, granted
-abilities, resource max deltas, `startingMoney`; `flavor`, `icon`, `scene`; a perk without `requirement` comes only from an archetype, a background or a creation pick and is never earned or listed as locked), backgrounds (see below), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
+abilities, resource max deltas, `startingMoney`; `flavor` and `scene`, no icon: its card shows a crop of the scene; a perk without `requirement` comes only from an archetype, a background or a creation pick and is never earned or listed as locked), backgrounds (see below), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
 while equipped or carried; script hooks; `image`), enemies (attacks, armor, flee
 modifier, counters they feed, loot; `image`), archetypes (starting values, perks,
 items and alternative equipment `kits`; `portrait`, and `looks`: other faces of the same build the player may pick at creation, each a `portrait` with the `name` and `description` that go with it, e.g. the other grammatical gender), random events (weighted deck with

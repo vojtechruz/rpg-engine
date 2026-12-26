@@ -94,9 +94,11 @@ export const Perk = z.strictObject({
   requirement: Condition.optional(),
   /** Who has it and why, in the narrator's voice; `description` says what it does. */
   flavor: LocalizedText.optional(),
-  /** Icon tile, relative to the universe folder. */
-  icon: AssetPath.optional(),
-  /** The perk at work, shown on character creation's stage while its card is in focus. */
+  /**
+   * The perk at work: a small crop of it stands on the perk's card in character creation and
+   * the whole picture on the stage while the card is in focus. A perk has no icon: a habit is
+   * hard to say in one ornament, the scene says it (design bible 03 `perk_scene`).
+   */
   scene: AssetPath.optional(),
   modifiers: z.array(PassiveModifier).default([]),
   grantsAbilities: z.array(Id).default([]),

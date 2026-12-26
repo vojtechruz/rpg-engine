@@ -33,7 +33,6 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
   universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].icon`, s.icon));
   universe.skills.forEach((s, i) => check('skills.yaml', `skills[${i}].scene`, s.scene));
   universe.conditions.forEach((c, i) => check('conditions.yaml', `conditions[${i}].icon`, c.icon));
-  universe.perks.forEach((p, i) => check('perks.yaml', `perks[${i}].icon`, p.icon));
   universe.perks.forEach((p, i) => check('perks.yaml', `perks[${i}].scene`, p.scene));
   universe.backgrounds.forEach((b, i) => check('backgrounds.yaml', `backgrounds[${i}].icon`, b.icon));
   universe.backgrounds.forEach((b, i) => check('backgrounds.yaml', `backgrounds[${i}].scene`, b.scene));

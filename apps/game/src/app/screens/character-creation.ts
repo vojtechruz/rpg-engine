@@ -317,9 +317,14 @@ type Step = (typeof STEPS)[number];
                 <div class="kit-cards">
                   @for (k of perkChoices(); track k.id) {
                     <button type="button" class="card selectable" [class.selected]="m.budget.picks.includes(k.id)" [attr.aria-pressed]="m.budget.picks.includes(k.id)" [disabled]="!m.editable" (click)="togglePerk(m, k.id)" (mouseenter)="focusOn('perk', k.id)" (focusin)="focusOn('perk', k.id)">
-                      <strong>@if (universeAsset(k.icon); as i) { <img class="icon" [src]="i" alt="" /> }{{ k.name | t }}</strong>
+                      <span class="perk-head">
+                        @if (universeAsset(k.scene); as i) { <span class="perk-crop"><img [src]="i" alt="" /></span> }
+                        <span class="stack">
+                          <strong>{{ k.name | t }}</strong>
+                          @if (k.description) { <span class="muted small">{{ k.description | t }}</span> }
+                        </span>
+                      </span>
                       @if (k.flavor) { <span class="small">{{ k.flavor | t }}</span> }
-                      @if (k.description) { <span class="muted small">{{ k.description | t }}</span> }
                     </button>
                   }
                 </div>
@@ -495,7 +500,7 @@ export class CharacterCreation {
       const card = f.kind === 'background' ? u.backgrounds.find((b) => b.id === f.id) : u.perks.find((p) => p.id === f.id);
       const image = this.universeAsset(card?.scene);
       if (!card || !image) return undefined;
-      return { kind: f.kind, id: f.id, name: card.name, description: card.flavor ?? card.description, icon: this.universeAsset(card.icon), image, related: '' };
+      return { kind: f.kind, id: f.id, name: card.name, description: card.flavor ?? card.description, icon: 'icon' in card ? this.universeAsset(card.icon) : undefined, image, related: '' };
     }
     if (f.kind === 'item') {
       const item = u.items.find((i) => i.id === f.id);

@@ -85,9 +85,10 @@ on the corner between the church and the railway, under the place's node.
 
 ### Produced (2026-12-26): backgrounds and perks
 
-The five backgrounds and the eight perks a player can meet in character creation have an icon
-and a scene each (`icon_background`, `icon_perk`, `background_scene`, `perk_scene` of the
-engine's 03). **Scenes by Nano Banana** (`framework/tools/generate_nb.py`, 1K, the style block,
+The five backgrounds have an icon and a scene each, the eight perks a player can meet in
+character creation a scene (`icon_background`, `background_scene`, `perk_scene` of the
+engine's 03). Eight perk icons were drawn too and dropped the same day: perks carry no icon
+(engine 03), their cards show a crop of the scene. **Scenes by Nano Banana** (`framework/tools/generate_nb.py`, 1K, the style block,
 `light-block-nb.md` and one ability scene as `--mood-ref`), after a pilot of twelve images on
 2026-12-25: it refused nothing in the direct wording OpenAI refuses (a service revolver, a
 set of lock picks, a lock picked on a house door, a drawn sword-cane against a man with a

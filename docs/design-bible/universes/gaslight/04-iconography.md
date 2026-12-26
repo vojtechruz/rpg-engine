@@ -57,16 +57,12 @@ author picked the **round-1 engraved sheet** instead, so the draft's "at most tw
     sedated (the conditions in `conditions.yaml`); overloaded and veiled wait for their
     conditions. The sheet prompt must say "completely flat, no shading, no relief, no bevel"
     or the ornaments come back as shaded relief.
-  - `background` (five, `backgrounds.yaml`) and `perk` (the eight without a requirement or
-    brought by a background that a card shows, `perks.yaml`), added 2026-12-26, one ornament
-    each. Backgrounds: reading-room (a stack of three ledgers with a ribbon), colonial-nco (a
+  - `background` (five, `backgrounds.yaml`), added 2026-12-26, one ornament each: reading-room (a stack of three ledgers with a ribbon), colonial-nco (a
     sun helmet in profile), asylum-doctor (a Gladstone bag), street-child (a cloth cap),
-    fleet-street (a plate camera on its tripod). Perks: sickroom-hands (an open pocket watch,
-    blank dial), steady-hand (a target of three rings), light-step (a feather),
-    latin-and-greek (an Ionic column), sergeants-stare (three chevrons), hard-to-kill (a
-    sitting cat), cool-head (a door standing half open), aunts-allowance (a coin purse).
-    Sheets `icons-background.png` (its sixth cell is the chevrons), `icons-perk.png` and
-    `icons-perk-2.png` (3 x 1; the horseshoe and the hourglass on it are uncut spares).
+    fleet-street (a plate camera on its tripod). Sheet `icons-background.png` (its sixth
+    cell, three chevrons, is unused). There is no `perk` family: eight perk ornaments were
+    drawn the same day and removed, because a habit did not read as one ornament (engine 03);
+    they are in the history of the repository (`icons-perk.png`, `icons-perk-2.png`).
   - `clue` (three): the hotspot glyphs for glimpsed (no glyph, the dashed ring alone),
     available (a question mark drawn as an ornament, the one exception to "no letters" because
     it is punctuation inside the UI, not in an image), resolved (a check mark). The ring itself

@@ -19,9 +19,6 @@
       "flavor": {
         "$ref": "#/$defs/__schema1"
       },
-      "icon": {
-        "$ref": "#/$defs/__schema11"
-      },
       "scene": {
         "$ref": "#/$defs/__schema11"
       },
