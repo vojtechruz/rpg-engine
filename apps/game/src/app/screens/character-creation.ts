@@ -600,7 +600,9 @@ export class CharacterCreation {
    */
   private readonly kitSeen = signal<readonly number[]>([]);
   protected readonly kitPending = computed(() => this.members().some((m) => this.kitUnseen(m)));
-  protected readonly canStart = computed(() => this.content.ready() && sizeFits(this.party(), this.draft.value()) && this.members().every((m) => m.budget.issues.length === 0) && !this.kitPending());
+  /** Points left at Begin are lost, so it waits while any member has a point that still fits somewhere. */
+  protected readonly pointsPending = computed(() => this.members().some((m) => this.pointsOpen(m)));
+  protected readonly canStart = computed(() => this.content.ready() && sizeFits(this.party(), this.draft.value()) && this.members().every((m) => m.budget.issues.length === 0) && !this.pointsPending() && !this.kitPending());
 
   constructor() {
     // Landing here without a draft (a reload, a typed URL) goes back to the menu.
@@ -609,6 +611,13 @@ export class CharacterCreation {
       const m = this.shown();
       if (m && this.activeStep() === 'kit') this.kitSeen.update((seen) => (seen.includes(m.index) ? seen : [...seen, m.index]));
     });
+  }
+
+  /** A member whose numbers may change and who can still raise an attribute or a skill; points no row can take hold nothing up. */
+  protected pointsOpen(m: MemberView): boolean {
+    if (!m.tunable) return false;
+    const u = this.content.universe();
+    return this.attributes().some((a) => this.canMoveAttribute(m, a.id, 1)) || (u?.skills ?? []).some((s) => this.canMoveSkill(m, s.id, 1));
   }
 
   /** A custom character the player may still change, whose Kit step has not been opened yet. */
@@ -658,7 +667,8 @@ export class CharacterCreation {
   protected beginLabel(): string {
     if (!sizeFits(this.party(), this.draft.value())) return this.ui.t('create.needMembers', { min: this.party().min });
     if (this.canStart()) return this.ui.t('create.begin');
-    return this.ui.t(this.kitPending() && this.members().every((m) => m.budget.issues.length === 0) ? 'create.kitFirst' : 'create.fixFirst');
+    if (this.members().some((m) => m.budget.issues.length > 0)) return this.ui.t('create.fixFirst');
+    return this.ui.t(this.pointsPending() ? 'create.pointsFirst' : this.kitPending() ? 'create.kitFirst' : 'create.fixFirst');
   }
 
   protected inParty(id: string): boolean {
