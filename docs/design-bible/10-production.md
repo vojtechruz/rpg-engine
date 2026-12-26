@@ -155,7 +155,9 @@ lock picked on a house door at night, a drawn blade against an attacker, a rifle
 attackers) and all passed at `safety_tolerance` 4, twenty-seven calls without a refusal. A
 scene with a weapon, a break-in or a fight is therefore written plainly and sent there, with
 the universe's light block and a mood reference (Gaslight: `light-block-nb.md`); icons and
-cut-out items stay with OpenAI and its antique-object register.
+cut-out items stay with OpenAI and its antique-object register. Kingsport's pilot (2026-12-26,
+thirteen calls, then the fifteen scenes of its backgrounds and perks) passed the same way,
+with its own block (`universes/lovecraft/light-block-nb.md`).
 
 ### Hotspots and generated locations (learnt 2026-12-07)
 
