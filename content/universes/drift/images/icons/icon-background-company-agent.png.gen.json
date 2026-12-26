@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-26T18:25:59+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/drift/images/icons/icons-background-2.png",
+  "source_record": "content/universes/drift/images/icons/icons-background-2.png.gen.json",
+  "source_sha256": "a585583cbcab7848a05f87f70443380a2b9543f1b017dc8275f7d184c364cb1f",
+  "cell": {
+    "index": 2,
+    "box": [
+      167,
+      541,
+      375,
+      943
+    ]
+  },
+  "params": {
+    "grid": "2x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_background",
+  "canon_id": "style-icon",
+  "output": "icon-background-company-agent.png",
+  "sha256": "492738c949da8555d05f1e1b9be61da456b9ee4268131e140bef9fd8cbeb7855"
+}

@@ -2,6 +2,7 @@
 # `settings.creation.custom.perks`); the others are earned in play. A picked perk is smaller than
 # a background and no stronger than an earned one.
 - id: tinkerer
+  scene: images/perks/scene-perk-tinkerer.webp
   name: { cs: "Kutilka", en: "Tinkerer" }
   flavor: { cs: "Co nemá náhradní díl, má pásku a drát.", en: "What has no spare part has tape and wire." }
   description: { cs: "{skill:repair} +5.", en: "{skill:repair} +5." }
@@ -12,36 +13,43 @@
   requirement: { counter: drones-disabled, gte: 3 }
   modifiers: [{ skill: hacking, value: 5 }]
 - id: spacer
+  scene: images/perks/scene-perk-spacer.webp
   name: { cs: "Zvyklá na beztíži", en: "Spacer" }
   flavor: { cs: "Nahoře je tam, kam se zrovna díváte.", en: "Up is wherever you happen to be looking." }
   description: { cs: "{skill:zero-g} +5.", en: "{skill:zero-g} +5." }
   modifiers: [{ skill: zero-g, value: 5 }]
 - id: field-medic
+  scene: images/perks/scene-perk-field-medic.webp
   name: { cs: "Polní ošetřovatel", en: "Field medic" }
   flavor: { cs: "Turniket zvládnete jednou rukou a potmě.", en: "You can do a tourniquet one-handed and in the dark." }
   description: { cs: "{skill:medic} +5.", en: "{skill:medic} +5." }
   modifiers: [{ skill: medic, value: 5 }]
 - id: back-door
+  scene: images/perks/scene-perk-back-door.webp
   name: { cs: "Zadní vrátka", en: "Back door" }
   flavor: { cs: "Každý systém psal někdo, kdo spěchal domů.", en: "Every system was written by someone in a hurry to get home." }
   description: { cs: "{skill:hacking} +5.", en: "{skill:hacking} +5." }
   modifiers: [{ skill: hacking, value: 5 }]
 - id: slow-pulse
+  scene: images/perks/scene-perk-slow-pulse.webp
   name: { cs: "Klidný tep", en: "Slow pulse" }
   flavor: { cs: "Alarm je jen zvuk.", en: "An alarm is only a sound." }
   description: { cs: "{skill:composure} +5.", en: "{skill:composure} +5." }
   modifiers: [{ skill: composure, value: 5 }]
 - id: scarred-hide
+  scene: images/perks/scene-perk-scarred-hide.webp
   name: { cs: "Zjizvená kůže", en: "Scarred hide" }
   flavor: { cs: "Dekomprese vás už jednou měla. Pustila.", en: "Decompression had you once already. It let go." }
   description: { cs: "Zdraví +2.", en: "Health +2." }
   resourceMaxDelta: [{ resource: health, delta: 2 }]
 - id: spare-cell
+  scene: images/perks/scene-perk-spare-cell.webp
   name: { cs: "Rezervní článek", en: "Spare cell" }
   flavor: { cs: "Ve skafandru máte kapsu, o které výrobce neví.", en: "Your suit has a pocket the maker does not know about." }
   description: { cs: "Energie obleku +2.", en: "Suit power +2." }
   resourceMaxDelta: [{ resource: power, delta: 2 }]
 - id: severance
+  scene: images/perks/scene-perk-severance.webp
   name: { cs: "Odstupné", en: "Severance pay" }
   flavor: { cs: "Poslední výplata od lodi, která už neletí.", en: "The last pay from a ship that no longer flies." }
   description: { cs: "40 cr navíc do začátku.", en: "40 cr more to start with." }

@@ -38,3 +38,10 @@ Always add `--ref docs/design-bible/universes/drift/canon/style/<type>.png` for 
 type, plus the object's own canon image when it has one. Weapons are described as compact
 station sidearms with their tool-like details; a bare "pistol" prompt was refused once by the
 safety system during round 1 (recorded in `canon/style/item.png.gen.json`).
+
+## Nano Banana
+
+Scenes and locations rendered with `framework/tools/generate_nb.py` take this block as
+`--style-file` and, in addition, `light-block-nb.md` as `--light-file` and one finished scene
+of an unrelated subject as `--mood-ref`; without them the picture comes out evenly lit and
+grey. Items and icons are not made on Nano Banana (03, Produced 2026-12-26).

@@ -2,6 +2,8 @@
 # same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one thing the points
 # cannot buy.
 - id: shipyard
+  icon: images/icons/icon-background-shipyard.png
+  scene: images/backgrounds/scene-background-shipyard.webp
   name: { cs: "Loděnice", en: "Shipyard" }
   flavor:
     cs: Deset let v suchém doku. Poznáte podle zvuku, který ventil lže.
@@ -13,6 +15,8 @@
   skills: { repair: 10, systems: 10, zero-g: 5 }
   abilities: [overclock]
 - id: boarding-infantry
+  icon: images/icons/icon-background-boarding-infantry.png
+  scene: images/backgrounds/scene-background-boarding-infantry.webp
   name: { cs: "Výsadková pěchota", en: "Boarding infantry" }
   flavor:
     cs: Tři výsadky na cizí trup. O dvou se smí mluvit.
@@ -24,6 +28,8 @@
   skills: { firearms: 10, brawling: 10, zero-g: 5 }
   items: [{ item: medkit }]
 - id: station-infirmary
+  icon: images/icons/icon-background-station-infirmary.png
+  scene: images/backgrounds/scene-background-station-infirmary.webp
   name: { cs: "Staniční ošetřovna", en: "Station infirmary" }
   flavor:
     cs: Jediný zdravotník na devět měsíců letu. Naučili jste se šít i lhát, že to nebude bolet.
@@ -35,6 +41,8 @@
   skills: { medic: 10, composure: 10, negotiation: 5 }
   items: [{ item: medkit }, { item: medkit }]
 - id: ring-born
+  icon: images/icons/icon-background-ring-born.png
+  scene: images/backgrounds/scene-background-ring-born.webp
   name: { cs: "Dítě prstence", en: "Ring-born" }
   flavor:
     cs: Narodili jste se na stanici a zem jste viděli jen oknem. Chodit jste se učili po stěnách.
@@ -46,6 +54,8 @@
   skills: { zero-g: 10, stealth: 10, repair: 5 }
   resourceMaxDelta: [{ resource: power, delta: 2 }]
 - id: data-courier
+  icon: images/icons/icon-background-data-courier.png
+  scene: images/backgrounds/scene-background-data-courier.webp
   name: { cs: "Datový kurýr", en: "Data courier" }
   flavor:
     cs: Vozili jste v hlavě cizí hesla mezi stanicemi. Některá jste si nechali.
@@ -58,6 +68,8 @@
   items: [{ item: power-cell }]
   money: 20
 - id: company-agent
+  icon: images/icons/icon-background-company-agent.png
+  scene: images/backgrounds/scene-background-company-agent.webp
   name: { cs: "Agent společnosti", en: "Company agent" }
   flavor:
     cs: Společnost vás posílala tam, kde smlouva nestačila. Ještě máte její odznak a její dluhy.

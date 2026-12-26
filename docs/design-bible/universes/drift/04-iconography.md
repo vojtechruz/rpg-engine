@@ -83,6 +83,13 @@ Exact, literal objects, no metaphors (the narrator's rule applies to icons too):
   tank with a gauge.
 - `item_category`: weapon = the pistol silhouette; armour = the neck ring; tool = the wrench;
   consumable = a medkit cross; misc = a keycard; clue = a black box with a lit light.
+- **Backgrounds** (`background`, six, `backgrounds.yaml`; added 2026-12-26), one pictogram
+  each: shipyard = a crane hook; boarding-infantry = a combat helmet in profile;
+  station-infirmary = an injector syringe; ring-born = a station wheel with four spokes;
+  data-courier = a data chip; company-agent = an identity card on a lanyard. Sheets
+  `icons-background.png` and `icons-background-2.png` (the wheel and the card; the first
+  sheet's ring read as a ball and its badge as a bottle). There is no `perk` family
+  (engine 03).
 - `map_marker`: current = a filled square; visited = a hollow square; unvisited = a dashed
   square; locked = a square with a padlock; exit = a square with an arrow; combat = a square
   with the drone outline.

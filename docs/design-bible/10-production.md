@@ -157,7 +157,10 @@ scene with a weapon, a break-in or a fight is therefore written plainly and sent
 the universe's light block and a mood reference (Gaslight: `light-block-nb.md`); icons and
 cut-out items stay with OpenAI and its antique-object register. Kingsport's pilot (2026-12-26,
 thirteen calls, then the fifteen scenes of its backgrounds and perks) passed the same way,
-with its own block (`universes/lovecraft/light-block-nb.md`).
+with its own block (`universes/lovecraft/light-block-nb.md`). Silent Orbit followed (fifteen
+pilot calls, fourteen scenes, `universes/drift/light-block-nb.md`) and taught one more rule:
+the mood reference must show an unrelated subject, because a reference on a similar subject
+is copied almost whole.
 
 ### Hotspots and generated locations (learnt 2026-12-07)
 
