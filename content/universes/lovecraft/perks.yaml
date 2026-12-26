@@ -2,6 +2,7 @@
 # `settings.creation.custom.perks`); the others are earned in play. A picked perk is smaller than
 # a background and no stronger than an earned one.
 - id: bookworm
+  scene: images/perks/scene-perk-bookworm.webp
   name: { cs: "Knihomol", en: "Bookworm" }
   flavor: { cs: "Knihovník vás zdraví jménem a už se neptá, proč chcete zrovna tenhle svazek.", en: "The librarian greets you by name and no longer asks why you want that particular volume." }
   description: { cs: "{skill:library-use} +10.", en: "{skill:library-use} +10." }
@@ -22,41 +23,49 @@
   requirement: { counter: cultists-defeated, gte: 10 }
   modifiers: [{ skill: melee, value: 5 }, { skill: firearms, value: 5 }]
 - id: keen-eye
+  scene: images/perks/scene-perk-keen-eye.webp
   name: { cs: "Oko pro detail", en: "Eye for detail" }
   flavor: { cs: "Bláto na botách, které nikam nešly.", en: "Mud on boots that went nowhere." }
   description: { cs: "{skill:spot} +5.", en: "{skill:spot} +5." }
   modifiers: [{ skill: spot, value: 5 }]
 - id: dead-languages
+  scene: images/perks/scene-perk-dead-languages.webp
   name: { cs: "Čte mrtvé jazyky", en: "Reads dead languages" }
   flavor: { cs: "Latina ze školy, zbytek z knih, které vám nikdo nepůjčil.", en: "Latin from school, the rest from books nobody lent you." }
   description: { cs: "{skill:occultism} +5.", en: "{skill:occultism} +5." }
   modifiers: [{ skill: occultism, value: 5 }]
 - id: good-listener
+  scene: images/perks/scene-perk-good-listener.webp
   name: { cs: "Umí naslouchat", en: "Good listener" }
   flavor: { cs: "Mlčíte tak dlouho, až to druhý nevydrží.", en: "You stay silent until the other one cannot bear it." }
   description: { cs: "{skill:persuasion} +5.", en: "{skill:persuasion} +5." }
   modifiers: [{ skill: persuasion, value: 5 }]
 - id: quiet-step
+  scene: images/perks/scene-perk-quiet-step.webp
   name: { cs: "Tichý krok", en: "Quiet step" }
   flavor: { cs: "V domě se starými schody se člověk naučí, kam šlápnout.", en: "In a house with old stairs you learn where to put your foot." }
   description: { cs: "{skill:stealth} +5.", en: "{skill:stealth} +5." }
   modifiers: [{ skill: stealth, value: 5 }]
 - id: hard-look
+  scene: images/perks/scene-perk-hard-look.webp
   name: { cs: "Zlý pohled", en: "Hard look" }
   flavor: { cs: "Nic neříkáte. Stačí to.", en: "You say nothing. It is enough." }
   description: { cs: "{skill:intimidation} +5.", en: "{skill:intimidation} +5." }
   modifiers: [{ skill: intimidation, value: 5 }]
 - id: tough-as-roots
+  scene: images/perks/scene-perk-tough-as-roots.webp
   name: { cs: "Tuhý kořínek", en: "Tough as roots" }
   flavor: { cs: "Španělskou chřipku jste přečkali ve stoje.", en: "You sat out the Spanish flu on your feet." }
   description: { cs: "Zdraví +2.", en: "Health +2." }
   resourceMaxDelta: [{ resource: health, delta: 2 }]
 - id: strong-stomach
+  scene: images/perks/scene-perk-strong-stomach.webp
   name: { cs: "Pevný žaludek", en: "Strong stomach" }
   flavor: { cs: "Viděli jste pitevnu i jatka. Tohle je jen další místnost.", en: "You have seen the dissecting room and the slaughterhouse. This is one more room." }
   description: { cs: "Rozum +2.", en: "Sanity +2." }
   resourceMaxDelta: [{ resource: sanity, delta: 2 }]
 - id: aunts-bequest
+  scene: images/perks/scene-perk-aunts-bequest.webp
   name: { cs: "Dědictví po tetě", en: "An aunt's bequest" }
   flavor: { cs: "Teta Agnes vám odkázala dvacet dolarů a dům, o kterém se nemluví.", en: "Aunt Agnes left you twenty dollars and a house nobody talks about." }
   description: { cs: "20 $ navíc do začátku.", en: "$20 more to start with." }

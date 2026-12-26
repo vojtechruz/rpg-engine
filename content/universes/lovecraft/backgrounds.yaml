@@ -2,6 +2,8 @@
 # same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one thing the points
 # cannot buy.
 - id: detective-agency
+  icon: images/icons/icon-background-detective-agency.png
+  scene: images/backgrounds/scene-background-detective-agency.webp
   name: { cs: "Detektivní kancelář", en: "Detective agency" }
   flavor:
     cs: Tři roky jste sledovali cizí manžely a zpronevěřené účty. Naučilo vás to dívat se na ruce, ne do tváře.
@@ -13,6 +15,8 @@
   skills: { spot: 10, lockpicking: 10, firearms: 5 }
   items: [{ item: lockpick-set }]
 - id: war-veteran
+  icon: images/icons/icon-background-war-veteran.png
+  scene: images/backgrounds/scene-background-war-veteran.webp
   name: { cs: "Veterán Velké války", en: "Veteran of the Great War" }
   flavor:
     cs: Z Argonne jste si přivezli medaili a zvyk sedat zády ke zdi. Medaile leží v šuplíku.
@@ -25,6 +29,8 @@
   abilities: [steady-aim]
   items: [{ item: bandage, quantity: 2 }]
 - id: seance-circle
+  icon: images/icons/icon-background-seance-circle.png
+  scene: images/backgrounds/scene-background-seance-circle.webp
   name: { cs: "Spiritistický kroužek", en: "Séance circle" }
   flavor:
     cs: Stolečky se v salónu paní Whitlockové hýbaly na provázku. Jednou se pohnul i ten, na který nikdo nesahal.
@@ -36,6 +42,8 @@
   skills: { occultism: 10, persuasion: 10, spot: 5 }
   resourceMaxDelta: [{ resource: sanity, delta: 2 }]
 - id: miskatonic
+  icon: images/icons/icon-background-miskatonic.png
+  scene: images/backgrounds/scene-background-miskatonic.webp
   name: { cs: "Miskatonická univerzita", en: "Miskatonic University" }
   flavor:
     cs: Asistent bez stolu, zato s klíčem od fondu, kam se studenti nepouštějí. Některé svazky tam mají řetěz.
@@ -47,6 +55,8 @@
   skills: { library-use: 10, occultism: 10, medicine: 5 }
   perks: [bookworm]
 - id: rum-runner
+  icon: images/icons/icon-background-rum-runner.png
+  scene: images/backgrounds/scene-background-rum-runner.webp
   name: { cs: "Pašerák z pobřeží", en: "Rum-runner" }
   flavor:
     cs: Za prohibice se v Kingsportu vykládá v noci a bez světel. Znáte každou zátoku a každého, kdo se nedívá.
@@ -59,6 +69,8 @@
   items: [{ item: whisky }, { item: whisky }]
   money: 10
 - id: country-doctor
+  icon: images/icons/icon-background-country-doctor.png
+  scene: images/backgrounds/scene-background-country-doctor.webp
   name: { cs: "Venkovský lékař", en: "Country doctor" }
   flavor:
     cs: Dvacet mil mezi pacienty, v brašně éter a jehly. Lidé vám řeknou, co knězi ne.

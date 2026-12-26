@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-26T09:22:49+00:00",
+  "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
+  "source_sheet": "content/universes/lovecraft/images/icons/icons-background.png",
+  "source_record": "content/universes/lovecraft/images/icons/icons-background.png.gen.json",
+  "source_sha256": "0079c783bddf1cb177bd079578e7da3965ec0d9723abae48978547a416d6b229",
+  "cell": {
+    "index": 2,
+    "box": [
+      718,
+      243,
+      973,
+      497
+    ]
+  },
+  "params": {
+    "grid": "3x2",
+    "size": 64,
+    "padding": 6
+  },
+  "post_processing": [
+    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched",
+    "cut and fitted into a 64 px tile with 6 px margin (LANCZOS)"
+  ],
+  "asset_type": "icon_background",
+  "canon_id": "style-icon",
+  "output": "icon-background-seance-circle.png",
+  "sha256": "9f649695f062a7fce2a2488801abe04b52ab7e59d23a4b1046cca8387a02cb72"
+}
