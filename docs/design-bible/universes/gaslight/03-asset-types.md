@@ -104,9 +104,17 @@ stay where they were. Cost: about 5 to 7 cents per Nano Banana scene against rou
 for an OpenAI one at medium.
 
 **Ability scenes moved to Nano Banana (2026-12-26).** The six attribute and twelve skill scenes were
-repainted from their recorded subjects, unchanged, with a background scene of another theme as
-`--mood-ref`; the file names stayed. Nano Banana frames wider than OpenAI did on the same words:
-three scenes (bearing, observation, intimidation) showed the figures too small and were redone
-with a sentence in front ("Close medium shot, the figure fills about half of the picture").
-A subject naming only a trade ("a pawnbroker") came back as a youth; age and build are now
-stated. 21 calls, 1.29 USD.
+repainted from their recorded subjects; the file names stayed. A first set with the light block
+of the day before and a Nano Banana background scene as `--mood-ref` came out grey-green and
+lighter than the brown and orange originals and was not kept. What brought the colour back, in
+order of effect: three of the original scenes as references (`canon/style/nb-warm-*.webp`, two as
+`--ref`, one as `--mood-ref`), `style-block-nb.md` (the style block without its cool fog), and the
+light block rewritten to name the colour first. A colour sentence in the subject alone did
+nothing. A scene whose own original is among the references comes back as a copy of it, so the
+references are always scenes of other subjects (the fourth file of each group stands in).
+Nano Banana also frames wider than OpenAI on the same words: bearing, observation and intimidation
+carry "Close medium shot, the figure fills about half of the picture" in front. A trade word alone
+("a pawnbroker") came back as a youth; age and build are stated. Details the words left out are
+lost: the runaway cab came without a horse until the subject named it, the roof jumper's coat
+flies only when the subject says so. About 6.5 cents a call; the whole round with its trials
+cost 3.36 USD.
