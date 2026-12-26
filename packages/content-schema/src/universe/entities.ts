@@ -92,8 +92,20 @@ export const Perk = z.strictObject({
   ...Named,
   /** What earns the perk in play; without one it comes only from an archetype or a pick at creation, and the sheet never lists it as locked. */
   requirement: Condition.optional(),
+  /** Who has it and why, in the narrator's voice; `description` says what it does. */
+  flavor: LocalizedText.optional(),
+  /**
+   * The perk at work: a small crop of it stands on the perk's card in character creation and
+   * the whole picture on the stage while the card is in focus. A perk has no icon: a habit is
+   * hard to say in one ornament, the scene says it (design bible 03 `perk_scene`).
+   */
+  scene: AssetPath.optional(),
   modifiers: z.array(PassiveModifier).default([]),
   grantsAbilities: z.array(Id).default([]),
+  /** Change to a resource maximum for as long as the character has the perk. */
+  resourceMaxDelta: z.array(z.strictObject({ resource: Id, delta: Delta })).default([]),
+  /** Money added to what a character built at creation may spend; nothing when earned in play. */
+  startingMoney: z.number().int().min(0).default(0),
   effects: Effects,
   /** Hidden perks are not listed as locked in the character sheet. */
   hidden: z.boolean().default(false),
@@ -262,6 +274,33 @@ export type Enemy = z.infer<typeof Enemy>;
 /** `quantity` counts pieces of a stackable item (twelve cartridges), not packs. */
 const ArchetypeItem = z.strictObject({ item: Id, equipped: z.boolean().default(false), quantity: z.number().int().min(1).default(1) });
 
+/**
+ * Where a character comes from (a child of the street, a sergeant of a colonial regiment): one
+ * per character built at creation. It moves the starting attributes and skills before the points
+ * are spent and brings what points cannot buy: perks, abilities, a higher resource maximum,
+ * items on top of what the starting money buys.
+ */
+export const Background = z.strictObject({
+  ...Named,
+  /** Who this is, in the narrator's voice; `description` says what it gives. */
+  flavor: LocalizedText.optional(),
+  /** Icon tile, relative to the universe folder. */
+  icon: AssetPath.optional(),
+  /** The background as a picture, shown on character creation's stage while its card is in focus. */
+  scene: AssetPath.optional(),
+  /** Added to the starting value of an attribute or a skill; the creation ranges still bound the result. */
+  attributes: z.record(Id, Delta).default({}),
+  skills: z.record(Id, Delta).default({}),
+  perks: z.array(Id).default([]),
+  abilities: z.array(Id).default([]),
+  resourceMaxDelta: z.array(z.strictObject({ resource: Id, delta: Delta })).default([]),
+  /** Items the character starts with beside the bought ones. */
+  items: z.array(ArchetypeItem).default([]),
+  /** Money added to the starting money. */
+  money: z.number().int().min(0).default(0),
+});
+export type Background = z.infer<typeof Background>;
+
 /** Alternative starting equipment the player may pick at character creation instead of the archetype's `items`. */
 export const ArchetypeKit = z.strictObject({
   ...Named,
@@ -281,9 +320,15 @@ export const ArchetypeLook = z.strictObject({
 });
 export type ArchetypeLook = z.infer<typeof ArchetypeLook>;
 
-/** Predefined character build: the starting point of character creation. */
+/**
+ * Predefined character build: the starting point of character creation. With a `background` it
+ * is a filled-in sheet of the custom character (`settings.creation.custom`): its attributes and
+ * skills are the final values, `perks` the picked ones, `items` what was bought, and the player
+ * may change all of it by the same rules; what the background gives is not repeated here.
+ */
 export const Archetype = z.strictObject({
   ...Named,
+  background: Id.optional(),
   portrait: AssetPath.optional(),
   /** Other faces of the same build beside `portrait`; the numbers do not change. */
   looks: z.array(ArchetypeLook).default([]),

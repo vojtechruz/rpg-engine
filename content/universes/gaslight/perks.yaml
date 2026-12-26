@@ -1,5 +1,9 @@
+# Perks without a `requirement` come from a background or are picked at creation (two small ones,
+# `settings.creation.custom.perks`); the others are earned in play. A picked perk is smaller than
+# a background and no stronger than an earned one.
 - id: department-reader
   name: { cs: "Čte rejstřík", en: "Reads the index" }
+  flavor: { cs: "Rejstřík katedry má vlastní logiku. Vy jste jeden z mála, kdo ji přežil.", en: "The department's index has a logic of its own. You are one of the few who survived it." }
   description: { cs: "{skill:archive} +10.", en: "{skill:archive} +10." }
   modifiers: [{ skill: archive, value: 10 }]
 - id: knows-the-lodges
@@ -8,10 +12,50 @@
   requirement: { counter: lodge-members-down, gte: 3 }
   modifiers: [{ skill: occult-lore, value: 5 }]
 - id: sickroom-hands
+  scene: images/perks/scene-perk-sickroom-hands.webp
   name: { cs: "Ruce od lůžka", en: "Sickroom hands" }
-  description: { cs: "{skill:medicine} +10.", en: "{skill:medicine} +10." }
-  modifiers: [{ skill: medicine, value: 10 }]
-- id: street-bred
-  name: { cs: "Dítě ulice", en: "Street-bred" }
-  description: { cs: "{skill:stealth} +5, {skill:locks} +5.", en: "{skill:stealth} +5, {skill:locks} +5." }
-  modifiers: [{ skill: stealth, value: 5 }, { skill: locks, value: 5 }]
+  flavor: { cs: "Noci u cizích postelí. Poznáte horečku po hmatu a lháře po tepu.", en: "Nights at other people's bedsides. You know a fever by touch and a liar by the pulse." }
+  description: { cs: "{skill:medicine} +5.", en: "{skill:medicine} +5." }
+  modifiers: [{ skill: medicine, value: 5 }]
+- id: steady-hand
+  scene: images/perks/scene-perk-steady-hand.webp
+  name: { cs: "Pevná ruka", en: "Steady hand" }
+  flavor: { cs: "Na střelnici vás neměli rádi. Sázky rychle ztrácely smysl.", en: "They did not like you at the range. The betting soon lost its point." }
+  description: { cs: "{skill:firearms} +5.", en: "{skill:firearms} +5." }
+  modifiers: [{ skill: firearms, value: 5 }]
+- id: light-step
+  scene: images/perks/scene-perk-light-step.webp
+  name: { cs: "Lehký krok", en: "Light step" }
+  flavor: { cs: "Vrzající schod si pamatujete napoprvé.", en: "You remember a creaking stair the first time." }
+  description: { cs: "{skill:stealth} +5.", en: "{skill:stealth} +5." }
+  modifiers: [{ skill: stealth, value: 5 }]
+- id: latin-and-greek
+  scene: images/perks/scene-perk-latin-and-greek.webp
+  name: { cs: "Latina a řečtina", en: "Latin and Greek" }
+  flavor: { cs: "Klasické vzdělání. Většina zakázaných knih je bohužel psaná právě takhle.", en: "A classical education. Most forbidden books, regrettably, are written in exactly that." }
+  description: { cs: "{skill:occult-lore} +5.", en: "{skill:occult-lore} +5." }
+  modifiers: [{ skill: occult-lore, value: 5 }]
+- id: sergeants-stare
+  scene: images/perks/scene-perk-sergeants-stare.webp
+  name: { cs: "Pohled seržanta", en: "Sergeant's stare" }
+  flavor: { cs: "Nemusíte zvyšovat hlas. Stačí se přestat usmívat.", en: "You need not raise your voice. It is enough to stop smiling." }
+  description: { cs: "{skill:intimidation} +5.", en: "{skill:intimidation} +5." }
+  modifiers: [{ skill: intimidation, value: 5 }]
+- id: hard-to-kill
+  scene: images/perks/scene-perk-hard-to-kill.webp
+  name: { cs: "Tuhý kořínek", en: "Hard to kill" }
+  flavor: { cs: "Přežili jste záškrt, Temži i kuchyni své bytné.", en: "You have survived diphtheria, the Thames and your landlady's cooking." }
+  description: { cs: "Zdraví +2.", en: "Health +2." }
+  resourceMaxDelta: [{ resource: health, delta: 2 }]
+- id: cool-head
+  scene: images/perks/scene-perk-cool-head.webp
+  name: { cs: "Chladná hlava", en: "Cool head" }
+  flavor: { cs: "Když ostatní křičí, vy počítáte východy.", en: "When the others scream, you count the exits." }
+  description: { cs: "Rozvaha +2.", en: "Composure +2." }
+  resourceMaxDelta: [{ resource: composure, delta: 2 }]
+- id: aunts-allowance
+  scene: images/perks/scene-perk-aunts-allowance.webp
+  name: { cs: "Renta od tety", en: "Aunt's allowance" }
+  flavor: { cs: "Teta Agatha neschvaluje, co děláte. Platí ale včas.", en: "Aunt Agatha does not approve of what you do. She pays on time all the same." }
+  description: { cs: "O 5 liber víc na začátku.", en: "Five pounds more at the start." }
+  startingMoney: 5

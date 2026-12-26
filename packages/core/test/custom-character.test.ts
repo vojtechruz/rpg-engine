@@ -26,6 +26,7 @@ const universe: Universe = {
         skills: { spot: 30 },
         attributePoints: 40,
         skillPoints: 160,
+        backgrounds: [],
         perks: ['bookworm', 'steady-hands'],
         perkPicks: 1,
         portraits: ['images/portraits/a.png', 'images/portraits/b.png'],

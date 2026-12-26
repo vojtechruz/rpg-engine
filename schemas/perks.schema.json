@@ -16,6 +16,12 @@
       "requirement": {
         "$ref": "#/$defs/__schema3"
       },
+      "flavor": {
+        "$ref": "#/$defs/__schema1"
+      },
+      "scene": {
+        "$ref": "#/$defs/__schema11"
+      },
       "modifiers": {
         "default": [],
         "type": "array",
@@ -34,7 +40,7 @@
               ]
             },
             "value": {
-              "$ref": "#/$defs/__schema11"
+              "$ref": "#/$defs/__schema12"
             },
             "when": {
               "$ref": "#/$defs/__schema3"
@@ -53,6 +59,32 @@
         "items": {
           "$ref": "#/$defs/__schema0"
         }
+      },
+      "resourceMaxDelta": {
+        "default": [],
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "resource": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "delta": {
+              "$ref": "#/$defs/__schema12"
+            }
+          },
+          "required": [
+            "resource",
+            "delta"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "startingMoney": {
+        "default": 0,
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
       },
       "effects": {
         "default": [],
@@ -91,11 +123,11 @@
                   "$ref": "#/$defs/__schema0"
                 },
                 "delta": {
-                  "$ref": "#/$defs/__schema11"
+                  "$ref": "#/$defs/__schema12"
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -123,7 +155,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -150,7 +182,7 @@
                 },
                 "who": {
                   "default": "party",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -167,11 +199,11 @@
                   "const": "changeMoney"
                 },
                 "delta": {
-                  "$ref": "#/$defs/__schema11"
+                  "$ref": "#/$defs/__schema12"
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -192,7 +224,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -213,7 +245,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -240,7 +272,7 @@
                 },
                 "who": {
                   "default": "actor",
-                  "$ref": "#/$defs/__schema12"
+                  "$ref": "#/$defs/__schema13"
                 }
               },
               "required": [
@@ -428,7 +460,7 @@
                 "audio": {
                   "anyOf": [
                     {
-                      "$ref": "#/$defs/__schema13"
+                      "$ref": "#/$defs/__schema11"
                     },
                     {
                       "type": "object",
@@ -436,7 +468,7 @@
                         "$ref": "#/$defs/__schema2"
                       },
                       "additionalProperties": {
-                        "$ref": "#/$defs/__schema13"
+                        "$ref": "#/$defs/__schema11"
                       }
                     }
                   ]
@@ -770,6 +802,22 @@
         {
           "type": "object",
           "properties": {
+            "background": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "who": {
+              "default": "party-any",
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "required": [
+            "background"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "clue": {
               "$ref": "#/$defs/__schema0"
             },
@@ -885,21 +933,21 @@
       }
     },
     "__schema11": {
+      "type": "string",
+      "pattern": "^[^/\\\\][^\\\\]*$"
+    },
+    "__schema12": {
       "type": "integer",
       "minimum": -9007199254740991,
       "maximum": 9007199254740991
     },
-    "__schema12": {
+    "__schema13": {
       "type": "string",
       "enum": [
         "actor",
         "party",
         "target"
       ]
-    },
-    "__schema13": {
-      "type": "string",
-      "pattern": "^[^/\\\\][^\\\\]*$"
     }
   }
 }

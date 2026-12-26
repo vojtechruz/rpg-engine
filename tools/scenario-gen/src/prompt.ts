@@ -70,7 +70,7 @@ export function systemPrompt(m: PromptMaterial): string {
     `You write scenarios for a data-driven investigative RPG. A scenario is a set of YAML files that a strict loader validates: Zod schemas, reference checks against the universe, and a lint pass. Your output is loaded by code, never read by a human first, so it must validate exactly. You will be told every validation issue and asked to fix it.`,
     `# Rules
 
-- Use only ids that exist in the universe below for skills, attributes, resources, items, enemies, conditions, abilities, perks and random events. Never invent a universe entity; if the brief needs one that is missing, use the closest existing one.
+- Use only ids that exist in the universe below for skills, attributes, resources, items, enemies, conditions, abilities, perks, backgrounds and random events. Never invent a universe entity; if the brief needs one that is missing, use the closest existing one.
 - Ids inside the scenario (locations, clues, options, dialogues, nodes, combats, acts, goals, endings, flags, counters) are kebab-case, ASCII, unique within their kind.
 - Every text players see is a map with one entry per universe language: ${langs}. Czech uses full diacritics. Write prose that is terse, concrete and atmospheric, in the voice of the universe's narrator description.
 - Do not add \`audio\` or \`narration.audio\` paths; recordings are generated later. An \`image\` path like \`images/<location-id>.png\` is fine.

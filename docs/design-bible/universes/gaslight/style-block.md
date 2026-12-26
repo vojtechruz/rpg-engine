@@ -37,3 +37,10 @@ Appended to the subject prompt by hand (or by a project skill) according to
 Always add `--ref docs/design-bible/universes/gaslight/canon/style/<type>.png` for the
 matching type (`location-interior.png` for interiors, `portrait-porter.png` for male or older
 portraits), plus the object's own canon image when it has one.
+
+## Nano Banana
+
+Scenes and locations painted with `framework/tools/generate_nb.py` take this block as
+`--style-file` and, in addition, `light-block-nb.md` as `--light-file` and one finished scene
+of the universe as `--mood-ref`; without them the picture comes out lighter and cooler.
+Items and icons are not made on Nano Banana (03, Produced 2026-12-26).

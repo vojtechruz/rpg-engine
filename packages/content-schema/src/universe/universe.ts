@@ -3,7 +3,7 @@ import { Condition } from '../common/condition.js';
 import { AssetPath, Delta, Id, Percent } from '../common/ids.js';
 import { LanguageCode, LocalizedText } from '../common/text.js';
 import { Interaction } from '../scenario/interaction.js';
-import { Ability, Archetype, Attribute, Enemy, Item, PassiveModifier, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
+import { Ability, Archetype, Attribute, Background, Enemy, Item, PassiveModifier, Perk, Resource, Skill, SkillGroup, StatusCondition } from './entities.js';
 
 export const OddsDisplay = z.enum(['bands', 'exact', 'hidden']);
 export type OddsDisplay = z.infer<typeof OddsDisplay>;
@@ -83,7 +83,8 @@ export const UniverseSettings = z.strictObject({
        * The custom character: a blank archetype the player builds instead of picking one.
        * Every attribute starts at `attributes`, skills at `skills` (an unlisted one follows its
        * base attribute), and the points here replace the ones above; the shifts do not apply,
-       * only the ranges. The player picks a portrait from `portraits`, `perkPicks` of `perks`,
+       * only the ranges. The player picks a portrait from `portraits`, one of `backgrounds`
+       * (its bonuses move the starting values before the points), `perkPicks` of `perks`,
        * and buys items marked `buyableAtStart` for `money`. Absent: no custom characters.
        */
       custom: z
@@ -94,6 +95,8 @@ export const UniverseSettings = z.strictObject({
           skills: z.record(Id, Percent).default({}),
           attributePoints: z.number().int().min(0).default(0),
           skillPoints: z.number().int().min(0).default(0),
+          /** The backgrounds to pick one of; none listed: characters have no background. */
+          backgrounds: z.array(Id).default([]),
           perks: z.array(Id).default([]),
           perkPicks: z.number().int().min(0).default(1),
           portraits: z.array(AssetPath).default([]),
@@ -284,6 +287,7 @@ export const Universe = UniverseManifest.extend({
   conditions: z.array(StatusCondition).default([]),
   abilities: z.array(Ability).default([]),
   perks: z.array(Perk).default([]),
+  backgrounds: z.array(Background).default([]),
   items: z.array(Item).default([]),
   enemies: z.array(Enemy).default([]),
   archetypes: z.array(Archetype).default([]),
@@ -300,6 +304,7 @@ export const universeEntityFiles = {
   'conditions.yaml': z.array(StatusCondition),
   'abilities.yaml': z.array(Ability),
   'perks.yaml': z.array(Perk),
+  'backgrounds.yaml': z.array(Background),
   'items.yaml': z.array(Item),
   'enemies.yaml': z.array(Enemy),
   'archetypes.yaml': z.array(Archetype),
@@ -314,6 +319,7 @@ export const universeFileToKey: Record<keyof typeof universeEntityFiles, keyof U
   'conditions.yaml': 'conditions',
   'abilities.yaml': 'abilities',
   'perks.yaml': 'perks',
+  'backgrounds.yaml': 'backgrounds',
   'items.yaml': 'items',
   'enemies.yaml': 'enemies',
   'archetypes.yaml': 'archetypes',

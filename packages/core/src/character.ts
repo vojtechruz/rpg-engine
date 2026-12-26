@@ -2,7 +2,7 @@ import type { Archetype, LocalizedText, PassiveModifier } from '@rpg-engine/cont
 import { carryState } from './carry.js';
 import { evaluate } from './condition.js';
 import type { EngineContext } from './context.js';
-import { archetypeLook, sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
+import { archetypeLook, isBuilt, sheetBackground, sheetBudget, sheetItems, type CharacterSheet } from './creation.js';
 import { EngineError } from './effects.js';
 import { slotOf, wornIn } from './equipment.js';
 import type { CharacterState, CheckBreakdownLine, GameState } from './state.js';
@@ -84,8 +84,12 @@ export function createCharacter(
   if (budget.issues.length > 0) throw new EngineError('invalid-sheet', budget.issues.map((i) => i.message).join('; '));
   const skills = budget.skills;
   const resources: Record<string, { current: number; max: number }> = {};
+  // A built character has the template's maxima; its background and perks move them.
+  const background = isBuilt(ctx.universe, archetype) ? sheetBackground(ctx.universe, archetype, sheet) : undefined;
+  const own = isBuilt(ctx.universe, archetype) ? (ctx.universe.settings.creation.custom?.resources ?? {}) : archetype.resources;
+  const deltas = [...(background?.resourceMaxDelta ?? []), ...budget.perks.flatMap((id) => ctx.perks.get(id)?.resourceMaxDelta ?? [])];
   for (const r of ctx.universe.resources) {
-    const max = archetype.resources[r.id] ?? r.defaultMax;
+    const max = Math.max(1, (own[r.id] ?? r.defaultMax) + deltas.filter((d) => d.resource === r.id).reduce((sum, d) => sum + d.delta, 0));
     resources[r.id] = { current: max, max };
   }
   const c: CharacterState = {
@@ -99,14 +103,15 @@ export function createCharacter(
     skillXp: {},
     resources,
     conditions: [],
-    perks: [...archetype.perks, ...(sheet.perks ?? [])],
-    abilities: [...archetype.abilities],
+    perks: [...budget.perks],
+    abilities: [...new Set([...archetype.abilities, ...(background?.abilities ?? [])])],
     inventory: [],
     counters: {},
     down: false,
   };
   // What the starting shop left stays in the purse, where the universe has money at all.
   if (ctx.universe.settings.money.enabled) c.money = budget.moneyLeft;
+  if (budget.background !== undefined) c.background = budget.background;
   const portrait = sheet.portrait ?? archetype.portrait;
   if (portrait !== undefined) c.portrait = portrait;
   for (const i of sheetItems(archetype, sheet, ctx.universe)) {

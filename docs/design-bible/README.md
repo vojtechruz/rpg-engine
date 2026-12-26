@@ -2,7 +2,7 @@
 game: rpg-engine
 framework_version: 0.10.0
 status: calibrated       # draft | calibrated | stable; engine layer decided and both universes calibrated 2026-12-06, audio on paper, living stills decided on paper 2026-12-07
-last_updated: 2026-12-11
+last_updated: 2026-12-25
 ---
 
 # Design bible: rpg-engine

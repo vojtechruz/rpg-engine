@@ -7,5 +7,8 @@
   "assets": {
     "directory": "./apps/game/dist/game/browser",
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Branches other than main are built with `npx wrangler preview`, which refuses to run
+  // without this block; it may stay empty (assets and compatibility come from the top level).
+  "previews": {}
 }

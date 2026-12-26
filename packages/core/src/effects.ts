@@ -446,6 +446,12 @@ function earnPerks(ctx: EngineContext, state: GameState): void {
       if (!perk.requirement || !evaluate(ctx, state, perk.requirement, { actorId: c.id })) continue;
       c.perks.push(perk.id);
       for (const a of perk.grantsAbilities) if (!c.abilities.includes(a)) c.abilities.push(a);
+      for (const d of perk.resourceMaxDelta) {
+        const r = c.resources[d.resource];
+        if (!r) continue;
+        r.max = Math.max(1, r.max + d.delta);
+        r.current = Math.min(r.current, r.max);
+      }
       log(state, { kind: 'perk', who: c.id, perk: perk.id });
       for (const e of perk.effects) applyEffect(ctx, state, e, { actorId: c.id });
     }

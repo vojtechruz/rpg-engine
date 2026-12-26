@@ -21,6 +21,8 @@ const ItemAtom = z.strictObject({ item: Id, who: z.enum(['actor', 'party']).defa
 const MoneyAtom = z.strictObject({ money: z.enum(['actor', 'party']), ...Range });
 const HasConditionAtom = z.strictObject({ hasCondition: Id, who: Who.default('actor') });
 const PerkAtom = z.strictObject({ perk: Id, who: Who.default('party-any') });
+/** Where a character comes from: the background picked at creation. */
+const BackgroundAtom = z.strictObject({ background: Id, who: Who.default('party-any') });
 const ClueAtom = z.strictObject({ clue: Id, state: z.enum(['glimpsed', 'noticed', 'resolved']).default('noticed') });
 const TimeAtom = z.strictObject({ time: z.strictObject({ before: Minutes.optional(), after: Minutes.optional() }) });
 const ActAtom = z.strictObject({ act: Id });
@@ -39,6 +41,7 @@ export type Condition =
   | z.infer<typeof MoneyAtom>
   | z.infer<typeof HasConditionAtom>
   | z.infer<typeof PerkAtom>
+  | z.infer<typeof BackgroundAtom>
   | z.infer<typeof ClueAtom>
   | z.infer<typeof TimeAtom>
   | z.infer<typeof ActAtom>
@@ -63,6 +66,7 @@ export const Condition: z.ZodType<Condition, unknown> = z.lazy(() =>
     MoneyAtom,
     HasConditionAtom,
     PerkAtom,
+    BackgroundAtom,
     ClueAtom,
     TimeAtom,
     ActAtom,

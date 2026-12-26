@@ -1,0 +1,72 @@
+# Where a member of the department comes from: one per character. Each moves the starting
+# numbers by the same amount (attributes +10 and +5, skills +10, +10 and +5) and brings one
+# thing the points cannot buy.
+- id: reading-room
+  icon: images/icons/icon-background-reading-room.png
+  scene: images/backgrounds/scene-background-reading-room.webp
+  name: { cs: "Člověk z čítárny", en: "Reading-room hand" }
+  flavor:
+    cs: Deset let mezi rejstříky a farními knihami. Katedra si vás všimla, když jste našli svazek, který podle katalogu neexistoval.
+    en: Ten years among indexes and parish books. The department noticed you when you found a volume the catalogue said did not exist.
+  description:
+    cs: "Vzdělání +10, Postřeh +5. {skill:archive} +10, {skill:search} +10, {skill:occult-lore} +5. Perk Čte rejstřík. Zápisník."
+    en: "Learning +10, Observation +5. {skill:archive} +10, {skill:search} +10, {skill:occult-lore} +5. The perk Reads the index. A notebook."
+  attributes: { learning: 10, observation: 5 }
+  skills: { archive: 10, search: 10, occult-lore: 5 }
+  perks: [department-reader]
+  items: [{ item: notebook }]
+- id: colonial-nco
+  icon: images/icons/icon-background-colonial-nco.png
+  scene: images/backgrounds/scene-background-colonial-nco.webp
+  name: { cs: "Poddůstojník koloniálního pluku", en: "Colonial regiment NCO" }
+  flavor:
+    cs: Vrátili jste se s penzí, jizvou a zvykem sedět čelem ke dveřím. Londýn je tišší než hranice. Ne o moc.
+    en: You came home with a pension, a scar and the habit of sitting with your face to the door. London is quieter than the frontier. Not by much.
+  description:
+    cs: "Síla +10, Nervy +5. {skill:firearms} +10, {skill:melee} +10, {skill:intimidation} +5. Schopnost Zamířit. Dva obvazy."
+    en: "Vigour +10, Nerve +5. {skill:firearms} +10, {skill:melee} +10, {skill:intimidation} +5. The ability Steady aim. Two bandages."
+  attributes: { vigour: 10, nerve: 5 }
+  skills: { firearms: 10, melee: 10, intimidation: 5 }
+  abilities: [steady-aim]
+  items: [{ item: bandage, quantity: 2 }]
+- id: asylum-doctor
+  icon: images/icons/icon-background-asylum-doctor.png
+  scene: images/backgrounds/scene-background-asylum-doctor.webp
+  name: { cs: "Lékař z útulku", en: "Asylum doctor" }
+  flavor:
+    cs: Roky jste poslouchali lidi, kterým nikdo nevěřil. Někteří měli pravdu, a to vám nedává spát.
+    en: For years you listened to people nobody believed. Some of them were right, and that keeps you awake.
+  description:
+    cs: "Vzdělání +10, Vystupování +5. {skill:medicine} +10, {skill:persuasion} +10, {skill:occult-lore} +5. Rozvaha +2. Chloralhydrát."
+    en: "Learning +10, Bearing +5. {skill:medicine} +10, {skill:persuasion} +10, {skill:occult-lore} +5. Composure +2. Chloral."
+  attributes: { learning: 10, bearing: 5 }
+  skills: { medicine: 10, persuasion: 10, occult-lore: 5 }
+  resourceMaxDelta: [{ resource: composure, delta: 2 }]
+  items: [{ item: chloral }]
+- id: street-child
+  icon: images/icons/icon-background-street-child.png
+  scene: images/backgrounds/scene-background-street-child.webp
+  name: { cs: "Dítě ulice", en: "Street-bred" }
+  flavor:
+    cs: Vyrostli jste tam, kam plynové lampy nedosvítí. Znáte každý průchod, každý dvorek a cenu každého mlčení.
+    en: You grew up where the gas lamps do not reach. You know every passage, every yard and the price of every silence.
+  description:
+    cs: "Obratnost +10, Postřeh +5. {skill:stealth} +10, {skill:locks} +10, {skill:evasion} +5. Schopnost Zmizet v davu. Paklíče."
+    en: "Dexterity +10, Observation +5. {skill:stealth} +10, {skill:locks} +10, {skill:evasion} +5. The ability Vanish in the crowd. Lock picks."
+  attributes: { dexterity: 10, observation: 5 }
+  skills: { stealth: 10, locks: 10, evasion: 5 }
+  abilities: [vanish-in-crowd]
+  items: [{ item: lock-picks }]
+- id: fleet-street
+  icon: images/icons/icon-background-fleet-street.png
+  scene: images/backgrounds/scene-background-fleet-street.webp
+  name: { cs: "Novinář z Fleet Street", en: "Fleet Street reporter" }
+  flavor:
+    cs: Psali jste o vraždách za řádkové. Pak jste vyfotografovali něco, co redaktor odmítl otisknout, a katedra vám nabídla místo.
+    en: You wrote up murders at a penny a line. Then you photographed something the editor refused to print, and the department offered you a post.
+  description:
+    cs: "Postřeh +10, Vystupování +5. {skill:persuasion} +10, {skill:search} +10, {skill:archive} +5. Deskový fotoaparát a hořčíkový blesk."
+    en: "Observation +10, Bearing +5. {skill:persuasion} +10, {skill:search} +10, {skill:archive} +5. A plate camera and a magnesium flash."
+  attributes: { observation: 10, bearing: 5 }
+  skills: { persuasion: 10, search: 10, archive: 5 }
+  items: [{ item: plate-camera }, { item: magnesium-flash }]

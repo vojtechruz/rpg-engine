@@ -366,6 +366,22 @@
         {
           "type": "object",
           "properties": {
+            "background": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "who": {
+              "default": "party-any",
+              "$ref": "#/$defs/__schema4"
+            }
+          },
+          "required": [
+            "background"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
             "clue": {
               "$ref": "#/$defs/__schema0"
             },

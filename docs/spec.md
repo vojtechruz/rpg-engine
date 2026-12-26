@@ -114,6 +114,11 @@ Time is the main generic pressure mechanism.
 - **Archetypes** (investigator, fighter, mystic...) are predefined skill
   distributions, starting perks and equipment. The player may take an
   archetype or build a custom character (point allocation).
+- A universe may give characters a **background** (a child of the street, a
+  sergeant of a colonial regiment): one per character, with bonuses and
+  something points cannot buy, then a few small perks. In such a universe an
+  archetype is a custom character filled in beforehand, by the same rules,
+  not a separate kind of build (gaslight, 2026-12-25).
 - Archetypes belong to the universe, not the core.
 
 ### 4.3 What a character has

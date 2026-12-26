@@ -17,6 +17,8 @@ export interface CharacterState {
   id: string;
   name: LocalizedText;
   archetype?: string;
+  /** Where the character comes from: the background picked at creation, if the universe has them. */
+  background?: string;
   portrait?: string;
   /** Who decides for this character. The data is the same either way. */
   controlled: 'player' | 'story';

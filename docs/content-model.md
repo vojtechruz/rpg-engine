@@ -30,6 +30,7 @@ content/
     universe.yaml        manifest: id, name, languages, settings, narrator, scenes (title and settings paintings, the menu's New campaign and Saved games pictures, `table`: the top-down desk or bench play lies on, `watch`: the painted face of the title bar's watch, `newMember`: the picture of the New character card in party creation), barIcons (the universe's own drawings for the title bar buttons), hotspotMarks (pictures for the marks on location paintings: `clue`, `area`; each optional, a missing one keeps the theme's drawn mark; a mark with nothing more to give is greyed by the UI), slotIcons (ghost icons of the three equipment slots `hand`, `ranged`, `armor`, shown faintly in an empty slot tile; each optional, a missing one leaves the tile with its name only)
     attributes.yaml      skill-groups.yaml   skills.yaml      resources.yaml
     conditions.yaml      abilities.yaml      perks.yaml       items.yaml
+    backgrounds.yaml
     enemies.yaml         archetypes.yaml     events.yaml
     images/              relative paths from the YAML: portraits/ (archetypes), items/, enemies/,
                          icons/ (sheets and 64 px tiles), scenes/ (the paintings `scenes` names)
@@ -96,7 +97,7 @@ atoms:
 | `flag` | a story flag | `value` (default true) |
 | `item` | inventory | `who`: `actor` or `party`; `present` |
 | `money` | the purse: `actor` (the acting character's) or `party` (all purses together) | `gte`, `lte`, `eq`; never true where the universe has no money |
-| `hasCondition`, `perk` | character state | `who` |
+| `hasCondition`, `perk`, `background` | character state (`background`: the one picked at creation) | `who` |
 | `clue` | discovery state | `state`: `glimpsed`, `noticed`, `resolved` |
 | `time` | scenario clock | `before`, `after` in minutes |
 | `act` | current act | |
@@ -217,7 +218,7 @@ revealed clues.
 Attributes (with an `icon` tile), skill groups, skills (`icon`), resources (with
 `onDepleted` and a trauma condition), status conditions (modifiers, duration, resource
 max deltas, `icon`), abilities, perks (`requirement` condition, modifiers, granted
-abilities; a perk without `requirement` comes only from an archetype or a creation pick and is never earned or listed as locked), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
+abilities, resource max deltas, `startingMoney`; `flavor` and `scene`, no icon: its card shows a crop of the scene; a perk without `requirement` comes only from an archetype, a background or a creation pick and is never earned or listed as locked), backgrounds (see below), items (weapon, armor, consumable, tool, clue, misc; `weight`; modifiers
 while equipped or carried; script hooks; `image`), enemies (attacks, armor, flee
 modifier, counters they feed, loot; `image`), archetypes (starting values, perks,
 items and alternative equipment `kits`; `portrait`, and `looks`: other faces of the same build the player may pick at creation, each a `portrait` with the `name` and `description` that go with it, e.g. the other grammatical gender), random events (weighted deck with
@@ -250,7 +251,8 @@ triggers and conditions) and settings. Image paths are relative to the universe 
   `attributes` (the flat value every attribute starts at), `skills` (starting
   values; an unlisted skill follows its base attribute, so list them all to
   start low), `attributePoints` / `skillPoints` (they replace the ones above;
-  the shifts do not apply, only the ranges), `perks` and `perkPicks` (the
+  the shifts do not apply, only the ranges), `backgrounds` (the ones it picks
+  exactly one of; none listed: no backgrounds), `perks` and `perkPicks` (the
   perks it may pick and how many), `image` (its own picture: an empty place in the universe's style, on its card and
   until a portrait is picked; without it the card shows a line icon),
   `portraits` (the pool it picks one from; the shipped universes keep four spare
@@ -266,6 +268,24 @@ triggers and conditions) and settings. Image paths are relative to the universe 
 **Ability scenes.** An attribute or a skill may carry `scene`, a square picture of the ability
 at work (design bible 03 `ability_scene`). Character creation shows it in place of the portrait
 while the ability's row is in focus; without it nothing changes.
+
+**Backgrounds** (`backgrounds.yaml`). Where a character comes from: `name`, `flavor` (who this
+is, in the narrator's voice), `description` (what it gives), `icon`, `scene`, and what it gives:
+`attributes` and `skills` (added to the template's starting values before the points are spent;
+the creation ranges still bound the result), `perks`, `abilities`, `resourceMaxDelta`, `items`
+(on top of what the starting money buys) and `money`. A background is worth having for what the
+points cannot buy; keep the numeric part the same size for every background of a universe, so
+changing one never breaks a budget. A perk has the same `flavor` beside its `description`.
+
+**An archetype with a `background`** is a sheet of the custom character filled in beforehand,
+not a build with rules of its own: `attributes` and `skills` are the final values, `perks` the
+picked ones (what the background gives is not repeated), `items` the purchases. With an empty
+sheet it plays exactly as written; the player may change the background, the numbers, the perks
+and the purchases by the template's rules. The loader refuses `abilities`, `resources`, `kits`
+and `money` on it, a perk or background the template does not offer and an item the shop does
+not sell; `packages/core/test/background.test.ts` checks that every shipped one fits the budget
+with every point spent. Gaslight is built this way; an archetype without a background keeps the
+older rules (`creation.attributePoints` and the shifts on top of the archetype).
 
 **Starting shop.** An item with `buyableAtStart: true` and a `price` is sold to a custom
 character before the game; nothing else is, however cheap. A piece of a `consumable` or
