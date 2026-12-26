@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-26T09:22:49+00:00",
+  "generated_at": "2026-12-26T09:40:51+00:00",
   "tool": "tools/cut-icon-sheet/cut_icon_sheet.py",
-  "source_sheet": "content/universes/lovecraft/images/icons/icons-background.png",
-  "source_record": "content/universes/lovecraft/images/icons/icons-background.png.gen.json",
-  "source_sha256": "0079c783bddf1cb177bd079578e7da3965ec0d9723abae48978547a416d6b229",
+  "source_sheet": "content/universes/lovecraft/images/icons/icons-background-2.png",
+  "source_record": "content/universes/lovecraft/images/icons/icons-background-2.png.gen.json",
+  "source_sha256": "07ddd943a3350a197454cdbc55cf241dea86272fe33ed766efed535aff0c808f",
   "cell": {
-    "index": 4,
+    "index": 2,
     "box": [
-      362,
-      684,
-      672,
-      785
+      688,
+      479,
+      998,
+      582
     ]
   },
   "params": {
-    "grid": "3x2",
+    "grid": "3x1",
     "size": 64,
     "padding": 6
   },
@@ -25,5 +25,5 @@
   "asset_type": "icon_background",
   "canon_id": "style-icon",
   "output": "icon-background-rum-runner.png",
-  "sha256": "283c639bb05320dc04ee16eed6fc54add8ea66ba01f4c007f4ed8794472666de"
+  "sha256": "d85236fd5afb8ad9b41abae261f2d93743d751ba364f8a1afa8046ea593dd436"
 }
