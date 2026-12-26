@@ -77,7 +77,7 @@ export function durationText(minutes: number): string {
           <span class="muted small">{{ 'shell.actGoals' | ui }}</span>
           <span class="row gap wrap">
             @for (goal of session.goals(); track goal.id) {
-              <span [class.done]="goal.met">{{ goal.label | t }} <span class="muted">{{ goal.progress }}/{{ goal.required }}</span></span>
+              <span [class.done]="goal.met">{{ goal.label | t }}@if (goal.required > 1) { <span class="muted">{{ goal.progress }}/{{ goal.required }}</span>}</span>
             }
           </span>
         </div>
