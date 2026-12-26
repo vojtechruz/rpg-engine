@@ -117,4 +117,7 @@ carry "Close medium shot, the figure fills about half of the picture" in front. 
 ("a pawnbroker") came back as a youth; age and build are stated. Details the words left out are
 lost: the runaway cab came without a horse until the subject named it, the roof jumper's coat
 flies only when the subject says so. About 6.5 cents a call; the whole round with its trials
-cost 3.36 USD.
+cost 3.36 USD. Five subjects were then rewritten after the author's review, each to say the one thing the
+picture has to show: a bare head when the hat is handed over, the table the vase falls from,
+flame and curtain blown the same way, the leap itself with the horse an arm's length away, a
+crouch for stealth (0.33 USD).
