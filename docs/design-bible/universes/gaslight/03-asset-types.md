@@ -120,4 +120,8 @@ flies only when the subject says so. About 6.5 cents a call; the whole round wit
 cost 3.36 USD. Five subjects were then rewritten after the author's review, each to say the one thing the
 picture has to show: a bare head when the hat is handed over, the table the vase falls from,
 flame and curtain blown the same way, the leap itself with the horse an arm's length away, a
-crouch for stealth (0.33 USD).
+crouch for stealth (0.33 USD). Dexterity and nerve then got new motifs, picked by the author from four numbered
+proposals each: a cat knocks the vase off the mantelpiece (the cause of the fall is in the
+picture), and tea poured under a levelled revolver, the gunman standing face to face across
+the table (the seance read as a ghost story and repeated the cool-head perk). A scene needs
+its cause inside the frame; a threat the figure cannot see reads as an ambush, not as nerve.
