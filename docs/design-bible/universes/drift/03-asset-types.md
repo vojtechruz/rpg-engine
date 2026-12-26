@@ -62,3 +62,21 @@ came out softer than written; accepted.
 ## Machine block
 
 `tokens.yaml` → `asset_types` lists the used types as `name: {inherit: default, overrides…}`.
+
+### Produced (2026-12-26): backgrounds and perks
+
+The six backgrounds have an icon and a scene, the eight perks a card can show have a scene
+(`icon_background`, `background_scene`, `perk_scene` of the engine's 03; a perk has no icon).
+**Scenes by Nano Banana** (`framework/tools/generate_nb.py`, 1K, the style block,
+`light-block-nb.md` and one ability scene as `--mood-ref`), after a pilot of fifteen images
+the same day: nothing was refused in direct wording (boarding troopers firing a pulse rifle,
+a wrench swung into an armed intruder's helmet, a tourniquet on a wounded crewmate, a lock
+bypass into a sealed section, an agent with a drawn sidearm; also the stun baton with its
+electrodes that OpenAI refused five times). With the block the pictures are close to
+indistinguishable from the OpenAI scenes. The mood reference must be a scene of an
+**unrelated subject**, or Nano Banana copies it (the pilot's tourniquet came back as
+`scene-skill-medic`'s twin). Twelve of fourteen were accepted at the first call; the boarding
+came back once as a drawn illustration and passed with another mood reference, the ring-born
+figure had to be told to stand with the boot soles on the wall. **Icons by OpenAI** as before
+(the canon status sheet and `icons-skill.png` as references); cut-out items stay with OpenAI
+too.
