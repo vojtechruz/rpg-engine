@@ -149,7 +149,6 @@ fix inside a good picture works as an edit: the picture itself as the only `--re
 exactly as it is, change only ..." (here: primers on the heads in the box, bullets on the loose
 cartridges) kept everything else in place. Counted things
 have to add up (six missing from the box: four loaded, one in the fingers, one on the table).
-Cost 2.46 USD with all retakes and proposals. The `item-cartridges` cut-out was redrawn by OpenAI
-the same day with two rows of six: the item is a box of twelve and the old cut-out showed six. The four remains closeups
+Cost 2.46 USD with all retakes and proposals. The four remains closeups
 (`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
 `enemies.yaml` and they show the enemy figures, so they move together with those.
