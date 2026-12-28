@@ -98,3 +98,15 @@ gap where the shot-off can stood (what lies on the deck must be missing from the
 range took two more: a camera beside the cans with the shooter far away was turned round by the
 author (the figure near, the target far, as in the other scenes); what works is the shooter large
 in front and, ten metres off, cans the size of a paint tin under their own work light.
+
+### Produced (2026-12-28): item scenes moved to Nano Banana
+
+The nine `scene-item-*` scenes were repainted from their recorded subjects with "Close medium
+shot, the figure and the item fill most of the picture" in front; file names stayed. References:
+the item's cut-out first, then two of the `canon/style/nb-ref-*` scenes (`--ref` and
+`--mood-ref`). Nano Banana blows small hand-held things up when asked to make them "the
+sharpest thing in the picture": the power cell came back as big as the chest, the charge pack
+as long as the forearm, the pistol twice life size. Sizes stated against the glove ("the size
+of a bar of soap", "the grip just fills the glove") brought them back. The wrench was redone
+with its jaws on the bolt. The four remains closeups stay with OpenAI until the enemy figures
+move: clues sit on them by coordinates. Cost: see Lovecraft's 03 (1.64 USD for both).

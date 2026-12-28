@@ -101,3 +101,18 @@ Dodge was rewritten to a leap in mid-air: a figure thrown against a wall reads a
 30 calls, 1.87 USD. After the author's review agility became a leap between roofs and the dodged cargo net
 swings on a slanted rope with a barrel tumbling out: motion has to be drawn, a hanging net and a
 walk along a ridge read as standing still.
+
+### Produced (2026-12-28): item scenes moved to Nano Banana
+
+The ten `scene-item-*` scenes were repainted from their recorded subjects with "Close medium
+shot, the figure and the item fill most of the picture" in front; file names stayed. References:
+the item's cut-out first, then two of the `canon/style/nb-ref-*` scenes (`--ref` and
+`--mood-ref`). Three motifs that were ways round OpenAI's filter were replaced by the plain
+use: the revolver is aimed down a hallway (was: wiped with a cloth), the cartridges are loaded
+into the swung-out cylinder (was: counted into a row), the lock picks open a door (was: "fine
+steel tools" held up at a desk). Two more were redone for size and framing (cellar key,
+knife). What the Gaslight round taught holds here: sizes are given in hands and fingers,
+counted things add up (five places empty in the box: four in the cylinder, one in the
+fingers), and a small fix is an edit pass with the picture itself as the only reference. The
+six remains closeups stay with OpenAI until the enemy figures move: clues sit on them by
+coordinates. Cost for this universe and Drift together: 1.64 USD.

@@ -1,49 +1,40 @@
 {
-  "generated_at": "2026-12-18T17:56:47+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-28T19:36:58+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1024x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "The box of cartridges in use: a figure sits at a desk by lamplight and counts the small brass cylinders out of the open box into a short neat row on the leather blotter, one fingertip resting on the last of them, the box open beside the row. The box is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nThe box of cartridges in use: a figure sits at a desk by lamplight and counts the small brass cylinders out of the open box into a short neat row on the leather blotter, one fingertip resting on the last of them, the box open beside the row. The box is the sharpest thing in the picture and looks exactly like the first reference image. The person is an anonymous figure in a plain dark wool coat, seen from behind or from the side, the face hidden or turned away: nobody in particular, the item is the subject. 1920s New England harbour town. Square composition, the action in the middle third, medium shot, the lower left corner kept empty, quiet and dark with no objects in it, no other characters, nothing supernatural, no blood, no text, letters or numbers anywhere. The first attached image fixes what the item looks like; the second attached image is only a reference for the drawing style and light.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the first attached image exactly as it is: the same framing, the same two hands, the same revolver with its cylinder swung out, the same cartridge being pushed in, the same desk and box, the same charcoal drawing manner, nothing moved, nothing resized. Change only this:\n1. The cylinder's rear face shows exactly four round brass cartridge heads and two empty dark chambers; the cartridge in the fingers is going into one of the two empty chambers.\n2. The box holds two rows of five places. Exactly five cartridges stand in it heads up and five places are empty, so that the five cartridges missing from the box are the four in the cylinder and the one in the fingers. Nothing lies loose on the desk.\n3. Every cartridge head, in the cylinder and in the box, is the same: flat brass with a rim and a small round primer.\n4. A warm light from a kerosene lamp outside the picture, upper left: a soft warm brown-amber glow on the hands, the brass and the desk top, the rest staying charcoal dark.\nNothing else changes. No text, letters or numbers anywhere. Square picture.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image exactly as it is: the same framing, the same two hands, the same revolver with its cylinder swung out, the same cartridge being pushed in, the same desk and box, the same charcoal drawing manner, nothing moved, nothing resized. Change only this:\n1. The cylinder's rear face shows exactly four round brass cartridge heads and two empty dark chambers; the cartridge in the fingers is going into one of the two empty chambers.\n2. The box holds two rows of five places. Exactly five cartridges stand in it heads up and five places are empty, so that the five cartridges missing from the box are the four in the cylinder and the one in the fingers. Nothing lies loose on the desk.\n3. Every cartridge head, in the cylinder and in the box, is the same: flat brass with a rim and a small round primer.\n4. A warm light from a kerosene lamp outside the picture, upper left: a soft warm brown-amber glow on the hands, the brass and the desk top, the rest staying charcoal dark.\nNothing else changes. No text, letters or numbers anywhere. Square picture.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
   "refs": [
     {
-      "path": "content/universes/lovecraft/images/items/item-cartridges.png",
-      "sha256": "ec910dd4b9169cabb8690994ecad2f67b332eba72c8f0ba65d09c91de85fd201",
-      "role": "content: what the item looks like"
-    },
-    {
-      "path": "content/universes/lovecraft/images/skills/scene-skill-lockpicking.webp",
-      "sha256": "7f1d6cfdf557ed33ba1689b9bf85e3c5fae28168bca15cc1aefb119dfa20bb27",
-      "role": "style and light only (converted to PNG for the request)"
+      "path": "(first take of this scene, not kept in the repo)",
+      "sha256": "387d31afa32a9c804d1c189cf5b1ddc7d883e9bcf7db2a31db63fa359d4c325f",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 2082,
-    "input_tokens_details": {
-      "image_tokens": 1280,
-      "text_tokens": 802
-    },
-    "output_tokens": 439,
-    "output_tokens_details": {
-      "image_tokens": 439,
-      "text_tokens": 0
-    },
-    "total_tokens": 2521
+    "input_tokens": 1952,
+    "output_text_tokens": 3592,
+    "output_image_tokens": 1120,
+    "cost": 0.074664824
   },
-  "notes": "Item scene for the character sheet's stage (item cartridges in use); the icon as content reference, an ability scene as style reference; an anonymous figure with the face hidden. Accepted first attempt.",
+  "notes": "Item scene for the character sheet's stage (item cartridges in use); the item cut-out as content reference; an anonymous figure with the face hidden. Nano Banana take that replaces the OpenAI one of 2026-12-18 (sha256 c2e9aa751e60); two of the original ability scenes (canon/style/nb-ref) as colour references. New motif: the revolver is loaded from the open box (the revolver's cut-out as a second content reference), seen from behind over the hands; the OpenAI motif of cartridges counted into a row was a way round its filter. Finished with an edit pass over the first take (that take as the only reference) so the count adds up: five places empty in the box, four cartridges in the cylinder, one in the fingers; the same pass added the warm lamp light.",
   "output": "scene-item-cartridges.webp",
-  "sha256": "c2e9aa751e60e2adea14fb7610de2dddd7bd65f242179dd661d42b2fe6391577",
-  "sha256_generated": "166e4f35ee68b160e113b21ef1f0f0697cedeabac22fbb5e564cd0afacb883bc",
-  "asset_type": "item_scene",
+  "sha256": "882de3e14ab2fdb211a3697309b876ba61ab7d18faffc21dae108e65812e0aa6",
+  "sha256_generated": "c4a0b6885c90748a7d78905869f94ec506406fd8899d1475d2220e088db9ad60",
   "post_processing": [
-    "converted PNG -> WebP quality 86 (Pillow), 1024 x 1024 kept"
+    "converted PNG -> WebP quality 85 (Pillow), 1024 x 1024 kept"
   ],
-  "shipped": "webp q86, 1024 px"
+  "asset_type": "item_scene",
+  "shipped": "webp q85, 1024 px"
 }
