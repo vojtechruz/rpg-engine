@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:23:49+00:00",
+  "generated_at": "2026-12-28T22:45:28+00:00",
   "tool": "fal-queue-api",
   "endpoint": "google/nano-banana-3/edit",
   "model": "google/nano-banana-3",
@@ -13,25 +13,30 @@
   "style": null,
   "light_file": null,
   "light": null,
-  "subject": "Repaint the first attached image exactly as it is: the same hallway, the same open door, the same Gladstone bag and furled umbrella, the same street lamp, the same light and brushwork. Change only the carriage seen through the doorway: it is a hansom cab seen from the side, a small closed black cab body on exactly two large spoked wheels (no small front wheels, no second axle), one horse in front between the two shafts, and the driver sitting alone on a small high seat at the very back of the cab, behind and above the roof, the reins running forward over the roof to the horse; nobody sits in front of the cab body; one small cab lamp on its side. Make the street outside a little darker and foggier, the street lamp its main light. No text anywhere.",
-  "prompt": "Repaint the first attached image exactly as it is: the same hallway, the same open door, the same Gladstone bag and furled umbrella, the same street lamp, the same light and brushwork. Change only the carriage seen through the doorway: it is a hansom cab seen from the side, a small closed black cab body on exactly two large spoked wheels (no small front wheels, no second axle), one horse in front between the two shafts, and the driver sitting alone on a small high seat at the very back of the cab, behind and above the roof, the reins running forward over the roof to the horse; nobody sits in front of the cab body; one small cab lamp on its side. Make the street outside a little darker and foggier, the street lamp its main light. No text anywhere.",
+  "subject": "Repaint the first attached image exactly as it is: the same open front door, the same Gladstone bag and furled umbrella, the same view through the doorway with the street lamp and the two-wheeled hansom cab with its driver on the high seat at the back, the same light and brushwork. Change only the bare hallway walls, which are now furnished like a London hallway of 1888, as in the second attached image: at the far left a small hall table against the wall with a lit oil lamp with a glass chimney on it and a shallow brass dish; above it a framed picture in a dark gilt frame; next to it a heavy dark overcoat hanging from a hook; a patterned runner carpet on the floor; at the right the foot of a staircase with a dark turned newel post with a ball top, a handrail and turned balusters going up out of the picture, and dark panelled wainscot below it. The furnishings stay in warm shadow, simple and dark, so the doorway remains the one clear subject. Warm brown-orange colour key. No text anywhere.",
+  "prompt": "Repaint the first attached image exactly as it is: the same open front door, the same Gladstone bag and furled umbrella, the same view through the doorway with the street lamp and the two-wheeled hansom cab with its driver on the high seat at the back, the same light and brushwork. Change only the bare hallway walls, which are now furnished like a London hallway of 1888, as in the second attached image: at the far left a small hall table against the wall with a lit oil lamp with a glass chimney on it and a shallow brass dish; above it a framed picture in a dark gilt frame; next to it a heavy dark overcoat hanging from a hook; a patterned runner carpet on the floor; at the right the foot of a staircase with a dark turned newel post with a ball top, a handrail and turned balusters going up out of the picture, and dark panelled wainscot below it. The furnishings stay in warm shadow, simple and dark, so the doorway remains the one clear subject. Warm brown-orange colour key. No text anywhere.",
   "refs": [
     {
       "path": "(previous take of this scene, not kept in the repo)",
-      "sha256": "f3d957b8bcbe55c2c9af05bfe47909406323da619f4d4123ac9d867690c1771c",
+      "sha256": "58249e1be7b145051188d3c75d4c76dabb6f520b72d5c735d932d014d9dbd942",
+      "role": "style"
+    },
+    {
+      "path": "(the OpenAI original of this scene, as in main before this change)",
+      "sha256": "8df7358c9a295145d5595403f35d54a7c3d9057c3a50f637efbb55f16109e449",
       "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 1288,
-    "output_text_tokens": 1701,
+    "input_tokens": 2467,
+    "output_text_tokens": 1448,
     "output_image_tokens": 1680,
-    "cost": 0.076573875
+    "cost": 0.076421412
   },
-  "notes": "Redrawn 2026-12-28 with Nano Banana in the warm key (stage 3 of the conversion; replaces the OpenAI picture of 2026-12-07): first take, then an edit pass on the picture itself (the carriage redrawn as a two-wheeled hansom with the driver at the back, darker street). PNG master not committed.",
+  "notes": "Redrawn 2026-12-28 with Nano Banana in the warm key (stage 3 of the conversion; replaces an OpenAI picture): edit passes on the picture itself: the carriage redrawn as a two-wheeled hansom, then the hallway furnished as in the OpenAI original (hall table with lamp, picture, coat, runner, staircase). PNG master not committed.",
   "output": "menu-new-campaign.webp",
-  "sha256": "6e0d3d3174c78bbf56adec77a6e451ff4f6a4dbda339b7ac5f4cf6701c0f4a30",
-  "sha256_generated": "58249e1be7b145051188d3c75d4c76dabb6f520b72d5c735d932d014d9dbd942",
+  "sha256": "d6f62fc0db9bef4a1008d6ec872bbe10e86cc676afbeeb8dd20322d459561124",
+  "sha256_generated": "5515c31ef6a7879416439608038e980566399c128b49a7bc4e0827e9b98d7299",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS, centre crop of at most a few pixels)",
     "WebP q85 (Pillow)"
