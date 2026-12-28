@@ -125,3 +125,16 @@ proposals each: a cat knocks the vase off the mantelpiece (the cause of the fall
 picture), and tea poured under a levelled revolver, the gunman standing face to face across
 the table (the seance read as a ghost story and repeated the cool-head perk). A scene needs
 its cause inside the frame; a threat the figure cannot see reads as an ambush, not as nerve.
+
+**Item scenes moved to Nano Banana (2026-12-28).** The fourteen `scene-item-*` scenes were
+repainted from their recorded subjects with "Close medium shot, the figure and the item fill
+most of the picture" in front; the file names stayed. References: the item's cut-out first (it
+fixes what the item looks like), one warm canon scene as `--ref` and another as `--mood-ref`
+(interior or exterior group by where the scene plays). Eleven passed at the first call. Three
+subjects were rewritten: the bandage is wound seen over the shoulder (the knot pulled with the
+teeth put the face in full view), the sword cane's blade is drawn a hand's width (a seam of
+steel did not show), the revolver is a close shot at hip height (a full figure came back with
+the hand on top of the frame). Nano Banana is weak at a hand around a pistol grip; the smaller
+the gun in the frame, the worse. Cost 1.15 USD with the retakes. The four remains closeups
+(`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
+`enemies.yaml` and they show the enemy figures, so they move together with those.
