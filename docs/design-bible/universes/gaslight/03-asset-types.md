@@ -144,6 +144,6 @@ need), a veiled lady draws the derringer from her handbag, and the planchette ha
 pentagram in a double circle instead of loops (the author's pick of five proposals). A mechanism
 has to be spelled out: the revolver loads correctly only when the subject says it is broken open
 like a shotgun and the cartridge goes bullet-first into the rear face of the cylinder. Cost
-1.98 USD with all retakes and proposals. The four remains closeups
+2.14 USD with all retakes and proposals. The four remains closeups
 (`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
 `enemies.yaml` and they show the enemy figures, so they move together with those.
