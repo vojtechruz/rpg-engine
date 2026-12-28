@@ -94,6 +94,7 @@ case spilling tools), composure (sparks and two crew in panic around the calm on
 picture shows what the calm is against) and marksmanship (four cans far apart on a near crate:
 small targets in a tight row read as one block). A second review changed two again: composure shows the crew member working the fault at
 the console among red warnings (calm with nothing to do reads as idleness), and the range has a
-gap where the shot-off can stood (what lies on the deck must be missing from the row). A third pass put the range's camera beside the targets, cans large in front and the shooter
-small at the far end of the bay (small targets and a long range fit one picture only this way),
-and gave the control room a lit red beacon and a fall of sparks from the ceiling.
+gap where the shot-off can stood (what lies on the deck must be missing from the row). A third pass gave the control room a lit red beacon and a fall of sparks from the ceiling. The
+range took two more: a camera beside the cans with the shooter far away was turned round by the
+author (the figure near, the target far, as in the other scenes); what works is the shooter large
+in front and, ten metres off, cans the size of a paint tin under their own work light.
