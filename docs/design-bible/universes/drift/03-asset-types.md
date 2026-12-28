@@ -92,4 +92,6 @@ contrast than the OpenAI ones and show the crew member from the front more often
 16 calls, 1.01 USD. After the author's review three were rewritten: reflexes (the body stretched in mid-air, the
 case spilling tools), composure (sparks and two crew in panic around the calm one, so the
 picture shows what the calm is against) and marksmanship (four cans far apart on a near crate:
-small targets in a tight row read as one block).
+small targets in a tight row read as one block). A second review changed two again: composure shows the crew member working the fault at
+the console among red warnings (calm with nothing to do reads as idleness), and the range has a
+gap where the shot-off can stood (what lies on the deck must be missing from the row).
