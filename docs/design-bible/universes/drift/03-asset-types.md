@@ -80,3 +80,21 @@ came back once as a drawn illustration and passed with another mood reference, t
 figure had to be told to stand with the boot soles on the wall. **Icons by OpenAI** as before
 (the canon status sheet and `icons-skill.png` as references); cut-out items stay with OpenAI
 too.
+
+### Produced (2026-12-26): ability scenes moved to Nano Banana
+
+The six attribute and ten skill scenes were repainted from their recorded subjects with
+`generate_nb.py`; the file names stayed. References: `location.png` and one original scene as
+`--ref`, another original as `--mood-ref`, always scenes of other subjects (four originals are
+kept as `canon/style/nb-ref-*.webp`). All sixteen were accepted at the first call; with
+references of other subjects nothing was copied. The pictures are a little greyer and lower in
+contrast than the OpenAI ones and show the crew member from the front more often (visor dark).
+16 calls, 1.01 USD. After the author's review three were rewritten: reflexes (the body stretched in mid-air, the
+case spilling tools), composure (sparks and two crew in panic around the calm one, so the
+picture shows what the calm is against) and marksmanship (four cans far apart on a near crate:
+small targets in a tight row read as one block). A second review changed two again: composure shows the crew member working the fault at
+the console among red warnings (calm with nothing to do reads as idleness), and the range has a
+gap where the shot-off can stood (what lies on the deck must be missing from the row). A third pass gave the control room a lit red beacon and a fall of sparks from the ceiling. The
+range took two more: a camera beside the cans with the shooter far away was turned round by the
+author (the figure near, the target far, as in the other scenes); what works is the shooter large
+in front and, ten metres off, cans the size of a paint tin under their own work light.
