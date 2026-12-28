@@ -115,4 +115,10 @@ knife). What the Gaslight round taught holds here: sizes are given in hands and 
 counted things add up (five places empty in the box: four in the cylinder, one in the
 fingers), and a small fix is an edit pass with the picture itself as the only reference. The
 six remains closeups stay with OpenAI until the enemy figures move: clues sit on them by
-coordinates. Cost for this universe and Drift together: 1.64 USD.
+coordinates. After the author's review six were
+redone: the cartridges from the same angle as Gaslight's (from behind over the grip), the
+bandage already wound with the roll on the blanket (it hung in the air), a full-size cellar
+door (the close shot read as a hatch), the lantern over a stair going down into the dark, the
+study door full size with the figure right at it, the coat down to the calf. A door needs its
+size stated against the figure (knob at hip height, top above the head). Cost for this
+universe and Drift together: 2.49 USD.

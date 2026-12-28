@@ -109,4 +109,8 @@ sharpest thing in the picture": the power cell came back as big as the chest, th
 as long as the forearm, the pistol twice life size. Sizes stated against the glove ("the size
 of a bar of soap", "the grip just fills the glove") brought them back. The wrench was redone
 with its jaws on the bolt. The four remains closeups stay with OpenAI until the enemy figures
-move: clues sit on them by coordinates. Cost: see Lovecraft's 03 (1.64 USD for both).
+move: clues sit on them by coordinates. After the author's review five were redone: a pale keycard on a dark reader with
+a green ring (grey on grey was lost), medkit and toolkit with lids that match their bodies,
+the power cell slid sideways into the side of the chest unit (it went in towards the chest),
+the wrench in a close shot with the bolt head between its jaws. A thing that plugs into
+something needs its direction stated. Cost: see Lovecraft's 03 (2.49 USD for both).
