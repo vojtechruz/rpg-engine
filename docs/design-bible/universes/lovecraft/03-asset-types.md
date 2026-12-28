@@ -121,8 +121,9 @@ bandage already wound with the roll on the blanket (it hung in the air), a full-
 door (the close shot read as a hatch), the lantern over a stair going down into the dark, the
 study door full size with the figure right at it, the coat down to the calf. A door needs its
 size stated against the figure (knob at hip height, top above the head). Cost for this
-universe and Drift together: 3.28 USD. A second review round: a swung-out cylinder leaves an empty
+universe and Drift together: 3.34 USD. A second review round: a swung-out cylinder leaves an empty
 window in the frame (say so, or the gun comes back closed with a second cylinder beside it);
 a door has its lock on the edge opposite the hinges; a cellar door is reached by steps going
 down. In the end the loading scene was drawn from scratch with a top-break revolver, as in
-Gaslight: Nano Banana draws a broken-open gun right and a swung-out cylinder wrong.
+Gaslight: Nano Banana draws a broken-open gun right and a swung-out cylinder wrong. The box in that scene and the `item-cartridges` cut-out (redrawn by OpenAI the
+same day) now show twelve, the pack the game sells; both had ten.

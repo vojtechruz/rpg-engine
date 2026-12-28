@@ -116,5 +116,5 @@ the wrench in a close shot with the bolt head between its jaws. A thing that plu
 something needs its direction stated. A second review round asked what the
 things are for and whether they fit: the wrench tightens a nut on a leaking pipe flange, the
 injector plugs into a port on the suit instead of piercing it, the power cell goes into a hip
-pack deep enough to hold it. Cost: see Lovecraft's 03 (3.28 USD for both). The power cell finally goes into a slot in the side of the backpack,
+pack deep enough to hold it. Cost: see Lovecraft's 03 (3.34 USD for both). The power cell finally goes into a slot in the side of the backpack,
 seen from behind; a pack invented for the hip floated beside the leg.
