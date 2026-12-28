@@ -113,4 +113,7 @@ move: clues sit on them by coordinates. After the author's review five were redo
 a green ring (grey on grey was lost), medkit and toolkit with lids that match their bodies,
 the power cell slid sideways into the side of the chest unit (it went in towards the chest),
 the wrench in a close shot with the bolt head between its jaws. A thing that plugs into
-something needs its direction stated. Cost: see Lovecraft's 03 (2.49 USD for both).
+something needs its direction stated. A second review round asked what the
+things are for and whether they fit: the wrench tightens a nut on a leaking pipe flange, the
+injector plugs into a port on the suit instead of piercing it, the power cell goes into a hip
+pack deep enough to hold it. Cost: see Lovecraft's 03 (2.98 USD for both).
