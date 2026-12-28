@@ -135,6 +135,10 @@ subjects were rewritten: the bandage is wound seen over the shoulder (the knot p
 teeth put the face in full view), the sword cane's blade is drawn a hand's width (a seam of
 steel did not show), the revolver is a close shot at hip height (a full figure came back with
 the hand on top of the frame). Nano Banana is weak at a hand around a pistol grip; the smaller
-the gun in the frame, the worse. Cost 1.15 USD with the retakes. The four remains closeups
+the gun in the frame, the worse. After the author's review three more were redone (0.38 USD):
+the lantern man stands whole on level cobbles (the first take cut him off at the waist behind a
+kerb), the cartridges are loaded into the revolver from the open box (the box tied with twine
+beside a coat was a way round OpenAI's filter, which Nano Banana does not need), and the
+planchette has drawn an eye over a noose instead of loops. Cost 1.53 USD with all retakes. The four remains closeups
 (`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
 `enemies.yaml` and they show the enemy figures, so they move together with those.
