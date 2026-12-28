@@ -144,7 +144,9 @@ need), a veiled lady draws the derringer from her handbag, and the planchette ha
 pentagram in a double circle instead of loops (the author's pick of five proposals). A mechanism
 has to be spelled out: the revolver loads correctly only when the subject says it is broken open
 like a shotgun and the cartridge goes bullet-first into the rear face of the cylinder. Sizes too: "large in the picture" gave a
-cylinder twice life size against the hands, sizes given in fingers came back right. Cost
-2.28 USD with all retakes and proposals. The four remains closeups
+cylinder twice life size against the hands, sizes given in fingers came back right. A small
+fix inside a good picture works as an edit: the picture itself as the only `--ref` and "repaint
+exactly as it is, change only ..." (here: primers on the heads in the box, bullets on the loose
+cartridges) kept everything else in place. Cost 2.35 USD with all retakes and proposals. The four remains closeups
 (`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
 `enemies.yaml` and they show the enemy figures, so they move together with those.
