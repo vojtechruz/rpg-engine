@@ -125,3 +125,30 @@ proposals each: a cat knocks the vase off the mantelpiece (the cause of the fall
 picture), and tea poured under a levelled revolver, the gunman standing face to face across
 the table (the seance read as a ghost story and repeated the cool-head perk). A scene needs
 its cause inside the frame; a threat the figure cannot see reads as an ambush, not as nerve.
+
+**Item scenes moved to Nano Banana (2026-12-28).** The fourteen `scene-item-*` scenes were
+repainted from their recorded subjects with "Close medium shot, the figure and the item fill
+most of the picture" in front; the file names stayed. References: the item's cut-out first (it
+fixes what the item looks like), one warm canon scene as `--ref` and another as `--mood-ref`
+(interior or exterior group by where the scene plays). Eleven passed at the first call. Three
+subjects were rewritten: the bandage is wound seen over the shoulder (the knot pulled with the
+teeth put the face in full view), the sword cane's blade is drawn a hand's width (a seam of
+steel did not show), the revolver is a close shot at hip height (a full figure came back with
+the hand on top of the frame). Nano Banana is weak at a hand around a pistol grip; the smaller
+the gun in the frame, the worse. After the author's review, in two rounds, four got new pictures:
+the lantern lights an opened stone coffin in a crypt (the first take cut the man off at the
+waist behind a kerb; a place where the lantern is the only light says why he carries it), the
+cartridges are a detail of two hands loading the revolver's cylinder from the open box (the box
+tied with twine beside a coat was a way round OpenAI's filter, which Nano Banana does not
+need), a veiled lady draws the derringer from her handbag, and the planchette has drawn a
+pentagram in a double circle instead of loops (the author's pick of five proposals). A mechanism
+has to be spelled out: the revolver loads correctly only when the subject says it is broken open
+like a shotgun and the cartridge goes bullet-first into the rear face of the cylinder. Sizes too: "large in the picture" gave a
+cylinder twice life size against the hands, sizes given in fingers came back right. A small
+fix inside a good picture works as an edit: the picture itself as the only `--ref` and "repaint
+exactly as it is, change only ..." (here: primers on the heads in the box, bullets on the loose
+cartridges) kept everything else in place. Counted things
+have to add up (six missing from the box: four loaded, one in the fingers, one on the table).
+Cost 2.46 USD with all retakes and proposals. The four remains closeups
+(`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
+`enemies.yaml` and they show the enemy figures, so they move together with those.
