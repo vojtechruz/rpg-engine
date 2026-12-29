@@ -156,10 +156,14 @@ positions in the YAML are unchanged. Three things did not come by themselves:
   closeups of enemies who are not painted into the location at all (the hounds, the kerosene
   crew, the ledger keeper), which is the better pattern.
 
-People painted into a location who should be gone later, not yet handled with
-`imageVariants`: the three men, the hound and the professor in the cellar (fight
-`cellar-ritual`), the guard on the warehouse floor (fight `warehouse-guard`, mandatory), the
-professor in the warehouse office and the librarian once the library is closed. The reading
+People painted into a location who leave it (2026-12-29, `imageVariants`): the cellar after
+the ritual is broken (`ritual-interrupted`: the three men and the hound gone, the professor
+still in the salt ring), the warehouse floor once the guard has lost the fight (`guard-down`,
+set only by the fight: talked down, slipped past or shown the medallion he is still there)
+and the library after closing time (`library-closed`: no librarian). Each is an edit pass on
+the location's master. The marks of the ritual and of the guard go with them. The professor
+in the warehouse office has no variant: freeing him ends the scenario, so the room is never
+seen without him. The reading
 room got an edit pass so that it shows the twelve kerosene tins of the clue text (it had
 three churns), and the cans closeup was redrawn from it. Portraits (`*.png`) stay with
 stage 5. Cost: 6.42 USD.
