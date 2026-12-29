@@ -16,9 +16,12 @@
   parent: salt-warehouse
   name: { cs: "Hala skladu", en: "Warehouse floor" }
   description:
-    cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke kanceláři vzadu. U jejích dveří stojí muž s revolverem.
-    en: Sacks of salt to the ceiling. Between them a narrow path to the office at the back. A man with a revolver stands at its door.
+    cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke dveřím kanceláře vzadu.
+    en: Sacks of salt to the ceiling. Between them a narrow path to the office door at the back.
   image: images/warehouse-floor.webp
+  # Only a won fight removes him: talked down, slipped past or shown the medallion, he is still there.
+  imageVariants:
+    - { if: { flag: guard-down }, image: images/warehouse-floor-no-guard.webp }
   narration:
     text: { cs: "Sůl vám skřípe pod botami. Je jí tu dost na to, aby pohřbila město.", en: "Salt grinds under your boots. There is enough here to bury the town." }
     audio: { cs: audio/cs/location-warehouse-floor.mp3, en: audio/en/location-warehouse-floor.mp3 }
@@ -33,6 +36,7 @@
       label: { cs: "Muž s revolverem", en: "The man with the revolver" }
       position: { x: 0.7, y: 0.5 }
       image: images/clue-the-guard.webp
+      visibleIf: { not: { flag: guard-down } }
       blocksProgress: true
       interaction:
         type: choice

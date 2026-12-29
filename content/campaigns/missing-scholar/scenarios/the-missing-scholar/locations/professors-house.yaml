@@ -281,6 +281,8 @@
     cs: Schody vedou hlouběji, než by dům měl sahat. Stěny jsou vlhké. Dole svítí svíčky.
     en: The stairs go deeper than the house should reach. The walls are damp. Candles burn below.
   image: images/cellar.webp
+  imageVariants:
+    - { if: { flag: ritual-interrupted }, image: images/cellar-after-ritual.webp }
   narration:
     text: { cs: "Tady končí dům a začíná něco jiného.", en: "Here the house ends and something else begins." }
     audio: { cs: audio/cellar-enter.mp3, en: audio/en/location-cellar.mp3 }
@@ -292,6 +294,7 @@
       label: { cs: "Obřad", en: "The ritual" }
       position: { x: 0.5, y: 0.6 }
       image: images/clue-the-ritual.webp
+      visibleIf: { not: { flag: ritual-interrupted } }
       interaction:
         type: combat
         text:

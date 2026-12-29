@@ -10,6 +10,7 @@ environment:
 minutesPerRound: 1
 onVictory:
   - { type: setFlag, flag: guard-passed }
+  - { type: setFlag, flag: guard-down }
 onDefeat:
   - { type: endScenario, ending: overwhelmed }
 onFlee: []
