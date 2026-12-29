@@ -144,6 +144,8 @@ describe('the missing scholar', () => {
     expect(state.pending).toEqual({ type: 'combat', combat: 'cellar-ritual', clue: 'the-ritual' });
     expect(state.environment.map((m) => m.value)).toEqual([-25]);
     expect(state.combat?.order).toEqual(['c1', 'cultist-1', 'c2', 'cultist-2', 'armed-cultist-1', 'hound-1']);
+    // The fight weakens its two plain cultists; the armed one keeps the enemy's own health.
+    expect(state.combat?.enemies.map((e) => e.maxHealth)).toEqual([4, 4, 9, 15]);
     // Fight: our rolls succeed, theirs miss, until nobody stands against us.
     const enemyMiss = [any, any, high, any, any, high, any, any, high, any, any, high];
     for (let i = 0; i < 60 && state.combat; i++) {

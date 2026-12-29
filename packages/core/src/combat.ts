@@ -99,7 +99,8 @@ export function initCombat(ctx: EngineContext, state: GameState, combatId: strin
     for (let i = 0; i < group.count; i++) {
       const n = (perKind.get(group.enemy) ?? 0) + 1;
       perKind.set(group.enemy, n);
-      enemies.push({ id: `${group.enemy}-${n}`, enemy: group.enemy, index: n, health: enemy.health, maxHealth: enemy.health, down: false });
+      const health = group.health ?? enemy.health;
+      enemies.push({ id: `${group.enemy}-${n}`, enemy: group.enemy, index: n, health, maxHealth: health, down: false });
     }
   }
   // Between fights there is always time to reload.

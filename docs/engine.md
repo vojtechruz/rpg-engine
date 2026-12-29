@@ -242,7 +242,8 @@ member (50 when the universe names none), of `speed` for an enemy. Higher goes
 first; on a tie a party member goes before an enemy, then whoever was listed
 earlier. The order holds to the end of the fight and the rolls are kept in
 `state.combat.initiative` (the order row shows them as a tooltip). There is no
-surprise and no ambush yet.
+surprise and no ambush yet. A fight's enemy group may set `health` to give its
+enemies another health than the enemy's own, for that fight only.
 
 The player controls every party member. An enemy's turn is an action of its own:
 when `combatView().enemyTurn` is set (and `actor` is not), `combatEnemyTurn()`
