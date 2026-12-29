@@ -16,8 +16,8 @@
   parent: salt-warehouse
   name: { cs: "Hala skladu", en: "Warehouse floor" }
   description:
-    cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke kanceláři vzadu. U jejích dveří stojí muž s revolverem.
-    en: Sacks of salt to the ceiling. Between them a narrow path to the office at the back. A man with a revolver stands at its door.
+    cs: Pytle soli až ke stropu. Mezi nimi úzká cesta ke dveřím kanceláře vzadu.
+    en: Sacks of salt to the ceiling. Between them a narrow path to the office door at the back.
   image: images/warehouse-floor.webp
   # Only a won fight removes him: talked down, slipped past or shown the medallion, he is still there.
   imageVariants:
