@@ -168,4 +168,9 @@ location and the map came back brown, the three exterior closeups kept their gre
 and were warmed in Pillow; the grille came back lighter and was darkened to its source. On the
 map the river went as brown as the city and was cooled back to a dark grey-green in Pillow. The
 pawnbroker's portrait stays with OpenAI (portraits move later, with the cut-out kinds). 2K, 3:2, about 8 cents
-a picture, 0.86 USD in all.
+a picture, 0.86 USD in all. The pairs of location and
+closeup were then checked against the engine's rule "A closeup and its overview agree" and three
+pictures corrected (0.21 USD): the token's closeup is now the reading-room table itself, cut out
+and repainted close; the index closeup got the room's framed moth and lost a ladder; on the river
+stair the watcher wears the hooded cloak of his closeup, the docker stands under the lamp and the
+tide is out.

@@ -38,15 +38,41 @@
     "output_image_tokens": 1680,
     "cost": 0.074212527
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. PNG master not committed.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. Edit pass for agreement with the location (2026-12-29): the framed moth of the reading room added between the bust and the bell jar, the ladder taken out (in the room it stands at the far right wall). PNG master not committed.",
   "output": "clue-case-index.webp",
-  "sha256": "1af8a996fc4fadc67682a0008434219a2f5462fddad9976456c21d1c525d0547",
+  "sha256": "ea3673561a8fe85ad22e3f5eaed64bf347bc6f31b64de9724eed64ebae5d8c25",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],
-  "sha256_generated": "cfe3975e8494573802c62cc30ef8c07e61f7c43abdd3eb0c14d7ebc4fb77e821",
+  "sha256_generated": "afb8fc742921bbb183d6811cbf80faed0a3f53209b1085fba6f3c930b0c86d9d",
   "asset_type": "clue",
   "shipped": "webp q85, 1536 x 1024",
-  "original_subject": "An open drawer of a wooden case-index cabinet in a narrow reading room under one gas bracket: packed index cards in three different hands and inks shown as wavy strokes, a few cards pulled up, brass label holders blank, shelves to the ceiling behind. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes."
+  "original_subject": "An open drawer of a wooden case-index cabinet in a narrow reading room under one gas bracket: packed index cards in three different hands and inks shown as wavy strokes, a few cards pulled up, brass label holders blank, shelves to the ceiling behind. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T17:56:30+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "Repaint the attached image exactly as it is: the same open drawer packed with cream index cards, the same cabinet with brass label holders and cup handles, the same dark bust, thick volumes and glass bell jar with a dried plant on top of it, the same gas bracket with its glowing frosted globe, the same colours and brushwork. Change only two things. One: on top of the cabinet, between the bust and the bell jar, stands a small picture frame leaning against the wall, holding a pinned moth on pale paper, no bigger than the bell jar. Two: there is no ladder in the dark at the right; in its place only the dim bookshelves continue. Nothing else changes. No text; the writing on the cards stays illegible wavy strokes.",
+      "refs": [
+        {
+          "path": "(the first repaint of this picture, not kept in the repo)",
+          "sha256": "cfe3975e8494573802c62cc30ef8c07e61f7c43abdd3eb0c14d7ebc4fb77e821",
+          "role": "style"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1274,
+        "output_text_tokens": 848,
+        "output_image_tokens": 1680,
+        "cost": 0.06902316
+      }
+    }
+  ]
 }

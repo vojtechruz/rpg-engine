@@ -38,15 +38,42 @@
     "output_image_tokens": 1680,
     "cost": 0.073963704
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. PNG master not committed.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. Redrawn for agreement with the location (2026-12-29): the first repaint showed the disc on bare baize beside a magnifying glass, a lamp foot and a book, none of which the reading room shows. This picture is the location itself: its table cut out around the case file, enlarged and repainted as a close view, so the file, the disc, the loop of the ribbon and the pocket watch lie as in the room; the cut in the ribbon is added. PNG master not committed.",
   "output": "clue-the-token.webp",
-  "sha256": "40d80df018f05cc0d1e8f1bdc900a108d37b4ad340df51d86f06c0b026c178ec",
+  "sha256": "cbd248e0aacf8281f5146b66111482d7cc1a53079fefd948b9dce54eaf8423b5",
   "post_processing": [
+    "darkened to the brightness of the other closeups (Pillow, gamma 1.43)",
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],
-  "sha256_generated": "e2ecde5eed233c6a5782f30cf7d2f3bda1eda9218326faca90c7972a18841e84",
+  "sha256_generated": "a0fc2d58c255cd704b396a2654b11a207f3219d9105e85c03e8bafcd5f38f51c",
   "asset_type": "clue",
   "shipped": "webp q85, 1536 x 1024",
-  "original_subject": "On a table covered in green baize under gaslight, a small round enamel disc of deep violet with a plain gilt rim and no inscription or figure on it, lying on a short length of silk ribbon that has been cut clean through with a knife; a magnifying glass beside it. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes."
+  "original_subject": "On a table covered in green baize under gaslight, a small round enamel disc of deep violet with a plain gilt rim and no inscription or figure on it, lying on a short length of silk ribbon that has been cut clean through with a knife; a magnifying glass beside it. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T17:56:30+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "The attached image is a small, soft enlargement of one part of a larger painting. Repaint it as a sharp, finely detailed close view of exactly the same thing: the same objects in the same places, the same framing, nothing added, nothing removed. It shows a table top covered in green baize under gaslight; on it an open cardboard case file with blank cream pages; on the right-hand page lies a small round enamel disc of deep violet with a plain gilt rim and nothing on it, the size of a large coin, hanging from a short black silk ribbon that lies on the page above the disc as one flat loop, exactly as in the image; to the right of the file, on the baize, a closed brass pocket watch with its chain lying in a loose curve; the dark wooden edge of the table at the bottom; the dark backs of chairs at the top right. Paint what the small source cannot show: the weave and sheen of the silk, and that the ribbon has been cut clean through with a knife at the upper left of its loop, the two straight cut ends lying a finger's width apart, so the loop is open there; the fine texture of the enamel; the grain of the paper. No magnifying glass, no lamp, no book other than the file. The disc is the only violet in the picture. Colour: warm brown and orange throughout except the green baize, deep umber shadows, amber gaslight from the upper left. No text, no writing on the pages.",
+      "refs": [
+        {
+          "path": "(a crop of reading-room.webp of this change: 44 to 80 percent across, 48 to 84 percent down, enlarged)",
+          "sha256": "eb6df2b725aa9e334020e95e596d764d0aeeb8d3feecfea71704eb55056a5373",
+          "role": "style"
+        }
+      ],
+      "usage": {
+        "input_tokens": 1431,
+        "output_text_tokens": 706,
+        "output_image_tokens": 1680,
+        "cost": 0.068047242
+      }
+    }
+  ]
 }
