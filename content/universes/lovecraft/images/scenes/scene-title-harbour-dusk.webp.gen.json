@@ -1,39 +1,47 @@
 {
-  "generated_at": "2026-12-07T20:09:47+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-29T09:20:47+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "3840x1648",
-    "quality": "high",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "4K",
+    "aspect_ratio": "21:9",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
-  "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "Kingsport harbour at fog dusk seen from the wet stone quay: a few fishing boats moored to pilings with their masts and rigging dissolving upward into the fog, heaps of nets and lobster pots on the quay, on the left the low front of a ship chandlery with one lit window glowing dull brass behind sooted glass, a kerosene lamp on a wooden post in the lower left as the only key light with a soft halo on the wet cobbles, cold grey fog fill from above, sea fog rolling in from the right across the water. The one wrong thing: the dark tide line of damp and weed on the quay wall sits far higher than any tide should ever reach, well above the boats. No people. Very wide 21:9 panoramic shot, horizon at one third from the bottom. The main subject and every lit or important element sit left of centre inside the middle 16:9 area of the frame, never in the right third. The right third of the picture is quiet (only sea fog over flat grey water and the sky) so interface panels can cover it. The outer left and right edges hold nothing important (only fog, sky, water, wall or shadow) so they can be cropped on narrower screens. No text anywhere.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nKingsport harbour at fog dusk seen from the wet stone quay: a few fishing boats moored to pilings with their masts and rigging dissolving upward into the fog, heaps of nets and lobster pots on the quay, on the left the low front of a ship chandlery with one lit window glowing dull brass behind sooted glass, a kerosene lamp on a wooden post in the lower left as the only key light with a soft halo on the wet cobbles, cold grey fog fill from above, sea fog rolling in from the right across the water. The one wrong thing: the dark tide line of damp and weed on the quay wall sits far higher than any tide should ever reach, well above the boats. No people. Very wide 21:9 panoramic shot, horizon at one third from the bottom. The main subject and every lit or important element sit left of centre inside the middle 16:9 area of the frame, never in the right third. The right third of the picture is quiet (only sea fog over flat grey water and the sky) so interface panels can cover it. The outer left and right edges hold nothing important (only fog, sky, water, wall or shadow) so they can be cropped on narrower screens. No text anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "style_file": null,
+  "style": null,
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the first attached image exactly as it is: the same quay, the same chandlery with its lit window, the same lamp on its post, the same nets and lobster pots, the same two fishing boats, the same houses and church spire in the fog, the same empty water on the right, the same charcoal handling. Change only the light and colour. It is deep dusk, almost night, not an overcast day: the sky and fog are a dark cold grey-blue, the houses and the spire are dark silhouettes barely lighter than the sky, the water is near-black slate, the right third is dark cold fog over dark water. The kerosene lamp on the post is the one strong light: a stronger warm brass-orange glow with a soft halo in the fog and a clear warm pool on the wet cobbles around it, the lit window a second dull warm glow; everything beyond a few steps from the lamp sinks into cold dark. An oppressive, uneasy mood. Colour key: a cold grey-blue wash over charcoal greys, like the second attached image; no sepia, no brown or beige cast; only the lamp and the window are warm. Drawn to all four edges, no paper border. No text anywhere.",
+  "prompt": "Repaint the first attached image exactly as it is: the same quay, the same chandlery with its lit window, the same lamp on its post, the same nets and lobster pots, the same two fishing boats, the same houses and church spire in the fog, the same empty water on the right, the same charcoal handling. Change only the light and colour. It is deep dusk, almost night, not an overcast day: the sky and fog are a dark cold grey-blue, the houses and the spire are dark silhouettes barely lighter than the sky, the water is near-black slate, the right third is dark cold fog over dark water. The kerosene lamp on the post is the one strong light: a stronger warm brass-orange glow with a soft halo in the fog and a clear warm pool on the wet cobbles around it, the lit window a second dull warm glow; everything beyond a few steps from the lamp sinks into cold dark. An oppressive, uneasy mood. Colour key: a cold grey-blue wash over charcoal greys, like the second attached image; no sepia, no brown or beige cast; only the lamp and the window are warm. Drawn to all four edges, no paper border. No text anywhere.",
   "refs": [
     {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/location.png",
-      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+      "path": "(previous take of this scene, not kept in the repo)",
+      "sha256": "a35ea9b0abd688d9be98407c84261f92a3f8c39e9d548fe3fd8fd02bd96fae74",
+      "role": "style"
+    },
+    {
+      "path": "(the OpenAI original of this scene, as a colour reference)",
+      "sha256": "a360fbbfb3a6ea66f9b904077afe53fc10dc157f936f563f77c061b7e58f7e60",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 2392,
-    "input_tokens_details": {
-      "image_tokens": 1536,
-      "text_tokens": 856
-    },
-    "output_tokens": 2099,
-    "output_tokens_details": {
-      "image_tokens": 2099,
-      "text_tokens": 0
-    },
-    "total_tokens": 4491
+    "input_tokens": 2492,
+    "output_text_tokens": 3163,
+    "output_image_tokens": 3780,
+    "cost": 0.165714357
   },
-  "notes": "scene-title-harbour-dusk regenerated at 3840 x 1648 (21:9, subject left of centre in the middle 16:9, right third quiet, outer edges croppable) with the unchanged universe style block and the same references as the 1536 x 1024 original; accepted 2026-12-07; quality high; PNG master not committed, shipped as WebP q85 at 3840 x 1648 (Pillow)",
-  "output": "scene-title-harbour-dusk.png",
-  "sha256": "ced0126071a669f284cd4cbda73f3e69e3781ecb5fd18b31817e00536cdb63fa",
+  "notes": "Redrawn 2026-12-29 with Nano Banana (stage 3 of the conversion; replaces an OpenAI picture): drawn from scratch with softer foreground shapes and the distance dissolving into fog, then an edit pass on the picture itself (deep dusk, cold grey-blue key, stronger lamp). PNG master not committed.",
+  "output": "scene-title-harbour-dusk.webp",
+  "sha256": "ad755ce51b7d3b0b3747134962225146c331ab11b124f63ffe52c4520d500a9e",
+  "sha256_generated": "eb861ac608e3da21df1100c628bfebc6a4c5de493eeaf10622a86d2e65cc7661",
+  "post_processing": [
+    "resized 6122 x 2624 -> 3840 x 1648 (Pillow LANCZOS, centre crop of at most a few pixels)",
+    "WebP q85 (Pillow)"
+  ],
+  "asset_type": "scene",
   "shipped": "webp q85, 3840 x 1648",
-  "asset_type": "scene"
+  "original_subject": "Scene painting for a title screen, a New England fishing town in the 1920s. Kingsport harbour at fog dusk seen from the wet stone quay: two fishing boats moored to pilings close to the quay, their masts and rigging dissolving upward into the fog, and beyond them only the faint grey ghosts of more masts and of the town's roofs and one church spire on the hill, almost lost in fog, a low soft heap of nets and three or four lobster pots on the quay, on the left the low front of a ship chandlery with one lit window glowing dull brass behind sooted glass, a kerosene lamp on a wooden post in the lower left as the only key light with a soft halo on the wet cobbles, cold grey fog fill from above, sea fog rolling in from the right across the water. The one wrong thing: the dark tide line of damp and weed on the quay wall sits far higher than any tide should ever reach, well above the boats. No people. Very wide 21:9 panoramic shot, horizon at one third from the bottom. The main subject and every lit or important element sit left of centre inside the middle 16:9 area of the frame, never in the right third. The right third of the picture is quiet (only sea fog over flat grey water and the sky) so interface panels can cover it. The outer left and right edges hold nothing important (only fog, sky, water, wall or shadow) so they can be cropped on narrower screens. No text anywhere. Depth by fog: only the main subject is drawn with any sharpness; the foreground is soft, quiet and low in contrast, broad rubbed shapes without crisp edges or busy texture; everything farther away loses contrast step by step and dissolves into fog. No hard black outlines, no sharp spiky shapes."
 }
