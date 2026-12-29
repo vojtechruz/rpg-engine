@@ -45,9 +45,11 @@
   parent: command-deck
   name: { cs: "Reaktorová sekce", en: "Reactor section" }
   description:
-    cs: Dlouhá hala bez gravitace. Reaktor běží na minimum, jističe jsou vyhozené. Něco se tu pohybuje podél stropu.
-    en: A long hall without gravity. The reactor idles, the breakers are thrown. Something moves along the ceiling.
+    cs: Dlouhá hala bez gravitace. Reaktor běží na minimum, jističe jsou vyhozené.
+    en: A long hall without gravity. The reactor idles, the breakers are thrown.
   image: images/reactor-room.webp
+  imageVariants:
+    - { if: { flag: drones-down }, image: images/reactor-room-no-drones.webp }
   narration:
     text: { cs: "Varování: v sekci pracují autonomní jednotky. Držte se vyznačených tras.", en: "Warning: autonomous units are operating in this section. Keep to the marked lanes." }
     audio: { cs: audio/cs/location-reactor-room.mp3, en: audio/en/location-reactor-room.mp3 }
@@ -58,6 +60,7 @@
       label: { cs: "Údržbové drony", en: "Maintenance drones" }
       position: { x: 0.3, y: 0.5 }
       image: images/clue-drones.webp
+      visibleIf: { not: { flag: drones-down } }
       interaction:
         type: combat
         text: { cs: "Dva drony se odlepí od stropu. Svařovací ramena se rozsvítí.", en: "Two drones peel off the ceiling. The welding arms light up." }
