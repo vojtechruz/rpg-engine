@@ -118,6 +118,30 @@ party stood in a column on the left. All seven kinds of v1 follow the new rule.
   and right edges hold only background, so a 16:9 or narrower screen and the 3:2 world-picker
   card crop nothing that matters.
 
+### A closeup and its overview agree (2026-12-29)
+
+A clue's closeup and the location painting it is marked on show the same thing, so they have to
+agree: the shape of the object, how it lies or is folded, where it is, and what stands around
+it (a ribbon in one loop on the page of a file is not a ribbon in two tails on bare baize; a man
+in a hooded cloak is not a man in a top hat). The same holds for any two pictures of one thing:
+remains and their details, an enemy figure and the scene it stands in, an item's cut-out and its
+scene.
+
+- The second picture of a pair is always generated with the first as a reference; whichever
+  exists first is the prop for the other. The surest way to a closeup is the location itself:
+  cut the painting around the clue's mark, enlarge the crop and repaint it as a close view,
+  adding only the detail the small source cannot show.
+- A closeup adds detail, never furniture: nothing stands in it that the overview does not show
+  at that spot, and whatever it shows of the surroundings is in the overview too. A person or
+  thing with a mark on the location is painted in the location under the mark.
+- Repainting a pair with another generator keeps a mismatch that was already there; check
+  every pair after generation, side by side, before the pictures ship.
+- Positions stay: when an overview is corrected to match its closeup, the clue objects remain
+  under their YAML positions.
+
+The author's rule, after the token of `river-stair/new-file` lay differently in its closeup
+than on the reading-room table.
+
 ### Decisions from the universe skins (2026-12-06)
 
 - A drawn period chart or a station schematic behind the node overlay is the `map` type, not a
