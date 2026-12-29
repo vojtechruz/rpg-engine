@@ -1,57 +1,42 @@
 {
-  "generated_at": "2026-12-29T09:04:43+00:00",
-  "tool": "fal-queue-api",
-  "endpoint": "google/nano-banana-3/edit",
-  "model": "google/nano-banana-3",
+  "generated_at": "2026-12-13T13:15:13+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
   "params": {
-    "output_format": "png",
-    "resolution": "1K",
-    "aspect_ratio": "1:1",
-    "safety_tolerance": "4"
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
   },
-  "style_file": "docs/design-bible/universes/drift/style-block.md",
+  "style_file": "docs\\design-bible\\universes\\drift\\style-block.md",
   "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "light_file": "docs/design-bible/universes/drift/light-block-nb.md",
-  "light": "RENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.",
-  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: every object, piece of furniture, light, figure and background silhouette stays, nothing is added, nothing removed, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key. Render it in the illustration style described here and shown in the other attached images. What the picture shows, for reference: A crew member not yet assigned: an empty pressure suit hanging in an open station locker, seen from the chest up, the helmet visor dark and reflecting only a dim strip of corridor light, nobody inside. Frost on the locker edge. Quiet, waiting, the middle of the picture calm. No writing, no labels, no name tape, no insignia. No text, letters or numbers anywhere.",
-  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: every object, piece of furniture, light, figure and background silhouette stays, nothing is added, nothing removed, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key. Render it in the illustration style described here and shown in the other attached images. What the picture shows, for reference: A crew member not yet assigned: an empty pressure suit hanging in an open station locker, seen from the chest up, the helmet visor dark and reflecting only a dim strip of corridor light, nobody inside. Frost on the locker edge. Quiet, waiting, the middle of the picture calm. No writing, no labels, no name tape, no insignia. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nRENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.\n\nThe LAST attached image is a LIGHTING AND MOOD reference only: match its darkness, light, contrast and paint handling exactly, but do NOT copy its content or composition.",
+  "subject": "A crew member not yet assigned: an empty pressure suit hanging in an open station locker, seen from the chest up, the helmet visor dark and reflecting only a dim strip of corridor light, nobody inside. Frost on the locker edge. Quiet, waiting, the middle of the picture calm. No writing, no labels, no name tape, no insignia.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA crew member not yet assigned: an empty pressure suit hanging in an open station locker, seen from the chest up, the helmet visor dark and reflecting only a dim strip of corridor light, nobody inside. Frost on the locker edge. Quiet, waiting, the middle of the picture calm. No writing, no labels, no name tape, no insignia.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
   "refs": [
     {
-      "path": "(the OpenAI original of this scene, as in main before this change)",
-      "sha256": "2b9542a2bcf073b12fe6bba498916a634ab77feb91d0933f4ad90210852d420f",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-1.webp",
-      "sha256": "dc8b42889066b2ff1f90c88c3c01a7b3adf3d75cb6a2dddba80b494d276da07e",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-2.webp",
-      "sha256": "22d67769b1bcba29173ea42131b074d7326ab7ac99fc75f3a807969990d8f028",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-3.webp",
-      "sha256": "5f083462fceac351d5b754253775ba86955b78c75f9abd3e2f3088777069711f",
-      "role": "mood"
+      "path": "docs\\design-bible\\universes\\drift\\canon\\style\\portrait.png",
+      "sha256": "9a11c230f6ef98fb210d547f06f753654d660ef0d475d6dae39ff30f8ed42808"
     }
   ],
   "usage": {
-    "input_tokens": 5467,
-    "output_text_tokens": 758,
-    "output_image_tokens": 1120,
-    "cost": 0.055860902
+    "input_tokens": 1690,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 666
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2129
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI original (stage 3 of the conversion): composition, furnishings and colour key kept, so the picture is close to the original. PNG master not committed.",
-  "output": "scene-new-member.webp",
-  "sha256": "3919bfedee4e2f1ba2d8d4962fdf12bc139bf9930f396c901f6f7cb8b9690b4f",
-  "sha256_generated": "af53c4a9d2226abac5e273fe3ade60ecdc806e26f95d1fe8b6e7b165bc89dc46",
-  "post_processing": [
-    "resized 1024 x 1024 -> 1024 x 1024 (Pillow LANCZOS, centre crop of at most a few pixels)",
-    "WebP q85 (Pillow)"
-  ],
+  "notes": "The New character card of party creation (06): someone not yet known. Accepted at the first generation.",
+  "output": "scene-new-member.png",
+  "sha256": "f0e878d55e9029a443b9224e560675d7f2c12a056f27bb8f7ed3a00c985b372f",
+  "shipped": "webp q85",
   "asset_type": "scene",
-  "shipped": "webp q85, 1024 x 1024",
-  "original_subject": "A crew member not yet assigned: an empty pressure suit hanging in an open station locker, seen from the chest up, the helmet visor dark and reflecting only a dim strip of corridor light, nobody inside. Frost on the locker edge. Quiet, waiting, the middle of the picture calm. No writing, no labels, no name tape, no insignia."
+  "post_processing": [
+    "Pillow: RGB, WebP quality 85, PNG deleted"
+  ]
 }
