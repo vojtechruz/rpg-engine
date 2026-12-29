@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
-import { alternating, force, fx, high, loadExample, low } from './helpers.js';
+import { alternating, force, fx, high, loadExampleSmallFight, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
 // its own and "search". The example's other kinds leave remains too; here they are written
 // without, so the tests also cover a kind that leaves nothing.
-const loaded = loadExample();
+const loaded = loadExampleSmallFight();
 const example = { ...loaded, universe: { ...loaded.universe, enemies: loaded.universe.enemies.map((e) => (e.id === 'cultist' ? e : { ...e, remains: undefined })) } };
 /** The cellar fight without its ending, so the party can look around afterwards. */
 const ctx = createContext(example.universe, { ...example.scenario, combats: example.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });

@@ -17,9 +17,9 @@ import {
   travel,
   type GameState,
 } from '../src/index.js';
-import { alternating, any, force, fx, high, loadExample, low, settled } from './helpers.js';
+import { alternating, any, force, fx, high, loadExampleSmallFight, low, settled } from './helpers.js';
 
-const ctx = loadExample();
+const ctx = loadExampleSmallFight();
 // The rules below are told with the enemies answering at once; the turns themselves have their own tests.
 const combatAttack = settled(attackOnly);
 const combatGuard = settled(guardOnly);

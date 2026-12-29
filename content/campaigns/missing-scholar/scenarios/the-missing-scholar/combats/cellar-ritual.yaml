@@ -3,7 +3,8 @@ intro:
   cs: Kápě se otočí. Sůl zašustí. Pes vstane.
   en: The hoods turn. The salt shifts. The hound rises.
 enemies:
-  - { enemy: cultist, count: 1 }
+  # Three men and the hound, as the cellar painting, the closeup and the clue text show.
+  - { enemy: cultist, count: 2 }
   - { enemy: armed-cultist, count: 1 }
   - { enemy: hound, count: 1 }
 mandatory: false
