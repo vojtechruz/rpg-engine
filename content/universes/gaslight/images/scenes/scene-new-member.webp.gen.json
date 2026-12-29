@@ -1,42 +1,46 @@
 {
-  "generated_at": "2026-12-13T13:20:20+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-28T22:45:21+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1024x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\gaslight\\style-block.md",
-  "style": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A person not yet known: a lone figure in a dark wool overcoat with the collar turned up and a soft felt hat, seen from the chest up from behind and slightly to one side, looking away down a gaslit foggy street. The face is turned away from us, so only the edge of a cheek, an ear and the collar catch the warm gaslight; no features can be read. The coat and hat are fully painted with form, folds and wool texture, lit by the lamp, not a flat black shape. Neither clearly a man nor a woman. Quiet, waiting. No writing of any kind.",
-  "prompt": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA person not yet known: a lone figure in a dark wool overcoat with the collar turned up and a soft felt hat, seen from the chest up from behind and slightly to one side, looking away down a gaslit foggy street. The face is turned away from us, so only the edge of a cheek, an ear and the collar catch the warm gaslight; no features can be read. The coat and hat are fully painted with form, folds and wool texture, lit by the lamp, not a flat black shape. Neither clearly a man nor a woman. Quiet, waiting. No writing of any kind.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "style_file": null,
+  "style": null,
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the first attached image, keeping the figure exactly as it is: the same person seen from behind and slightly to one side, the same soft felt hat, the same curling hair over the nape, the same turned-up collar of a heavy wool overcoat, neither clearly a man nor a woman, the face turned away; the same gaslit foggy street with the lamp, the railings and the distant cab. Change only the colour and light: a warm brown-orange night key, the gas lamp a warm orange-gold, deep umber shadows, the fog warm grey-brown, no green, blue or cold grey cast. No writing of any kind.",
+  "prompt": "Repaint the first attached image, keeping the figure exactly as it is: the same person seen from behind and slightly to one side, the same soft felt hat, the same curling hair over the nape, the same turned-up collar of a heavy wool overcoat, neither clearly a man nor a woman, the face turned away; the same gaslit foggy street with the lamp, the railings and the distant cab. Change only the colour and light: a warm brown-orange night key, the gas lamp a warm orange-gold, deep umber shadows, the fog warm grey-brown, no green, blue or cold grey cast. No writing of any kind.\n\nThe LAST attached image is a LIGHTING AND MOOD reference only: match its darkness, light, contrast and paint handling exactly, but do NOT copy its content or composition.",
   "refs": [
     {
-      "path": "docs\\design-bible\\universes\\gaslight\\canon\\style\\portrait.png",
-      "sha256": "81c15bbb5ea8e40e529e2654455387f3dcec46107c427574861dd52d3d5e1833"
+      "path": "(the OpenAI original of this scene, as in main before this change)",
+      "sha256": "6abb3fd1988395cfacd2cdd9ce8e12ce80529221cc291611c1483dd072166045",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/gaslight/canon/style/nb-warm-exterior-3.webp",
+      "sha256": "53d6cd08b76ccb5d730475d55326c5b99c1b88a9ca253af5547de69c73f095c3",
+      "role": "mood"
     }
   ],
   "usage": {
-    "input_tokens": 1895,
-    "input_tokens_details": {
-      "image_tokens": 1024,
-      "text_tokens": 871
-    },
-    "output_tokens": 439,
-    "output_tokens_details": {
-      "image_tokens": 439,
-      "text_tokens": 0
-    },
-    "total_tokens": 2334
+    "input_tokens": 2411,
+    "output_text_tokens": 559,
+    "output_image_tokens": 1120,
+    "cost": 0.048714341
   },
-  "notes": "The New character card of party creation (06). Second version (2026-12-13): the first was a figure in a doorway whose face was a flat black patch; this one is seen from behind, turned away, fully painted.",
-  "output": "gaslight-a.png",
-  "sha256": "1c621a108950c1f5bec08ecdb22ba24be226149edfc7c653d887cd6ef0fd54e0",
-  "shipped": "webp q85",
-  "asset_type": "scene",
+  "notes": "Redrawn 2026-12-28 with Nano Banana in the warm key (stage 3 of the conversion; replaces an OpenAI picture): the OpenAI original repainted in the warm key, keeping its figure (from-scratch takes read as a man). PNG master not committed.",
+  "output": "scene-new-member.webp",
+  "sha256": "bf1812dac7ed61906b14f59cfdae3c763efd691b11c4e5322e4082a3aecb6fbb",
+  "sha256_generated": "af4c571e2315a58aa764a12fc8dc67fc6b5bbd988df93803600e5e64d76e4334",
   "post_processing": [
-    "Pillow: RGB, WebP quality 85"
-  ]
+    "resized 1024 x 1024 -> 1024 x 1024 (Pillow LANCZOS, centre crop of at most a few pixels)",
+    "WebP q85 (Pillow)"
+  ],
+  "asset_type": "scene",
+  "shipped": "webp q85, 1024 x 1024"
 }

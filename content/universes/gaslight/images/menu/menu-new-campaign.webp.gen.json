@@ -1,39 +1,46 @@
 {
-  "generated_at": "2026-12-07T22:40:16+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-28T22:45:28+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "high",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\gaslight\\style-block.md",
-  "style": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "Menu card painting \"a new case begins\": the open front door of a London house at night, around 1888, seen from the hallway. On the threshold stand a packed leather Gladstone bag and a furled black umbrella; outside, through the door, a gas lamp glows in thick fog over wet cobbles and the dark shape of a waiting hansom cab with its own small lamp. The warm hallway light and the cold fog meet in the doorway. Composition for a small menu card (3:2, shown about 260 px wide): one clear subject in the centre of the frame, read at a glance, simple dark surroundings, nothing important near the edges. No people's faces. Absolutely no text, letters, numbers, labels or writing anywhere; every label, tag, card and screen is blank.",
-  "prompt": "Under the Gaslight illustration style: a dark oil painting with layered glazes on canvas, in the manner of a nineteenth-century nocturne. Deep transparent umber and lamp-black shadows built from thin luminous glazes over a warm brown ground, soft blended edges, a few small impasto highlights where light catches wet stone, glass and brass, the depth of old varnish, a fine canvas weave visible in the dark passages. No charcoal, no paper grain, no ink line, no photoreal rendering, no digital gloss, no airbrush, no vector, no lens effects. Moderately stylised (4 of 10): realistic proportions, specific period detail, medium detail density, nothing posed. Light: low-key, dusk or night in fog, chiaroscuro, one or two warm gas or oil lamp sources with soft round halos, cool green-grey fog fill, fast fall-off into near-black, almost no pure white; interiors lit by a single gas bracket, oil lamp or candle. Palette: lamp black #0E0C0B, raw umber #3A2A1E, soot brown #1A1512, fog green-grey #5E6B63, gaslight yellow #E2B45A, bone white #D8CFBD, oxblood #6E2A24, ether violet #8C7FB0; near-monochrome warm umber overall with the cool fog as the only large cold area, saturation never above 55% except the lamp flames and one small ether-violet accent reserved for what belongs to the occult. Materials: soot-black brick and stone, wet cobbles, black cast iron, brass rubbed bright by hands, dark oak, wool, jet, net veil, old glass. London around 1888: gas lamps, hansom cabs, Gothic Revival stone, telegraph wires; no electric light, no motor cars, no goggles or gears for their own sake. Objects and creatures on a transparent background are oil studies cut out from the canvas, in exactly the same medium as the portraits, painted not rendered: visible loose brushstrokes, matte varnish, glazed shadow, soft edges on the shadow side, a few dry impasto highlights, glass and metal as a few broad strokes with one thick highlight and no reflections of a room, no photoreal rendering, no ray-traced metal, no wet gloss, no painted glow or halo around the subject. Sober and quiet: no monsters filling the frame, no tentacles, no glowing eyes, no gore, no lens flare, no lightning. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat letterpress printer's ornament: one motif per icon, one closed solid bone-white #D8CFBD silhouette with engraved inner cuts of the kind a wood engraver makes (vessels, a lid, a ring, a flame), no outline, no secondary elements, no texture detail, hard edges against a fully transparent background with no glow, bloom, halo, vignette, wash, gradient or shading, at most two colours (bone white plus at most one small gaslight-yellow accent, only for a flame), readable at 16 px. Absolutely NO text, letters, numbers, legible clock faces, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nMenu card painting \"a new case begins\": the open front door of a London house at night, around 1888, seen from the hallway. On the threshold stand a packed leather Gladstone bag and a furled black umbrella; outside, through the door, a gas lamp glows in thick fog over wet cobbles and the dark shape of a waiting hansom cab with its own small lamp. The warm hallway light and the cold fog meet in the doorway. Composition for a small menu card (3:2, shown about 260 px wide): one clear subject in the centre of the frame, read at a glance, simple dark surroundings, nothing important near the edges. No people's faces. Absolutely no text, letters, numbers, labels or writing anywhere; every label, tag, card and screen is blank.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "style_file": null,
+  "style": null,
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the first attached image exactly as it is: the same open front door, the same Gladstone bag and furled umbrella, the same view through the doorway with the street lamp and the two-wheeled hansom cab with its driver on the high seat at the back, the same light and brushwork. Change only the bare hallway walls, which are now furnished like a London hallway of 1888, as in the second attached image: at the far left a small hall table against the wall with a lit oil lamp with a glass chimney on it and a shallow brass dish; above it a framed picture in a dark gilt frame; next to it a heavy dark overcoat hanging from a hook; a patterned runner carpet on the floor; at the right the foot of a staircase with a dark turned newel post with a ball top, a handrail and turned balusters going up out of the picture, and dark panelled wainscot below it. The furnishings stay in warm shadow, simple and dark, so the doorway remains the one clear subject. Warm brown-orange colour key. No text anywhere.",
+  "prompt": "Repaint the first attached image exactly as it is: the same open front door, the same Gladstone bag and furled umbrella, the same view through the doorway with the street lamp and the two-wheeled hansom cab with its driver on the high seat at the back, the same light and brushwork. Change only the bare hallway walls, which are now furnished like a London hallway of 1888, as in the second attached image: at the far left a small hall table against the wall with a lit oil lamp with a glass chimney on it and a shallow brass dish; above it a framed picture in a dark gilt frame; next to it a heavy dark overcoat hanging from a hook; a patterned runner carpet on the floor; at the right the foot of a staircase with a dark turned newel post with a ball top, a handrail and turned balusters going up out of the picture, and dark panelled wainscot below it. The furnishings stay in warm shadow, simple and dark, so the doorway remains the one clear subject. Warm brown-orange colour key. No text anywhere.",
   "refs": [
     {
-      "path": "docs\\design-bible\\universes\\gaslight\\canon\\style\\location.png",
-      "sha256": "77268b3ffb57d7bdceee528fef72cac2878bbebb4c0632c1c73c209b786759b0"
+      "path": "(previous take of this scene, not kept in the repo)",
+      "sha256": "58249e1be7b145051188d3c75d4c76dabb6f520b72d5c735d932d014d9dbd942",
+      "role": "style"
+    },
+    {
+      "path": "(the OpenAI original of this scene, as in main before this change)",
+      "sha256": "8df7358c9a295145d5595403f35d54a7c3d9057c3a50f637efbb55f16109e449",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 2446,
-    "input_tokens_details": {
-      "image_tokens": 1536,
-      "text_tokens": 910
-    },
-    "output_tokens": 1372,
-    "output_tokens_details": {
-      "image_tokens": 1372,
-      "text_tokens": 0
-    },
-    "total_tokens": 3818
+    "input_tokens": 2467,
+    "output_text_tokens": 1448,
+    "output_image_tokens": 1680,
+    "cost": 0.076421412
   },
-  "notes": "title menu card picture (New campaign: setting out), 2026-12-07; quality high, style ref canon/style/location.png; first take accepted, no text; PNG master not committed",
+  "notes": "Redrawn 2026-12-28 with Nano Banana in the warm key (stage 3 of the conversion; replaces an OpenAI picture): edit passes on the picture itself: the carriage redrawn as a two-wheeled hansom, then the hallway furnished as in the OpenAI original (hall table with lamp, picture, coat, runner, staircase). PNG master not committed.",
   "output": "menu-new-campaign.webp",
-  "sha256": "070013756211f97002300900a76278d6fb2423ca08599af2f704d2dc97daa9da",
-  "shipped": "webp q85, 1536 x 1024",
-  "asset_type": "scene"
+  "sha256": "d6f62fc0db9bef4a1008d6ec872bbe10e86cc676afbeeb8dd20322d459561124",
+  "sha256_generated": "5515c31ef6a7879416439608038e980566399c128b49a7bc4e0827e9b98d7299",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS, centre crop of at most a few pixels)",
+    "WebP q85 (Pillow)"
+  ],
+  "asset_type": "scene",
+  "shipped": "webp q85, 1536 x 1024"
 }
