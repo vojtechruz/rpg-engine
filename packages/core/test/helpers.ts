@@ -69,6 +69,18 @@ export function loadExample(): EngineContext {
   return createContext(universe, scenario);
 }
 
+/**
+ * The example with the cellar fight cut back to one plain cultist beside the armed one and the hound.
+ * The mechanics tests script that fight die by die; the shipped fight has two weaker plain cultists.
+ */
+export function loadExampleSmallFight(): EngineContext {
+  const ctx = loadExample();
+  const combats = ctx.scenario.combats.map((c) =>
+    c.id === 'cellar-ritual' ? { ...c, enemies: c.enemies.map((e) => (e.enemy === 'cultist' ? { enemy: e.enemy, count: 1 } : e)) } : c,
+  );
+  return createContext(ctx.universe, { ...ctx.scenario, combats });
+}
+
 /** Finds an RNG state whose next d100 rolls satisfy the predicates in order. */
 export function rngFor(...wanted: Array<(roll: number) => boolean>): number {
   for (let seed = 1; seed < 1_000_000; seed++) {

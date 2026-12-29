@@ -143,16 +143,18 @@ describe('the missing scholar', () => {
     state = alternating(interact(ctx, state, 'the-ritual').state);
     expect(state.pending).toEqual({ type: 'combat', combat: 'cellar-ritual', clue: 'the-ritual' });
     expect(state.environment.map((m) => m.value)).toEqual([-25]);
-    expect(state.combat?.order).toEqual(['c1', 'cultist-1', 'c2', 'armed-cultist-1', 'hound-1']);
+    expect(state.combat?.order).toEqual(['c1', 'cultist-1', 'c2', 'cultist-2', 'armed-cultist-1', 'hound-1']);
+    // The fight weakens its two plain cultists; the armed one keeps the enemy's own health.
+    expect(state.combat?.enemies.map((e) => e.maxHealth)).toEqual([4, 4, 9, 15]);
     // Fight: our rolls succeed, theirs miss, until nobody stands against us.
-    const enemyMiss = [any, any, high, any, any, high, any, any, high];
+    const enemyMiss = [any, any, high, any, any, high, any, any, high, any, any, high];
     for (let i = 0; i < 60 && state.combat; i++) {
       const target = state.combat.enemies.find((e) => !e.down)!;
       state = combatAttack(ctx, force(state, low, ...enemyMiss), target.id).state;
     }
     expect(state.combat).toBeUndefined();
     expect(state.party.every((c) => !c.down)).toBe(true);
-    expect(state.counters['cultists-defeated']).toBe(2);
+    expect(state.counters['cultists-defeated']).toBe(3);
     expect(state.counters['hounds-defeated']).toBe(1);
     expect(state.ending).toBe('ritual-interrupted');
     expect(state.flags['professor-alive']).toBe(true);

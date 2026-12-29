@@ -131,6 +131,8 @@ export const Combat = z.strictObject({
       z.strictObject({
         enemy: Id,
         count: z.number().int().min(1).default(1),
+        /** Health of these enemies in this fight, when it differs from the enemy's own (weaker men in a crowd). */
+        health: z.number().int().min(1).optional(),
         /**
          * What this fight adds to the remains of these enemies: where they lie on the room's
          * painting, and clues only they carry (a letter in this one's pocket). `none` leaves
