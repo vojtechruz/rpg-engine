@@ -153,3 +153,17 @@ Cost 2.46 USD with all retakes and proposals. The `item-cartridges` cut-out was 
 the same day with two rows of six: the item is a box of twelve and the old cut-out showed six. The four remains closeups
 (`images/enemies/remains-*.webp`) stay with OpenAI for now: clues sit on them by coordinates in
 `enemies.yaml` and they show the enemy figures, so they move together with those.
+
+**Campaign pictures moved to Nano Banana (2026-12-29).** The three locations, six clue closeups
+and the act map of `river-stair/new-file` were repainted from the OpenAI pictures themselves:
+the picture as the first `--ref`, two warm canon scenes after it (none for the map),
+`style-block-nb.md`, `light-block-nb.md`, and a subject that says "repaint the first attached
+image exactly as it is", lists what the picture holds and names the one or two changes. All ten
+held their composition at the first call, so the clue positions and map nodes of the YAML stay.
+Changes asked for: the fog in the two interior windows is warm brown, the sign on the lowest
+step of the location is the ring between two curved strokes of its closeup (it was a wheel
+with a cross). A repaint keeps the colour of its source more than the words: the exterior
+location and the map came back brown, the three exterior closeups kept their grey-green fog
+and were warmed in Pillow; the grille came back lighter and was darkened to its source. The
+pawnbroker's portrait stays with OpenAI (portraits move later, with the cut-out kinds). 2K, 3:2, about 8 cents
+a picture, 0.79 USD in all.
