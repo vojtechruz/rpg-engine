@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-29T18:05:42+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "style_file": null,
+  "style": null,
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the attached image exactly as it is: the same gas lamp on its cast-iron post, the same granite wall, iron railing, steps, low tide with the strip of mud and the sign on the lowest step, the same water, fog, reflections and distant light, the same colours and brushwork. Change only one thing: there are no people in the picture. The docker under the lamp and the hooded man at the railing are both gone; where they stood there is only the empty wet paving, the wall and the unbroken iron railing with the fog behind it. Nothing else changes. No text anywhere.",
+  "prompt": "Repaint the attached image exactly as it is: the same gas lamp on its cast-iron post, the same granite wall, iron railing, steps, low tide with the strip of mud and the sign on the lowest step, the same water, fog, reflections and distant light, the same colours and brushwork. Change only one thing: there are no people in the picture. The docker under the lamp and the hooded man at the railing are both gone; where they stood there is only the empty wet paving, the wall and the unbroken iron railing with the fog behind it. Nothing else changes. No text anywhere.",
+  "refs": [
+    {
+      "path": "(the 2K master of river-stair.webp, not kept in the repo)",
+      "sha256": "a4adcb57c95f06a3e2867ef05fa96cdd18de650de8627c65e8a1d4ab4cd526a7",
+      "role": "style"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1245,
+    "output_text_tokens": 749,
+    "output_image_tokens": 1680,
+    "cost": 0.068098527
+  },
+  "notes": "A variant of river-stair.webp (2026-12-29), an edit of that picture: both men gone: shown once the watcher and the docker are down (locations/river-stair.yaml, imageVariants). Same composition, so the clue positions are shared. PNG master not committed.",
+  "output": "river-stair-empty.webp",
+  "sha256": "dedfe77036a4f059de34ae90fbbd6ad294d07aff913e0abb700bb72a50dc05c8",
+  "sha256_generated": "8c7ccab924d532e2b97f2ed4d23f0575eaac128a64c8617a27b572033b164568",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q85 (Pillow)"
+  ],
+  "asset_type": "location",
+  "shipped": "webp q85, 1536 x 1024"
+}

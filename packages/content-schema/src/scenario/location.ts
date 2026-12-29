@@ -103,6 +103,12 @@ export const Location = z.strictObject({
   name: LocalizedText,
   description: LocalizedText,
   image: AssetPath.optional(),
+  /**
+   * Other paintings of the same place for when it has changed (the man at the railing is gone
+   * once the fight with him is won). The first whose `if` holds is shown instead of `image`;
+   * none holding, `image`. Same size and composition as `image`: clue positions are shared.
+   */
+  imageVariants: z.array(z.strictObject({ if: Condition, image: AssetPath })).default([]),
   /** Narrator line played on first entry. */
   narration: z.strictObject({ text: LocalizedText, audio: LocalizedAsset.optional() }).optional(),
   mapPosition: ImagePosition.optional(),

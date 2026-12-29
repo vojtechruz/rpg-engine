@@ -336,6 +336,12 @@ a condition can ask for them. The effect `clearRemains` (`location` optional, th
 otherwise) takes them away. Remains last to the end of the scenario and are not carried into
 the next one.
 
+A location can carry `imageVariants`, other paintings of the same place for when it has changed:
+a list of `{ if: <condition>, image }`, of which the first whose condition holds is shown instead
+of `image` (the river stair of `river-stair/new-file` drops a man from the painting once the fight
+with him is won). The variants have the size and composition of `image`, because clue positions
+are shared; the engine's views hand the place out with the chosen painting as `image`.
+
 **Enemy rounds.** An enemy's attack with `ammo: { item, rounds, reserve }` fires rounds
 (2026-12-19): `item` is the round's item, `rounds` how many the weapon holds, loaded as the fight
 starts (a revolver's six, a derringer's two), and `reserve` how many more the enemy carries
