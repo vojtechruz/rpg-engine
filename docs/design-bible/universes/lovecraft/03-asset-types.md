@@ -127,3 +127,38 @@ a door has its lock on the edge opposite the hinges; a cellar door is reached by
 down. In the end the loading scene was drawn from scratch with a top-break revolver, as in
 Gaslight: Nano Banana draws a broken-open gun right and a swung-out cylinder wrong. The box in that scene and the `item-cartridges` cut-out (redrawn by OpenAI the
 same day) now show twelve, the pack the game sells; both had ten.
+
+### Produced (2026-12-29): campaign locations, clues and maps moved to Nano Banana
+
+The sixty pictures of the three Missing Scholar scenarios (20 locations and areas, 37 clue
+closeups, 3 maps) were repainted from the OpenAI pictures themselves: the original as the
+first `--ref`, then `nb-ref-1` and `nb-ref-2`, the style block and `light-block-nb.md`, with
+"Repaint the first attached image, keeping its composition and everything in it exactly where
+it is" and the recorded subject as an inventory. The prompt names the cold grey-blue key of
+the first image and says only lamps, flames and lit windows are warm; with that the repaints
+keep brightness and warmth within a point or two of the originals and need no grade. Clue
+positions in the YAML are unchanged. Three things did not come by themselves:
+
+- **Maps** came back a third darker and blue instead of paper-coloured. The drawing was
+  right, so each was matched to its original in Pillow (per-channel mean and spread).
+- **Closeups that disagreed with their location** (engine bible, "A closeup and its overview
+  agree"). A repaint keeps an old disagreement. Eleven closeups were drawn again from an
+  enlarged cut of the repainted location: the cellar door (had a padlock the hallway door
+  lacks), the chalk symbol, the ritual, the shop counter (now with the shopkeeper, without a
+  cash register), the librarian (no lamp on her desk), the witness, the warehouse guard (flat
+  cap, not a sou'wester), the professor (lantern on the crate, salt ring), the ledger
+  (gooseneck lamp, not a lantern), the bench with the letters (wooden slats, not stone) and
+  the wet floor (grilles, not shelving). Where a figure's face mattered, the first repaint
+  went in as a second reference. Four of these came back browner than the set and were cooled
+  in Pillow outside the lamp-lit areas.
+- **Left as they are on purpose:** closeups that show the place after the party has acted
+  (the restricted section's gate unlocked, the ledgers open, the first-aid box open) and
+  closeups of enemies who are not painted into the location at all (the hounds, the kerosene
+  crew, the ledger keeper), which is the better pattern.
+
+People painted into a location who should be gone later, not yet handled with
+`imageVariants`: the three men, the hound and the professor in the cellar (fight
+`cellar-ritual`), the guard on the warehouse floor (fight `warehouse-guard`, mandatory), the
+professor in the warehouse office, the librarian once the library is closed, and the
+kerosene cans in the reading room (two in the wide picture, twelve in the closeup and text).
+Portraits (`*.png`) stay with stage 5. Cost: 6.15 USD.

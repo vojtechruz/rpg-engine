@@ -1,48 +1,72 @@
 {
-  "generated_at": "2026-12-15T01:11:27+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-29T18:22:56+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
-  "style_file": "C:\\projects\\rpg-engine\\docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": "docs/design-bible/universes/lovecraft/light-block-nb.md",
+  "light": "MEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, piece of furniture, light, figure and background silhouette stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key exactly: a cold grey-blue wash over charcoal greys, fog, sky, stone and shadow cold blue-grey as in the first image, never sepia, brown, beige or warm; only lamps, flames and lit windows are warm, and any small tide-green accent stays where it is. Render it in the illustration style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: A fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes. No text, letters or numbers anywhere.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, piece of furniture, light, figure and background silhouette stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key exactly: a cold grey-blue wash over charcoal greys, fog, sky, stone and shadow cold blue-grey as in the first image, never sepia, brown, beige or warm; only lamps, flames and lit windows are warm, and any small tide-green accent stays where it is. Render it in the illustration style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: A fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nMEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
   "refs": [
     {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/location.png",
-      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+      "path": "(the OpenAI original of this picture, as in main before this change)",
+      "sha256": "96ae9e81f5bcfe3828775453b28b71f4ee49eaa78ebeb8064a3a3a340699c258",
+      "role": "style"
     },
     {
-      "path": "the painting of location police-station (as PNG)",
-      "sha256": "57b11357195743217cfe31f9be65cf2777848267e1e9b0c245e362190bda5d83"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-1.webp",
+      "sha256": "c33960e725ad44c778ffd9d63d6c6f9864a7472b80c6bde1040ecbd380e9f5f0",
+      "role": "style"
     },
     {
-      "path": "content/campaigns/missing-scholar/scenarios/the-missing-scholar/images/fisherman.png",
-      "sha256": "a8eda77e0b6c0740c9c5e3cb5d3645e630ded290b856f18a031187ddc59414e4"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-2.webp",
+      "sha256": "d0f08f0eaaca5e7f9e673ba497a9ec58a3b30620b32cd96db5eae68e6b98e0a2",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 4866,
-    "input_tokens_details": {
-      "image_tokens": 4096,
-      "text_tokens": 770
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-      "image_tokens": 343,
-      "text_tokens": 0
-    },
-    "total_tokens": 5209
+    "input_tokens": 4525,
+    "output_text_tokens": 2378,
+    "output_image_tokens": 1680,
+    "cost": 0.088257114
   },
-  "notes": "Close view of the clue \"witness\" in location \"police-station\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), then the portraits or enemy drawings of who is in it.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repainted closeup disagreed with the wide picture of the place (things that are not there, another lamp, another hat or bench), so it was drawn again from an enlarged cut of the repainted location, with the first repaint as a second reference for the figure or the subject.",
   "output": "clue-witness.webp",
-  "sha256": "c24f8da8dd497a032717b54c76988ad53f1dba1568731c419928376d39ab020d",
+  "sha256": "6ec0246989fae1b5f9da3fe22da3179546f15a1138fe7d20896a29c44e336df2",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T18:32:17+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "The first attached image is a rough enlargement of one part of a wider painting of this place. Paint a closer, sharp, fully detailed view of that same spot: the man in the holding cell seen closer through the iron bars: a fisherman in a knitted cap and a heavy coat sitting hunched on the bench with his hands clasped and his head down; flat iron crossbars, the lock plate of the cell door at the right; at the left edge the black iron stove pipe and the dark wainscot of the station wall. No lamp and no desk in this view; a dim warm light reaches him from the left. Everything must agree with the first image: the same things with the same shapes, materials and positions relative to each other, the same light on the same side; add nothing that the first image does not have and do not copy the softness of the enlargement. The second attached image is an earlier closeup of the same subject: keep its closeness, its framing and the man's face, cap and coat, but wherever it disagrees with the first image about what stands where, what the things look like or where the light comes from, the first image wins. Colour key: a cold grey-blue wash over charcoal greys, shadows and fog cold blue-grey, never sepia or brown overall; only the lamp or flame light is warm. Render it in the illustration style described here and shown in the remaining attached images; take nothing of their content. No text, letters or numbers anywhere; writing is only illegible strokes.",
+      "refs": "an enlarged cut of the repainted location, the first repaint of this closeup, the two style references",
+      "usage": {
+        "input_tokens": 5632,
+        "output_text_tokens": 2721,
+        "output_image_tokens": 1680,
+        "cost": 0.093236151
+      }
+    }
+  ],
+  "sha256_generated": "3df2c76bf12470bb6175ee95226679d512bd0d16db3c66ac33b615994892ab5f",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q85 (Pillow)"
+  ],
   "asset_type": "clue",
-  "shipped": "clue-witness.webp",
-  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+  "shipped": "webp q85, 1536 x 1024",
+  "original_subject": "A fisherman held in a small police cell, sitting on the edge of a wooden bunk behind iron bars, hands clasped, looking at the floor, a tin mug beside him, one lamp in the corridor outside the bars. The fisherman is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes."
 }
