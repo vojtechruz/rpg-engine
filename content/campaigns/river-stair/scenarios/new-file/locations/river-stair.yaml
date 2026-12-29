@@ -5,6 +5,12 @@
     cs: Lampa na nábřeží nahoře, schody dolů do mlhy, řeka někde pod nimi. Kámen spodních stupňů je starší než nábřeží o několik století.
     en: A lamp on the Embankment above, steps down into fog, the river somewhere beneath. The stone of the lower steps is several centuries older than the Embankment.
   image: images/river-stair.webp
+  # The painting shows both men; a man the party has put down is no longer painted standing
+  # (his remains lie on the paving instead). A fight fled or never begun changes nothing.
+  imageVariants:
+    - { if: { all: [{ flag: watcher-down }, { flag: bruiser-down }] }, image: images/river-stair-empty.webp }
+    - { if: { flag: watcher-down }, image: images/river-stair-no-watcher.webp }
+    - { if: { flag: bruiser-down }, image: images/river-stair-no-docker.webp }
   mapPosition: { x: 0.72, y: 0.55 }
   exits:
     - { to: reading-room, costMinutes: 25, label: { cs: "Zpět na katedru", en: "Back to the department" } }

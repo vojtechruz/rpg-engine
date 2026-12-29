@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-12-29T18:05:39+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "style_file": null,
+  "style": null,
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the attached image exactly as it is: the same gas lamp on its cast-iron post, the same hooded man in his dark cloak at the railing with his white-gloved hand on the rail, the same granite wall, iron railing, steps, low tide with the strip of mud and the sign on the lowest step, the same water, fog, reflections and distant light, the same colours and brushwork. Change only one thing: the docker under the lamp is gone; where he stood there is only the empty wet paving, the low wall and the railing behind it. The hooded man stays exactly as he is. Nothing else changes. No text anywhere.",
+  "prompt": "Repaint the attached image exactly as it is: the same gas lamp on its cast-iron post, the same hooded man in his dark cloak at the railing with his white-gloved hand on the rail, the same granite wall, iron railing, steps, low tide with the strip of mud and the sign on the lowest step, the same water, fog, reflections and distant light, the same colours and brushwork. Change only one thing: the docker under the lamp is gone; where he stood there is only the empty wet paving, the low wall and the railing behind it. The hooded man stays exactly as he is. Nothing else changes. No text anywhere.",
+  "refs": [
+    {
+      "path": "(the 2K master of river-stair.webp, not kept in the repo)",
+      "sha256": "a4adcb57c95f06a3e2867ef05fa96cdd18de650de8627c65e8a1d4ab4cd526a7",
+      "role": "style"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1256,
+    "output_text_tokens": 947,
+    "output_image_tokens": 1680,
+    "cost": 0.069864885
+  },
+  "notes": "A variant of river-stair.webp (2026-12-29), an edit of that picture: the docker gone, the hooded man still at the railing: shown once the docker is down (locations/river-stair.yaml, imageVariants). Same composition, so the clue positions are shared. PNG master not committed.",
+  "output": "river-stair-no-docker.webp",
+  "sha256": "021436b00bfd7dd60891d59e6cbbe4139067e50f9fd92de44f2ce772bb1c940d",
+  "sha256_generated": "d0816e304ed705b906aa2ff4833974bbeb092389cb1af4864fd354b1e8526532",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q85 (Pillow)"
+  ],
+  "asset_type": "location",
+  "shipped": "webp q85, 1536 x 1024"
+}

@@ -131,7 +131,7 @@ describe('lint', () => {
   it('warns about an unreachable location', () => {
     const u = loadUniverse(universeDir).data!;
     const s = structuredClone(loadScenario(scenarioDir, u).data!);
-    s.locations.push({ id: 'island', kind: 'place', name: 'Island', description: 'Far away', onFirstEnter: [], onEnter: [], exits: [], areas: [], clues: [] });
+    s.locations.push({ id: 'island', kind: 'place', name: 'Island', description: 'Far away', onFirstEnter: [], onEnter: [], imageVariants: [], exits: [], areas: [], clues: [] });
     const messages = lintScenario(u, s).map((i) => i.message);
     expect(messages).toContain('location "island" is not reachable from the start');
   });

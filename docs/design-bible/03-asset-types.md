@@ -138,6 +138,10 @@ scene.
   every pair after generation, side by side, before the pictures ship.
 - Positions stay: when an overview is corrected to match its closeup, the clue objects remain
   under their YAML positions.
+- A person painted in a location who can be put down has a variant of the painting without
+  them (`imageVariants` of the location, an edit of the painting: "repaint exactly as it is,
+  the man is gone"), one per combination that can occur; the fallen lie as remains on the
+  variant. A fight fled or never begun keeps the painting with the person in it.
 
 The author's rule, after the token of `river-stair/new-file` lay differently in its closeup
 than on the reading-room table.

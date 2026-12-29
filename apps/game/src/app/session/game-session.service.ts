@@ -39,6 +39,7 @@ import {
   tradeQuote,
   tradeView,
   type TradeBasket,
+  locationImage,
   dropItem,
   giveItem,
   settleEquipment,
@@ -83,14 +84,15 @@ export class GameSessionService {
 
   readonly running = computed(() => this.ctx() !== undefined && this.state() !== undefined);
   /**
-   * The painting of the location the party stands in: the thumbnail of a save and of "Back to
-   * the game". The plain address, not the fingerprinted one: a save outlives the build it was made in.
+   * The painting of the location the party stands in, as it looks now (`imageVariants`): the
+   * thumbnail of a save and of "Back to the game", the backdrop of a fight and of its aftermath. The plain address, not the fingerprinted one: a save outlives the build it was made in.
    */
   readonly locationThumb = computed(() => {
     const ctx = this.ctx();
     const state = this.state();
     const dir = this.scenarioDir();
-    const image = ctx && state ? ctx.locations.get(state.locationId)?.image : undefined;
+    const here = ctx && state ? ctx.locations.get(state.locationId) : undefined;
+    const image = ctx && state && here ? locationImage(ctx, state, here) : undefined;
     return dir !== undefined && image !== undefined ? `content/${dir}/${image}` : undefined;
   });
   /**

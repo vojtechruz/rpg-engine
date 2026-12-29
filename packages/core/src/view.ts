@@ -48,6 +48,17 @@ export interface AreaView {
   remains?: { state: RemainsState; enemy: Enemy } | undefined;
 }
 
+/** The painting a place shows now: the first of its `imageVariants` whose condition holds, else its `image`. */
+export function locationImage(ctx: EngineContext, state: GameState, location: Location): string | undefined {
+  return location.imageVariants?.find((v) => evaluate(ctx, state, v.if))?.image ?? location.image;
+}
+
+/** The place as it looks now: `image` is the painting to show. Views hand this out, so screens read `image` as before. */
+function asShown(ctx: EngineContext, state: GameState, location: Location): Location {
+  const image = locationImage(ctx, state, location);
+  return image === location.image ? location : { ...location, image };
+}
+
 export interface LocationView {
   location: Location;
   /** The areas that are there now; a clue of an area that is not is left out of `clues`. */
@@ -88,14 +99,15 @@ export function locationView(ctx: EngineContext, state: GameState): LocationView
     const open = evaluate(ctx, state, exit.condition);
     if (!open && exit.lockedText === undefined) continue;
     const visited = state.visited.includes(exit.to);
-    exits.push(open ? { exit, target, open, visited } : { exit, target, open, visited, lockedText: exit.lockedText });
+    const shown = asShown(ctx, state, target);
+    exits.push(open ? { exit, target: shown, open, visited } : { exit, target: shown, open, visited, lockedText: exit.lockedText });
   }
   const areas = there.map((area) => {
     const inside = clues.filter((c) => c.clue.area === area.id);
     const left = fallen.find((f) => f.area.id === area.id);
     return { area, done: inside.length > 0 && inside.every((c) => c.display === 'resolved'), remains: left ? { state: left.remains, enemy: left.enemy } : undefined };
   });
-  return { location, areas, clues, exits };
+  return { location: asShown(ctx, state, location), areas, clues, exits };
 }
 
 export interface OptionView {
@@ -220,7 +232,7 @@ export function mapView(ctx: EngineContext, state: GameState): MapPlace[] {
   return actLocations(ctx, state)
     .map((id) => ctx.locations.get(id))
     .filter((l): l is Location => l !== undefined)
-    .map((location) => ({ location, current: location.id === currentPlace, visited: state.visited.includes(location.id) }));
+    .map((location) => ({ location: asShown(ctx, state, location), current: location.id === currentPlace, visited: state.visited.includes(location.id) }));
 }
 
 export interface GoalView {
@@ -327,8 +339,9 @@ export function casebook(ctx: EngineContext, state: GameState): Casebook {
   const places: CasePlace[] = [];
   const findings: CaseFinding[] = [];
   for (const id of state.visited) {
-    const location = ctx.locations.get(id);
-    if (!location) continue;
+    const place = ctx.locations.get(id);
+    if (!place) continue;
+    const location = asShown(ctx, state, place);
     const clues: CaseClue[] = [];
     for (const { clue } of cluesAt(ctx, state, location.id)) {
       const s = state.clues[clue.id];
