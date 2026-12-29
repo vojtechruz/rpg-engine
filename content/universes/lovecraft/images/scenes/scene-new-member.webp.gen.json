@@ -1,57 +1,42 @@
 {
-  "generated_at": "2026-12-29T09:03:48+00:00",
-  "tool": "fal-queue-api",
-  "endpoint": "google/nano-banana-3/edit",
-  "model": "google/nano-banana-3",
+  "generated_at": "2026-12-13T18:43:58+00:00",
+  "tool": "openai-images-api",
+  "endpoint": "edits",
+  "model": "gpt-image-2.5-sunburst",
   "params": {
-    "output_format": "png",
-    "resolution": "1K",
-    "aspect_ratio": "1:1",
-    "safety_tolerance": "4"
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png"
   },
-  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
+  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "light_file": "docs/design-bible/universes/lovecraft/light-block-nb.md",
-  "light": "MEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
-  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: every object, piece of furniture, light, figure and background silhouette stays, nothing is added, nothing removed, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key. Render it in the illustration style described here and shown in the other attached images. What the picture shows, for reference: A person not yet known: a man in a belted trench coat with the collar turned up and a fedora, seen from the chest up from behind and slightly to one side, looking away at an angle across a small 1920s harbour in thick sea fog at night, a single street lamp ahead of him. The face is turned away from us, so only the edge of a cheek, the jaw and an ear catch the lamp light; no features can be read. A cigarette is in the hand at his side out of sight; only a thin thread of smoke drifts up past his shoulder into the fog. The coat and hat are fully drawn with form, folds and wool texture, lit along one shoulder and the hat brim, not a flat black shape. Quiet, waiting. No writing of any kind. No text, letters or numbers anywhere.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: every object, piece of furniture, light, figure and background silhouette stays, nothing is added, nothing removed, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key. Render it in the illustration style described here and shown in the other attached images. What the picture shows, for reference: A person not yet known: a man in a belted trench coat with the collar turned up and a fedora, seen from the chest up from behind and slightly to one side, looking away at an angle across a small 1920s harbour in thick sea fog at night, a single street lamp ahead of him. The face is turned away from us, so only the edge of a cheek, the jaw and an ear catch the lamp light; no features can be read. A cigarette is in the hand at his side out of sight; only a thin thread of smoke drifts up past his shoulder into the fog. The coat and hat are fully drawn with form, folds and wool texture, lit along one shoulder and the hat brim, not a flat black shape. Quiet, waiting. No writing of any kind. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nMEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.\n\nThe LAST attached image is a LIGHTING AND MOOD reference only: match its darkness, light, contrast and paint handling exactly, but do NOT copy its content or composition.",
+  "subject": "A person not yet known: a man in a belted trench coat with the collar turned up and a fedora, seen from the chest up from behind and slightly to one side, looking away at an angle across a small 1920s harbour in thick sea fog at night, a single street lamp ahead of him. The face is turned away from us, so only the edge of a cheek, the jaw and an ear catch the lamp light; no features can be read. A cigarette is in the hand at his side out of sight; only a thin thread of smoke drifts up past his shoulder into the fog. The coat and hat are fully drawn with form, folds and wool texture, lit along one shoulder and the hat brim, not a flat black shape. Quiet, waiting. No writing of any kind.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA person not yet known: a man in a belted trench coat with the collar turned up and a fedora, seen from the chest up from behind and slightly to one side, looking away at an angle across a small 1920s harbour in thick sea fog at night, a single street lamp ahead of him. The face is turned away from us, so only the edge of a cheek, the jaw and an ear catch the lamp light; no features can be read. A cigarette is in the hand at his side out of sight; only a thin thread of smoke drifts up past his shoulder into the fog. The coat and hat are fully drawn with form, folds and wool texture, lit along one shoulder and the hat brim, not a flat black shape. Quiet, waiting. No writing of any kind.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
   "refs": [
     {
-      "path": "(the OpenAI original of this scene, as in main before this change)",
-      "sha256": "d9bbd4f86bd7f3b92480bb6234d3e2b3dcf34b0d426b2bb58fb07fa1f25a3877",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-1.webp",
-      "sha256": "c33960e725ad44c778ffd9d63d6c6f9864a7472b80c6bde1040ecbd380e9f5f0",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-2.webp",
-      "sha256": "d0f08f0eaaca5e7f9e673ba497a9ec58a3b30620b32cd96db5eae68e6b98e0a2",
-      "role": "style"
-    },
-    {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-3.webp",
-      "sha256": "be25955c4af17a45d474941267f14d71a7100cf5ea73770998a63f649b45df75",
-      "role": "mood"
+      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\portrait.png",
+      "sha256": "47af5852a90ee5f76244cccfe0050e83728567829a85e66e2de5e4caa58e9e39"
     }
   ],
   "usage": {
-    "input_tokens": 5611,
-    "output_text_tokens": 2655,
-    "output_image_tokens": 1120,
-    "cost": 0.072852149
+    "input_tokens": 1787,
+    "input_tokens_details": {
+      "image_tokens": 1024,
+      "text_tokens": 763
+    },
+    "output_tokens": 439,
+    "output_tokens_details": {
+      "image_tokens": 439,
+      "text_tokens": 0
+    },
+    "total_tokens": 2226
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI original (stage 3 of the conversion): composition, furnishings and colour key kept, so the picture is close to the original. PNG master not committed.",
-  "output": "scene-new-member.webp",
-  "sha256": "c40e23587dfe08fa95df281f69065898548f32254df0f91bc62b7aced0febeb7",
-  "sha256_generated": "58d6d4055d5a13485633c7b8b1d7465bb38bac567da6840277c384d3b1baca37",
-  "post_processing": [
-    "resized 1024 x 1024 -> 1024 x 1024 (Pillow LANCZOS, centre crop of at most a few pixels)",
-    "WebP q85 (Pillow)"
-  ],
+  "notes": "The New character card of party creation (06). Second version (2026-12-13), chosen by the author from seven: a man in a trench coat and fedora seen from behind over the shoulder, a thread of smoke beside him, the pair of the London picture. The first had a flat dark patch under a cloche hat and read as a figure with no face.",
+  "output": "lovecraft-l.png",
+  "sha256": "4d5bb07113fd1333b72f0520ade2365594b5f9468aa4f666cddcd465d2c7a1b5",
+  "shipped": "webp q85",
   "asset_type": "scene",
-  "shipped": "webp q85, 1024 x 1024",
-  "original_subject": "A person not yet known: a man in a belted trench coat with the collar turned up and a fedora, seen from the chest up from behind and slightly to one side, looking away at an angle across a small 1920s harbour in thick sea fog at night, a single street lamp ahead of him. The face is turned away from us, so only the edge of a cheek, the jaw and an ear catch the lamp light; no features can be read. A cigarette is in the hand at his side out of sight; only a thin thread of smoke drifts up past his shoulder into the fog. The coat and hat are fully drawn with form, folds and wool texture, lit along one shoulder and the hat brim, not a flat black shape. Quiet, waiting. No writing of any kind."
+  "post_processing": [
+    "Pillow: RGB, WebP quality 85"
+  ]
 }
