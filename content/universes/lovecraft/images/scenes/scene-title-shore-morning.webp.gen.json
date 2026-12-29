@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T09:17:10+00:00",
+  "generated_at": "2026-12-29T09:21:45+00:00",
   "tool": "fal-queue-api",
   "endpoint": "google/nano-banana-3/edit",
   "model": "google/nano-banana-3",
@@ -13,25 +13,25 @@
   "style": null,
   "light_file": null,
   "light": null,
-  "subject": "Repaint the first attached image exactly as it is: the same rowing boat with its oars and rope, the same pebbles, wet sand and footprints leading down into the water, the same houses and square tower on the hill in low cloud, the same grey sky, the same charcoal handling. Change only the sea: the tide is out and the water is flat and still, a smooth dull grey sheet that meets the sand in one soft, barely visible edge; no breaking waves, no white foam, no surf lines anywhere; the right third of the picture is only flat grey water meeting flat grey sky, empty and quiet. The drawing runs to all four edges, no paper border. No text anywhere.",
-  "prompt": "Repaint the first attached image exactly as it is: the same rowing boat with its oars and rope, the same pebbles, wet sand and footprints leading down into the water, the same houses and square tower on the hill in low cloud, the same grey sky, the same charcoal handling. Change only the sea: the tide is out and the water is flat and still, a smooth dull grey sheet that meets the sand in one soft, barely visible edge; no breaking waves, no white foam, no surf lines anywhere; the right third of the picture is only flat grey water meeting flat grey sky, empty and quiet. The drawing runs to all four edges, no paper border. No text anywhere.",
+  "subject": "Repaint the first attached image exactly as it is: the same rowing boat with its oars and rope, the same pebbles, the same smooth wet sand and the same line of footprints leading down into the water, the same flat still sea, the same square tower, the same charcoal handling. Add no rocks and no seaweed anywhere; the sand flat stays smooth and empty. Change only these two things. One: the town is larger: along the low hill behind the shore, from the left edge to the headland, stand many more grey clapboard houses with steep roofs and chimneys, in overlapping rows, the nearest ones readable, each row farther back paler and softer, the last roofs and the tower only faint shapes lost in low cloud and fog. Two: the whole picture is darker and colder: a dim, heavy, shadowless morning in a cold grey-blue wash over charcoal greys, the sky a dark blue-grey bank of cloud, the sea a darker slate, the sand dark grey; no sepia, no brown, beige or warm cast anywhere. The right third stays only flat grey water meeting grey sky. Drawn to all four edges, no paper border. No text anywhere.",
+  "prompt": "Repaint the first attached image exactly as it is: the same rowing boat with its oars and rope, the same pebbles, the same smooth wet sand and the same line of footprints leading down into the water, the same flat still sea, the same square tower, the same charcoal handling. Add no rocks and no seaweed anywhere; the sand flat stays smooth and empty. Change only these two things. One: the town is larger: along the low hill behind the shore, from the left edge to the headland, stand many more grey clapboard houses with steep roofs and chimneys, in overlapping rows, the nearest ones readable, each row farther back paler and softer, the last roofs and the tower only faint shapes lost in low cloud and fog. Two: the whole picture is darker and colder: a dim, heavy, shadowless morning in a cold grey-blue wash over charcoal greys, the sky a dark blue-grey bank of cloud, the sea a darker slate, the sand dark grey; no sepia, no brown, beige or warm cast anywhere. The right third stays only flat grey water meeting grey sky. Drawn to all four edges, no paper border. No text anywhere.",
   "refs": [
     {
       "path": "(previous take of this scene, not kept in the repo)",
-      "sha256": "caa1ada64c28c8ad502c4b0dccac6a2800249c269bbca5c09d2a37aad457a551",
+      "sha256": "872679949ad0a72f37b69283d8be4043dd2bb8cf1558fa036c7e1c5c137746ed",
       "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 1261,
-    "output_text_tokens": 1357,
+    "input_tokens": 1361,
+    "output_text_tokens": 1940,
     "output_image_tokens": 3780,
-    "cost": 0.147608535
+    "cost": 0.152928744
   },
-  "notes": "Redrawn 2026-12-29 with Nano Banana (stage 3 of the conversion; replaces an OpenAI picture): drawn from scratch with a smooth sand flat instead of sharp rocks and weed, then an edit pass on the picture itself (flat still sea, no surf). PNG master not committed.",
+  "notes": "Redrawn 2026-12-29 with Nano Banana (stage 3 of the conversion; replaces an OpenAI picture): drawn from scratch with a smooth sand flat instead of sharp rocks and weed, then edit passes on the picture itself (flat still sea; larger town fading into fog, darker cold grey-blue key). PNG master not committed.",
   "output": "scene-title-shore-morning.webp",
-  "sha256": "cafdb7d826dd7df2f3b1336680e3414a6ccc0e3827531bc4b68b7a1954a32dd7",
-  "sha256_generated": "872679949ad0a72f37b69283d8be4043dd2bb8cf1558fa036c7e1c5c137746ed",
+  "sha256": "993c8286df1ca30d88176a1000098a96342ebabaa5bfd6486fc476f0b54fa179",
+  "sha256_generated": "aa8fcf0be1a17be77892faed81c5d608688e9d4bb577b0ac604dfc76ed93deca",
   "post_processing": [
     "resized 6122 x 2624 -> 3840 x 1648 (Pillow LANCZOS, centre crop of at most a few pixels)",
     "WebP q85 (Pillow)"
