@@ -1,48 +1,72 @@
 {
-  "generated_at": "2026-12-15T01:11:27+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-29T18:22:19+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
-  "style_file": "C:\\projects\\rpg-engine\\docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A university librarian, a woman, sitting at her issue desk between tall bookcases, a card tray and a green-shaded lamp in front of her, looking up from her work at someone who has just stepped to the desk, wary but not unkind. The librarian is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA university librarian, a woman, sitting at her issue desk between tall bookcases, a card tray and a green-shaded lamp in front of her, looking up from her work at someone who has just stepped to the desk, wary but not unkind. The librarian is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": "docs/design-bible/universes/lovecraft/light-block-nb.md",
+  "light": "MEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, piece of furniture, light, figure and background silhouette stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key exactly: a cold grey-blue wash over charcoal greys, fog, sky, stone and shadow cold blue-grey as in the first image, never sepia, brown, beige or warm; only lamps, flames and lit windows are warm, and any small tide-green accent stays where it is. Render it in the illustration style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: A university librarian, a woman, sitting at her issue desk between tall bookcases, a card tray and a green-shaded lamp in front of her, looking up from her work at someone who has just stepped to the desk, wary but not unkind. The librarian is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes. No text, letters or numbers anywhere.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, piece of furniture, light, figure and background silhouette stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the empty quiet areas stay empty. Keep its lighting and its colour key exactly: a cold grey-blue wash over charcoal greys, fog, sky, stone and shadow cold blue-grey as in the first image, never sepia, brown, beige or warm; only lamps, flames and lit windows are warm, and any small tide-green accent stays where it is. Render it in the illustration style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: A university librarian, a woman, sitting at her issue desk between tall bookcases, a card tray and a green-shaded lamp in front of her, looking up from her work at someone who has just stepped to the desk, wary but not unkind. The librarian is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nMEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
   "refs": [
     {
-      "path": "docs/design-bible/universes/lovecraft/canon/style/location.png",
-      "sha256": "41846ce10895c97816530870186227e4e68a800ac129f8fd65f04cea38e89530"
+      "path": "(the OpenAI original of this picture, as in main before this change)",
+      "sha256": "be486f08a967889b3b27cd04a18a4c76b061797d4b3a40d5c155b9ec26a43cca",
+      "role": "style"
     },
     {
-      "path": "the painting of location university-library (as PNG)",
-      "sha256": "bdeba5fc20075e99f27df4bea8d36d25e25a17cb59f2e71a99706ab41591e4f5"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-1.webp",
+      "sha256": "c33960e725ad44c778ffd9d63d6c6f9864a7472b80c6bde1040ecbd380e9f5f0",
+      "role": "style"
     },
     {
-      "path": "content/campaigns/missing-scholar/scenarios/the-missing-scholar/images/librarian.png",
-      "sha256": "b51eb68ff16034f3288136ad36f5ddd87b4a985f1fcb93d76df055119d49049a"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-2.webp",
+      "sha256": "d0f08f0eaaca5e7f9e673ba497a9ec58a3b30620b32cd96db5eae68e6b98e0a2",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 4873,
-    "input_tokens_details": {
-      "image_tokens": 4096,
-      "text_tokens": 777
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-      "image_tokens": 343,
-      "text_tokens": 0
-    },
-    "total_tokens": 5216
+    "input_tokens": 4530,
+    "output_text_tokens": 3931,
+    "output_image_tokens": 1680,
+    "cost": 0.101968053
   },
-  "notes": "Close view of the clue \"librarian\" in location \"university-library\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), then the portraits or enemy drawings of who is in it.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repainted closeup disagreed with the wide picture of the place (things that are not there, another lamp, another hat or bench), so it was drawn again from an enlarged cut of the repainted location, with the first repaint as a second reference for the figure or the subject.",
   "output": "clue-librarian.webp",
-  "sha256": "fc8bb0b58c25c11cd949b66695c9a0a983f28ce848b53b946136fa055f3bc8b2",
+  "sha256": "b508edbbfb7f8d02f8c27e308bc1ffbfb3091631101b32c819ee077410c70435",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T18:32:23+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "The first attached image is a rough enlargement of one part of a wider painting of this place. Paint a closer, sharp, fully detailed view of that same spot: the librarian at the issue desk, seen from in front of the desk: a woman of about forty in a dark cardigan and round spectacles with her dark hair pinned up, sitting behind the high dark oak counter and looking up from a tray of index cards; behind her the tall leaded windows with grey fog light, a framed portrait on the pillar between them and the dark ranks of shelves. No lamp stands on her desk; the light on her is the cold grey light of the windows with a faint warm glow from the lower left. Everything must agree with the first image: the same things with the same shapes, materials and positions relative to each other, the same light on the same side; add nothing that the first image does not have and do not copy the softness of the enlargement. The second attached image is an earlier closeup of the same subject: keep its closeness, its framing and her face, hair and clothes, but wherever it disagrees with the first image about what stands where, what the things look like or where the light comes from, the first image wins. Colour key: a cold grey-blue wash over charcoal greys, shadows and fog cold blue-grey, never sepia or brown overall; only the lamp or flame light is warm. Render it in the illustration style described here and shown in the remaining attached images; take nothing of their content. No text, letters or numbers anywhere; writing is only illegible strokes.",
+      "refs": "an enlarged cut of the repainted location, the first repaint of this closeup, the two style references",
+      "usage": {
+        "input_tokens": 5641,
+        "output_text_tokens": 3351,
+        "output_image_tokens": 1680,
+        "cost": 0.098810517
+      }
+    }
+  ],
+  "sha256_generated": "72217abf42d67f4d5c9c5135d9095baa7b04d8a01f6318b9ce9677443f220029",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q85 (Pillow)"
+  ],
   "asset_type": "clue",
-  "shipped": "clue-librarian.webp",
-  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+  "shipped": "webp q85, 1536 x 1024",
+  "original_subject": "A university librarian, a woman, sitting at her issue desk between tall bookcases, a card tray and a green-shaded lamp in front of her, looking up from her work at someone who has just stepped to the desk, wary but not unkind. The librarian is the same person as in the third reference image: the same face, build, hair and clothing, drawn here in the scene. A close view inside the same room and the same light as in the second reference image, seen at eye level from a few steps away, figures from the knees or waist up, nothing posed, nobody looking into a camera unless stated. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere; any paper or sign is blank or shows only wavy strokes."
 }
