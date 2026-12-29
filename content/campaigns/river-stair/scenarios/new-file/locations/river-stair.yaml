@@ -20,6 +20,8 @@
       label: { cs: "Muž u zábradlí", en: "The man at the railing" }
       position: { x: 0.3, y: 0.4 }
       image: images/clue-the-watcher.webp
+      # Once he is down the mark goes with him; his fallen figure is what is examined.
+      visibleIf: { not: { flag: watcher-down } }
       interaction:
         type: combat
         text: { cs: "Stojí u zábradlí, jako by na někoho čekal. Síťka přes oči, bílé rukavice. Čekal na vás.", en: "He stands at the railing as if waiting for someone. A net over the eyes, white gloves. He was waiting for you." }
