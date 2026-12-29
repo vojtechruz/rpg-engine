@@ -1,44 +1,72 @@
 {
-  "generated_at": "2026-12-15T20:25:59+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-29T19:47:35+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
   "style_file": "docs/design-bible/universes/drift/style-block.md",
   "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "An open crew locker in an airlock: a worn pressure suit hanging inside, a small power cell showing in its chest pocket, a blank name tag on the suit, a helmet on the shelf above; the hook of the next locker empty. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
-  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nAn open crew locker in an airlock: a worn pressure suit hanging inside, a small power cell showing in its chest pocket, a blank name tag on the suit, a helmet on the shelf above; the hook of the next locker empty. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": "docs/design-bible/universes/drift/light-block-nb.md",
+  "light": "RENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.",
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, panel, light, figure and background shape stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the dark empty areas stay dark and empty. Keep its lighting and its colour key exactly as in the first image: the same dark blue-black shadows, the same cool white light, the same small coloured indicator lights in the same colours and places, the same frost. Render it in the style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: An open crew locker in an airlock: a worn pressure suit hanging inside, a small power cell showing in its chest pocket, a blank name tag on the suit, a helmet on the shelf above; the hook of the next locker empty. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes. No text, letters or numbers anywhere.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: the same framing and viewpoint, every object, panel, light, figure and background shape stays in the same place at the same size, nothing is added, nothing removed, nothing moved, nothing doubled, the dark empty areas stay dark and empty. Keep its lighting and its colour key exactly as in the first image: the same dark blue-black shadows, the same cool white light, the same small coloured indicator lights in the same colours and places, the same frost. Render it in the style described here and shown in the other attached images; take nothing of their content. What the picture shows, for reference: An open crew locker in an airlock: a worn pressure suit hanging inside, a small power cell showing in its chest pocket, a blank name tag on the suit, a helmet on the shelf above; the hook of the next locker empty. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nRENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.",
   "refs": [
     {
-      "path": "docs/design-bible/universes/drift/canon/style/location.png",
-      "sha256": "dd96eeaa438695973ae1b6448298e8f664276126e2cb5bdd82f6ace262d783a3"
+      "path": "(the OpenAI original of this picture, as in main before this change)",
+      "sha256": "1084b3bd15c4913333f2e7340f735343dd477c40a8fac52eedfdae26d66520f7",
+      "role": "style"
     },
     {
-      "path": "the painting of location airlock (as PNG)",
-      "sha256": "99804af486953be15a7114013611cdf4d0c999df149879452df6e844b9853ea6"
+      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-1.webp",
+      "sha256": "dc8b42889066b2ff1f90c88c3c01a7b3adf3d75cb6a2dddba80b494d276da07e",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-2.webp",
+      "sha256": "22d67769b1bcba29173ea42131b074d7326ab7ac99fc75f3a807969990d8f028",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 3818,
-    "input_tokens_details": {
-      "image_tokens": 3072,
-      "text_tokens": 746
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-      "image_tokens": 343,
-      "text_tokens": 0
-    },
-    "total_tokens": 4161
+    "input_tokens": 4440,
+    "output_text_tokens": 3423,
+    "output_image_tokens": 1680,
+    "cost": 0.097327209
   },
-  "notes": "Close view of the clue \"locker\" in location \"airlock\" (clue.image), 2026-12-15. References: the style canon, the painting of the location (as PNG), and the enemy drawing where one is in it.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repaint showed one suit with its helmet on a shelf, the airlock shows the suits hanging with nothing on a shelf, so it was drawn again from an enlarged cut of the repainted airlock with the first repaint as a second reference.",
   "output": "clue-locker.webp",
-  "sha256": "f263891f17c5e95fca72065ae1f14aad3c193dc12187c017ea901a5c3c7c4232",
+  "sha256": "d1625845503e4b880a0b04ef54669bbcd24d60c3711eaea2cee08e584bafaa1f",
   "asset_type": "clue",
-  "shipped": "clue-locker.webp",
-  "post_processing": "PNG master converted to WebP (quality 86); master kept out of the repo"
+  "original_subject": "An open crew locker in an airlock: a worn pressure suit hanging inside, a small power cell showing in its chest pocket, a blank name tag on the suit, a helmet on the shelf above; the hook of the next locker empty. Nobody in the picture. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T19:50:03+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "The first attached image is a rough enlargement of one part of a wider picture of this place. Make a closer, sharp, fully detailed view of that same spot: the suit lockers of the airlock, with the second white pressure suit hanging in its open locker as the subject, its helmet attached on its shoulders exactly as in the first image, not lying on a shelf; in a pocket on the suit's chest a small spare power cell with a faint cyan indicator; a plain blank name tag on the chest. To its left the first suit in its locker, to its right the third locker, open and empty with only a strap hanging; at the right edge the frame of the round airlock door with its yellow and black hazard stripes. Everything agrees with the first image: the same suits, the same lockers, the same frost, the same cool white light from above. The second attached image is an earlier closeup of the same suit: keep its closeness and the look of the power cell in the pocket, but wherever it disagrees with the first image, the first image wins. Keep the colour key of the first image: dark blue-black shadows, cool white light. Render it in the style described here and shown in the remaining attached images; take nothing of their content. No text, letters or numbers anywhere; the name tag is blank.",
+      "refs": "an enlarged cut of the repainted airlock, the first repaint of this closeup, the two style references",
+      "usage": {
+        "input_tokens": 5541,
+        "output_text_tokens": 4374,
+        "output_image_tokens": 1680,
+        "cost": 0.107660046
+      }
+    }
+  ],
+  "sha256_generated": "464c61b537c3ec1cdaa4db0bab721b8f4c7acdf83f1d54fd516908a2b3e23cd6",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q85 (Pillow)"
+  ],
+  "shipped": "webp q85, 1536 x 1024"
 }

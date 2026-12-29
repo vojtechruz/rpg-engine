@@ -53,9 +53,9 @@ describe('the second universe', () => {
     expect(fled.combat).toBeUndefined();
     expect(fled.ending).toBeUndefined();
 
-    // Winning reveals the breaker; repairing it completes the act and ends the scenario.
+    // Winning reveals the breaker and takes the drones' mark away with them; repairing it completes the act and ends the scenario.
     state.flags['drones-down'] = true;
-    expect(locationView(ctx, state).clues.map((c) => c.clue.id)).toEqual(['drones', 'breaker']);
+    expect(locationView(ctx, state).clues.map((c) => c.clue.id)).toEqual(['breaker']);
     const power = state.party[0]!.resources['power']!.current;
     state = choose(ctx, force(state, low), { clue: 'breaker' }, 'reroute').state;
     expect(state.flags['power-restored']).toBe(true);

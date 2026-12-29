@@ -118,3 +118,24 @@ things are for and whether they fit: the wrench tightens a nut on a leaking pipe
 injector plugs into a port on the suit instead of piercing it, the power cell goes into a hip
 pack deep enough to hold it. Cost: see Lovecraft's 03 (3.34 USD for both). The power cell finally goes into a slot in the side of the backpack,
 seen from behind; a pack invented for the hip floated beside the leg.
+
+### Produced (2026-12-29): campaign locations, clues and map moved to Nano Banana
+
+The eleven pictures of Dead Signal (4 locations, 6 clue closeups, the map) were repainted
+from the OpenAI pictures themselves: the original as the first `--ref`, then `nb-ref-1` and
+`nb-ref-2`, the style block and `light-block-nb.md`, with "Repaint the first attached image,
+keeping its composition and everything in it exactly where it is" and the recorded subject as
+an inventory. All eleven were accepted at the first call; brightness and the blue key stay
+within a few points of the originals and nothing was graded. Clue positions are unchanged.
+
+- **Closeup and location** (engine bible, "A closeup and its overview agree"): five of six
+  pairs agreed. The locker closeup had the helmet on a shelf that the airlock does not have
+  and was drawn again from an enlarged cut of the repainted airlock.
+- **Who is still there:** the two drones hang in the reactor room painting, so the room has
+  a variant without them once they are down (`imageVariants`, flag `drones-down`), and their
+  mark goes with them. The scavenger on the command deck is not painted into the location,
+  only into his closeup, and needs nothing. The room's description no longer says that
+  something moves along the ceiling: a description has no variants, so it must hold in
+  both states; the drones' mark and the station's warning say it.
+
+Cost: 1.21 USD.
