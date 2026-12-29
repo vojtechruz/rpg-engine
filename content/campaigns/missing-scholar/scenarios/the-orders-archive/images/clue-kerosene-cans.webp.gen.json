@@ -38,11 +38,32 @@
     "output_image_tokens": 1680,
     "cost": 0.073452123
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repainted closeup disagreed with the wide picture of the place (things that are not there, another lamp, another hat or bench), so it was drawn again from an enlarged cut of the repainted location. Twelve tins, as the text says and as the reading room now shows.",
   "output": "clue-kerosene-cans.webp",
-  "sha256": "79e85504693e088a17e5fa01a425a5a4e579edbe7462bf6c394c861155b21d4c",
-  "sha256_generated": "6d5f89060b7cd74e50f2db494f5769d5b064eb0aa3aef3dea0d146749804e160",
+  "sha256": "491e64eec7467ffde5a20a97de916507a2f6a0dc6f4ca3d40799cddc1de13dfe",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T19:36:54+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "The first attached image is a rough enlargement of one part of a wider painting of this place. Paint a closer, sharp, fully detailed view of that same corner: on the dark floor under the overcoats hanging from the coat rack stand exactly twelve identical small rectangular tin kerosene cans, in two straight rows of six, one row behind the other, packed side by side like volumes on a shelf. Each can is a plain upright box-shaped tin of dull grey metal with a wire carrying handle and a small screw cap on top, no labels. Count them: six in the front row, six in the back row, twelve in all, no more and no fewer. Above them the hems of the hanging dark coats and the turned wooden post of the coat rack; at the right the dark wooden card catalogue with its rows of small drawers; at the lower right the green glass shade of the brass reading lamp, whose warm light catches the nearest tins. A small dark stain of spilled kerosene on the floor in front of one can. Everything agrees with the first image; add nothing else. Colour key: a cold grey-blue wash over charcoal greys, never sepia or brown overall; only the lamp light is warm. Render it in the illustration style described here and shown in the remaining attached images; take nothing of their content. No text anywhere.",
+      "refs": "an enlarged cut of the repainted location, the two style references",
+      "usage": {
+        "input_tokens": 4469,
+        "output_text_tokens": 2808,
+        "output_image_tokens": 1680,
+        "cost": 0.09195222
+      }
+    }
+  ],
+  "sha256_generated": "921afc45c2fa9447cbf04e5330110e9616f6116a3f65437e69112c621fcbdc5f",
   "post_processing": [
+    "colour grade (Pillow): outside the warm lamp-lit areas R x 0.90, B x 1.08 through a soft mask, then darkened to the brightness of the other closeups; drawing untouched",
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],

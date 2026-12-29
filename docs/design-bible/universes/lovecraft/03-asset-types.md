@@ -142,7 +142,7 @@ positions in the YAML are unchanged. Three things did not come by themselves:
 - **Maps** came back a third darker and blue instead of paper-coloured. The drawing was
   right, so each was matched to its original in Pillow (per-channel mean and spread).
 - **Closeups that disagreed with their location** (engine bible, "A closeup and its overview
-  agree"). A repaint keeps an old disagreement. Eleven closeups were drawn again from an
+  agree"). A repaint keeps an old disagreement. Twelve closeups were drawn again from an
   enlarged cut of the repainted location: the cellar door (had a padlock the hallway door
   lacks), the chalk symbol, the ritual, the shop counter (now with the shopkeeper, without a
   cash register), the librarian (no lamp on her desk), the witness, the warehouse guard (flat
@@ -159,6 +159,7 @@ positions in the YAML are unchanged. Three things did not come by themselves:
 People painted into a location who should be gone later, not yet handled with
 `imageVariants`: the three men, the hound and the professor in the cellar (fight
 `cellar-ritual`), the guard on the warehouse floor (fight `warehouse-guard`, mandatory), the
-professor in the warehouse office, the librarian once the library is closed, and the
-kerosene cans in the reading room (two in the wide picture, twelve in the closeup and text).
-Portraits (`*.png`) stay with stage 5. Cost: 6.15 USD.
+professor in the warehouse office and the librarian once the library is closed. The reading
+room got an edit pass so that it shows the twelve kerosene tins of the clue text (it had
+three churns), and the cans closeup was redrawn from it. Portraits (`*.png`) stay with
+stage 5. Cost: 6.42 USD.

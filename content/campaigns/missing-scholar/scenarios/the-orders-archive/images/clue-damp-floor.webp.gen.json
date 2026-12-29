@@ -38,12 +38,12 @@
     "output_image_tokens": 1680,
     "cost": 0.087044841
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repainted closeup disagreed with the wide picture of the place (things that are not there, another lamp, another hat or bench), so it was drawn again from an enlarged cut of the repainted location.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Redrawn for agreement with the location (2026-12-29): the repainted closeup disagreed with the wide picture of the place (things that are not there, another lamp, another hat or bench), so it was drawn again from an enlarged cut of the repainted location. Second take: the lantern is out of view so that the white salt rim of the pools is the subject.",
   "output": "clue-damp-floor.webp",
-  "sha256": "d1694ead1560c2f51b5b87f61203b1483770b9eee0d257404276cfb77893f312",
+  "sha256": "2d8df74f1426f332a99be427a75902a26282ac1c894bb0a358297c38e80770db",
   "edit_passes": [
     {
-      "generated_at": "2026-12-29T18:32:59+00:00",
+      "generated_at": "2026-12-29T19:35:34+00:00",
       "endpoint": "google/nano-banana-3/edit",
       "params": {
         "output_format": "png",
@@ -51,19 +51,18 @@
         "aspect_ratio": "3:2",
         "safety_tolerance": "4"
       },
-      "prompt": "The first attached image is a rough enlargement of one part of a wider painting of this place. Paint a closer, sharp, fully detailed view of that same spot: the wet concrete floor of the archive corridor seen from close above: shallow pools of standing water with a thin white rim of dried salt around each, between the wooden crate with the kerosene lantern standing beside it at the left and the foot of the padlocked iron grilles of the stacks; the lantern flame reflected in the nearest pool. Iron bar grilles with boxes of papers behind them, not open shelving. Everything must agree with the first image: the same things with the same shapes, materials and positions relative to each other, the same light on the same side; add nothing that the first image does not have and do not copy the softness of the enlargement. Colour key: a cold grey-blue wash over charcoal greys, shadows and fog cold blue-grey, never sepia or brown overall; only the lamp or flame light is warm. Render it in the illustration style described here and shown in the remaining attached images; take nothing of their content. No text, letters or numbers anywhere; writing is only illegible strokes.",
+      "prompt": "The first attached image is a rough enlargement of one part of a wider painting of this place. Paint a closer, sharp, fully detailed view of that same floor, looking down at it: shallow pools of dark standing water on the concrete floor of the archive corridor, and around every pool a clear, bright, crusted white rim of dried salt, like a tide line. The white salt rims are the subject and the brightest, sharpest thing in the picture; they fill the middle of the frame. The kerosene lantern itself is out of view to the left: only its warm light falls across the floor from the left and one small warm reflection lies in the nearest pool. At the right edge and the top, the foot of the iron bar grilles of the stacks on their low concrete sill, as in the first image. No lantern, no crate, no shelving in view. Everything else agrees with the first image. Colour key: a cold grey-blue wash over charcoal greys, shadows cold blue-grey, never sepia or brown overall; only the lantern light is warm. Render it in the illustration style described here and shown in the remaining attached images; take nothing of their content. No text anywhere.",
       "refs": "an enlarged cut of the repainted location, the two style references",
       "usage": {
-        "input_tokens": 4438,
-        "output_text_tokens": 684,
+        "input_tokens": 4443,
+        "output_text_tokens": 1193,
         "output_image_tokens": 1680,
-        "cost": 0.073157484
+        "cost": 0.077657211
       }
     }
   ],
-  "sha256_generated": "5cca10ab9f0470dbce80069d7f1a712ea025ac3f05f3bf74188af5f99392d03e",
+  "sha256_generated": "3980f52b98b2ca805569eaf702a7154bae6ee3a0d1ee5142e3745fc35b51cab9",
   "post_processing": [
-    "colour grade (Pillow): outside the warm lamp-lit areas R x 0.90, B x 1.08 through a soft mask; drawing untouched",
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],

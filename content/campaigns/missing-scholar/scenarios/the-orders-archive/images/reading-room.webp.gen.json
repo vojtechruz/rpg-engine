@@ -38,10 +38,30 @@
     "output_image_tokens": 1680,
     "cost": 0.074928948
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition, content and the cold colour key kept, clue positions unchanged. PNG master not committed. Edit pass (2026-12-29): the three round churns by the coat rack became twelve rectangular kerosene tins, the number the clue text gives; nothing else changed.",
   "output": "reading-room.webp",
-  "sha256": "4acf0a556bb0fec2a09c8782c81a376b1993925a6705697d1b481d9f80f74c5c",
-  "sha256_generated": "014eaa9083af1e56243374562d08b9ee83bffd72ed71a035abf70865ecc7a756",
+  "sha256": "da13c05adf5ed3e7e64463a985657b605f745139d95feb3a66c3ec84863f3f2e",
+  "edit_passes": [
+    {
+      "generated_at": "2026-12-29T19:35:55+00:00",
+      "endpoint": "google/nano-banana-3/edit",
+      "params": {
+        "output_format": "png",
+        "resolution": "2K",
+        "aspect_ratio": "3:2",
+        "safety_tolerance": "4"
+      },
+      "prompt": "Repaint the attached image exactly as it is: the same framing, every object, light and shadow in the same place, the same drawing manner, grain and colours. Change only one thing: in the lower left corner, on the floor under the coats hanging on the coat rack, the three round milk-churn cans are replaced by a straight row of twelve identical small rectangular tin kerosene cans, each a plain upright box-shaped tin with a wire carrying handle and a small screw cap on top, standing side by side against the foot of the wall like volumes on a shelf, the row running from the left edge of the picture towards the card catalogue. Dull grey tin, dim, half in shadow, no labels. Nothing else changes; no text anywhere.",
+      "refs": "the repainted picture itself",
+      "usage": {
+        "input_tokens": 2110,
+        "output_text_tokens": 3044,
+        "output_image_tokens": 1680,
+        "cost": 0.089873172
+      }
+    }
+  ],
+  "sha256_generated": "d7b3778fbd1b26ed95f775a13503de82eaa6b61fae89d3a72302586714f15ee6",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
