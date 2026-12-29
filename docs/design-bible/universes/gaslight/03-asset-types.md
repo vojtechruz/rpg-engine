@@ -161,9 +161,11 @@ the picture as the first `--ref`, two warm canon scenes after it (none for the m
 image exactly as it is", lists what the picture holds and names the one or two changes. All ten
 held their composition at the first call, so the clue positions and map nodes of the YAML stay.
 Changes asked for: the fog in the two interior windows is warm brown, the sign on the lowest
-step of the location is the ring between two curved strokes of its closeup (it was a wheel
-with a cross). A repaint keeps the colour of its source more than the words: the exterior
+step of the location is the ring between an upper and a lower arc of its closeup (it was a
+wheel with a cross; "two curved strokes" came back left and right of the ring, an edit pass
+with "one arching over the top, one curving under the bottom" turned them). A repaint keeps the colour of its source more than the words: the exterior
 location and the map came back brown, the three exterior closeups kept their grey-green fog
-and were warmed in Pillow; the grille came back lighter and was darkened to its source. The
+and were warmed in Pillow; the grille came back lighter and was darkened to its source. On the
+map the river went as brown as the city and was cooled back to a dark grey-green in Pillow. The
 pawnbroker's portrait stays with OpenAI (portraits move later, with the cut-out kinds). 2K, 3:2, about 8 cents
-a picture, 0.79 USD in all.
+a picture, 0.86 USD in all.

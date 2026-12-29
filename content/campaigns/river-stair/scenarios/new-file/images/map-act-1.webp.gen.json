@@ -30,8 +30,9 @@
   },
   "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. PNG master not committed.",
   "output": "map-act-1.webp",
-  "sha256": "e17dd5cfe61afd24900d2bebc1b342c76c944856ef3b6619b3e0e79c1de50ec5",
+  "sha256": "8f7dd613fbc5075cbd106c770183249fcf92809388b09f690f124fc8c26adabc",
   "post_processing": [
+    "the river cooled and darkened to a grey-green close to the original, so the water reads against the brown city (Pillow: channel gains 0.78/0.93/1.08 through a soft mask of the water)",
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],

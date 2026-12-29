@@ -38,15 +38,39 @@
     "output_image_tokens": 1680,
     "cost": 0.081937857
   },
-  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. One change: the sign on the lowest step is now a ring between two curved strokes, as in clue-the-lower-step (it was a wheel with a cross). PNG master not committed.",
+  "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. One change: the sign on the lowest step is now a ring between an upper and a lower arc, as in clue-the-lower-step (it was a wheel with a cross); the first take put the arcs left and right, an edit pass on the picture itself turned them. PNG master not committed.",
   "output": "river-stair.webp",
-  "sha256": "60849c9fc614a50aac7374c60c25bddc66925b3dade5ecd6d32babb084ab75ae",
+  "sha256": "3f27fb119fa2e401f47eab610af2dd6a15e0f0f59c359e16a50ba80a2fa45a70",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],
-  "sha256_generated": "c5f17f75e7ad5ada744cde714e018d5ba2b01193d95e5e22e2a609928c4a4b0a",
+  "sha256_generated": "295241d92d99884b5adf48471e3b8c56594f66d2a1b9353cc970c160321e59b5",
   "asset_type": "location",
   "shipped": "webp q85, 1536 x 1024",
-  "original_subject": "Exterior location painting: a river stair down to the Thames at night in fog, London around 1888, wide establishing shot at eye level from the Embankment pavement, horizon at one third. The lamp: one gas lamp on a cast-iron post stands at the far left edge of the picture, its soft round halo in the fog, its yellow light broken on the wet pavement, the wet steps and the black water. The Victorian granite embankment wall with its black cast-iron railing runs from the lamp post across the left half of the picture at the height of the horizon. The two things of the picture and where they are. First: one man stands at the railing a few strides to the right of the lamp post, one third of the way across the picture from the left edge, well inside the frame and not in the corner: his top hat touches the horizon line, his white-gloved hands rest on the top rail at the centre height of the picture, and his long black wool coat falls below it; a black net veil over the upper half of his face, lips closed, not looking at the viewer, a still dark silhouette with only the gloves and the lower face catching the lamplight; he is the only figure. Second: from an opening in the railing just right of him, worn stone steps lead down and towards the right into fog and black water; the flight ends well inside the frame, and its lowest visible step lies below and right of the centre of the picture, three fifths of the way across and three quarters of the way down, with black water filling the whole lower right corner beyond it. That lowest step is the older thing: rounded medieval rubble stone several centuries older than the granite built around it, dark with weed and river slime, and on its face a small geometric mark is cut into the stone, a circle crossed by two straight lines, a mason's mark that is not writing, the mud around it freshly swept away so that this step is cleaner than the ones above it. The far bank is invisible in the fog, a faint second lamp lost far upstream at the right. Calm regions: the fog over the river at the right edge and the dark sky across the top of the picture hold nothing. Materials: wet granite, black cast iron with one wet highlight, slimy old stone, black wool, white kid gloves. No boat, no other people, no violet anywhere, no glow except the lamp flame, no text, letters, numbers or runes anywhere."
+  "original_subject": "Exterior location painting: a river stair down to the Thames at night in fog, London around 1888, wide establishing shot at eye level from the Embankment pavement, horizon at one third. The lamp: one gas lamp on a cast-iron post stands at the far left edge of the picture, its soft round halo in the fog, its yellow light broken on the wet pavement, the wet steps and the black water. The Victorian granite embankment wall with its black cast-iron railing runs from the lamp post across the left half of the picture at the height of the horizon. The two things of the picture and where they are. First: one man stands at the railing a few strides to the right of the lamp post, one third of the way across the picture from the left edge, well inside the frame and not in the corner: his top hat touches the horizon line, his white-gloved hands rest on the top rail at the centre height of the picture, and his long black wool coat falls below it; a black net veil over the upper half of his face, lips closed, not looking at the viewer, a still dark silhouette with only the gloves and the lower face catching the lamplight; he is the only figure. Second: from an opening in the railing just right of him, worn stone steps lead down and towards the right into fog and black water; the flight ends well inside the frame, and its lowest visible step lies below and right of the centre of the picture, three fifths of the way across and three quarters of the way down, with black water filling the whole lower right corner beyond it. That lowest step is the older thing: rounded medieval rubble stone several centuries older than the granite built around it, dark with weed and river slime, and on its face a small geometric mark is cut into the stone, a circle crossed by two straight lines, a mason's mark that is not writing, the mud around it freshly swept away so that this step is cleaner than the ones above it. The far bank is invisible in the fog, a faint second lamp lost far upstream at the right. Calm regions: the fog over the river at the right edge and the dark sky across the top of the picture hold nothing. Materials: wet granite, black cast iron with one wet highlight, slimy old stone, black wool, white kid gloves. No boat, no other people, no violet anywhere, no glow except the lamp flame, no text, letters, numbers or runes anywhere.",
+  "edit_pass": {
+    "generated_at": "2026-12-29T11:51:33+00:00",
+    "endpoint": "google/nano-banana-3/edit",
+    "params": {
+      "output_format": "png",
+      "resolution": "2K",
+      "aspect_ratio": "3:2",
+      "safety_tolerance": "4"
+    },
+    "prompt": "Repaint the attached image exactly as it is: the same lamp, the same man at the railing, the same wall, railing, steps, water, fog and reflections, the same colours and brushwork, nothing added, nothing removed, nothing moved. Change only one small thing: the shallow sign cut into the face of the lowest step. It is one small ring with two short curved strokes, one arching over the top of the ring and one curving under the bottom of it, like a ring between an upper and a lower arc; there is no stroke on the left or the right side of the ring. Same size and place as the sign now there, cut shallow into the stone. No text, letters or numbers anywhere.",
+    "refs": [
+      {
+        "path": "(the first take of this repaint, not kept in the repo)",
+        "sha256": "c5f17f75e7ad5ada744cde714e018d5ba2b01193d95e5e22e2a609928c4a4b0a",
+        "role": "style"
+      }
+    ],
+    "usage": {
+      "input_tokens": 1268,
+      "output_text_tokens": 994,
+      "output_image_tokens": 1680,
+      "cost": 0.070300734
+    }
+  }
 }
