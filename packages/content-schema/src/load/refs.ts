@@ -321,6 +321,7 @@ export function validateScenarioRefs(u: Universe, s: Scenario, file = 'scenario'
     );
   });
   s.combats.forEach((c, i) => c.enemies.forEach((e, ei) => ck.ref(`combats[${i}].enemies[${ei}].enemy`, 'enemies', e.enemy)));
+  s.combats.forEach((c, i) => c.enemies.forEach((e, ei) => { if (e.remains?.interrogation !== undefined) ck.ref(`combats[${i}].enemies[${ei}].remains.interrogation`, 'dialogues', e.remains.interrogation); }));
   s.merchants.forEach((m, i) => m.sells.forEach((g, gi) => ck.ref(`merchants[${i}].sells[${gi}].item`, 'items', g.item)));
   s.events.include.forEach((e, i) => ck.ref(`events.include[${i}]`, 'events', e));
   s.events.exclude.forEach((e, i) => ck.ref(`events.exclude[${i}]`, 'events', e));

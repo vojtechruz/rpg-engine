@@ -194,6 +194,12 @@ shows one mark, "What to do with him", with three options: **Bind** (he stays as
 nobody decides on comes round and goes with what he carried when the party leaves. Waking, bound
 or left, costs him a quarter of the harm the flat did, rounded up: with less health than that he
 dies of it, and the mark says so before the choice. After a flight nobody knocked out remains.
+Questioning (2026-12-30, first the guard of the salt warehouse): where the fight wrote a
+dialogue for its captives (`enemies[].remains.interrogation`), a bound one carries one more
+mark, "Question him", which opens that dialogue like any other, once. What he tells is a
+shortcut to something the place holds anyway (there: who pays him, which the ledger in the
+office also says); nothing a scenario needs may hang on a captive, since the fight can be won
+without one.
 How it differs from the sister game: there the fates are chosen on the screen after the fight
 and an enemy knocked out can be finished during it; here the choice is a mark on the man in the
 room (the screen after the fight decides nothing and is not saved), and a fight has no rows, so

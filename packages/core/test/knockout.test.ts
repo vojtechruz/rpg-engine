@@ -112,4 +112,16 @@ describe('knocked out', () => {
     expect(body(state.state).alive).toBeUndefined();
     expect(state.events.some((e) => e.kind === 'text' && /did not come round/.test(JSON.stringify(e.text)))).toBe(true);
   });
+
+  it('lets a bound captive be questioned where the fight wrote a dialogue for him, and nobody else', () => {
+    const combats = full.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [], enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { clues: [], none: false, ...g.remains, interrogation: 'witness' } } : g)) }));
+    const asked = createContext(full.universe, { ...full.scenario, combats });
+    const on = (st: GameState) => locationView(asked, st).clues.filter((c) => c.clue.area === MAN).map((c) => c.clue.id);
+    const out = knockedOut().state;
+    expect(on(out)).toEqual([`${MAN}-fate`]);
+    expect(on(choose(asked, out, { clue: `${MAN}-fate` }, 'kill').state)).not.toContain(`${MAN}-ask`);
+    const bound = choose(asked, out, { clue: `${MAN}-fate` }, 'bind').state;
+    expect(on(bound)).toContain(`${MAN}-ask`);
+    expect(interact(asked, bound, `${MAN}-ask`).state.pending).toMatchObject({ type: 'dialogue', dialogue: 'witness' });
+  });
 });

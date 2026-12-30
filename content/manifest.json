@@ -84,6 +84,7 @@
           "files": [
             "combats/harbor-hound.yaml",
             "combats/warehouse-guard.yaml",
+            "dialogues/captive-guard.yaml",
             "locations/harbor.yaml",
             "locations/salt-warehouse.yaml",
             "scenario.yaml"

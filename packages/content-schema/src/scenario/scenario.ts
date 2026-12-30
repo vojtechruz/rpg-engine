@@ -139,7 +139,8 @@ export const Combat = z.strictObject({
          * in the order they are counted (free floor, left to right as they stood in the fight's row), with `size` for how large the figure
          * is there against one at the front of the floor (0.6 for one deep in the room);
          * `position` is the place of the first. One without a place lies along the floor. `clues` are clues only these carry
-         * (a letter in this one's pocket); they are on the first of them to fall. `none`
+         * (a letter in this one's pocket); they are on the first of them to fall.
+         * `interrogation` is the dialogue one of them answers in as a bound captive. `none`
          * leaves nothing behind (the body falls into the sea).
          */
         remains: z
@@ -147,6 +148,8 @@ export const Combat = z.strictObject({
             position: ImagePosition.optional(),
             positions: z.array(ImagePosition.extend({ size: z.number().min(0.3).max(1.5).default(1) })).min(1).optional(),
             clues: z.array(RemainsClue).default([]),
+            /** The dialogue a bound captive of these can be questioned in: knocked out in the fight and bound in the room, he carries the mark "Question him". */
+            interrogation: Id.optional(),
             none: z.boolean().default(false),
           })
           .optional(),
