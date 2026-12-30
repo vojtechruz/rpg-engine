@@ -31,7 +31,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Painted on a flat magenta ground and keyed, since Nano Banana returns no alpha. PNG master not committed.",
   "output": "item-pulse-charges.png",
   "sha256_generated": "c196061723b80eae26df68a4a782c26ca4dc37b77c132d70794e985c29777c2a",
-  "sha256": "785f579788e5eaf79808d0fc9d201183e178f6a463483f4f9e4b1bcbb2456e2f",
+  "sha256": "bd14c2bfd3344ea2d414724a1b84b735e2705a0fa96910c9c87f20bf947af28c",
   "post_processing": [
     "magenta ground keyed out to alpha with despill (numpy)",
     "resized 1024 -> 256 (Pillow LANCZOS)",
@@ -40,5 +40,15 @@
   "asset_type": "item",
   "shipped": "png, 256 x 256, transparent",
   "original_subject": "A pack of pulse charges for a station sidearm, a piece of space-station equipment: a compact rectangular cartridge pack of matte dark-grey polymer with dull alloy end caps, a clear window along one side showing eight small cylindrical cells in a row, one end with a plain contact plate, a short strip of eight tiny indicator lights (lights only, no digits), scuffed edges showing bare metal, a blank label plate. Diagonal from lower left to upper right. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow, no vignette, nothing painted outside the subject. No text, letters, numbers or labels anywhere.",
-  "original_model": "gpt-image-2.5-sunburst"
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "what": "the indicator strip brought from six lights to eight, to agree with the eight cells; two passes (six to seven, seven to eight), the second chosen from three tries by counting",
+      "subject": "Repaint the attached image exactly as it is, change only one thing: add one more small square cyan indicator light at the left end of the row of lights on the side of the pack, the same size, brightness and spacing as the others, so that the row has exactly eight lights: eight, as many as there are cells in the window above. The dark recess of the strip reaches a little further left to hold it. Everything else stays exactly as it is: the pack, its shape, angle and size, the window with its eight cylindrical cells, the end caps, the orange button, the screws and panels, every scuff, and the perfectly flat pure magenta (#FF00FF) background from edge to edge, no shadow, no gradient. No text.",
+      "refs": [
+        "(the repaint on its magenta ground, before this pass)"
+      ],
+      "cost": 0.2123
+    }
+  ]
 }
