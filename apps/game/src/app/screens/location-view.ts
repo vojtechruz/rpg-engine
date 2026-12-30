@@ -110,6 +110,7 @@ export function nearPosition(x: number, y: number): string {
                       class="fallen"
                       [class.resolved]="a.done"
                       [class.stand-in]="!r.enemy.remains?.image"
+                      [class.alive]="r.state.alive"
                       [style.left.%]="(a.area.position?.x ?? 0.5) * 100"
                       [style.top.%]="(a.area.position?.y ?? 0.5) * 100"
                       [style.--fallen-size]="r.state.size ?? 1"

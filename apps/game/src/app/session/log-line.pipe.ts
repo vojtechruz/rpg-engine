@@ -79,6 +79,8 @@ export class LogLinePipe implements PipeTransform {
             return u('log.reloads', { who: t(this.session.participantName(e.who ?? '')) });
           case 'enemy-down':
             return u('log.isDown', { who: t(this.session.participantName(e.who ?? '')) });
+          case 'enemy-out':
+            return u('log.isOut', { who: t(this.session.participantName(e.who ?? '')) });
           case 'fled':
             return u('log.getsAway');
           case 'flee-failed':
@@ -93,7 +95,7 @@ export class LogLinePipe implements PipeTransform {
         return '';
       case 'attack': {
         const name = (id: string) => t(this.session.participantName(id));
-        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} ${vs} ${e.chance} → ${u(`degree.${e.degree}`)}${e.damage > 0 ? `, ${e.damage} ${e.resource}` : ''}${e.rounds !== undefined ? ` (${u('log.roundsLeft', { n: e.rounds })})` : ''}${e.empty ? ` (${u('log.empty')})` : ''}`;
+        return `${name(e.attacker)} → ${name(e.target)}: ${t(e.weapon)} ${e.roll} ${vs} ${e.chance} → ${u(`degree.${e.degree}`)}${e.damage > 0 ? `, ${e.damage} ${e.flat ? u('combat.flatHarm') : e.resource}` : ''}${e.rounds !== undefined ? ` (${u('log.roundsLeft', { n: e.rounds })})` : ''}${e.empty ? ` (${u('log.empty')})` : ''}`;
       }
       case 'flag':
       case 'counter':

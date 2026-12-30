@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import type { Degree, LocalizedText } from '@rpg-engine/content-schema';
-import type { CheckPreview, EnemyView, WeaponAmmo } from '@rpg-engine/core';
+import { UNARMED, type AttackPreview, type CheckPreview, type EnemyView, type WeaponAmmo } from '@rpg-engine/core';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl, served } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -70,7 +70,7 @@ export const ENEMY_TURN_MS = 1400;
             <div [class]="'strike check ' + e.degree" role="status">
               <span class="small">
                 <strong>{{ session.participantName(e.attacker) | t }}</strong> → <strong>{{ session.participantName(e.target) | t }}</strong> · {{ e.weapon | t }}
-                · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }
+                · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.flat ? ('combat.flatHarm' | ui) : e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }
               </span>
             </div>
           }
@@ -82,6 +82,7 @@ export const ENEMY_TURN_MS = 1400;
                 [class.acting]="cv.enemyTurn?.id === e.state.id"
                 [class.selected]="cv.actor && target()?.state.id === e.state.id"
                 [class.down]="e.state.down"
+                [class.out]="e.state.out"
                 [class.lying]="e.state.down && e.enemy.remains?.image"
                 [style.--phase]="i"
                 [attr.aria-pressed]="target()?.state.id === e.state.id"
@@ -93,7 +94,7 @@ export const ENEMY_TURN_MS = 1400;
                 <span class="plate">
                   <strong class="plate-name">{{ e.name | t }}@if (sameKind(e) > 1) { {{ ' ' + e.state.index }} }</strong>
                   @if (e.state.down) {
-                    <span class="muted small">{{ 'common.down' | ui }}</span>
+                    <span class="muted small">{{ (e.state.out ? 'combat.out' : 'common.down') | ui }}</span>
                   } @else {
                     <span class="plate-health">
                       <span [class]="'bar ' + barState(e.state.health, e.state.maxHealth)"><span class="fill" [style.width.%]="(e.state.health / e.state.maxHealth) * 100"></span></span>
@@ -102,6 +103,7 @@ export const ENEMY_TURN_MS = 1400;
                     <span class="chips">
                       @if (cv.enemyTurn?.id === e.state.id) { <span class="tag chip acting">{{ 'combat.acting' | ui }}</span> }
                       @if (cv.actor && target()?.state.id === e.state.id) { <span class="tag chip aim">{{ 'combat.target' | ui }}</span> }
+                      @if (e.stun && e.stun.shadow > 0) { <span class="tag chip" [appTip]="{ kind: 'text', title: ('combat.flat' | ui), body: ('combat.stunTip' | ui: { n: e.stun.shadow, need: e.stun.need }) }">{{ 'combat.stun' | ui: { n: e.stun.shadow, need: e.stun.need } }}</span> }
                       @if (e.enemy.armor) { <span class="tag chip">{{ 'combat.armor' | ui: { n: e.enemy.armor } }}</span> }
                       @if (e.enemy.fleeModifier) { <span class="tag chip">{{ 'combat.fleeMod' | ui: { n: signed(e.enemy.fleeModifier) } }}</span> }
                     </span>
@@ -125,10 +127,14 @@ export const ENEMY_TURN_MS = 1400;
               <div class="actions">
                 @if (target(); as t) {
                   @for (a of t.attacks; track $index) {
-                    <button type="button" class="btn opt" [disabled]="a.weapon.ammo?.ready === false" (click)="session.combatAttack(t.state.id, a.weapon.item?.id)">
-                      <span>{{ 'combat.attack' | ui: { target: t.name | t, weapon: a.weapon.name | t } }}</span>
+                    <button type="button" class="btn opt" [disabled]="a.weapon.ammo?.ready === false || flatBar(t, a) !== undefined" (click)="session.combatAttack(t.state.id, a.weapon.item?.id ?? unarmed, flat())">
+                      <span>{{ (flat() ? 'combat.attackFlat' : 'combat.attack') | ui: { target: t.name | t, weapon: a.weapon.name | t } }}</span>
                       <span class="muted small">
-                        @if (a.weapon.ammo; as am) {
+                        @if (flatBar(t, a); as why) {
+                          {{ why | ui }}
+                        } @else if (flat()) {
+                          {{ odds(a.preview) }} · {{ 'combat.dmgFlat' | ui: { n: a.damage } }}
+                        } @else if (a.weapon.ammo; as am) {
                           @if (!am.ready) { {{ (am.capacity !== undefined ? 'combat.empty' : 'combat.noRounds') | ui }} } @else { {{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }} · {{ rounds(am) }} }
                         } @else {
                           {{ odds(a.preview) }} · {{ 'combat.dmg' | ui: { n: a.damage } }}
@@ -136,6 +142,10 @@ export const ENEMY_TURN_MS = 1400;
                       </span>
                     </button>
                   }
+                  <button type="button" class="btn opt flat-switch" [class.on]="flat()" [attr.aria-pressed]="flat()" (click)="flat.set(!flat())">
+                    <span>{{ 'combat.flat' | ui }}</span>
+                    <span class="muted small">{{ (flat() ? 'combat.flatOn' : 'combat.flatOff') | ui }} · <kbd>N</kbd></span>
+                  </button>
                 } @else if (cv.canAttack) {
                   <span class="muted small">{{ 'combat.pickEnemy' | ui }}</span>
                 } @else {
@@ -188,7 +198,7 @@ export const ENEMY_TURN_MS = 1400;
                 <div [class]="'check ' + e.degree">
                   <span class="small">
                     <strong>{{ session.participantName(e.attacker) | t }}</strong> → {{ session.participantName(e.target) | t }} · {{ e.weapon | t }}
-                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }@if (e.rounds !== undefined) { · {{ 'log.roundsLeft' | ui: { n: e.rounds } }} }
+                    · {{ e.roll }} {{ 'log.vs' | ui }} {{ e.chance }} · {{ degreeKey(e.degree) | ui }}@if (e.damage > 0) { · {{ e.damage }} {{ e.flat ? ('combat.flatHarm' | ui) : e.resource }} }@if (e.empty) { · {{ 'log.empty' | ui }} }@if (e.rounds !== undefined) { · {{ 'log.roundsLeft' | ui: { n: e.rounds } }} }
                   </span>
                 </div>
               } @else if (e | logLine; as line) {
@@ -315,10 +325,27 @@ export class CombatView {
     return url ? `url("${url}")` : null;
   });
 
-  /** Left and right move the target between the enemies still standing. */
+  /** Whether the acting character strikes with the flat: harm that knocks out and does not wound. */
+  protected readonly flat = signal(false);
+  protected readonly unarmed = UNARMED;
+
+  /** Why this attack cannot be struck with the flat on this enemy; undefined when it can, or when the flat is off. */
+  protected flatBar(t: EnemyView, a: AttackPreview): UiKey | undefined {
+    if (!this.flat()) return undefined;
+    if (a.weapon.ranged) return 'combat.flatRanged';
+    return t.stun === undefined ? 'combat.flatNo' : undefined;
+  }
+
+  /** Left and right move the target between the enemies still standing; N switches the flat. */
   protected onKey(event: KeyboardEvent): void {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || typing(event.target)) return;
+    if (event.key === 'n' || event.key === 'N') {
+      if (!this.session.combatView()?.actor) return;
+      event.preventDefault();
+      this.flat.set(!this.flat());
+      return;
+    }
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     const standing = (this.session.combatView()?.enemies ?? []).filter((e) => !e.state.down);
     if (standing.length < 2) return;
     const at = standing.findIndex((e) => e.state.id === this.target()?.state.id);

@@ -73,6 +73,8 @@
   name: { cs: "Pes Řádu", en: "Hound of the Order" }
   description: { cs: "Něco mezi psem a tím, co nemá být.", en: "Something between a dog and what should not be." }
   health: 15
+  # Not a beast of this world: it cannot be knocked out.
+  stunnable: false
   speed: 70
   armor: 1
   attacks:

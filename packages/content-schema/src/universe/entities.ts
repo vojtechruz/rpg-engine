@@ -261,6 +261,11 @@ export const Enemy = z.strictObject({
   speed: Percent.default(50),
   /** Modifier applied to the party's flee check. Agile monsters are negative. */
   fleeModifier: Delta.default(0),
+  /**
+   * Whether a blow with the flat can knock it out (a man, a beast). A machine or a thing that
+   * should not be takes no such harm: blows with the flat do nothing to it.
+   */
+  stunnable: z.boolean().default(true),
   /** What it sounds like going down; left out, a `body`. */
   fall: FallSound.optional(),
   /** Counters incremented on the party when this enemy is defeated. */

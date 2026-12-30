@@ -4,6 +4,8 @@
   name: { cs: "Údržbový dron", en: "Maintenance drone" }
   description: { cs: "Svařovací rameno, které už nerozlišuje trup od posádky.", en: "A welding arm that no longer tells hull from crew." }
   health: 6
+  # A machine: a blow with the flat does nothing to it.
+  stunnable: false
   speed: 55
   armor: 1
   fall: machine

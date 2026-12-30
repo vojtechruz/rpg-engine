@@ -338,7 +338,11 @@ Every fallen enemy is a remains of its own (2026-12-30, as in the sister game, w
 where it stood; before, those of one kind from one fight shared one with a `count`). Its id is
 `fallen-<combat>-<enemy>`, with `-2`, `-3` for the next of the kind, and its clues are `<that id>-<clue id>` (`-search` for the search), so
 a condition can ask for them. The effect `clearRemains` (`location` optional, the current one
-otherwise) takes them away. Remains last to the end of the scenario and are not carried into
+otherwise) takes them away. An enemy kind is `stunnable` unless it says otherwise (2026-12-30): blows with the flat knock it
+out instead of killing it, and what becomes of it is decided in the room (bound, finished, left;
+06 "Knocked out"). A machine or an unnatural thing sets `stunnable: false`. The effect
+`enemyFate` is written by the engine into that choice; content has no use for it.
+Remains last to the end of the scenario and are not carried into
 the next one.
 
 A location can carry `imageVariants`, other paintings of the same place for when it has changed:

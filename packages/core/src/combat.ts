@@ -61,6 +61,9 @@ function standingEnemies(combat: CombatState): EnemyState[] {
   return combat.enemies.filter((e) => !e.down);
 }
 
+/** What names the attack without a weapon where a weapon's item id is asked for. */
+export const UNARMED = 'unarmed';
+
 /** A tenth of the attribute or speed, added to the d10 of initiative. */
 function initiativeBonus(value: number): number {
   return Math.floor(value / 10);
@@ -168,13 +171,21 @@ function damageFor(base: number, degree: ReturnType<typeof degreeOf>, armor: num
   return raw === 0 ? 0 : Math.max(0, raw - armor);
 }
 
-function damageEnemy(ctx: EngineContext, state: GameState, combat: CombatState, target: EnemyState, amount: number): void {
-  if (amount <= 0) return;
-  target.health = Math.max(0, target.health - amount);
-  if (target.health === 0 && !target.down) {
+/**
+ * A wound takes health; a blow with the flat adds to `shadow` instead and changes nothing else.
+ * An enemy out of health is dead; one whose shadow is more than the health it has left is
+ * knocked out: down like the dead, but alive when the fight ends.
+ */
+function damageEnemy(ctx: EngineContext, state: GameState, combat: CombatState, target: EnemyState, amount: number, flat = false): void {
+  if (amount <= 0 || target.down) return;
+  if (flat) target.shadow = (target.shadow ?? 0) + amount;
+  else target.health = Math.max(0, target.health - amount);
+  const out = target.health > 0 && (target.shadow ?? 0) > target.health;
+  if (target.health === 0 || out) {
     target.down = true;
+    if (out) target.out = true;
     const def = enemyOf(ctx, target);
-    log(state, { kind: 'combat', phase: 'enemy-down', who: target.id, ...(def.fall && def.fall !== 'body' ? { fall: def.fall } : {}) });
+    log(state, { kind: 'combat', phase: out ? 'enemy-out' : 'enemy-down', who: target.id, ...(def.fall && def.fall !== 'body' ? { fall: def.fall } : {}) });
     for (const counter of def.countsAs) {
       state.counters[counter] = (state.counters[counter] ?? 0) + 1;
       log(state, { kind: 'counter', counter, value: state.counters[counter] ?? 0 });
@@ -182,8 +193,12 @@ function damageEnemy(ctx: EngineContext, state: GameState, combat: CombatState, 
   }
 }
 
-/** The acting character attacks an enemy with one of their weapons. */
-export function combatAttack(ctx: EngineContext, input: GameState, targetId: string, weaponItemId?: string): ActionResult {
+/**
+ * The acting character attacks an enemy with one of their weapons. `flat` strikes with the flat
+ * (the butt, the fist held back): the same roll and the same number, but as harm that knocks
+ * out and does not wound. Only up close, and only against what can be knocked out.
+ */
+export function combatAttack(ctx: EngineContext, input: GameState, targetId: string, weaponItemId?: string, flat = false): ActionResult {
   const state = structuredClone(input);
   const from = state.log.length;
   const combat = requireCombat(state);
@@ -191,13 +206,19 @@ export function combatAttack(ctx: EngineContext, input: GameState, targetId: str
   const target = combat.enemies.find((e) => e.id === targetId);
   if (!target || target.down) throw new EngineError('bad-target', `no standing enemy ${targetId}`);
   const weapons = weaponOptions(ctx, actor);
+  // With no weapon named, the first one ready; for a blow with the flat, the first held in the hand (or the fist).
+  const usable = flat && weaponItemId === undefined ? weapons.filter((w) => !w.ranged) : weapons;
   const weapon =
-    weaponItemId === undefined ? (weapons.find((w) => w.ammo?.ready !== false) ?? weapons[0]) : weapons.find((w) => w.item?.id === weaponItemId);
+    weaponItemId === undefined
+      ? (usable.find((w) => w.ammo?.ready !== false) ?? usable[0])
+      : weapons.find((w) => (weaponItemId === UNARMED ? w.item === undefined : w.item?.id === weaponItemId));
   if (!weapon) throw new EngineError('no-weapon', 'nothing to attack with');
   if (weapon.ammo && !weapon.ammo.ready) {
     throw new EngineError('no-ammo', weapon.ammo.capacity !== undefined ? `${weapon.item?.id} is empty` : `no rounds for ${weapon.item?.id}`);
   }
   const enemy = enemyOf(ctx, target);
+  if (flat && weapon.ranged) throw new EngineError('flat-ranged', 'a blow with the flat is struck up close');
+  if (flat && !enemy.stunnable) throw new EngineError('not-stunnable', `${enemy.id} cannot be knocked out`);
 
   // The shot leaves the weapon whatever the roll.
   let rounds: number | undefined;
@@ -228,9 +249,10 @@ export function combatAttack(ctx: EngineContext, input: GameState, targetId: str
     damage,
     resource: ctx.universe.settings.primaryResource,
     sound: weaponSound(weapon),
+    ...(flat ? { flat: true as const } : {}),
     ...(rounds !== undefined ? { rounds } : {}),
   });
-  damageEnemy(ctx, state, combat, target, damage);
+  damageEnemy(ctx, state, combat, target, damage, flat);
   endTurn(ctx, state);
   return { state, events: state.log.slice(from) };
 }
@@ -518,6 +540,7 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
   const loot: { who: string; item: string; quantity: number }[] = [];
   const recovered: { who: string; item: string; quantity: number }[] = [];
   const remains: string[] = [];
+  const out: string[] = [];
   const group = (kind: string) => def.enemies.find((g) => g.enemy === kind);
   const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && group(kind)?.remains?.none !== true;
   /** Where the body of the n-th enemy of a kind lies: the place the fight gives it, else along the floor. */
@@ -529,7 +552,8 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     return { position: { x: given.x, y: given.y }, ...(size !== 1 ? { size } : {}) };
   };
   for (const e of combat.enemies) {
-    if (result !== 'victory' && !e.down) continue;
+    // After a flight only the dead lie there: one knocked out comes round with nobody over him.
+    if (result !== 'victory' && (!e.down || e.out)) continue;
     const kind = fallen.find((f) => f.enemy === e.enemy);
     if (kind) kind.count++;
     else fallen.push({ enemy: e.enemy, count: 1 });
@@ -557,8 +581,11 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     if (stays(e.enemy)) {
       const id = remainsId(state, combat.combat, e.enemy);
       const another = (kind?.count ?? 1) > 1;
-      (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), ...spot(e), loot: left });
+      // One knocked out lies there alive: what becomes of him is decided in the room.
+      const alive = e.out ? { alive: 'out' as const, health: e.health, shadow: e.shadow ?? 0 } : {};
+      (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), ...spot(e), ...alive, loot: left });
       remains.push(id);
+      if (e.out) out.push(id);
     }
   }
   if (result === 'victory') {
@@ -569,7 +596,7 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
       tally(recovered, (x) => x.who === shooter.id && x.item === m.item, { who: shooter.id, item: m.item, quantity: 1 });
     }
   }
-  log(state, { kind: 'aftermath', combat: combat.combat, result, rounds: combat.round, fallen, remains, loot, recovered });
+  log(state, { kind: 'aftermath', combat: combat.combat, result, rounds: combat.round, fallen, remains, ...(out.length > 0 ? { out } : {}), loot, recovered });
 }
 
 /** Applies the outcome: remains, loot and counters, the scenario's effects, scene cleanup. */
@@ -596,6 +623,8 @@ export interface EnemyView {
   state: EnemyState;
   enemy: Enemy;
   name: LocalizedText;
+  /** Harm from blows with the flat it has taken, and how much more than that knocks it out; absent for one that cannot be. */
+  stun?: { shadow: number; need: number } | undefined;
   /** Attack previews of the acting character against this enemy, one per weapon. */
   attacks: AttackPreview[];
 }
@@ -649,7 +678,7 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
           return { weapon, preview, damage: Math.max(0, weapon.damage - enemy.armor) };
         })
       : [];
-    return { state: e, enemy, name: enemy.name, attacks };
+    return { state: e, enemy, name: enemy.name, attacks, ...(enemy.stunnable ? { stun: { shadow: e.shadow ?? 0, need: e.health + 1 } } : {}) };
   });
   const names = new Map<string, LocalizedText>();
   for (const c of state.party) names.set(c.id, c.name);
