@@ -188,6 +188,8 @@ export interface RemainsState {
   another?: true | undefined;
   /** Where the mark lies on the room's painting. */
   position: { x: number; y: number };
+  /** How large the figure is there against one at the front of the floor; left out, 1. */
+  size?: number | undefined;
   /** What it carried, rolled as it fell: "search" hands it over. */
   loot: { item: string; quantity: number }[];
 }

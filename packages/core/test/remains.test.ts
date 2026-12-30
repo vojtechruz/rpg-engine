@@ -131,14 +131,14 @@ describe('remains', () => {
       ...c,
       onVictory: [],
       onFlee: [],
-      enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { positions: [{ x: 0.3, y: 0.7 }, { x: 0.6, y: 0.8 }], clues: [letter as never], none: false } } : g)),
+      enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { positions: [{ x: 0.3, y: 0.7, size: 1 }, { x: 0.6, y: 0.8, size: 0.6 }], clues: [letter as never], none: false } } : g)),
     }));
     const two = createContext(full.universe, { ...full.scenario, combats });
     const state = combatGuard(two, drop(enterCombat(two))).state;
     const bodies = state.remains!.filter((r) => r.enemy === 'cultist');
     expect(bodies).toEqual([
       { id: BODY, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, position: { x: 0.3, y: 0.7 }, loot: [{ item: 'knife', quantity: 1 }] },
-      { id: `${BODY}-2`, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, another: true, position: { x: 0.6, y: 0.8 }, loot: [{ item: 'knife', quantity: 1 }] },
+      { id: `${BODY}-2`, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, another: true, position: { x: 0.6, y: 0.8 }, size: 0.6, loot: [{ item: 'knife', quantity: 1 }] },
     ]);
     const view = locationView(two, state);
     const on = (id: string) => view.clues.filter((c) => c.clue.area === id).map((c) => c.clue.id);

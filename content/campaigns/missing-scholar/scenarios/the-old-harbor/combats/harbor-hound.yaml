@@ -4,7 +4,7 @@ intro:
   en: It comes out of the fog slowly. It knows you have nowhere to run.
 enemies:
   # Where each lies once down: the place it stood on the painting.
-  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.5, y: 0.52 }] } }
+  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.53, y: 0.5, size: 0.6 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Mlha", en: "Fog" }, value: -10 }

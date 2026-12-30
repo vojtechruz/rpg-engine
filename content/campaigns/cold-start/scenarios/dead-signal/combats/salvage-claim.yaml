@@ -4,7 +4,7 @@ intro:
   en: The figure lets go of the prised-off panel and reaches for the hip. The visor is frosted over; the pistol is not.
 enemies:
   # Where each lies once down: the place it stood on the painting.
-  - { enemy: scavenger, count: 1, remains: { positions: [{ x: 0.8, y: 0.62 }] } }
+  - { enemy: scavenger, count: 1, remains: { positions: [{ x: 0.7, y: 0.8 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Nouzové osvětlení", en: "Emergency lighting" }, value: -10 }

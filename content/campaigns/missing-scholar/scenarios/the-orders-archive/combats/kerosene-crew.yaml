@@ -4,7 +4,7 @@ intro:
   en: "The can hits the parquet. The matches stay in the hand. The knives appear on their own."
 enemies:
   # Where each lies once down: the place it stood on the painting.
-  - { enemy: cultist, count: 2, remains: { positions: [{ x: 0.82, y: 0.88 }, { x: 0.24, y: 0.66 }] } }
+  - { enemy: cultist, count: 2, remains: { positions: [{ x: 0.87, y: 0.93, size: 0.8 }, { x: 0.83, y: 0.8, size: 0.5 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Šero čítárny", en: "Reading room gloom" }, value: -10 }

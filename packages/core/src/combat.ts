@@ -21,7 +21,7 @@ import { rollDie } from './rng.js';
 import { reload, reloadAll, takeRound, weaponAmmo, type WeaponAmmo } from './ammo.js';
 import type { ActionResult } from './actions.js';
 import { remainsId, remainsSpot } from './remains.js';
-import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState } from './state.js';
+import type { CharacterState, CheckBreakdownLine, CombatState, EnemyState, GameState, RemainsState } from './state.js';
 
 /*
  * Turn-based combat without positions. Everybody rolls initiative once when the fight starts and
@@ -521,9 +521,12 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
   const group = (kind: string) => def.enemies.find((g) => g.enemy === kind);
   const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && group(kind)?.remains?.none !== true;
   /** Where the body of the n-th enemy of a kind lies: the place the fight gives it, else along the floor. */
-  const spot = (e: EnemyState) => {
+  const spot = (e: EnemyState): Pick<RemainsState, 'position' | 'size'> => {
     const at = group(e.enemy)?.remains;
-    return (at?.positions ?? (at?.position ? [at.position] : []))[e.index - 1] ?? remainsSpot(state, state.locationId);
+    const given = at?.positions?.[e.index - 1] ?? (e.index === 1 ? at?.position : undefined);
+    if (!given) return { position: remainsSpot(state, state.locationId) };
+    const size: number = 'size' in given && typeof given.size === 'number' ? given.size : 1;
+    return { position: { x: given.x, y: given.y }, ...(size !== 1 ? { size } : {}) };
   };
   for (const e of combat.enemies) {
     if (result !== 'victory' && !e.down) continue;
@@ -554,7 +557,7 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     if (stays(e.enemy)) {
       const id = remainsId(state, combat.combat, e.enemy);
       const another = (kind?.count ?? 1) > 1;
-      (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), position: spot(e), loot: left });
+      (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), ...spot(e), loot: left });
       remains.push(id);
     }
   }

@@ -4,7 +4,7 @@ intro:
   en: He takes his hands out of his pockets. One holds a cosh; the other needs nothing.
 enemies:
   # Where each lies once down: the place it stood on the painting.
-  - { enemy: hired-bruiser, count: 1, remains: { positions: [{ x: 0.12, y: 0.7 }] } }
+  - { enemy: hired-bruiser, count: 1, remains: { positions: [{ x: 0.17, y: 0.72 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Mokrá dlažba", en: "Wet cobbles" }, value: -10 }
