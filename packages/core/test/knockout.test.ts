@@ -56,7 +56,10 @@ describe('knocked out', () => {
     const won = knockedOut();
     expect(won.events.some((e) => e.kind === 'combat' && e.phase === 'enemy-out')).toBe(true);
     expect(won.state.combat).toBeUndefined();
-    expect(won.events.find((e) => e.kind === 'aftermath')).toMatchObject({ result: 'victory', out: [MAN] });
+    const after = won.events.find((e) => e.kind === 'aftermath');
+    expect(after).toMatchObject({ result: 'victory', out: [MAN] });
+    // He is not among the fallen: of the two cultists only the dead one is.
+    expect(after?.kind === 'aftermath' ? after.fallen.find((f) => f.enemy === 'cultist')?.count : undefined).toBe(1);
   });
 
   it('leaves him in the room alive, with only the question what to do with him', () => {

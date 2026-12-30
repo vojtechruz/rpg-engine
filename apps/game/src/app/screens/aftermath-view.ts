@@ -12,7 +12,7 @@ import { TipDirective } from '../tip/tip.directive';
 
 /**
  * After a fight (design bible 06, "After the fight"): one short screen between the fight and the
- * room. It says how it ended, who fell, how the party stands, what was picked up at once and what
+ * room. It says how it ended, who fell and who only lies knocked out, how the party stands, what was picked up at once and what
  * stays lying in the room. Looking the fallen over and searching them is done in the room, on
  * their remains; nothing is decided here, and one option leads back.
  */
@@ -85,7 +85,14 @@ import { TipDirective } from '../tip/tip.directive';
           @if (out().length > 0) {
             <section class="stack">
               <strong>{{ 'after.out' | ui }}</strong>
-              <span class="small">@for (r of out(); track r.id; let last = $last) {{{ r.label | t }}@if (r.count > 1) { ×{{ r.count }} }@if (!last) {, }}</span>
+              <div class="row gap wrap">
+                @for (r of out(); track r.id) {
+                  <span class="aftermath-foe stays" [appTip]="{ kind: 'enemy', id: r.enemy }">
+                    <app-asset-image class="portrait enemy" [src]="r.image" alt="" />
+                    <span>{{ r.label | t }}@if (r.count > 1) { ×{{ r.count }} }</span>
+                  </span>
+                }
+              </div>
               <span class="muted small">{{ 'after.outHint' | ui }}</span>
             </section>
           }
@@ -132,7 +139,13 @@ export class AftermathView {
   });
 
   /** Those the fight left knocked out: alive, to be decided on in the room. */
-  protected readonly out = computed(() => this.named(this.session.aftermath()?.out ?? [], true));
+  protected readonly out = computed(() => {
+    const ctx = this.session.ctx();
+    return this.named(this.session.aftermath()?.out ?? [], true).map((r) => {
+      const enemy = ctx?.enemies.get(r.enemy);
+      return { ...r, image: enemy ? this.image(enemy) : undefined };
+    });
+  });
 
   /** Every one of the fallen lies there on its own; the card names a kind once, with how many. */
   private named(ids: string[], alive: boolean): { id: string; enemy: string; label: LocalizedText; count: number }[] {

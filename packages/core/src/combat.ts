@@ -541,6 +541,7 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
   const recovered: { who: string; item: string; quantity: number }[] = [];
   const remains: string[] = [];
   const out: string[] = [];
+  const lying = new Map<string, number>();
   const group = (kind: string) => def.enemies.find((g) => g.enemy === kind);
   const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && group(kind)?.remains?.none !== true;
   /** Where the body of the n-th enemy of a kind lies: the place the fight gives it, else along the floor. */
@@ -554,9 +555,15 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
   for (const e of combat.enemies) {
     // After a flight only the dead lie there: one knocked out comes round with nobody over him.
     if (result !== 'victory' && (!e.down || e.out)) continue;
-    const kind = fallen.find((f) => f.enemy === e.enemy);
-    if (kind) kind.count++;
-    else fallen.push({ enemy: e.enemy, count: 1 });
+    // How many of its kind lie there before it, dead or not: only the first carries the fight's clues.
+    const before = lying.get(e.enemy) ?? 0;
+    lying.set(e.enemy, before + 1);
+    // One knocked out who stays in the room is not among the fallen: the screen names him apart.
+    if (!(e.out && stays(e.enemy))) {
+      const kind = fallen.find((f) => f.enemy === e.enemy);
+      if (kind) kind.count++;
+      else fallen.push({ enemy: e.enemy, count: 1 });
+    }
     const left: { item: string; quantity: number }[] = [];
     const drop = (item: string, quantity: number) => {
       if (stays(e.enemy)) {
@@ -580,7 +587,7 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
     // Every one that falls lies as a body of its own, where it stood, with what it carried.
     if (stays(e.enemy)) {
       const id = remainsId(state, combat.combat, e.enemy);
-      const another = (kind?.count ?? 1) > 1;
+      const another = before > 0;
       // One knocked out lies there alive: what becomes of him is decided in the room.
       const alive = e.out ? { alive: 'out' as const, health: e.health, shadow: e.shadow ?? 0 } : {};
       (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), ...spot(e), ...alive, loot: left });
