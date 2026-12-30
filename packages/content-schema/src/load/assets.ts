@@ -25,6 +25,13 @@ export function universeAssetIssues(universe: Universe, dir: string): Issue[] {
     check('enemies.yaml', `enemies[${i}].remains.image`, e.remains?.image);
     check('enemies.yaml', `enemies[${i}].remains.closeup`, e.remains?.closeup);
     e.remains?.clues.forEach((c) => check('enemies.yaml', `enemies[${i}].remains.clues.${c.id}.image`, c.image));
+    check('enemies.yaml', `enemies[${i}].remains.bound.image`, e.remains?.bound?.image);
+    check('enemies.yaml', `enemies[${i}].remains.bound.closeup`, e.remains?.bound?.closeup);
+    for (const [key, g] of Object.entries(e.remains?.grounds ?? {})) {
+      check('enemies.yaml', `enemies[${i}].remains.grounds.${key}.closeup`, g.closeup);
+      check('enemies.yaml', `enemies[${i}].remains.grounds.${key}.boundCloseup`, g.boundCloseup);
+      for (const [clue, image] of Object.entries(g.clues)) check('enemies.yaml', `enemies[${i}].remains.grounds.${key}.clues.${clue}`, image);
+    }
   });
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].image`, it.image));
   universe.items.forEach((it, i) => check('items.yaml', `items[${i}].scene`, it.scene));

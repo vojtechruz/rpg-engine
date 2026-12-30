@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T10:00:08+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the attached image exactly as it is: one figure lying on the ground on a flat pure magenta background; change only the man's arms: he is a bound captive now. No arm is flung out and no hand lies on his chest: both arms are drawn back behind his body, wrists tied together behind his back, the hands out of sight under him, the elbows a little out at his sides, and a few turns of thick hemp rope cross his upper arms and chest over the slicker. Everything else stays: the same man, the same clothes, legs, boots, the hat beside his head, the same size and place in the frame, the same drawing. The background stays one perfectly flat, uniform pure magenta (#FF00FF) with no shadow. No text.",
+  "refs": [
+    {
+      "path": "images/enemies/enemy-armed-cultist-fallen.png",
+      "role": "source"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1281,
+    "output_text_tokens": 832,
+    "output_image_tokens": 1120,
+    "cost": 0.0491297
+  },
+  "notes": "The armed cultist as a bound captive: arms behind his back, rope across arms and chest; the body's picture showed a hand on his chest. An edit of the repainted fallen figure on its magenta ground.",
+  "post_processing": [
+    "magenta ground keyed out to alpha with despill (numpy)",
+    "alpha eroded 2 px and feathered",
+    "darkened (gamma 1.25, gain 0.72)",
+    "resized 1024 -> 512",
+    "alpha below 10 set to 0",
+    "cropped to the figure"
+  ],
+  "asset_type": "enemy_fallen",
+  "shipped": "png, 502 x 242, transparent",
+  "sha256_generated": "ecedc0316f43a65c588cc1e0e847fc5a73d8f87fb55c84afefbe60879fc716c2",
+  "output": "enemy-armed-cultist-bound.png",
+  "sha256": "df31de4338164d64722ae354ff1a0b898bb1ec9d54f6dde00cd03a4596f71f37"
+}

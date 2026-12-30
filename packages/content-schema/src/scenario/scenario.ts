@@ -150,6 +150,8 @@ export const Combat = z.strictObject({
             clues: z.array(RemainsClue).default([]),
             /** The dialogue a bound captive of these can be questioned in: knocked out in the fight and bound in the room, he carries the mark "Question him". */
             interrogation: Id.optional(),
+            /** The floor of this fight's room: which of the kind's `remains.grounds` the close views are taken from. */
+            ground: Id.optional(),
             none: z.boolean().default(false),
           })
           .optional(),

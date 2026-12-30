@@ -128,8 +128,26 @@ export function remainsSpot(state: GameState, locationId: string): { x: number; 
   return spots[n % spots.length]!;
 }
 
-function fromRemains(r: RemainsState, c: RemainsClue): Clue {
-  return { ...c, id: `${r.id}-${c.id}`, area: r.id, blocksProgress: false, repeatable: false };
+function fromRemains(r: RemainsState, c: RemainsClue, image?: string): Clue {
+  return { ...c, ...(image !== undefined ? { image } : {}), id: `${r.id}-${c.id}`, area: r.id, blocksProgress: false, repeatable: false };
+}
+
+/** The kind's close views on the floor of the room the fight was in, when the fight names one. */
+function groundOf(ctx: EngineContext, r: RemainsState, enemy: Enemy): NonNullable<Enemy['remains']>['grounds'][string] | undefined {
+  const key = ctx.combats.get(r.combat)?.enemies.find((g) => g.enemy === r.enemy)?.remains?.ground;
+  return key !== undefined ? enemy.remains?.grounds[key] : undefined;
+}
+
+/** The figure lying on the room's painting: a bound captive's own where the kind has one, else the body's. */
+export function remainsFigure(r: RemainsState, enemy: Enemy): string | undefined {
+  return (r.alive === 'bound' ? enemy.remains?.bound?.image : undefined) ?? enemy.remains?.image;
+}
+
+/** The close view: the room's floor where the fight names it, a bound captive's own where there is one. */
+export function remainsCloseup(ctx: EngineContext, r: RemainsState, enemy: Enemy): string | undefined {
+  const ground = groundOf(ctx, r, enemy);
+  const bound = r.alive === 'bound' ? (ground?.boundCloseup ?? enemy.remains?.bound?.closeup) : undefined;
+  return bound ?? ground?.closeup ?? enemy.remains?.closeup;
 }
 
 /** "Search": the clue every remains has, which hands over what the fallen carried. */
@@ -166,7 +184,8 @@ export function remainsAreas(ctx: EngineContext, state: GameState, locationId: s
     const def = enemy?.remains;
     if (!enemy || !def) continue;
     const description = r.alive ? SEEN[r.alive] : def.description;
-    const area: Area = { id: r.id, label: r.alive ? aliveLabel(ctx, enemy, r.alive) : def.label, position: r.position, ...(def.closeup !== undefined ? { image: def.closeup } : {}), ...(description !== undefined ? { description } : {}) };
+    const closeup = remainsCloseup(ctx, r, enemy);
+    const area: Area = { id: r.id, label: r.alive ? aliveLabel(ctx, enemy, r.alive) : def.label, position: r.position, ...(closeup !== undefined ? { image: closeup } : {}), ...(description !== undefined ? { description } : {}) };
     out.push({ area, remains: r, enemy });
   }
   return out;
@@ -180,7 +199,8 @@ export function remainsClues(ctx: EngineContext, state: GameState, locationId: s
     // What was decided stays on him as a mark already looked at.
     if (r.alive === 'out' || r.fate) out.push({ clue: fateClue(ctx, r), locationId, source: 'universe' });
     if (r.alive === 'out' || r.alive === 'left') continue;
-    for (const c of enemy.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'universe' });
+    const ground = groundOf(ctx, r, enemy);
+    for (const c of enemy.remains?.clues ?? []) out.push({ clue: fromRemains(r, c, ground?.clues[c.id]), locationId, source: 'universe' });
     const group = ctx.combats.get(r.combat)?.enemies.find((g) => g.enemy === r.enemy);
     // A bound captive of a fight that wrote what he can be asked answers in that dialogue.
     if (r.alive === 'bound' && group?.remains?.interrogation !== undefined) {

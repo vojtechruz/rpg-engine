@@ -4,7 +4,7 @@ intro:
   en: A gunshot in a hall full of salt sounds like the end of the world.
 enemies:
   # Where he lies in the room once down: free floor. Knocked out and bound, he can be questioned.
-  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.64, y: 0.68, size: 0.7 }], interrogation: captive-guard } }
+  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.64, y: 0.68, size: 0.7 }], interrogation: captive-guard, ground: salt-boards } }
 mandatory: true
 environment:
   - { label: { cs: "Úzká ulička mezi pytli", en: "Narrow aisle between the sacks" }, value: -5 }

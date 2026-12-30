@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T09:45:19+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the figure, the face, every hand, fold, button, cord, board and stone stays in its place and at its size, nothing is added, nothing removed, nothing doubled, nothing moves; small marks and details on skin, cloth and metal stay as clear as they are. Keep its lighting, its darkness and its colour key exactly as they are. Render it in the illustration style described here and shown in the other attached images. Calm, no blood, no wounds. What the picture shows, for reference: A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.  No text.",
+  "refs": [
+    {
+      "path": "(the OpenAI original of remains-armed-cultist-seal.webp)",
+      "role": "source"
+    },
+    {
+      "path": "(a crop of the room's floor, for the ground only)",
+      "role": "ground"
+    }
+  ],
+  "usage": {
+    "input_tokens": 4539,
+    "output_text_tokens": 2844,
+    "output_image_tokens": 1680,
+    "cost": 0.092393328
+  },
+  "notes": "The seal detail on floorboards, for the salt warehouse. An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_detail",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "ee039ac169e28170379fa632faec5a30e6f7e6ca030abfb43276f7b48d92b04d",
+  "output": "remains-armed-cultist-seal--salt-boards.webp",
+  "sha256": "58fc3a812e4d846d5abb42281b9c04d5544a88fe1035705611ce2bc656f9a32f"
+}

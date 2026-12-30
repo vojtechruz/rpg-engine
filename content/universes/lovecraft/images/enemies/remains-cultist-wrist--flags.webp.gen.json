@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T09:58:18+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the first attached image exactly as it is, change only the ground under the hand: instead of wooden floorboards (every plank, every board joint and every nail hole goes; stone has no wood grain) it now lies on the floor shown in the second attached image: a cellar floor of large uneven dark stone flags, wet, with shallow puddles in the hollows and dark joints, a few grains of coarse white salt scattered on it. The light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The hand, the wrist with its tattoo exactly as drawn, the wool sleeve and the oilskin cuff stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+  "refs": [
+    {
+      "path": "images/enemies/remains-cultist-wrist.webp",
+      "role": "source"
+    },
+    {
+      "path": "(a crop of the room's floor, for the ground only)",
+      "role": "ground"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2440,
+    "output_text_tokens": 472,
+    "output_image_tokens": 1680,
+    "cost": 0.067762536
+  },
+  "notes": "The close view on the floor of another room the kind falls in (engine 03, the ground under a closeup is the room's). An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_detail",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "115120552e57e6ef4415be59d2eb5c2e6cacb5d86f6b12d59b48159b649c56b3",
+  "output": "remains-cultist-wrist--flags.webp",
+  "sha256": "96a4b3481b7d8ee47b44dbf16d26647be9e790beb47137e30584c91fde7f1104"
+}

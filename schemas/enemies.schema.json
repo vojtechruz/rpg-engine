@@ -68,6 +68,10 @@
         "default": 0,
         "$ref": "#/$defs/__schema6"
       },
+      "stunnable": {
+        "default": true,
+        "type": "boolean"
+      },
       "fall": {
         "type": "string",
         "enum": [
@@ -331,6 +335,47 @@
                 "label",
                 "interaction"
               ],
+              "additionalProperties": false
+            }
+          },
+          "bound": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "$ref": "#/$defs/__schema3"
+              },
+              "closeup": {
+                "$ref": "#/$defs/__schema3"
+              }
+            },
+            "additionalProperties": false
+          },
+          "grounds": {
+            "default": {},
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "closeup": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "boundCloseup": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "clues": {
+                  "default": {},
+                  "type": "object",
+                  "propertyNames": {
+                    "$ref": "#/$defs/__schema0"
+                  },
+                  "additionalProperties": {
+                    "$ref": "#/$defs/__schema3"
+                  }
+                }
+              },
               "additionalProperties": false
             }
           }
@@ -1176,6 +1221,33 @@
             },
             "required": [
               "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "enemyFate"
+              },
+              "remains": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fate": {
+                "type": "string",
+                "enum": [
+                  "bind",
+                  "kill",
+                  "leave"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "remains",
+              "fate"
             ],
             "additionalProperties": false
           },

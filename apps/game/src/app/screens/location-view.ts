@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, signal, untracked } from '@angular
 import type { Degree } from '@rpg-engine/content-schema';
 import type { Area, Enemy } from '@rpg-engine/content-schema';
 import type { AreaView, AssetSource, CheckPreview, ClueView, LocationView as LocationViewModel } from '@rpg-engine/core';
+import { remainsFigure } from '@rpg-engine/core';
 import { ActivatedRoute } from '@angular/router';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl } from '../content/assets';
@@ -118,7 +119,7 @@ export function nearPosition(x: number, y: number): string {
                       [appTip]="areaTip((a.area.label | t) + times(a), a.done, true)"
                       (click)="areaId.set(a.area.id)"
                     >
-                      <img [src]="fallenImage(r.enemy)" alt="" />
+                      <img [src]="fallenImage(r)" alt="" />
                       @if (r.state.count > 1) { <span class="fallen-count">×{{ r.state.count }}</span> }
                     </button>
                   } @else {
@@ -419,8 +420,8 @@ export class LocationView {
     return url === undefined ? undefined : `url("${url}")`;
   }
   /** The fallen figure on the painting; a kind without one lies as its standing figure, laid down. */
-  protected fallenImage(enemy: Enemy): string | undefined {
-    return assetUrl(this.content.universeDir(), enemy.remains?.image ?? enemy.image);
+  protected fallenImage(r: NonNullable<AreaView['remains']>): string | undefined {
+    return assetUrl(this.content.universeDir(), remainsFigure(r.state, r.enemy) ?? r.enemy.image);
   }
   /** " ×2" after the name of remains more than one enemy left. */
   protected times(a: AreaView): string {

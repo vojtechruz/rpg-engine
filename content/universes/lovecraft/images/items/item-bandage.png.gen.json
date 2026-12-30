@@ -1,45 +1,44 @@
 {
-  "generated_at": "2026-12-07T09:28:55+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-30T09:44:11+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1024x1024",
-    "quality": "medium",
     "output_format": "png",
-    "background": "transparent"
+    "resolution": "1K",
+    "aspect_ratio": "1:1",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A rolled linen bandage drawn as a charcoal study on paper: a loosely rolled strip of unbleached linen about a hand wide, the loose end trailing a short way, a single steel safety pin stuck through the end of the roll, the linen gone grey and soft from a coat pocket, one faint brine stain. The lightest value in the image is the cloth, still not pure white. Matte, grainy, smudged tone with a few ink accents on the folds and the pin, no gloss, no 3D rendering, no blood, no wound, no hands. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow painted outside the object, no vignette, nothing outside the subject.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA rolled linen bandage drawn as a charcoal study on paper: a loosely rolled strip of unbleached linen about a hand wide, the loose end trailing a short way, a single steel safety pin stuck through the end of the roll, the linen gone grey and soft from a coat pocket, one faint brine stain. The lightest value in the image is the cloth, still not pure white. Matte, grainy, smudged tone with a few ink accents on the folds and the pin, no gloss, no 3D rendering, no blood, no wound, no hands. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow painted outside the object, no vignette, nothing outside the subject.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": null,
+  "light": null,
+  "subject": "Repaint the first attached image: one single object on a flat pure magenta background. Keep the object exactly as it is: the same shape and silhouette, the same angle, the same size and place in the frame, every part of it where it is, nothing added, nothing removed, nothing doubled. Draw it as a charcoal study in the illustration style described here: matte, grainy, built from smudged charcoal tone with a few crisp ink accents, cold grey-sepia, edges soft on the shadow side, no gloss, no 3D rendering. The background stays one perfectly flat, uniform pure magenta (#FF00FF) from edge to edge: no ground, no cast shadow, no gradient, no texture, no magenta or pink light or reflection on the subject, a clean edge between the subject and the magenta. What the object is, for reference: A rolled linen bandage drawn as a charcoal study on paper: a loosely rolled strip of unbleached linen about a hand wide, the loose end trailing a short way, a single steel safety pin stuck through the end of the roll, the linen gone grey and soft from a coat pocket, one faint brine stain. The lightest value in the image is the cloth, still not pure white. Matte, grainy.  No text.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image: one single object on a flat pure magenta background. Keep the object exactly as it is: the same shape and silhouette, the same angle, the same size and place in the frame, every part of it where it is, nothing added, nothing removed, nothing doubled. Draw it as a charcoal study in the illustration style described here: matte, grainy, built from smudged charcoal tone with a few crisp ink accents, cold grey-sepia, edges soft on the shadow side, no gloss, no 3D rendering. The background stays one perfectly flat, uniform pure magenta (#FF00FF) from edge to edge: no ground, no cast shadow, no gradient, no texture, no magenta or pink light or reflection on the subject, a clean edge between the subject and the magenta. What the object is, for reference: A rolled linen bandage drawn as a charcoal study on paper: a loosely rolled strip of unbleached linen about a hand wide, the loose end trailing a short way, a single steel safety pin stuck through the end of the roll, the linen gone grey and soft from a coat pocket, one faint brine stain. The lightest value in the image is the cloth, still not pure white. Matte, grainy.  No text.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
   "refs": [
     {
-      "path": "docs\\design-bible\\universes\\lovecraft\\canon\\style\\item.png",
-      "sha256": "f096141349063ed779168fe2b7edafef6443595e0454fa00c89d95213e27ac96"
+      "path": "(the OpenAI original of this picture, as in main before this change, enlarged to 1024 px on a flat #FF00FF ground)",
+      "sha256": "0961c26fbc3d93f1e09724e152619517877b88625692956cc02a8f912f2165b4",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 1785,
-    "input_tokens_details": {
-      "image_tokens": 1024,
-      "text_tokens": 761
-    },
-    "output_tokens": 439,
-    "output_tokens_details": {
-      "image_tokens": 439,
-      "text_tokens": 0
-    },
-    "total_tokens": 2224
+    "input_tokens": 1978,
+    "output_text_tokens": 2129,
+    "output_image_tokens": 1120,
+    "cost": 0.061802639
   },
-  "notes": "",
+  "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Painted on a flat magenta ground and keyed, since Nano Banana returns no alpha. PNG master not committed.",
   "output": "item-bandage.png",
-  "sha256": "b699db59dd08e9726f93f59029f9a6e8af44b03a77fd65a9a5f7510c343f2436",
+  "sha256_generated": "1d2659a623e234da0c36e556185db53f4ad3dfb88e1f0d426f60d23b63ce23f0",
+  "sha256": "97ddd865ee03e03ddc746a9b4e0c99366e8c5815eea1e7aa773551abae8e6245",
   "post_processing": [
-    "alpha cleanup (Pillow): alpha < 40 -> 0, 40..199 -> linear 0..255, >= 200 -> 255; colours untouched (alpha changed on 41.0 % of pixels)",
-    "resized 1024 -> 256 px (Pillow LANCZOS)"
+    "magenta ground keyed out to alpha with despill (numpy)",
+    "resized 1024 -> 256 (Pillow LANCZOS)",
+    "alpha below 10 set to 0"
   ],
   "asset_type": "item",
-  "shipped": "png 256 px, resized from 1024 (LANCZOS)",
-  "sha256_shipped": "6268697ad27ab48fe9567cf402c57d4716ff0bf538dc4bf0ea9c3c054e849a9b"
+  "shipped": "png, 256 x 256, transparent",
+  "original_subject": "A rolled linen bandage drawn as a charcoal study on paper: a loosely rolled strip of unbleached linen about a hand wide, the loose end trailing a short way, a single steel safety pin stuck through the end of the roll, the linen gone grey and soft from a coat pocket, one faint brine stain. The lightest value in the image is the cloth, still not pure white. Matte, grainy, smudged tone with a few ink accents on the folds and the pin, no gloss, no 3D rendering, no blood, no wound, no hands. Single object centred, slight three-quarter top-down view, no hands, no scene, no ground shadow, generous margin, fully transparent background: no glow painted outside the object, no vignette, nothing outside the subject.",
+  "original_model": "gpt-image-2.5-sunburst"
 }

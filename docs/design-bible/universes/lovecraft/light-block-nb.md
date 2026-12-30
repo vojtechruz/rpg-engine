@@ -8,7 +8,7 @@ scenes). This restates the medium and the light at the end. Tuned 2026-12-26 in 
 thirteen images (`scene-skill-firearms` and six new subjects): with the block and a mood
 reference the pictures come down to the same dark and grain (brightness 37 to 86). What stays
 is a cleaner contour line and a little more warm brown near the lamp: the same world, not the
-same hand. For scenes and locations only; items and icons stay with OpenAI.
+same hand. For scenes, locations and remains closeups; cut-out items and fallen figures are repainted without it (2026-12-30), icons stay with OpenAI.
 
 **Warm grey, 2026-12-26.** With "deep blue-grey" and "cold slate grey" in the block the outdoor
 scenes came out steel blue next to the neutral grey-brown OpenAI ones (the indoor scenes, lit

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T09:57:19+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the first attached image exactly as it is, change only the ground under the animal: instead of squared stone flags it now lies on the floor shown in the second attached image: the smooth dark floor of an archive corridor, flat poured stone without joints, wet, with a thin film of water that throws back a dull reflection of a lamp. The light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The animal, its skull, ears, the pale band on the neck, ribs, legs, claws and the tide-green sheen along the spine stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+  "refs": [
+    {
+      "path": "images/enemies/remains-hound.webp",
+      "role": "source"
+    },
+    {
+      "path": "(a crop of the room's floor, for the ground only)",
+      "role": "ground"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2428,
+    "output_text_tokens": 952,
+    "output_image_tokens": 1680,
+    "cost": 0.071976408
+  },
+  "notes": "The close view on the floor of another room the kind falls in (engine 03, the ground under a closeup is the room's). An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "9955fa09a936639d66ccf50e0684fafb7d87474aea37bbfaab39d4c0e8f39443",
+  "output": "remains-hound--stacks.webp",
+  "sha256": "b0863ba14d307108bab088a0a55c0c34a6bbd526ce3fce3cfe1b4de5487ff4c7"
+}

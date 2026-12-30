@@ -5,7 +5,7 @@ intro:
 enemies:
   # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
   - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.28, y: 0.86 }] } }
-  - { enemy: cultist, count: 1, remains: { positions: [{ x: 0.66, y: 0.77, size: 0.85 }] } }
+  - { enemy: cultist, count: 1, remains: { positions: [{ x: 0.66, y: 0.77, size: 0.85 }], ground: flags } }
 mandatory: true
 environment:
   - { label: { cs: "Jediná svíčka", en: "A single candle" }, value: -10 }

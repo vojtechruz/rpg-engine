@@ -4,7 +4,7 @@ intro:
   en: "The clicking of claws stops. That is worse."
 enemies:
   # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
-  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.55, y: 0.83, size: 0.9 }] } }
+  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.55, y: 0.83, size: 0.9 }], ground: stacks } }
 mandatory: false
 environment:
   - { label: { cs: "Tma", en: "Darkness" }, value: -25 }

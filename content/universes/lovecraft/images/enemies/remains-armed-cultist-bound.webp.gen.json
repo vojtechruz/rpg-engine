@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T10:01:05+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the first attached image exactly as it is, change only the ground under the man: instead of wooden floorboards scattered with salt it now lies on the floor shown in the second attached image: a cellar floor of large uneven dark stone flags, wet, with shallow puddles in the hollows and dark joints, a few grains of coarse white salt scattered on it. The light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The man himself, his face, the sou'wester hat beside his head, the jersey, the cord and lead seal at his neck, the open slicker and its pocket, the rope around his arms and chest, and the kerosene lamp at the left edge stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+  "refs": [
+    {
+      "path": "images/enemies/remains-armed-cultist-bound--salt-boards.webp",
+      "role": "source"
+    },
+    {
+      "path": "(a crop of the room's floor, for the ground only)",
+      "role": "ground"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2457,
+    "output_text_tokens": 1867,
+    "output_image_tokens": 1680,
+    "cost": 0.080100609
+  },
+  "notes": "The armed cultist as a bound captive: arms behind his back, rope across arms and chest; the body's picture showed a hand on his chest. An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "2808efff3fa13d1ae9eee17a24595c877ce011ff58417345afa70878b781e39f",
+  "output": "remains-armed-cultist-bound.webp",
+  "sha256": "64deb83c3f85e64d98f0152cfe6cd8fab3f1dbc4e19a679bcd311f20c2216b85"
+}
