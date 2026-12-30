@@ -1,47 +1,69 @@
 {
-  "generated_at": "2026-12-20T00:17:46+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-30T10:12:08+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\drift\\style-block.md",
+  "style_file": "docs/design-bible/universes/drift/style-block.md",
   "style": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A very close view from above of the shoulder of a person in a patched, mismatched grey vac-suit lying on their back on a metal floor grating: an orange-painted shoulder plate of a different make from the rest of the suit, taken from a rescue suit and fastened on with four mismatched bolts and a strip of tape. In the middle of the plate, where a crew marking once was, the paint and the marking have been freshly ground away to a rough circular patch of bright bare metal with swirling grinder scratches and a little metal dust around it; nothing of the marking can be read. The plate is in the middle of the picture; the edge of a frosted, lowered helmet visor at the top left, grey fabric and strapping around. Cool white work-lamp light from the upper left, deep blue-black shadows, frost on the suit. The same suit as in the reference images. Landscape composition. No text, letters or numbers anywhere.",
-  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA very close view from above of the shoulder of a person in a patched, mismatched grey vac-suit lying on their back on a metal floor grating: an orange-painted shoulder plate of a different make from the rest of the suit, taken from a rescue suit and fastened on with four mismatched bolts and a strip of tape. In the middle of the plate, where a crew marking once was, the paint and the marking have been freshly ground away to a rough circular patch of bright bare metal with swirling grinder scratches and a little metal dust around it; nothing of the marking can be read. The plate is in the middle of the picture; the edge of a frosted, lowered helmet visor at the top left, grey fabric and strapping around. Cool white work-lamp light from the upper left, deep blue-black shadows, frost on the suit. The same suit as in the reference images. Landscape composition. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": "docs/design-bible/universes/drift/light-block-nb.md",
+  "light": "RENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.",
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the figure, the face, every hand, fold, button, cord, board and stone stays in its place and at its size, nothing is added, nothing removed, nothing doubled, nothing moves; small marks and details on skin, cloth and metal stay as clear as they are. Keep its lighting, its darkness and its colour key exactly as they are. Render it in the illustration style described here and shown in the other attached images. Calm, no blood, no wounds. What the picture shows, for reference: A very close view from above of the shoulder of a person in a patched, mismatched grey vac-suit lying on their back on a metal floor grating: an orange-painted shoulder plate of a different make from the rest of the suit, taken from a rescue suit and fastened on with four mismatched bolts and a strip of tape. In the middle of the plate, where a crew marking once was, the paint and the marking have been freshly ground away to a rough circular patch of bright bare metal with swirling grinder scratches and a little metal dust around it; nothing of the marking can be read. The plate is in the middle of the picture; the edge of a frosted, lowered helmet visor at the top left, grey fabric and strapping around. Cool white work-lamp light from the upper left, deep blue-black shadows, frost on the suit. The same suit as in the reference images. Landscape composition. No text, letters or numbers anywhere.  No text.",
+  "prompt": "Silent Orbit illustration style: clean matte digital rendering in the manner of an industrial-design visualisation and a space-agency equipment manual. Hard planar edges on machined and panelled forms, smooth controlled gradients on curved metal, one crisp thin edge highlight where light catches a machined corner, no outline, no visible brush strokes, no grain, no noise, no painterly texture. Moderately stylised (4 of 10): realistic proportions, simplified surface detail, functional clutter only (fasteners, straps, cable runs, blank label plates, plain hazard stripes), nothing ornamental. Light: one cool white key light from the upper left (a work lamp or helmet lamp), no fill so shadows fall to deep blue-black, one small amber emergency light as a rim from the right; interiors unheated with frost, condensation and dried coolant stains; glow only on instrument lights and tool tips, small and sharp; no lens flare, no bloom haze, no god rays, no sparks, no debris clouds, no motion blur. Palette: void blue-black #0A0E13, hull panel #121820, raised panel #1B232D, frost white #D9E1E8, steel #4F6273, hull grey #6E7B88, ice cyan #7FC7DC for instrument light, signal orange #E07A2F for emergency and hazard lights, dull teal #5FB89A for status lights; saturation never above 70% except instrument, emergency and tool-tip lights. Materials: painted alloy panels scuffed to bare metal at the edges, matte polymer, frosted and scratched glass, fabric and webbing straps, frost crystals on cold surfaces; everything used and maintained, nothing new, nothing decorative. Hard science fiction, still and sober: no monsters, no gore, no oversized weapons, no neon haze. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat pictogram in the manner of a safety placard: one single motif per icon with no secondary elements, bold simplified silhouette, uniform stroke of even weight with square ends or a solid filled shape with at most one cut-out, at most three inner lines, frontal view, no perspective, no shading, no gradient, frost white #D9E1E8 with at most one accent in ice cyan #7FC7DC or signal orange #E07A2F; every edge hard and crisp, absolutely no glow, no bloom, no blur, no soft light, no halo around the strokes. Absolutely NO text, letters, numbers, logos, insignia, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: the figure, the face, every hand, fold, button, cord, board and stone stays in its place and at its size, nothing is added, nothing removed, nothing doubled, nothing moves; small marks and details on skin, cloth and metal stay as clear as they are. Keep its lighting, its darkness and its colour key exactly as they are. Render it in the illustration style described here and shown in the other attached images. Calm, no blood, no wounds. What the picture shows, for reference: A very close view from above of the shoulder of a person in a patched, mismatched grey vac-suit lying on their back on a metal floor grating: an orange-painted shoulder plate of a different make from the rest of the suit, taken from a rescue suit and fastened on with four mismatched bolts and a strip of tape. In the middle of the plate, where a crew marking once was, the paint and the marking have been freshly ground away to a rough circular patch of bright bare metal with swirling grinder scratches and a little metal dust around it; nothing of the marking can be read. The plate is in the middle of the picture; the edge of a frosted, lowered helmet visor at the top left, grey fabric and strapping around. Cool white work-lamp light from the upper left, deep blue-black shadows, frost on the suit. The same suit as in the reference images. Landscape composition. No text, letters or numbers anywhere.  No text.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nRENDERING, LIGHT AND MOOD, MANDATORY: a clean matte 3D render like an industrial-design visualisation, NOT a drawn illustration: no ink outlines, no contour lines around forms, no hatching, no painted texture. The station is half-powered and dark: about two thirds of the picture are deep blue-black shadow where panels, pipes and corners disappear completely. One single hard cool white key light from the upper left lights only the figure and what is next to it, with a sharp edge between light and shadow and no fill light, no ambient grey, no evenly lit walls or ceiling, no second ceiling lamp. One small amber emergency light gives a thin orange rim on the right side of the forms. Instrument lights are tiny, sharp points of ice cyan or dull teal. High contrast, cold, still, a little frost on cold surfaces, no haze, no bloom, no lens flare. Rendered edge to edge: no border, no frame.",
   "refs": [
     {
-      "path": "content\\universes\\drift\\images\\enemies\\enemy-scavenger.png",
-      "sha256": "638a51a3ea59b5418e722669fe356994faee70653ccd12925db8a041a4b3857d"
+      "path": "(the OpenAI original of this picture, as in main before this change)",
+      "sha256": "0d23e503f4305edcf33e27e110e505d4b1a5eae8f03a38e877580c346b15c9dc",
+      "role": "style"
     },
     {
-      "path": "the painting or close view rem-scavenger.png (as PNG)",
-      "sha256": "0c46da111151a74cd13ef0a4b7c1ac6a199c42a108c3fcb775aad0ce90341e72"
+      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-1.webp",
+      "sha256": "dc8b42889066b2ff1f90c88c3c01a7b3adf3d75cb6a2dddba80b494d276da07e",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/drift/canon/style/nb-ref-2.webp",
+      "sha256": "22d67769b1bcba29173ea42131b074d7326ab7ac99fc75f3a807969990d8f028",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 3359,
-    "input_tokens_details": {
-      "image_tokens": 2560,
-      "text_tokens": 799
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-      "image_tokens": 343,
-      "text_tokens": 0
-    },
-    "total_tokens": 3702
+    "input_tokens": 4467,
+    "output_text_tokens": 1717,
+    "output_image_tokens": 1680,
+    "cost": 0.082322799
   },
-  "notes": "Detail of the clue \"plate\" on the scavenger's remains, 2026-12-20: the bolted-on orange shoulder plate with the marking ground down to bare metal. Accepted at first generation.",
+  "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-scavenger-plate.webp",
-  "sha256": "46da868ae0e3063fb3724ef370e42e26f11df2fa1fe252fedf61db8b8d205121",
-  "asset_type": "remains_detail",
+  "sha256_generated": "37b644a0548bd51d580167a1995dc33e379849cb1106af575fde8e1a19004455",
+  "sha256": "4c2ab9aa3b3e4b357b4b0d531528d0d978550b3b3614c07fd1aadbb49b52b91b",
   "post_processing": [
-    "converted png -> webp quality 86 (Pillow)"
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
   ],
-  "shipped": "webp 1536x1024, quality 86",
-  "sha256_shipped": "47479945320580cd505f4d03b99edb32f7219502c7e3e992c5d1cdda94a6731c"
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "original_subject": "A very close view from above of the shoulder of a person in a patched, mismatched grey vac-suit lying on their back on a metal floor grating: an orange-painted shoulder plate of a different make from the rest of the suit, taken from a rescue suit and fastened on with four mismatched bolts and a strip of tape. In the middle of the plate, where a crew marking once was, the paint and the marking have been freshly ground away to a rough circular patch of bright bare metal with swirling grinder scratches and a little metal dust around it; nothing of the marking can be read. The plate is in the middle of the picture; the edge of a frosted, lowered helmet visor at the top left, grey fabric and strapping around. Cool white work-lamp light from the upper left, deep blue-black shadows, frost on the suit. The same suit as in the reference images. Landscape composition. No text, letters or numbers anywhere.",
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "subject": "Repaint the first attached image exactly as it is, change only the ground under the figure in the vac-suit: instead of an open grating of metal bars it now lies on the floor shown in the second attached image: the floor of a station command deck: large dark steel deck plates with plain seams between them, some of them with an inset panel of fine dense mesh grating, thin patches of frost on the cold metal. It is a closed solid floor, not an open grid of bars. The cold light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The helmet, the suit, the orange shoulder plate with its scraped bare patch, the straps and the pouch stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+      "refs": [
+        "(the repaint, before this pass)",
+        "(a crop of the room's floor, for the ground only)"
+      ],
+      "usage": {
+        "input_tokens": 2451,
+        "output_text_tokens": 1464,
+        "output_image_tokens": 1680,
+        "cost": 0.076534356
+      },
+      "why": "the closeup lay on an open bar grating; the room it is shown in has closed deck plates with inset mesh panels"
+    }
+  ]
 }

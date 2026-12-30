@@ -18,7 +18,7 @@
   loot: [{ item: power-cell, chance: 40 }]
   remains:
     label: { cs: "Vrak údržbového dronu", en: "Wrecked maintenance drone" }
-    description: { cs: "Leží na boku na roštu, čočka je tmavá a hrot svářecího ramene vychladl. Servisní kryt se nárazem otevřel.", en: "It lies on its side on the grating, the lens dark, the tip of the welding arm gone cold. The service hatch has sprung open in the fall." }
+    description: { cs: "Leží na boku na palubě, čočka je tmavá a hrot svářecího ramene vychladl. Servisní kryt se nárazem otevřel.", en: "It lies on its side on the deck, the lens dark, the tip of the welding arm gone cold. The service hatch has sprung open in the fall." }
     image: images/enemies/enemy-maintenance-drone-fallen.png
     closeup: images/enemies/remains-maintenance-drone.webp
     search: { label: { cs: "Vyjmout článek", en: "Pull the cell" }, position: { x: 0.8, y: 0.4 } }
@@ -53,7 +53,7 @@
   loot: [{ item: pulse-pistol, chance: 100 }, { item: power-cell, chance: 60 }]
   remains:
     label: { cs: "Tělo sběrače", en: "Scavenger's body" }
-    description: { cs: "Leží na zádech na roštu, hledí zůstalo zavřené a zamrzlé. Skafandr je slepený ze dvou různých a opravovaný páskou.", en: "They lie on their back on the grating, the visor still down and frosted over. The suit is pieced together from two others and mended with tape." }
+    description: { cs: "Leží na zádech na palubě, hledí zůstalo zavřené a zamrzlé. Skafandr je slepený ze dvou různých a opravovaný páskou.", en: "They lie on their back on the deck, the visor still down and frosted over. The suit is pieced together from two others and mended with tape." }
     image: images/enemies/enemy-scavenger-fallen.png
     closeup: images/enemies/remains-scavenger.webp
     search: { label: { cs: "Prohledat brašnu", en: "Search the pouch" }, position: { x: 0.39, y: 0.54 } }
