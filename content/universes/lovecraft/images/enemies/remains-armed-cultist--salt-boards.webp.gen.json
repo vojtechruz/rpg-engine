@@ -35,5 +35,9 @@
   "shipped": "webp q86, 1536 x 1024",
   "sha256_generated": "14326d98dbf83f4e841887de6b63b1cff0b6680bd13be41280338db58decb6ab",
   "output": "remains-armed-cultist--salt-boards.webp",
-  "sha256": "dcdd876ad45a0fcfbe9a131475ca7fd6fabd85e5432e048bed58c7343092a080"
+  "sha256": "dcdd876ad45a0fcfbe9a131475ca7fd6fabd85e5432e048bed58c7343092a080",
+  "edit_pass": {
+    "what": "the lantern on the floor beside him removed: no room he falls in has one there; the warm light from the left stays",
+    "cost": 0.0668
+  }
 }

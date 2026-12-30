@@ -189,6 +189,9 @@ the stacks. Each version is an edit pass on the kind's repainted closeup with a 
 room's floor as the second reference ("the second image shows only what the ground is made of:
 take nothing else from it"); the body, its pose and the clue positions do not move. A new
 fight in a new room means a new key and a new set of pictures, not a reuse of the nearest one.
+The room decides the props too: the armed cultist's views had a kerosene lantern standing on
+the floor beside him, which neither the cellar, the vault nor the warehouse has there, so an
+edit pass took it out of all six and left the warm light from that side.
 
 **Bound, he looks bound.** The guard of the salt warehouse can be knocked out, bound and
 questioned; as a captive he showed the dead man's picture, arms flung wide. A kind may now
@@ -197,4 +200,4 @@ carry a figure and a close view of its own for a bound captive (`remains.bound`,
 and chest and his hands behind his back, eyes closed, breathing. The clue marks sit where they
 sat. The plain cultist has no bound picture yet and shows the body's.
 
-Cost: 2.39 USD.
+Cost: 2.79 USD.
