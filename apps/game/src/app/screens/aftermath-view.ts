@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import type { Enemy } from '@rpg-engine/content-schema';
+import type { Enemy, LocalizedText } from '@rpg-engine/content-schema';
 import { AssetImage } from '../content/asset-image';
 import { assetUrl, served } from '../content/assets';
 import { ContentService } from '../content/content.service';
@@ -122,11 +122,17 @@ export class AftermathView {
     const ctx = this.session.ctx();
     const remains = this.session.state()?.remains ?? [];
     if (!a || !ctx) return [];
-    return a.remains.flatMap((id) => {
+    // Every one of the fallen lies as a body of its own; the card names a kind once, with how many.
+    const out: { id: string; enemy: string; label: LocalizedText; count: number }[] = [];
+    for (const id of a.remains) {
       const r = remains.find((x) => x.id === id);
       const label = r ? ctx.enemies.get(r.enemy)?.remains?.label : undefined;
-      return r && label !== undefined ? [{ id, enemy: r.enemy, label, count: r.count }] : [];
-    });
+      if (!r || label === undefined) continue;
+      const same = out.find((x) => x.enemy === r.enemy);
+      if (same) same.count += r.count;
+      else out.push({ id, enemy: r.enemy, label, count: r.count });
+    }
+    return out;
   });
 
   private image(enemy: Enemy): string | undefined {

@@ -285,8 +285,9 @@ skills like any other.
 
 What a fight leaves (`remains.ts`): after a victory every enemy, after a flight
 those already down, has its `loot` rolled. A kind with `remains` stays in the
-room as a `RemainsState` in `state.remains` (one per kind and fight, with the
-count, where it lies and what it carried); a kind without leaves nothing and,
+room as a `RemainsState` in `state.remains` (one per fallen enemy, with where
+it lies, the place the fight gives it or one along the floor, and what it
+carried; a game saved before 2026-12-30 may hold one per kind with a `count`); a kind without leaves nothing and,
 after a victory, its loot goes to the first standing member. Recoverable rounds
 that missed return after a victory. The last entry is `aftermath` (result,
 rounds, who fell, the remains left, what was picked up), which the screen after

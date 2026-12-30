@@ -310,7 +310,7 @@ export class CombatView {
 
   /** The painting of the place the fight is in, behind the enemies. */
   protected readonly stageImage = computed(() => {
-    const plain = this.session.locationThumb();
+    const plain = this.session.fightBackdrop();
     const url = plain === undefined ? undefined : served(plain);
     return url ? `url("${url}")` : null;
   });

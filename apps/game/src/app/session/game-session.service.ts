@@ -39,6 +39,7 @@ import {
   tradeQuote,
   tradeView,
   type TradeBasket,
+  fightBackdrop,
   locationImage,
   dropItem,
   giveItem,
@@ -93,6 +94,15 @@ export class GameSessionService {
     const dir = this.scenarioDir();
     const here = ctx && state ? ctx.locations.get(state.locationId) : undefined;
     const image = ctx && state && here ? locationImage(ctx, state, here) : undefined;
+    return dir !== undefined && image !== undefined ? `content/${dir}/${image}` : undefined;
+  });
+  /** The painting behind the fight: the place without those fought, who stand on it as figures. */
+  readonly fightBackdrop = computed(() => {
+    const ctx = this.ctx();
+    const state = this.state();
+    const dir = this.scenarioDir();
+    const here = ctx && state ? ctx.locations.get(state.locationId) : undefined;
+    const image = ctx && state && here ? fightBackdrop(ctx, state, here) : undefined;
     return dir !== undefined && image !== undefined ? `content/${dir}/${image}` : undefined;
   });
   /**

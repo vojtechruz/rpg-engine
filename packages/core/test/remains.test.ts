@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
-import { alternating, force, fx, high, loadExampleSmallFight, low } from './helpers.js';
+import { alternating, force, fx, high, loadExample, loadExampleSmallFight, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
 // its own and "search". The example's other kinds leave remains too; here they are written
@@ -122,6 +122,34 @@ describe('remains', () => {
     });
     // The knife lies with the body, not in anybody's pack yet.
     expect(knives(state)).toBe(knives(entered));
+  });
+
+  it('lays every one of the fallen down as a body of its own, where the fight says it stood', () => {
+    const full = loadExample();
+    const letter = { id: 'letter', label: { en: 'Letter' }, position: { x: 0.5, y: 0.5 }, interaction: { type: 'describe' as const, text: { en: 'A letter.' }, effects: [] } };
+    const combats = full.scenario.combats.map((c) => ({
+      ...c,
+      onVictory: [],
+      onFlee: [],
+      enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { positions: [{ x: 0.3, y: 0.7, size: 1 }, { x: 0.6, y: 0.8, size: 0.6 }], clues: [letter as never], none: false } } : g)),
+    }));
+    const two = createContext(full.universe, { ...full.scenario, combats });
+    const state = combatGuard(two, drop(enterCombat(two))).state;
+    const bodies = state.remains!.filter((r) => r.enemy === 'cultist');
+    expect(bodies).toEqual([
+      { id: BODY, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, position: { x: 0.3, y: 0.7 }, loot: [{ item: 'knife', quantity: 1 }] },
+      { id: `${BODY}-2`, location: 'cellar', enemy: 'cultist', combat: 'cellar-ritual', count: 1, another: true, position: { x: 0.6, y: 0.8 }, size: 0.6, loot: [{ item: 'knife', quantity: 1 }] },
+    ]);
+    const view = locationView(two, state);
+    const on = (id: string) => view.clues.filter((c) => c.clue.area === id).map((c) => c.clue.id);
+    // The tattoo every one of them wears and the pockets are on both; the letter only this fight adds lies on the first.
+    expect(on(BODY)).toEqual([`${BODY}-wrist`, `${BODY}-letter`, `${BODY}-search`]);
+    expect(on(`${BODY}-2`)).toEqual([`${BODY}-2-wrist`, `${BODY}-2-search`]);
+    // Searching one hands over one knife; the other body keeps its own.
+    const before = knives(state);
+    const searched = interact(two, state, `${BODY}-2-search`).state;
+    expect(knives(searched)).toBe(before + 1);
+    expect(locationView(two, searched).clues.find((c) => c.clue.id === `${BODY}-search`)?.display).not.toBe('resolved');
   });
 
   it('shows the remains as an area of the room with the kind’s clues and search', () => {

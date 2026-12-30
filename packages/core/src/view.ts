@@ -53,6 +53,21 @@ export function locationImage(ctx: EngineContext, state: GameState, location: Lo
   return location.imageVariants?.find((v) => evaluate(ctx, state, v.if))?.image ?? location.image;
 }
 
+/**
+ * The painting behind a fight: the place without those the party is fighting. They stand on the
+ * stage as figures, so the painting is the one the place shows once the fight is won (the
+ * variant its `onVictory` flags bring), not the one with them painted in. Outside a fight, and
+ * where winning changes no painting, the same as `locationImage`.
+ */
+export function fightBackdrop(ctx: EngineContext, state: GameState, location: Location): string | undefined {
+  const def = state.combat ? ctx.combats.get(state.combat.combat) : undefined;
+  const won = def?.onVictory.filter((e) => e.type === 'setFlag') ?? [];
+  if (won.length === 0) return locationImage(ctx, state, location);
+  const flags = { ...state.flags };
+  for (const e of won) flags[e.flag] = e.value;
+  return locationImage(ctx, { ...state, flags }, location);
+}
+
 /** The place as it looks now: `image` is the painting to show. Views hand this out, so screens read `image` as before. */
 function asShown(ctx: EngineContext, state: GameState, location: Location): Location {
   const image = locationImage(ctx, state, location);

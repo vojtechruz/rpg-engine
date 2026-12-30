@@ -3,7 +3,8 @@ intro:
   cs: "Cvakání drápů přestane. To je horší."
   en: "The clicking of claws stops. That is worse."
 enemies:
-  - { enemy: hound, count: 1 }
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
+  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.55, y: 0.83, size: 0.9 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Tma", en: "Darkness" }, value: -25 }

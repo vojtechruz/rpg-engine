@@ -3,7 +3,8 @@ intro:
   cs: "Kanystr dopadne na parkety. Sirky zůstanou v ruce. Nože se objeví samy."
   en: "The can hits the parquet. The matches stay in the hand. The knives appear on their own."
 enemies:
-  - { enemy: cultist, count: 2 }
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
+  - { enemy: cultist, count: 2, remains: { positions: [{ x: 0.83, y: 0.8, size: 0.5 }, { x: 0.87, y: 0.93, size: 0.8 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Šero čítárny", en: "Reading room gloom" }, value: -10 }
