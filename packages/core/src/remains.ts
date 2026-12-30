@@ -40,6 +40,7 @@ const SEEN: Record<NonNullable<RemainsState['alive']>, LocalizedText> = {
   bound: { cs: 'Leží svázaný, zápěstí za zády. Pomalu přichází k sobě.', en: 'He lies bound, wrists behind his back. He is slowly coming round.' },
 };
 const FATE: LocalizedText = { cs: 'Co s ním', en: 'What to do with him' };
+const ASK: LocalizedText = { cs: 'Vyslechnout', en: 'Question him' };
 
 /** The name of one who lies there alive, with what state he is in. */
 function aliveLabel(ctx: EngineContext, enemy: Enemy, alive: NonNullable<RemainsState['alive']>): LocalizedText {
@@ -181,6 +182,14 @@ export function remainsClues(ctx: EngineContext, state: GameState, locationId: s
     if (r.alive === 'out' || r.alive === 'left') continue;
     for (const c of enemy.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'universe' });
     const group = ctx.combats.get(r.combat)?.enemies.find((g) => g.enemy === r.enemy);
+    // A bound captive of a fight that wrote what he can be asked answers in that dialogue.
+    if (r.alive === 'bound' && group?.remains?.interrogation !== undefined) {
+      out.push({
+        clue: { id: `${r.id}-ask`, label: ASK, position: { x: 0.5, y: 0.25 }, imageWhen: 'open', area: r.id, blocksProgress: false, repeatable: false, costMinutes: 0, interaction: { type: 'dialogue', dialogue: group.remains.interrogation } },
+        locationId,
+        source: 'universe',
+      });
+    }
     // What only this fight's fallen carry (a letter in this one's pocket) lies on the first of them.
     if (!r.another) for (const c of group?.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'scenario' });
     // A kind that carries nothing (a beast) has nothing to search; one that might, always can be.

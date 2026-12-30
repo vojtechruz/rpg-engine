@@ -1,0 +1,46 @@
+# The warehouse guard, knocked out in the fight and bound (06 "Knocked out"). What he says is a
+# shortcut to what the ledger in the office tells whoever can read it; nothing here is needed.
+id: captive-guard
+npc:
+  name: { cs: "Hlídač skladu", en: "The warehouse guard" }
+start: bound
+nodes:
+  - id: bound
+    text:
+      cs: "Leží opřený o pytle, zápěstí za zády. Nedívá se na vás, dívá se na dveře kanceláře. „Nic vám neřeknu.“"
+      en: "He lies propped against the sacks, wrists behind his back. He is not looking at you, he is looking at the office door. “I will tell you nothing.”"
+    options:
+      - label: { cs: "Zeptat se, kdo ho platí", en: "Ask who pays him" }
+        check:
+          skill: persuasion
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: pays
+        nextOnFailure: silent
+      - label: { cs: "Přitlačit na něj", en: "Lean on him" }
+        check:
+          skill: intimidation
+          modifiers: [{ label: { cs: "Je svázaný", en: "He is bound" }, value: 10 }]
+          outcomes:
+            success: { effects: [] }
+            failure: { effects: [] }
+        next: pays
+        nextOnFailure: silent
+      - label: { cs: "Nechat ho být", en: "Leave him be" }
+        next: end
+  - id: pays
+    text:
+      cs: "Dlouho mlčí. „Žádný Řád mě neplatí. Peníze chodí každý měsíc z univerzitní pokladny. Z fakulty toho starého vzadu.“ Kývne bradou ke kanceláři. „Je to v knize na stole, jestli mi nevěříte.“"
+      en: "He is silent for a long while. “No Order pays me. The money comes every month from the university bursary. From the faculty of the old man in the back.” He jerks his chin at the office. “It is in the book on the desk, if you do not believe me.”"
+    effects: [{ type: setFlag, flag: university-pays }]
+    options:
+      - label: { cs: "Nechat ho ležet", en: "Leave him lying" }
+        next: end
+  - id: silent
+    text:
+      cs: "Odvrátí hlavu k pytlům. „Dělejte si se mnou, co chcete. Oni jsou horší.“ Víc z něj nedostanete."
+      en: "He turns his head to the sacks. “Do what you like with me. They are worse.” You will get no more out of him."
+    options:
+      - label: { cs: "Nechat ho ležet", en: "Leave him lying" }
+        next: end

@@ -342,6 +342,9 @@ otherwise) takes them away. An enemy kind is `stunnable` unless it says otherwis
 out instead of killing it, and what becomes of it is decided in the room (bound, finished, left;
 06 "Knocked out"). A machine or an unnatural thing sets `stunnable: false`. The effect
 `enemyFate` is written by the engine into that choice; content has no use for it.
+A fight can name a dialogue for its captives, `enemies[].remains.interrogation`: one of them
+knocked out and bound carries the clue `<remains id>-ask`, which opens it. Keep what he says a
+shortcut to something found another way too.
 Remains last to the end of the scenario and are not carried into
 the next one.
 
