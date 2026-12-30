@@ -174,3 +174,24 @@ pictures corrected (0.21 USD): the token's closeup is now the reading-room table
 and repainted close; the index closeup got the room's framed moth and lost a ladder; on the river
 stair the watcher wears the hooded cloak of his closeup, the docker stands under the lamp and the
 tide is out.
+
+**Items, fallen figures and remains moved to Nano Banana (2026-12-30).** The sixteen item
+cut-outs, the two fallen figures and the four remains views were repainted from the OpenAI
+pictures themselves; file names, sizes and the clue positions of `enemies.yaml` stayed. Nano
+Banana returns no alpha, so a cut-out is painted on a flat green ground and keyed: the shipped
+PNG is enlarged to 1024 px and laid on pure `#00FF00`, sent as the only `--ref` with
+`style-block-nb.md` (no light block, no canon scenes), and the subject says "repaint the first
+attached image: one single object on a flat pure green background, keep the object exactly as
+it is ... the background stays one perfectly flat, uniform pure green, no ground, no cast
+shadow, no green light on the object", followed by one or two sentences that name the object.
+The green is then turned into alpha (green excess over the larger of red and blue, edge pixels
+unmixed from the green, green capped at that larger channel), the picture resized and the alpha
+threshold applied as before. All eighteen cut-outs held their silhouette at the first call and
+none carried green spill; the objects here hold no green of their own. The repaint stays close
+to its source, so the 2026-12-25 finding that Nano Banana's cut-outs are "sharper and more
+rendered than painted" applies to pictures drawn from words, not to repaints. The remains views
+went the way of the campaign pictures (the picture first, two warm canon scenes, style and
+light block, 3:2 at 2K). One was corrected with an edit pass: the badge's back lost its two
+rows of engraved scratches, which the clue's text names. Cost 1.37 USD: 5 to 6 cents a
+cut-out, 8 to 9 a remains view. The standing enemy figures and the portraits are still
+OpenAI's.
