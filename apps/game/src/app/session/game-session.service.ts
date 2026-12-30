@@ -416,8 +416,8 @@ export class GameSessionService {
     return this.run((ctx, state) => endDialogue(ctx, state));
   }
 
-  combatAttack(targetId: string, weaponItemId?: string): boolean {
-    return this.run((ctx, state) => combatAttack(ctx, state, targetId, weaponItemId));
+  combatAttack(targetId: string, weaponItemId?: string, flat = false): boolean {
+    return this.run((ctx, state) => combatAttack(ctx, state, targetId, weaponItemId, flat));
   }
 
   combatGuard(): boolean {

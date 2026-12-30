@@ -26,7 +26,7 @@ export function combatBeat(events: readonly LogEntry[]): CombatBeat {
       else motion[e.target] ??= 'dodge';
       motion[e.attacker] ??= 'lunge';
       sounds.push(`${e.sound ?? 'blade'}-${hit ? 'hit' : 'miss'}`);
-    } else if (e.kind === 'combat' && e.phase === 'enemy-down') {
+    } else if (e.kind === 'combat' && (e.phase === 'enemy-down' || e.phase === 'enemy-out')) {
       // A machine does not drop like a body: its fall has a key of its own.
       sounds.push(e.fall ? `fall-${e.fall}` : 'fall');
     } else if (e.kind === 'down') {

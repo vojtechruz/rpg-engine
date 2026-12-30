@@ -289,7 +289,14 @@ room as a `RemainsState` in `state.remains` (one per fallen enemy, with where
 it lies, the place the fight gives it or one along the floor, and what it
 carried; a game saved before 2026-12-30 may hold one per kind with a `count`); a kind without leaves nothing and,
 after a victory, its loot goes to the first standing member. Recoverable rounds
-that missed return after a victory. The last entry is `aftermath` (result,
+that missed return after a victory. `combatAttack(target, weapon?, flat)` with `flat`
+strikes with the flat: the damage is added to the enemy's `shadow` instead of
+taken from its health; an enemy whose shadow is more than its health is knocked
+out (`out`, `down`, log phase `enemy-out`) and after a victory lies in the room
+as a remains with `alive: 'out'`, its health and shadow. Its one clue,
+`<id>-fate`, is a choice whose options carry the effect `enemyFate` (`bind`,
+`kill`, `leave`; `decideFate` in `remains.ts`); `enterLocation` removes those
+left or undecided from the room the party leaves. The last entry is `aftermath` (result,
 rounds, who fell, the remains left, what was picked up), which the screen after
 the fight is told from. `locationView` adds each remains of the current location
 as an area (`AreaView.remains`) and its clues (the kind's, the fight's, and

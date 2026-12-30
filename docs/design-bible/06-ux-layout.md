@@ -177,6 +177,29 @@ nothing) and the clues every one of the kind carries; a fight adds clues only it
 carry and says where they lie. Time does not change remains. They are one level deep, like
 areas: they lie in the room, never inside another area.
 
+Knocked out (2026-12-30, after the sister game's blows with the flat, its rule A29): in a fight
+the acting character's actions carry a switch, "Strike with the flat" (N), off by default and
+kept until switched back. On, every attack up close reads "Knock out <enemy> · <weapon>" with the
+same odds and the same number, but as harm that knocks out and wounds nobody; an attack that
+fires rounds is dimmed with why ("the flat is struck up close"), and so is every attack on an
+enemy that cannot be knocked out (a machine, a thing that should not be). The harm is summed
+over the whole fight and shown on the enemy's plate as a chip ("flat 3/5": at five, one more
+than the health left, it goes down); it changes no roll, and wounds and the flat can be mixed.
+An enemy knocked out lies where it stood in its colours, with "knocked out" on its plate, and
+counts as defeated. After the fight the card names those knocked out apart from the fallen, and
+in the room each lies as a figure in its colours, named "<enemy> · unconscious". Stepping up
+shows one mark, "What to do with him", with three options: **Bind** (he stays as a captive,
+"<enemy> · bound", who can be looked over and searched like a body), **Finish** (a body) and
+**Leave** (the party takes what he carried; he is gone once the party leaves the room). One
+nobody decides on comes round and goes with what he carried when the party leaves. Waking, bound
+or left, costs him a quarter of the harm the flat did, rounded up: with less health than that he
+dies of it, and the mark says so before the choice. After a flight nobody knocked out remains.
+How it differs from the sister game: there the fates are chosen on the screen after the fight
+and an enemy knocked out can be finished during it; here the choice is a mark on the man in the
+room (the screen after the fight decides nothing and is not saved), and a fight has no rows, so
+"up close" is the weapon, not the place. Enemies do not strike with the flat: a member who
+falls is down with a trauma, never dead, so there is nothing to spare.
+
 After the fight (2026-12-19): between a fight and the room stands one short screen, a card on
 the dimmed painting of the place: how it ended ("The fight is won", "You got away") and in how
 many rounds; who fell, as their figures in grey, those that stay lying framed in the clue colour;

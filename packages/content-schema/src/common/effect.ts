@@ -32,6 +32,12 @@ export const Effect = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('startCombat'), combat: Id }),
   /** Takes away what fallen enemies left in a location (the current one when not named): somebody cleaned up. */
   z.strictObject({ type: z.literal('clearRemains'), location: Id.optional() }),
+  /**
+   * What becomes of an enemy knocked out in a fight and lying in the room (`remains` is its id
+   * there): bound it stays as a captive, killed it is a body, left it comes round and is gone
+   * once the party leaves. The engine writes this into the options of "What to do with him".
+   */
+  z.strictObject({ type: z.literal('enemyFate'), remains: z.string().min(1), fate: z.enum(['bind', 'kill', 'leave']) }),
   z.strictObject({ type: z.literal('startDialogue'), dialogue: Id }),
   /** Opens a merchant's trade (`merchants/`). */
   z.strictObject({ type: z.literal('startTrade'), merchant: Id }),

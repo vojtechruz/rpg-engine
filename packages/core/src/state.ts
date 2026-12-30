@@ -97,7 +97,7 @@ export type LogEntry = { t: number } & (
   | { kind: 'ending'; ending: string }
   | { kind: 'down'; who: string; resource: string }
   | { kind: 'ability'; who: string; ability: string }
-  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'reload' | 'enemy-down' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number; /** With `enemy-down`: what the fall sounds like, when not a body's (content `fall`). */ fall?: FallSound }
+  | { kind: 'combat'; phase: 'start' | 'round' | 'guard' | 'reload' | 'enemy-down' | 'enemy-out' | 'fled' | 'flee-failed' | 'victory' | 'defeat' | 'flee'; who?: string; round?: number; /** With `enemy-down`: what the fall sounds like, when not a body's (content `fall`). */ fall?: FallSound }
   | {
       kind: 'attack';
       attacker: string;
@@ -109,6 +109,8 @@ export type LogEntry = { t: number } & (
       degree: Degree;
       damage: number;
       resource: string;
+      /** A blow with the flat: `damage` is harm that knocks out, not a wound. */
+      flat?: true;
       /** The family of sounds the attack belongs to (content `sound`); missing in logs of older saves. */
       sound?: SoundGroup;
       /** Rounds the attacker has left for this weapon after the shot, when it fires ammunition. */
@@ -125,6 +127,8 @@ export type LogEntry = { t: number } & (
       fallen: { enemy: string; count: number }[];
       /** Ids of the remains left in the room. */
       remains: string[];
+      /** Those of them that are knocked out, not dead: what becomes of them is decided in the room. */
+      out?: string[];
       loot: { who: string; item: string; quantity: number }[];
       recovered: { who: string; item: string; quantity: number }[];
     }
@@ -153,6 +157,13 @@ export interface EnemyState {
   health: number;
   maxHealth: number;
   down: boolean;
+  /**
+   * Harm from blows with the flat, summed over the whole fight. It changes no roll; once it is
+   * more than the health left, the enemy is knocked out (`out`), down but alive.
+   */
+  shadow?: number;
+  /** Knocked out, not dead: `down` is set too, so the fight passes it over. */
+  out?: true;
   /** Rounds fired since the weapon was last filled, by the index of the attack that fires them. */
   spent?: Record<number, number>;
   /** Rounds taken from the reserve to reload, by the index of the attack. */
@@ -190,6 +201,16 @@ export interface RemainsState {
   position: { x: number; y: number };
   /** How large the figure is there against one at the front of the floor; left out, 1. */
   size?: number | undefined;
+  /**
+   * Set while it lives: `out` knocked out and not yet decided on, `bound` a captive, `left` left
+   * to lie (it comes round and is gone once the party leaves, as one nobody decided on). Not set, a body.
+   */
+  alive?: 'out' | 'bound' | 'left' | undefined;
+  /** What was decided for one knocked out, once it was (`died`: bound or left, he did not live through waking). */
+  fate?: 'bind' | 'kill' | 'leave' | 'died' | undefined;
+  /** Of one knocked out: the health it has left and the harm from blows with the flat; waking costs a quarter of that harm. */
+  health?: number | undefined;
+  shadow?: number | undefined;
   /** What it carried, rolled as it fell: "search" hands it over. */
   loot: { item: string; quantity: number }[];
 }

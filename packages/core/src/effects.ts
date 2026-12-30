@@ -5,6 +5,7 @@ import { isSuccess, outcomeFor, performCheck } from './check.js';
 import type { EngineContext } from './context.js';
 import { nextRandom } from './rng.js';
 import { initCombat } from './combat.js';
+import { decideFate, wakeAndLeave } from './remains.js';
 import type { CharacterState, CheckRecord, ClueState, GameState, LogEntry } from './state.js';
 
 export class EngineError extends Error {
@@ -247,6 +248,12 @@ function applyEffect(ctx: EngineContext, state: GameState, e: Effect, scope: Sco
     case 'narrate':
       log(state, e.audio !== undefined ? { kind: 'narration', text: e.text, audio: e.audio } : { kind: 'narration', text: e.text });
       return;
+    case 'enemyFate': {
+      const who = findCharacter(state, scope.actorId) ?? leader(state);
+      const outcome = decideFate(ctx, state, e.remains, e.fate, (item, quantity) => addItem(ctx, state, who, item, quantity));
+      if (outcome === 'died') log(state, { kind: 'text', text: { cs: 'Neprobral se. Rány naplocho byly víc, než unesl.', en: 'He did not come round. The blows with the flat were more than he could take.' } });
+      return;
+    }
     case 'clearRemains': {
       const where = e.location ?? state.locationId;
       if (state.remains) state.remains = state.remains.filter((r) => r.location !== where);
@@ -352,6 +359,8 @@ export function enterLocation(ctx: EngineContext, state: GameState, locationId: 
       if (ctx.conditions.get(id)?.duration === 'scene') removeCondition(ctx, state, c, id);
     }
   }
+  // Whoever was left lying knocked out comes round and is gone once the party is.
+  if (state.locationId !== locationId) wakeAndLeave(state, state.locationId);
   state.locationId = locationId;
   state.noticedIn = [];
   log(state, { kind: 'move', location: locationId });

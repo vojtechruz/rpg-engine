@@ -12,7 +12,7 @@ import { TipDirective } from '../tip/tip.directive';
 
 /**
  * After a fight (design bible 06, "After the fight"): one short screen between the fight and the
- * room. It says how it ended, who fell, how the party stands, what was picked up at once and what
+ * room. It says how it ended, who fell and who only lies knocked out, how the party stands, what was picked up at once and what
  * stays lying in the room. Looking the fallen over and searching them is done in the room, on
  * their remains; nothing is decided here, and one option leads back.
  */
@@ -82,6 +82,21 @@ import { TipDirective } from '../tip/tip.directive';
             </section>
           }
 
+          @if (out().length > 0) {
+            <section class="stack">
+              <strong>{{ 'after.out' | ui }}</strong>
+              <div class="row gap wrap">
+                @for (r of out(); track r.id) {
+                  <span class="aftermath-foe stays" [appTip]="{ kind: 'enemy', id: r.enemy }">
+                    <app-asset-image class="portrait enemy" [src]="r.image" alt="" />
+                    <span>{{ r.label | t }}@if (r.count > 1) { ×{{ r.count }} }</span>
+                  </span>
+                }
+              </div>
+              <span class="muted small">{{ 'after.outHint' | ui }}</span>
+            </section>
+          }
+
           <div class="actions">
             <button type="button" class="btn opt" (click)="session.dismissAftermath()">
               <span>{{ 'clue.back' | ui: { place: (session.location()?.name | t) } }}</span><span class="muted small"><kbd>Enter</kbd></span>
@@ -109,7 +124,7 @@ export class AftermathView {
     const a = this.session.aftermath();
     const ctx = this.session.ctx();
     if (!a || !ctx) return [];
-    const stays = new Set(this.left().map((r) => r.enemy));
+    const stays = new Set([...this.left(), ...this.out()].map((r) => r.enemy));
     return a.fallen.flatMap((f) => {
       const enemy = ctx.enemies.get(f.enemy);
       return enemy ? [{ enemy, count: f.count, stays: stays.has(enemy.id), image: this.image(enemy) }] : [];
@@ -119,21 +134,36 @@ export class AftermathView {
   /** What the fight left lying in the room. */
   protected readonly left = computed(() => {
     const a = this.session.aftermath();
+    if (!a) return [];
+    return this.named(a.remains.filter((id) => !(a.out ?? []).includes(id)), false);
+  });
+
+  /** Those the fight left knocked out: alive, to be decided on in the room. */
+  protected readonly out = computed(() => {
+    const ctx = this.session.ctx();
+    return this.named(this.session.aftermath()?.out ?? [], true).map((r) => {
+      const enemy = ctx?.enemies.get(r.enemy);
+      return { ...r, image: enemy ? this.image(enemy) : undefined };
+    });
+  });
+
+  /** Every one of the fallen lies there on its own; the card names a kind once, with how many. */
+  private named(ids: string[], alive: boolean): { id: string; enemy: string; label: LocalizedText; count: number }[] {
     const ctx = this.session.ctx();
     const remains = this.session.state()?.remains ?? [];
-    if (!a || !ctx) return [];
-    // Every one of the fallen lies as a body of its own; the card names a kind once, with how many.
+    if (!ctx) return [];
     const out: { id: string; enemy: string; label: LocalizedText; count: number }[] = [];
-    for (const id of a.remains) {
+    for (const id of ids) {
       const r = remains.find((x) => x.id === id);
-      const label = r ? ctx.enemies.get(r.enemy)?.remains?.label : undefined;
+      const kind = r ? ctx.enemies.get(r.enemy) : undefined;
+      const label = alive ? kind?.name : kind?.remains?.label;
       if (!r || label === undefined) continue;
       const same = out.find((x) => x.enemy === r.enemy);
       if (same) same.count += r.count;
       else out.push({ id, enemy: r.enemy, label, count: r.count });
     }
     return out;
-  });
+  }
 
   private image(enemy: Enemy): string | undefined {
     return assetUrl(this.content.universeDir(), enemy.image);

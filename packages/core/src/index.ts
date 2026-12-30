@@ -51,6 +51,7 @@ export {
   combatAbility,
   combatFlee,
   combatView,
+  UNARMED,
   type WeaponOption,
   type EnemyView,
   type AttackPreview,

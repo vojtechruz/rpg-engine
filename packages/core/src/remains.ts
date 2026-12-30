@@ -28,6 +28,81 @@ const SEARCH: LocalizedText = { cs: 'Prohledat', en: 'Search' };
 const FOUND: Record<string, string> = { cs: 'Našli jste: ', en: 'You find: ' };
 const EMPTY: LocalizedText = { cs: 'Nic, co by stálo za to vzít.', en: 'Nothing worth taking.' };
 
+/** What follows the name of one who lies there alive: "Cultist · unconscious". */
+const ALIVE: Record<NonNullable<RemainsState['alive']>, Record<string, string>> = {
+  out: { cs: 'v bezvědomí', en: 'unconscious' },
+  left: { cs: 'v bezvědomí', en: 'unconscious' },
+  bound: { cs: 'v poutech', en: 'bound' },
+};
+const SEEN: Record<NonNullable<RemainsState['alive']>, LocalizedText> = {
+  out: { cs: 'Leží bez hnutí, ale dýchá.', en: 'Lying still, but breathing.' },
+  left: { cs: 'Leží bez hnutí, ale dýchá. Nechali jste ho být; až se probere, zmizí.', en: 'Lying still, but breathing. You have left him be; when he comes round, he will be gone.' },
+  bound: { cs: 'Leží svázaný, zápěstí za zády. Pomalu přichází k sobě.', en: 'He lies bound, wrists behind his back. He is slowly coming round.' },
+};
+const FATE: LocalizedText = { cs: 'Co s ním', en: 'What to do with him' };
+
+/** The name of one who lies there alive, with what state he is in. */
+function aliveLabel(ctx: EngineContext, enemy: Enemy, alive: NonNullable<RemainsState['alive']>): LocalizedText {
+  const text: Record<string, string> = {};
+  for (const lang of ctx.universe.languages) text[lang] = `${resolveText(enemy.name, lang, 'en')} · ${ALIVE[alive][lang] ?? ALIVE[alive]['en']}`;
+  return text;
+}
+
+/** What waking costs one knocked out with the flat: a quarter of that harm, rounded up. */
+export function wakeCost(shadow: number): number {
+  return Math.ceil(shadow / 4);
+}
+
+/**
+ * "What to do with him": the one clue on an enemy knocked out and not yet decided on. Bound he
+ * stays as a captive, finished he is a body, left he comes round and is gone once the party
+ * leaves. Waking, bound or left, costs him a quarter of the harm the flat did; the text says
+ * when that is more than he has.
+ */
+function fateClue(ctx: EngineContext, r: RemainsState): Clue {
+  const cost = wakeCost(r.shadow ?? 0);
+  const dies = (r.health ?? 1) - cost <= 0;
+  const DONE: Record<NonNullable<RemainsState['fate']>, LocalizedText> = {
+    bind: { cs: 'Svázali jste ho.', en: 'You bound him.' },
+    kill: { cs: 'Dorazili jste ho.', en: 'You finished him.' },
+    leave: { cs: 'Nechali jste ho ležet.', en: 'You left him lying.' },
+    died: { cs: 'Neprobral se.', en: 'He did not come round.' },
+  };
+  const text: LocalizedText = r.fate
+    ? DONE[r.fate]
+    : dies
+    ? { cs: 'Dýchá, ale mělce. Rány naplocho byly tvrdé: probuzení už nejspíš nepřežije.', en: 'He breathes, but shallowly. The blows with the flat were hard: he will most likely not live through waking.' }
+    : { cs: 'Dýchá. Za chvíli se probere s rozbitou hlavou, ale živý.', en: 'He breathes. In a while he will come round with a sore head, but alive.' };
+  const option = (id: 'bind' | 'kill' | 'leave', label: LocalizedText, hint: LocalizedText, said: LocalizedText, costMinutes: number) => ({
+    id,
+    label,
+    hint,
+    costMinutes,
+    text: said,
+    effects: [{ type: 'enemyFate' as const, remains: r.id, fate: id }],
+  });
+  void ctx;
+  return {
+    id: `${r.id}-fate`,
+    label: FATE,
+    position: { x: 0.5, y: 0.45 },
+    imageWhen: 'open',
+    area: r.id,
+    blocksProgress: false,
+    repeatable: false,
+    costMinutes: 0,
+    interaction: {
+      type: 'choice',
+      text,
+      options: [
+        option('bind', { cs: 'Svázat', en: 'Bind him' }, { cs: 'zůstane tu jako zajatec', en: 'he stays here as a captive' }, { cs: 'Svážete mu ruce za zády a vezmete mu, čím by si mohl pomoci.', en: 'You tie his hands behind his back and take whatever might help him.' }, 2),
+        option('kill', { cs: 'Dorazit', en: 'Finish him' }, { cs: 'zůstane tu tělo', en: 'a body stays here' }, { cs: 'Jedna rána. Nebránil se.', en: 'One blow. He did not resist.' }, 0),
+        option('leave', { cs: 'Nechat ležet', en: 'Leave him' }, { cs: 'vezmete mu, co má, a až odejdete, zmizí', en: 'you take what he has, and once you leave he is gone' }, { cs: 'Vezmete mu, co měl u sebe, a necháte ho ležet.', en: 'You take what he had on him and leave him lying.' }, 1),
+      ],
+    },
+  };
+}
+
 /** The id the remains of an enemy kind get after a fight; a repeat of the fight gets a number. */
 export function remainsId(state: GameState, combatId: string, enemyId: string): string {
   const base = `fallen-${combatId}-${enemyId}`;
@@ -89,7 +164,8 @@ export function remainsAreas(ctx: EngineContext, state: GameState, locationId: s
     const enemy = ctx.enemies.get(r.enemy);
     const def = enemy?.remains;
     if (!enemy || !def) continue;
-    const area: Area = { id: r.id, label: def.label, position: r.position, ...(def.closeup !== undefined ? { image: def.closeup } : {}), ...(def.description !== undefined ? { description: def.description } : {}) };
+    const description = r.alive ? SEEN[r.alive] : def.description;
+    const area: Area = { id: r.id, label: r.alive ? aliveLabel(ctx, enemy, r.alive) : def.label, position: r.position, ...(def.closeup !== undefined ? { image: def.closeup } : {}), ...(description !== undefined ? { description } : {}) };
     out.push({ area, remains: r, enemy });
   }
   return out;
@@ -99,6 +175,10 @@ export function remainsAreas(ctx: EngineContext, state: GameState, locationId: s
 export function remainsClues(ctx: EngineContext, state: GameState, locationId: string): FoundClue[] {
   const out: FoundClue[] = [];
   for (const { remains: r, enemy } of remainsAreas(ctx, state, locationId)) {
+    // One knocked out carries only the question what to do with him; one left to lie has been gone through already.
+    // What was decided stays on him as a mark already looked at.
+    if (r.alive === 'out' || r.fate) out.push({ clue: fateClue(ctx, r), locationId, source: 'universe' });
+    if (r.alive === 'out' || r.alive === 'left') continue;
     for (const c of enemy.remains?.clues ?? []) out.push({ clue: fromRemains(r, c), locationId, source: 'universe' });
     const group = ctx.combats.get(r.combat)?.enemies.find((g) => g.enemy === r.enemy);
     // What only this fight's fallen carry (a letter in this one's pocket) lies on the first of them.
@@ -121,4 +201,46 @@ export function findClue(ctx: EngineContext, state: GameState, clueId: string): 
 export function cluesAt(ctx: EngineContext, state: GameState, locationId: string): FoundClue[] {
   const written = ctx.locations.get(locationId)?.clues ?? [];
   return [...written.map((clue) => ({ clue, locationId, source: 'scenario' as const })), ...remainsClues(ctx, state, locationId)];
+}
+
+/**
+ * Decides what becomes of an enemy knocked out and lying in the room. Waking, bound or left,
+ * costs him a quarter of the harm the flat did, and one with less health than that dies of it
+ * and is a body after all. Left, what he carried goes to whoever decides.
+ */
+export function decideFate(ctx: EngineContext, state: GameState, remainsId: string, fate: 'bind' | 'kill' | 'leave', take: (item: string, quantity: number) => void): 'bound' | 'left' | 'dead' | 'died' | undefined {
+  const r = (state.remains ?? []).find((x) => x.id === remainsId);
+  if (!r || r.alive !== 'out') return undefined;
+  void ctx;
+  const body = () => {
+    delete r.alive;
+    delete r.health;
+    delete r.shadow;
+  };
+  if (fate === 'kill') {
+    body();
+    r.fate = 'kill';
+    return 'dead';
+  }
+  if ((r.health ?? 1) - wakeCost(r.shadow ?? 0) <= 0) {
+    body();
+    r.fate = 'died';
+    return 'died';
+  }
+  r.fate = fate;
+  delete r.health;
+  delete r.shadow;
+  if (fate === 'bind') {
+    r.alive = 'bound';
+    return 'bound';
+  }
+  r.alive = 'left';
+  for (const l of r.loot) take(l.item, l.quantity);
+  r.loot = [];
+  return 'left';
+}
+
+/** Those knocked out and left to lie, or never decided on, come round and are gone once the party leaves the room. */
+export function wakeAndLeave(state: GameState, locationId: string): void {
+  if (state.remains) state.remains = state.remains.filter((r) => r.location !== locationId || (r.alive !== 'out' && r.alive !== 'left'));
 }
