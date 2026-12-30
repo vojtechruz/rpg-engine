@@ -74,7 +74,7 @@ export const ENEMY_TURN_MS = 1400;
               </span>
             </div>
           }
-          <div class="figures" [style.--count]="cv.enemies.length" [style.--fig]="figureHeight(cv.enemies.length)">
+          <div class="figures" [class.placed]="placed(cv.enemies)" [style.--count]="cv.enemies.length" [style.--fig]="figureHeight(cv.enemies.length)">
             @for (e of cv.enemies; track e.state.id; let i = $index) {
               <button
                 type="button"
@@ -84,6 +84,10 @@ export const ENEMY_TURN_MS = 1400;
                 [class.down]="e.state.down"
                 [class.lying]="e.state.down && e.enemy.remains?.image"
                 [style.--phase]="i"
+                [style.--x]="e.place?.x"
+                [style.--y]="e.place?.y"
+                [style.--size]="e.place?.size"
+                [style.--z]="e.place ? depth(e.place.y) : null"
                 [attr.aria-pressed]="target()?.state.id === e.state.id"
                 [appTip]="{ kind: 'enemy', id: e.enemy.id }"
                 [disabled]="e.state.down"
@@ -278,6 +282,20 @@ export class CombatView {
   }
 
   /** How tall a standing figure is, in hundredths of the stage: one enemy is the motif, a crowd is small. */
+  /**
+   * Whether the enemies stand on the painting where the fight puts them (06): each where it
+   * will lie once down, smaller the deeper in the room. One without a place sends all of them
+   * back to the row along the floor.
+   */
+  protected placed(enemies: EnemyView[]): boolean {
+    return enemies.every((e) => e.place !== undefined);
+  }
+
+  /** The nearer to the viewer, the further in front. */
+  protected depth(y: number): number {
+    return Math.round(y * 100);
+  }
+
   protected figureHeight(count: number): number {
     return [66, 66, 60, 52, 46][Math.min(count, 4)] ?? 40;
   }

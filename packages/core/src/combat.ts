@@ -520,13 +520,11 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
   const remains: string[] = [];
   const group = (kind: string) => def.enemies.find((g) => g.enemy === kind);
   const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && group(kind)?.remains?.none !== true;
-  /** Where the body of the n-th enemy of a kind lies: the place the fight gives it, else along the floor. */
+  /** Where the body of the n-th enemy of a kind lies: where it stood in the fight, else along the floor. */
   const spot = (e: EnemyState): Pick<RemainsState, 'position' | 'size'> => {
-    const at = group(e.enemy)?.remains;
-    const given = at?.positions?.[e.index - 1] ?? (e.index === 1 ? at?.position : undefined);
+    const given = enemyPlace(def, e);
     if (!given) return { position: remainsSpot(state, state.locationId) };
-    const size: number = 'size' in given && typeof given.size === 'number' ? given.size : 1;
-    return { position: { x: given.x, y: given.y }, ...(size !== 1 ? { size } : {}) };
+    return { position: { x: given.x, y: given.y }, ...(given.size !== 1 ? { size: given.size } : {}) };
   };
   for (const e of combat.enemies) {
     if (result !== 'victory' && !e.down) continue;
@@ -592,10 +590,30 @@ export function finishCombat(ctx: EngineContext, state: GameState, result: 'vict
   extendClueRecord(state, clue);
 }
 
+/** A place on the painting of the room, with how large a figure is there against one at the front of the floor. */
+export interface EnemyPlace {
+  x: number;
+  y: number;
+  size: number;
+}
+
+/**
+ * Where an enemy stands in its fight, and lies once down: the place the fight gives the n-th of
+ * its kind (`remains.positions`, or `remains.position` for the first). Undefined where the fight
+ * gives none.
+ */
+export function enemyPlace(def: { enemies: { enemy: string; remains?: { position?: { x: number; y: number } | undefined; positions?: { x: number; y: number; size?: number }[] | undefined } | undefined }[] }, e: EnemyState): EnemyPlace | undefined {
+  const at = def.enemies.find((g) => g.enemy === e.enemy)?.remains;
+  const given: { x: number; y: number; size?: number } | undefined = at?.positions?.[e.index - 1] ?? (e.index === 1 ? at?.position : undefined);
+  return given ? { x: given.x, y: given.y, size: given.size ?? 1 } : undefined;
+}
+
 export interface EnemyView {
   state: EnemyState;
   enemy: Enemy;
   name: LocalizedText;
+  /** Where it stands on the painting of the room, when the fight says. */
+  place?: EnemyPlace | undefined;
   /** Attack previews of the acting character against this enemy, one per weapon. */
   attacks: AttackPreview[];
 }
@@ -649,7 +667,7 @@ export function combatView(ctx: EngineContext, state: GameState): CombatView | u
           return { weapon, preview, damage: Math.max(0, weapon.damage - enemy.armor) };
         })
       : [];
-    return { state: e, enemy, name: enemy.name, attacks };
+    return { state: e, enemy, name: enemy.name, place: enemyPlace(def, e), attacks };
   });
   const names = new Map<string, LocalizedText>();
   for (const c of state.party) names.set(c.id, c.name);

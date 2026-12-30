@@ -136,8 +136,9 @@ export const Combat = z.strictObject({
         /**
          * What this fight adds to the remains of these enemies. Every one that falls lies as a
          * body of its own: `positions` says where on the room's painting, one place per enemy
-         * in the order they are counted (where each stood), with `size` for how large the figure
-         * is there against one at the front of the floor (0.6 for one deep in the room);
+         * in the order they are counted, with `size` for how large the figure is there against
+         * one at the front of the floor (0.6 for one deep in the room). The same place is where
+         * the enemy stands during the fight, feet on the point, so it falls where it stood;
          * `position` is the place of the first. One without a place lies along the floor. `clues` are clues only these carry
          * (a letter in this one's pocket); they are on the first of them to fall. `none`
          * leaves nothing behind (the body falls into the sea).
