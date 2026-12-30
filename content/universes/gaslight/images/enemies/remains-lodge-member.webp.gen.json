@@ -41,7 +41,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-lodge-member.webp",
   "sha256_generated": "c38a950e7c284f79e1657d6ec70b3fec94258d0ec5f50fe8b7e30a0353576e31",
-  "sha256": "b04bfd8a1545ad5a04bf3744fee148c03e34fccebfea5fa1a65a720b7cfd6e0e",
+  "sha256": "09c2a32122582002eb3e45c2c2278562fb4cd17f5ead7cb47408ad259bbb4768",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q86 (Pillow)"
@@ -49,5 +49,18 @@
   "asset_type": "remains_closeup",
   "shipped": "webp q86, 1536 x 1024",
   "original_subject": "A close view from directly above, as someone kneeling over him would see: the upper body of the man from the attached reference image lying motionless on his back on a dark patterned carpet over floorboards, knocked out. A tall gentleman in a long black wool robe open over evening dress: a white shirt front, a white bow tie, a black waistcoat. His head is at the upper left, the heavy hood fallen back around it, a plain black net veil still over his closed eyes, a trimmed grey moustache. On his chest, in the middle of the picture, a small matte ether-violet enamel disc on a ribbon, plain, without any mark. His right hand in a white kid glove lies open, palm up, at the lower right of the picture. The inner breast pocket of the evening coat shows at the left side of the picture, under the edge of the robe, at the lower left. Warm gaslight from one side, deep shadow on the other. The figure from the head to the waist fills the frame. No blood, no wounds, nothing gory: a quiet, sober study. Landscape composition, the floor running across the whole background, edge to edge.",
-  "original_model": "gpt-image-2.5-sunburst"
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "subject": "Repaint the attached image exactly as it is, change only the ground the man lies on: instead of the patterned carpet and floorboards he now lies outdoors on wet dark cobblestones of a London embankment at night, rounded soot-black setts glistening with rain, a few of them catching dull amber-orange reflections of a gas lamp, dark joints between them. The carpet and the floorboards are gone everywhere, also in the corners and between the folds of the robe. The man himself stays exactly where he is and as he is: his face, the net veil, the hood, the bow tie, the ribbon and the violet disc, the robe and every fold of it, the waistcoat, the watch chain, the gloved hand at the lower right, all at the same place and size. Same darkness, same warm brown colour key. No text.",
+      "ref": "(the first repaint, as the only reference)",
+      "usage": {
+        "input_tokens": 1293,
+        "output_text_tokens": 490,
+        "output_image_tokens": 1680,
+        "cost": 0.065898042
+      },
+      "why": "the only fight with a lodge member is on the river stair, so the body lies on wet cobbles, not on a carpet (engine 03, a closeup and its overview agree)"
+    }
+  ]
 }

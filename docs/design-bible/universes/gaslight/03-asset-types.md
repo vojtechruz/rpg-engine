@@ -191,7 +191,10 @@ none carried green spill; the objects here hold no green of their own. The repai
 to its source, so the 2026-12-25 finding that Nano Banana's cut-outs are "sharper and more
 rendered than painted" applies to pictures drawn from words, not to repaints. The remains views
 went the way of the campaign pictures (the picture first, two warm canon scenes, style and
-light block, 3:2 at 2K). One was corrected with an edit pass: the badge's back lost its two
-rows of engraved scratches, which the clue's text names. Cost 1.37 USD: 5 to 6 cents a
+light block, 3:2 at 2K). Two were corrected with edit passes: the badge's back lost its two
+rows of engraved scratches, which the clue's text names (asked for bolder, they came back
+black as ink; the shipped picture is a blend of a faint and a bold pass), and the lodge member
+lay on a carpet although his only fight is on the river stair, so the ground under him is now
+wet cobbles (engine 03, a closeup and its overview agree). Cost 1.65 USD: 5 to 6 cents a
 cut-out, 8 to 9 a remains view. The standing enemy figures and the portraits are still
 OpenAI's.
