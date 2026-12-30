@@ -3,8 +3,9 @@ intro:
   cs: "Účetní zaklapne knihu. Jeho pomocník vytáhne ruku z kapsy. Není prázdná."
   en: "The bookkeeper shuts the ledger. His assistant takes his hand out of his pocket. It is not empty."
 enemies:
-  - { enemy: armed-cultist, count: 1 }
-  - { enemy: cultist, count: 1 }
+  # Where each lies once down: the place it stood on the painting.
+  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.66, y: 0.76 }] } }
+  - { enemy: cultist, count: 1, remains: { positions: [{ x: 0.28, y: 0.86 }] } }
 mandatory: true
 environment:
   - { label: { cs: "Jediná svíčka", en: "A single candle" }, value: -10 }

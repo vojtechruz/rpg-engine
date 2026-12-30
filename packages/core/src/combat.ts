@@ -506,7 +506,8 @@ const tally = <T extends { quantity: number }>(list: T[], same: (x: T) => boolea
 };
 
 /**
- * What the fight leaves: the fallen stay in the room as remains with what they carried (a kind
+ * What the fight leaves: every one of the fallen stays in the room as remains of its own, where
+ * it stood, with what it carried (a kind
  * without `remains` leaves nothing, and its loot is picked up at once, after a won fight); won,
  * the arrows that missed go back to whoever shot them. After a flight only those already down
  * lie there. Ends with the `aftermath` entry the screen after the fight is told from.
@@ -514,20 +515,25 @@ const tally = <T extends { quantity: number }>(list: T[], same: (x: T) => boolea
 function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, def: NonNullable<ReturnType<EngineContext['combats']['get']>>, result: 'victory' | 'flee'): void {
   const receiver = state.party.find((c) => !c.down) ?? leader(state);
   const fallen: { enemy: string; count: number }[] = [];
-  const left = new Map<string, { item: string; quantity: number }[]>();
   const loot: { who: string; item: string; quantity: number }[] = [];
   const recovered: { who: string; item: string; quantity: number }[] = [];
-  const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && def.enemies.find((g) => g.enemy === kind)?.remains?.none !== true;
+  const remains: string[] = [];
+  const group = (kind: string) => def.enemies.find((g) => g.enemy === kind);
+  const stays = (kind: string) => ctx.enemies.get(kind)?.remains !== undefined && group(kind)?.remains?.none !== true;
+  /** Where the body of the n-th enemy of a kind lies: the place the fight gives it, else along the floor. */
+  const spot = (e: EnemyState) => {
+    const at = group(e.enemy)?.remains;
+    return (at?.positions ?? (at?.position ? [at.position] : []))[e.index - 1] ?? remainsSpot(state, state.locationId);
+  };
   for (const e of combat.enemies) {
     if (result !== 'victory' && !e.down) continue;
     const kind = fallen.find((f) => f.enemy === e.enemy);
     if (kind) kind.count++;
     else fallen.push({ enemy: e.enemy, count: 1 });
+    const left: { item: string; quantity: number }[] = [];
     const drop = (item: string, quantity: number) => {
       if (stays(e.enemy)) {
-        const on = left.get(e.enemy) ?? [];
-        left.set(e.enemy, on);
-        tally(on, (x) => x.item === item, { item, quantity });
+        tally(left, (x) => x.item === item, { item, quantity });
       } else if (result === 'victory') {
         addItem(ctx, state, receiver, item, quantity);
         tally(loot, (x) => x.item === item, { who: receiver.id, item, quantity });
@@ -544,14 +550,13 @@ function leaveBehind(ctx: EngineContext, state: GameState, combat: CombatState, 
       const rounds = (roundsLeft(e, a, i) ?? 0) + reserveLeft(e, a, i);
       if (a.ammo && rounds) drop(a.ammo.item, rounds);
     });
-  }
-  const remains: string[] = [];
-  for (const f of fallen) {
-    if (!stays(f.enemy)) continue;
-    const id = remainsId(state, combat.combat, f.enemy);
-    const position = def.enemies.find((g) => g.enemy === f.enemy)?.remains?.position ?? remainsSpot(state, state.locationId);
-    (state.remains ??= []).push({ id, location: state.locationId, enemy: f.enemy, combat: combat.combat, count: f.count, position, loot: left.get(f.enemy) ?? [] });
-    remains.push(id);
+    // Every one that falls lies as a body of its own, where it stood, with what it carried.
+    if (stays(e.enemy)) {
+      const id = remainsId(state, combat.combat, e.enemy);
+      const another = (kind?.count ?? 1) > 1;
+      (state.remains ??= []).push({ id, location: state.locationId, enemy: e.enemy, combat: combat.combat, count: 1, ...(another ? { another: true as const } : {}), position: spot(e), loot: left });
+      remains.push(id);
+    }
   }
   if (result === 'victory') {
     // Arrows that missed lie about the room; whoever shot them picks them up.

@@ -151,12 +151,15 @@ it fell, to the end of the scenario, and is something to investigate. Three view
 stand-in so nothing has to be drawn before it works:
 
 1. In the room the fallen figure lies on the painting and is itself the mark (`enemy_fallen`,
-   03), about a quarter of the painting wide, with a soft shadow; several of one kind from one
-   fight share one figure with "×2". Without a drawn figure the standing one lies on its side,
+   03), about a quarter of the painting wide, with a soft shadow; every one of the fallen lies as a figure of its own, in
+   the place the fight gives it (where it stood on the painting), each with what it carried and
+   its own clues (2026-12-30, after the sister game, where each lies where it stood; before,
+   several of one kind from one fight shared one figure with "×2", which a game saved then still
+   shows). Without a drawn figure the standing one lies on its side,
    greyed. The pointer or the focus lights it like a mark; once everything on it has been looked
    at it loses its colour, like any mark with nothing more to give.
 2. A click steps up to it exactly as to an area of a place: the close view (`remains_closeup`)
-   takes the painting's place, the plate names it ("Cultist's body ×2"), the side tells what the
+   takes the painting's place, the plate names it ("Cultist's body"), the side tells what the
    party sees, and its clues are the ordinary marks on the close view (a wrist, a pocket). One of
    them is "Search", which hands over what the fallen carried (a kind that carries nothing, a beast,
    has none). Without a close view the

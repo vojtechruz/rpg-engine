@@ -3,7 +3,8 @@ intro:
   cs: Výstřel v hale plné soli zní jako konec světa.
   en: A gunshot in a hall full of salt sounds like the end of the world.
 enemies:
-  - { enemy: armed-cultist, count: 1 }
+  # Where each lies once down: the place it stood on the painting.
+  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.66, y: 0.66 }] } }
 mandatory: true
 environment:
   - { label: { cs: "Úzká ulička mezi pytli", en: "Narrow aisle between the sacks" }, value: -5 }

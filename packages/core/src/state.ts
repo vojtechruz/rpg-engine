@@ -175,18 +175,20 @@ export interface CombatState {
   missed?: { who: string; item: string }[];
 }
 
-/** What fallen enemies of one kind left in a room after one fight (`remains.ts`). */
+/** What one fallen enemy left in a room after a fight (`remains.ts`): every one lies as a body of its own. */
 export interface RemainsState {
-  /** `fallen-<combat>-<enemy>`; also the id of the area and the prefix of its clues' ids. */
+  /** `fallen-<combat>-<enemy>`, with a number from the second of a kind on; also the id of the area and the prefix of its clues' ids. */
   id: string;
   location: string;
   enemy: string;
   combat: string;
-  /** How many of that kind fell there; they share one mark. */
+  /** Always 1 now. A game saved while the fallen of a kind shared one mark has how many lie under it. */
   count: number;
+  /** Set on every body after the first of its kind in the fight: what only that fight's fallen carry lies on the first. */
+  another?: true | undefined;
   /** Where the mark lies on the room's painting. */
   position: { x: number; y: number };
-  /** What they carried, rolled as they fell: "search" hands it over. */
+  /** What it carried, rolled as it fell: "search" hands it over. */
   loot: { item: string; quantity: number }[];
 }
 
