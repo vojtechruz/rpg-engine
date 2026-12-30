@@ -6,9 +6,9 @@ with `--mood-ref` (one finished scene of this universe). Nano Banana reads the s
 cloudy sky (brightness 40 to 57 against 18 to 28 of the OpenAI scenes). This restates the light
 at the end, in the universe's own words. Tuned 2026-12-25 in a pilot of twelve images on
 `scene-skill-firearms` and three new scenes: with the block and a mood reference the pictures
-sit next to the existing ones (brightness 22 to 41). For scenes and locations only; items and
-icons stay with OpenAI (Nano Banana's cut-outs are sharper and more rendered than painted, its
-ornaments thinner than the solid silhouettes of 04).
+sit next to the existing ones (brightness 22 to 41). For scenes and locations only; a cut-out
+repainted from its own picture goes without it (03, 2026-12-30), icons stay with OpenAI (Nano
+Banana's ornaments are thinner than the solid silhouettes of 04).
 
 **Warm key, 2026-12-26.** The first block (near-black soot brown "with a little dull green-grey
 fog") still gave grey-green pictures next to the brown and orange OpenAI scenes. The block now
