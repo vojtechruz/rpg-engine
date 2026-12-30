@@ -41,7 +41,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-hired-bruiser.webp",
   "sha256_generated": "28569e117541be02205e1af4fefa1a26f5f36358e263caeb705d9e4b4ebd8832",
-  "sha256": "eba1e00d615059b5baa83f185dcde1ca15ebc50f12936bf9c8e251f9453a465c",
+  "sha256": "89f2c681878ddf5bbb6abf1526ca379b3e2c8e4c665166fa1bbddaaa4fbd5bbb",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q86 (Pillow)"
@@ -49,5 +49,21 @@
   "asset_type": "remains_closeup",
   "shipped": "webp q86, 1536 x 1024",
   "original_subject": "A close view from directly above, as someone kneeling over him would see: the upper body of the man from the attached reference image lying motionless on his back on wet cobblestones, knocked out. A heavy London docker: flattened nose, stubbled jaw, eyes closed, at the upper left of the picture, his flat cloth cap lying fallen beside his head; a knotted red-brown neckerchief at the throat; a collarless flannel shirt, a dark waistcoat with one button missing and a small watch pocket in the middle of the picture, a rough wool pea jacket fallen open with its side pocket at the left edge of the picture, at mid height. His right hand lies open, palm down, on the cobbles at the lower right of the picture: broad, scarred knuckles, but the nails neatly trimmed and clean. Warm gaslight from one side, deep fog shadow on the other. The figure from the head to the belt fills the frame. No blood, no wounds, nothing gory: a quiet, sober study. Landscape composition, the floor running across the whole background, edge to edge.",
-  "original_model": "gpt-image-2.5-sunburst"
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "subject": "Repaint the first attached image exactly as it is, change only the ground the man lies on: instead of small rounded cobblestones he lies on the pavement shown in the second attached image, large flat rectangular flagstones of dark wet stone, each slab several hand-spans wide, laid in long courses with thin dark joints, flat and smooth, glistening with rain, with long soft amber-orange reflections of a gas lamp lying on the wet stone. No small setts, no rounded cobbles anywhere; at this close view only two or three joints between slabs cross the picture. The second image shows only what the ground is made of: take nothing else from it. The man himself stays exactly where it is and as it is, at the same place and size. Same darkness, same warm brown colour key. No text. His face, the cap beside his head, the neckerchief, the waistcoat with its missing button and watch pocket, the jacket and its pocket, the open hand at the lower right all stay.",
+      "refs": [
+        "(the picture before this pass)",
+        "(a crop of the pavement of river-stair-empty.webp, for the ground only)"
+      ],
+      "usage": {
+        "input_tokens": 2447,
+        "output_text_tokens": 1303,
+        "output_image_tokens": 1680,
+        "cost": 0.075106797
+      },
+      "why": "the ground is the river stair's: large wet flagstones, not small cobbles (engine 03, the ground under a closeup is the room's)"
+    }
+  ]
 }

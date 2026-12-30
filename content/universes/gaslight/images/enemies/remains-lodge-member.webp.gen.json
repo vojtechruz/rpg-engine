@@ -41,7 +41,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-lodge-member.webp",
   "sha256_generated": "c38a950e7c284f79e1657d6ec70b3fec94258d0ec5f50fe8b7e30a0353576e31",
-  "sha256": "09c2a32122582002eb3e45c2c2278562fb4cd17f5ead7cb47408ad259bbb4768",
+  "sha256": "a6acabc43b9a956b9484030643c947b39878843258cfafe9fc2e2e28a8d73d79",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q86 (Pillow)"
@@ -61,6 +61,20 @@
         "cost": 0.065898042
       },
       "why": "the only fight with a lodge member is on the river stair, so the body lies on wet cobbles, not on a carpet (engine 03, a closeup and its overview agree)"
+    },
+    {
+      "subject": "Repaint the first attached image exactly as it is, change only the ground the man lies on: instead of small rounded cobblestones he lies on the pavement shown in the second attached image, large flat rectangular flagstones of dark wet stone, each slab several hand-spans wide, laid in long courses with thin dark joints, flat and smooth, smoothly painted, glistening with rain, with a few soft amber-orange reflections of a gas lamp lying on the wet stone. No streaks, no grain, no small setts, no rounded cobbles anywhere; at this close view only two or three joints between slabs cross the picture. The second image shows only what the ground is made of: take nothing else from it. The man himself stays exactly where it is and as it is, at the same place and size. Same darkness, same warm brown colour key. No text. His face, the net veil, the hood, the bow tie, the ribbon and the violet disc, the robe and every fold of it, the waistcoat, the watch chain, the gloved hand at the lower right all stay.",
+      "refs": [
+        "(the picture before this pass)",
+        "(a crop of the new ground of remains-hired-bruiser, for the ground only)"
+      ],
+      "usage": {
+        "input_tokens": 2464,
+        "output_text_tokens": 524,
+        "output_image_tokens": 1680,
+        "cost": 0.068263668
+      },
+      "why": "the ground is the river stair's: large wet flagstones, not small cobbles (engine 03, the ground under a closeup is the room's)"
     }
   ]
 }

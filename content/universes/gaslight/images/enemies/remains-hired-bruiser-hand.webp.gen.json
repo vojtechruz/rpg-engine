@@ -41,7 +41,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-hired-bruiser-hand.webp",
   "sha256_generated": "f25ee3bc4188dffe3ae435a9223ea57914d2779cc309a6526286d9a91fafe36c",
-  "sha256": "642a81f452fdcfe50c0b99b1f1d87759e3f8f133155d5796d93c00c5ec9663bf",
+  "sha256": "5dc667b90b1acddcfbeb2c46b7d00310649a6d1bd643b38200b87a19806c53c4",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q86 (Pillow)"
@@ -49,5 +49,21 @@
   "asset_type": "remains_detail",
   "shipped": "webp q86, 1536 x 1024",
   "original_subject": "A very close view from above of a dead docker's big right hand and forearm lying palm down on wet cobbles: broken, scarred knuckles, rope calluses, and the rolled, grubby cuff of a collarless linen shirt. On the linen of the cuff, well away from the skin, sits one single small dried drop of sealing wax: a hard, raised, glossy bead of dark oxblood red, round and solid like a blob of set candle wax, with a tiny highlight on it, sitting on top of the cloth. It is one neat bead only: nothing runs or trickles from it, no streak, no smear, no drip, no stain around it, nothing red on the skin or the wrist anywhere. It must read as hard wax, never as blood. The bead on the cuff is in the middle of the frame. A corner of a dark waistcoat at the right edge. Clean, no blood, no wounds. Warm gaslight from the lower left, wet stone shining, the rest falling into deep umber shadow. The same man and dress as in the reference images. Landscape composition, cobbles to the edges. No text, letters or numbers anywhere.",
-  "original_model": "gpt-image-2.5-sunburst"
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "subject": "Repaint the first attached image exactly as it is, change only the ground the man lies on: instead of small rounded cobblestones he lies on the pavement shown in the second attached image, large flat rectangular flagstones of dark wet stone, each slab several hand-spans wide, laid in long courses with thin dark joints, flat and smooth, smoothly painted, glistening with rain, with a few soft amber-orange reflections of a gas lamp lying on the wet stone. No streaks, no grain, no small setts, no rounded cobbles anywhere; at this close view only two or three joints between slabs cross the picture. The second image shows only what the ground is made of: take nothing else from it. The hand, the forearm, the rolled cuff with its one bead of dark red sealing wax and the dark sleeve stays exactly where it is and as it is, at the same place and size. Same darkness, same warm brown colour key. No text. Nothing red is added anywhere.",
+      "refs": [
+        "(the picture before this pass)",
+        "(a crop of the new ground of remains-hired-bruiser, for the ground only)"
+      ],
+      "usage": {
+        "input_tokens": 2442,
+        "output_text_tokens": 1641,
+        "output_image_tokens": 1680,
+        "cost": 0.078080151
+      },
+      "why": "the ground is the river stair's: large wet flagstones, not small cobbles (engine 03, the ground under a closeup is the room's)"
+    }
+  ]
 }

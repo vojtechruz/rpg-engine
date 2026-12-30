@@ -198,3 +198,5 @@ lay on a carpet although his only fight is on the river stair, so the ground und
 wet cobbles (engine 03, a closeup and its overview agree). Cost 1.65 USD: 5 to 6 cents a
 cut-out, 8 to 9 a remains view. The standing enemy figures and the portraits are still
 OpenAI's.
+
+**Remains lie on the river stair's flagstones (2026-12-30).** The two remains views and the hand detail showed small cobbles; both fights are on the river stair, whose pavement is large wet flagstones. An edit pass changed only the ground, with a crop of the location's pavement as the second reference (engine 03, the ground under a closeup is the room's). The crop taken straight from the location came back with its coarse texture copied; the cleaner first result served as the ground reference for the other two. 0.36 USD.
