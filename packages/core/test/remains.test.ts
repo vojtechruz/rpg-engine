@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEffects, casebook, combatEnemyTurn, combatGuard, combatView, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
+import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
 import { alternating, force, fx, high, loadExample, loadExampleSmallFight, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
@@ -134,9 +134,6 @@ describe('remains', () => {
       enemies: c.enemies.map((g) => (g.enemy === 'cultist' ? { ...g, remains: { positions: [{ x: 0.3, y: 0.7, size: 1 }, { x: 0.6, y: 0.8, size: 0.6 }], clues: [letter as never], none: false } } : g)),
     }));
     const two = createContext(full.universe, { ...full.scenario, combats });
-    // In the fight each stands on the place it will lie on.
-    const standing = combatView(two, enterCombat(two))!.enemies.filter((e) => e.enemy.id === 'cultist').map((e) => e.place);
-    expect(standing).toEqual([{ x: 0.3, y: 0.7, size: 1 }, { x: 0.6, y: 0.8, size: 0.6 }]);
     const state = combatGuard(two, drop(enterCombat(two))).state;
     const bodies = state.remains!.filter((r) => r.enemy === 'cultist');
     expect(bodies).toEqual([

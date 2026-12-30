@@ -3,8 +3,8 @@ intro:
   cs: Ramena syčí. Drony se otáčejí k nejbližšímu zdroji tepla.
   en: The arms hiss. The drones turn to the nearest heat source.
 enemies:
-  # Where each lies once down: the place it stood on the painting.
-  - { enemy: maintenance-drone, count: 2, remains: { positions: [{ x: 0.22, y: 0.76 }, { x: 0.53, y: 0.62, size: 0.7 }] } }
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
+  - { enemy: maintenance-drone, count: 2, remains: { positions: [{ x: 0.18, y: 0.76 }, { x: 0.43, y: 0.64, size: 0.75 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Beztíže", en: "Zero gravity" }, value: -10 }

@@ -329,11 +329,10 @@ only once its notice roll has found it. The enemy's `loot` is rolled as it falls
 remains: "Search" hands it to whoever looks (a kind with no `loot` at all, a beast, has no "Search"). An enemy without `remains` leaves nothing and its
 loot is picked up as a won fight ends. A fight can add to its own fallen in
 `enemies[].remains`: `positions` (where each lies on the room's painting, one place per enemy in
-the order they are counted, the place it stood, each with an optional `size`, how large the
+the order they are counted, on free floor and left to right in the order of the fight's row, each with an optional `size`, how large the
 figure is there against one at the front of the floor, so one deep in the room is smaller;
 `position` is the place of the first; one
-without a place lies along the floor; the place is also where the enemy stands on the fight's
-stage, feet on the point, so put it on free floor where the figure covers nobody), `clues` (only theirs, on the first of them to fall; images
+without a place lies along the floor), `clues` (only theirs, on the first of them to fall; images
 in the scenario's folder) and `none: true` (nothing stays).
 Every fallen enemy is a remains of its own (2026-12-30, as in the sister game, where each lies
 where it stood; before, those of one kind from one fight shared one with a `count`). Its id is

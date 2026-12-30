@@ -645,23 +645,6 @@ html[data-log-surface="paper"][data-log-lines="scan"] .story-log {
     &.down:not(.lying) img { height: calc(var(--fig) * 0.8cqh); opacity: 0.5; }
     &.lying img { height: auto; width: calc(var(--fig) * 0.62cqh); max-height: calc(var(--fig) * 0.5cqh); }
   }
-  /* Placed (06): every enemy stands on the painting where the fight puts it, feet on the spot it
-     will lie on once down, sized by depth. The painting is 3:2 and covers the stage, so a place
-     on it is counted from the middle of the stage. The nearer stands in front; plates are over all figures. */
-  .figures.placed { position: absolute; inset: 0; display: block; padding: 0; --img-w: max(100cqw, 150cqh); --img-h: max(100cqh, 66.667cqw);
-    .figure { position: absolute; inset: 0; display: block; pointer-events: none;
-      --px: calc(50cqw + (var(--x) - 0.5) * var(--img-w)); --py: calc(50cqh + (var(--y) - 0.5) * var(--img-h));
-      .figure-art { position: absolute; left: var(--px); bottom: calc(100cqh - var(--py)); translate: -50% 0; pointer-events: auto; z-index: var(--z); }
-      img { height: calc(var(--size) * 0.5 * var(--img-h)); max-width: none; }
-      &.down:not(.lying) img { height: calc(var(--size) * 0.42 * var(--img-h)); }
-      /* Down, it lies as it will in the room: the same picture, place and size. */
-      &.lying .figure-art { bottom: auto; top: var(--py); translate: -50% -50%; }
-      &.lying img { height: auto; width: calc(var(--size) * 0.24 * var(--img-w)); max-height: none; }
-      .plate { position: absolute; left: clamp(5rem, var(--px), calc(100cqw - 5rem)); top: min(calc(var(--py) + 0.25rem), calc(100cqh - 5.4rem)); translate: -50% 0; pointer-events: auto; max-width: 15rem; z-index: calc(200 + var(--z)); }
-      /* The plate of one lying is over it, so the body shows. */
-      &.lying .plate { top: auto; bottom: calc(100cqh - var(--py) + var(--size) * 0.07 * var(--img-h)); }
-    }
-  }
   .plate { display: flex; flex-direction: column; align-items: stretch; gap: 0.25rem; width: max-content; min-width: 9rem; max-width: min(15rem, calc(96cqw / var(--count))); padding: var(--space-1) var(--space-2);
     border: 1px solid var(--color-border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-surface) 92%, transparent); text-align: center; }
   .figure.selected .plate { border-color: var(--color-primary); }

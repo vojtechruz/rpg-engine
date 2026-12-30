@@ -3,7 +3,7 @@ intro:
   cs: Postava pustí vypáčený panel a sáhne k boku. Hledí je zamrzlé, pistole ne.
   en: The figure lets go of the prised-off panel and reaches for the hip. The visor is frosted over; the pistol is not.
 enemies:
-  # Where each lies once down: the place it stood on the painting.
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
   - { enemy: scavenger, count: 1, remains: { positions: [{ x: 0.7, y: 0.8 }] } }
 mandatory: false
 environment:

@@ -3,7 +3,7 @@ intro:
   cs: Vytáhne ruce z kapes. V jedné má obušek, druhou nepotřebuje.
   en: He takes his hands out of his pockets. One holds a cosh; the other needs nothing.
 enemies:
-  # Where each lies once down: the place it stood on the painting.
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
   - { enemy: hired-bruiser, count: 1, remains: { positions: [{ x: 0.17, y: 0.72 }] } }
 mandatory: false
 environment:

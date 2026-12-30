@@ -3,12 +3,12 @@ intro:
   cs: Kápě se otočí. Sůl zašustí. Pes vstane.
   en: The hoods turn. The salt shifts. The hound rises.
 enemies:
-  # Where each lies once down: the place it stood on the painting.
+  # Where each lies in the room once down: free floor, left to right in the order of the fight's row.
   # Three men and the hound, as the cellar painting, the closeup and the clue text show.
   # The two plain ones are weaker here, so the fight stays about as hard as it was with one.
-  - { enemy: cultist, count: 2, health: 4, remains: { positions: [{ x: 0.36, y: 0.9 }, { x: 0.745, y: 0.535, size: 0.5 }] } }
-  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.89, y: 0.9 }] } }
-  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.57, y: 0.78, size: 0.8 }] } }
+  - { enemy: cultist, count: 2, health: 4, remains: { positions: [{ x: 0.36, y: 0.9 }, { x: 0.66, y: 0.77, size: 0.8 }] } }
+  - { enemy: armed-cultist, count: 1, remains: { positions: [{ x: 0.79, y: 0.535, size: 0.5 }] } }
+  - { enemy: hound, count: 1, remains: { positions: [{ x: 0.86, y: 0.9 }] } }
 mandatory: false
 environment:
   - { label: { cs: "Tma", en: "Darkness" }, value: -25 }
