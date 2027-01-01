@@ -146,6 +146,28 @@ scene.
 The author's rule, after the token of `river-stair/new-file` lay differently in its closeup
 than on the reading-room table.
 
+#### The ground under a closeup is the room's (2026-12-30)
+
+A close view that is not cut from a location painting still shows a place: the floor a body
+lies on, the table under an object, the light and the weather. That place is the room the
+picture is shown in, not a floor of its own (a man who fell on the river stair's wide wet
+flagstones lay, seen close, on small cobbles and, before that, on a carpet).
+
+- Before a remains view, a clue on remains or any other closeup with ground in it is drawn,
+  find where the game shows it: for remains, every fight with that enemy and the room it is
+  fought in.
+- Generate it with that room's painting as a reference for the background: a crop of the floor
+  at the spot, sent after the subject's own reference with a sentence that it shows only what
+  the ground is made of. Name the ground in the prompt too (material, size of slabs or boards,
+  wet or dry, what lies on it, the colour and direction of the light).
+- After generation lay the closeup next to the room and compare the background: material and
+  scale of the floor, what lies on it, light, weather. A mismatch is corrected with an edit pass
+  that changes only the ground; figure and clue positions stay.
+- A picture shown in several different rooms gets a version for each room; where that is not
+  worth it, a ground that claims nothing: deep shadow with no readable floor.
+- A repaint of an existing picture keeps the old ground, right or wrong; the check is done
+  again after every repaint.
+
 ### Decisions from the universe skins (2026-12-06)
 
 - A drawn period chart or a station schematic behind the node overlay is the `map` type, not a
