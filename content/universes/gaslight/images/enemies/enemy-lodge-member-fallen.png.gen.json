@@ -31,7 +31,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Painted on a flat green ground and keyed. PNG master not committed.",
   "output": "enemy-lodge-member-fallen.png",
   "sha256_generated": "4e5fd286575b4296304588c744a01f60a88c7d8f66d17886debc40de04ecb72a",
-  "sha256": "ddf859b99e9b4caaf89e4b81968b01a48e0394aa1bfe23450d81ccd9e6c2f13b",
+  "sha256": "2685be392f60b64285ea93ba198ebea2a70db2aaa8c56bddc9fab8318af859d6",
   "post_processing": [
     "green ground keyed out to alpha with despill (numpy)",
     "resized 1024 -> 512 (Pillow LANCZOS)",
@@ -41,5 +41,20 @@
   "asset_type": "enemy_fallen",
   "shipped": "png, 499 x 258, transparent",
   "original_subject": "The same man as in the attached reference image, the same clothes and the same painting: a tall gentleman in a long black wool robe worn over evening dress, a heavy dark hood, a plain black net veil over the upper half of the face, white kid gloves, polished black shoes, one small matte ether-violet enamel disc on a ribbon at his chest, plain, without any mark. Now he lies motionless on the ground on his side, knocked out, as seen by someone standing a few steps away and looking down at the floor: the whole figure stretched horizontally across the frame, head to the left, shoes to the right, knees slightly bent, the robe spread around him, one white-gloved hand lying open in front of him, his silver-headed cane lying on the ground beside him. Calm and still, like someone asleep on the floor. No blood, no wounds, no weapon in the hand. Whole figure in frame with a generous margin, fully transparent background: no floor, no fog, no glow, no shadow pool, nothing painted outside the figure.",
-  "original_model": "gpt-image-2.5-sunburst"
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "date": "2027-01-01",
+      "what": "the net over the lodge member's eyes replaced by a black domino mask with eye holes, so that it reads as a mask and not as a blindfold",
+      "subject": "Repaint the attached image exactly as it is, change only one thing: the band of black net or lace over the man's eyes is replaced by a black domino mask: a stiff half-mask of matte black silk over card, covering the face from the brow down to the cheekbones and the bridge of the nose, with a clean firm edge and two almond-shaped eye holes cut in it, held by a thin black ribbon that runs back round the head. It reads at once as a mask, not as a blindfold, a bandage or a veil. Through the eye holes his closed eyelids are seen: he lies still with his eyes shut. The nose below the bridge, the mouth, the moustache and the beard stay uncovered and as they are. Everything else stays exactly as it is, at the same place and size: the man, his pose, the hood, the hair, the robe, the evening dress, the ribbon and badge, the gloves, the cane, and the perfectly flat pure green (#00FF00) background from edge to edge, no shadow, no gradient. Nothing else added, nothing removed. Same painting, same grain, same darkness. No text.",
+      "refs": [
+        "(the picture itself)"
+      ],
+      "model": "google/nano-banana-3",
+      "post_processing": [
+        "only the face region of the edit blended back into the shipped picture through a feathered mask; every other pixel is the picture as it was"
+      ],
+      "cost": 0.0516
+    }
+  ]
 }

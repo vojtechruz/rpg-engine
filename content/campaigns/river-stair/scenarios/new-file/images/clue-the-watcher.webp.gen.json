@@ -40,7 +40,7 @@
   },
   "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. PNG master not committed.",
   "output": "clue-the-watcher.webp",
-  "sha256": "fa437ea79fab09c48e1f87c2fac23e9a83e515455fce5d2c32a4fe06010e6898",
+  "sha256": "1a930b4c2b8688cd41f20e39740f1360eb95b6c3ebaf1bfb1ee26fd6b194649b",
   "post_processing": [
     "grey-green fog warmed to soot brown (Pillow: channel gains 1.10/0.94/0.76 on the neutral areas, lamps and the violet disc masked out)",
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
@@ -49,5 +49,20 @@
   "sha256_generated": "c41f193997370e15fb35d93d963b0f605230247393613333d5b977028ae84af6",
   "asset_type": "clue",
   "shipped": "webp q85, 1536 x 1024",
-  "original_subject": "A man standing at the iron railing at the top of river steps on a foggy embankment at night, under one gas lamp, turned towards the viewer as if he had been waiting: dark overcoat, white gloves, a fine net veil over the upper half of his face. The man is the same as in the third reference image: the same build, shape and dress, drawn here in the scene. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes."
+  "original_subject": "A man standing at the iron railing at the top of river steps on a foggy embankment at night, under one gas lamp, turned towards the viewer as if he had been waiting: dark overcoat, white gloves, a fine net veil over the upper half of his face. The man is the same as in the third reference image: the same build, shape and dress, drawn here in the scene. A close view, the subject filling the picture, seen from where a person standing in front of it would look; the same place and the same light as in the second reference image. Calm areas near the top left and the bottom edge. No text, letters or numbers anywhere: any screen, panel, page, card, label or tag shows only blank surface, plain bars and dots of light, or rows of small wavy strokes.",
+  "edit_pass": [
+    {
+      "date": "2027-01-01",
+      "what": "the net over the lodge member's eyes replaced by a black domino mask with eye holes, so that it reads as a mask and not as a blindfold",
+      "subject": "Repaint the attached image exactly as it is, change only one thing: the band of black net or lace over the man's eyes is replaced by a black domino mask: a stiff half-mask of matte black silk over card, covering the face from the brow down to the cheekbones and the bridge of the nose, with a clean firm edge and two almond-shaped eye holes cut in it, held by a thin black ribbon that runs back round the head. It reads at once as a mask, not as a blindfold, a bandage or a veil. Through the eye holes his open eyes are seen, in the shadow of the hood, looking the way his face is turned. The nose below the bridge, the mouth, the moustache and the beard stay uncovered and as they are. Everything else stays exactly as it is, at the same place and size: the man, his pose, the hood, the hair, the robe, the evening dress, the ribbon and badge, the gloves, the cane, the railing, the lamp, the embankment, the river, the fog and the light. Nothing else added, nothing removed. Same painting, same grain, same darkness. No text.",
+      "refs": [
+        "(the picture itself)"
+      ],
+      "model": "google/nano-banana-3",
+      "post_processing": [
+        "only the face region of the edit blended back into the shipped picture through a feathered mask; every other pixel is the picture as it was (re-encoded WebP q86)"
+      ],
+      "cost": 0.0767
+    }
+  ]
 }

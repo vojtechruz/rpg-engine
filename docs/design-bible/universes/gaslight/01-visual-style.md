@@ -98,7 +98,8 @@ Example: [location](canon/style/location.png).
   lodge member's robe and kid gloves.
 - **Jet, lace and net**: matte black on black, told by texture and one highlight; a net veil
   is painted as a darkening of the face behind it. Example: the investigator's hat and
-  buttons; the lodge member's veil.
+  buttons. The lodge member wore such a veil until 2027-01-01; across the eyes it read as a
+  blindfold, so he now wears a black domino mask with eye holes (below).
 - **Glass**: old, slightly green, with one soft reflection and the flame behind it dimmer
   than its glow; a frosted gas globe is a soft yellow disc. Example: the lantern's lens; the
   gas bracket in the reading room.
@@ -132,7 +133,7 @@ Example: [portrait](canon/style/portrait.png), [second portrait](canon/style/por
 
 Human enemies (lodge members, a hired bruiser, a lodge's porter, a footman who knows too
 much) are painted exactly like characters, full body, and are told from the party by posture
-and by what they wear and hold: a robe over evening dress, a hood, a veil, a cane held as a
+and by what they wear and hold: a robe over evening dress, a hood, a half-mask, a cane held as a
 weapon would not be. Threat is signalled by stillness and by the one violet object; nothing
 glows, no mouth is open, no weapon is raised. The non-human (what is under the city, a
 revenant, whatever a case brings back from abroad) is not yet calibrated; when it is, it

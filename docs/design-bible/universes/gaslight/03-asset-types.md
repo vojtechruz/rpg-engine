@@ -200,3 +200,17 @@ cut-out, 8 to 9 a remains view. The standing enemy figures and the portraits are
 OpenAI's.
 
 **Remains lie on the river stair's flagstones (2026-12-30).** The two remains views and the hand detail showed small cobbles; both fights are on the river stair, whose pavement is large wet flagstones. An edit pass changed only the ground, with a crop of the location's pavement as the second reference (engine 03, the ground under a closeup is the room's). The crop taken straight from the location came back with its coarse texture copied; the cleaner first result served as the ground reference for the other two. 0.36 USD.
+
+### Produced (2027-01-01): the lodge member's mask
+
+The band of black net over the lodge member's eyes read as a blindfold or a bandage, not as
+something worn on purpose. He now wears a **black domino mask**: a stiff matte half-mask from
+the brow to the cheekbones with two almond eye holes, his eyes seen through them (closed where
+he lies). It is the same mask in all six pictures he is in: the standing figure, the fallen
+figure, the remains closeup, the watcher's clue closeup and the two river stair paintings he
+stands in. Each was an edit pass on the picture itself (for the two location paintings on the
+enlarged crop round his head), and only the face region of the result was blended back through
+a feathered mask, so every other pixel is the picture as it was. The texts say "a black
+half-mask" where they said "a net over the eyes". The canon style reference
+`canon/style/enemy.png` still shows the net: a new lodge member is drawn with the mask named in
+the subject. Cost: 0.35 USD.

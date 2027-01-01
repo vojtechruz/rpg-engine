@@ -30,12 +30,27 @@
   },
   "notes": "A variant of river-stair.webp (2026-12-29), an edit of that picture: the docker gone, the hooded man still at the railing: shown once the docker is down (locations/river-stair.yaml, imageVariants). Same composition, so the clue positions are shared. PNG master not committed.",
   "output": "river-stair-no-docker.webp",
-  "sha256": "021436b00bfd7dd60891d59e6cbbe4139067e50f9fd92de44f2ce772bb1c940d",
+  "sha256": "16299cbe054cfa1f2d12072671a1d0e07d7c0bc79de07e516acd2322f6675bc8",
   "sha256_generated": "d0816e304ed705b906aa2ff4833974bbeb092389cb1af4864fd354b1e8526532",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
   ],
   "asset_type": "location",
-  "shipped": "webp q85, 1536 x 1024"
+  "shipped": "webp q85, 1536 x 1024",
+  "edit_pass": [
+    {
+      "date": "2027-01-01",
+      "what": "the net over the lodge member's eyes replaced by a black domino mask with eye holes, so that it reads as a mask and not as a blindfold",
+      "subject": "Repaint the attached image exactly as it is, as soft and blurred as it is, change only one thing: the dark band of black net over the man's eyes is replaced by a black domino mask: a stiff matte black half-mask covering the face from the brow down to the cheekbones, with a clean firm edge and two eye holes through which his eyes show. It reads as a mask, not as a blindfold or a veil. The nose, the mouth, the moustache and the beard stay uncovered and as they are. Everything else stays exactly as it is, at the same place and size: the hood, the robe, the collar, the ribbon and badge, the dark background. Nothing added, nothing removed. No text.",
+      "refs": [
+        "(the picture itself, the crop round his head enlarged)"
+      ],
+      "model": "google/nano-banana-3",
+      "post_processing": [
+        "only the face region of the edit blended back into the shipped picture through a feathered mask; every other pixel is the picture as it was (re-encoded WebP q86)"
+      ],
+      "cost": 0.0519
+    }
+  ]
 }
