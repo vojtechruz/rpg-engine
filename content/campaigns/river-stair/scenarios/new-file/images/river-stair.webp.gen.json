@@ -40,7 +40,7 @@
   },
   "notes": "Repainted 2026-12-29 with Nano Banana from the OpenAI picture itself (stage 4 of the conversion): composition and content kept, clue positions unchanged. One change: the sign on the lowest step is now a ring between an upper and a lower arc, as in clue-the-lower-step (it was a wheel with a cross); the first take put the arcs left and right, an edit pass on the picture itself turned them. Edit pass for agreement with the closeups (2026-12-29): the man at the railing wears the hooded cloak of clue-the-watcher and the enemy figure (he had a top hat); the docker of clue-the-lamp-post stands under the lamp, where his clue is marked (the painting had nobody there); low tide with a strip of mud and the swept arc below the sign, as in clue-the-lower-step. PNG master not committed.",
   "output": "river-stair.webp",
-  "sha256": "66b08c8418bf2647b23f288a0d363239fa359b91d004049d59223f89d21b4c95",
+  "sha256": "3ba9872a5a00cb26f5ed4bc7f3ab03a524d1a5bde1d6b5741407ee29ef3e29f8",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q85 (Pillow)"
@@ -107,6 +107,21 @@
         "output_image_tokens": 1680,
         "cost": 0.071629791
       }
+    }
+  ],
+  "edit_pass": [
+    {
+      "date": "2027-01-01",
+      "what": "the net over the lodge member's eyes replaced by a black domino mask with eye holes, so that it reads as a mask and not as a blindfold",
+      "subject": "Repaint the attached image exactly as it is, as soft and blurred as it is, change only one thing: the dark band of black net over the man's eyes is replaced by a black domino mask: a stiff matte black half-mask covering the face from the brow down to the cheekbones, with a clean firm edge and two eye holes through which his eyes show. It reads as a mask, not as a blindfold or a veil. The nose, the mouth, the moustache and the beard stay uncovered and as they are. Everything else stays exactly as it is, at the same place and size: the hood, the robe, the collar, the ribbon and badge, the dark background. Nothing added, nothing removed. No text.",
+      "refs": [
+        "(the picture itself, the crop round his head enlarged)"
+      ],
+      "model": "google/nano-banana-3",
+      "post_processing": [
+        "only the face region of the edit blended back into the shipped picture through a feathered mask; every other pixel is the picture as it was (re-encoded WebP q86)"
+      ],
+      "cost": 0.0548
     }
   ]
 }

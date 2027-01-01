@@ -1,6 +1,6 @@
 - id: lodge-member
   name: { cs: "Člen lóže", en: "Lodge member" }
-  description: { cs: "Večerní oblek pod černým hábitem, síťka přes oči, bílé rukavice. Čeká u dveří, jako by mu patřily.", en: "Evening dress under a black robe, a net over the eyes, white gloves. Waits at the door as if it were his." }
+  description: { cs: "Večerní oblek pod černým hábitem, černá škraboška, bílé rukavice. Čeká u dveří, jako by mu patřily.", en: "Evening dress under a black robe, a black half-mask, white gloves. Waits at the door as if it were his." }
   health: 8
   speed: 40
   attacks:
@@ -13,7 +13,7 @@
   loot: [{ item: derringer, chance: 100 }, { item: lodge-token, chance: 50 }]
   remains:
     label: { cs: "Tělo člena lóže", en: "Lodge member's body" }
-    description: { cs: "Leží na zádech, kápě se svezla a síťka mu zůstala přes oči. Pod hábitem má večerní oblek, jaký se šije na míru.", en: "He lies on his back, the hood slipped away, the net still over his eyes. Under the robe is evening dress of the kind cut to measure." }
+    description: { cs: "Leží na zádech, kápě se svezla a škraboška mu zůstala na tváři. Pod hábitem má večerní oblek, jaký se šije na míru.", en: "He lies on his back, the hood slipped away, the half-mask still on his face. Under the robe is evening dress of the kind cut to measure." }
     image: images/enemies/enemy-lodge-member-fallen.png
     closeup: images/enemies/remains-lodge-member.webp
     search: { label: { cs: "Prohledat náprsní kapsu", en: "Search the breast pocket" }, position: { x: 0.22, y: 0.73 } }

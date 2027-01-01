@@ -41,7 +41,7 @@
   "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-lodge-member.webp",
   "sha256_generated": "c38a950e7c284f79e1657d6ec70b3fec94258d0ec5f50fe8b7e30a0353576e31",
-  "sha256": "a6acabc43b9a956b9484030643c947b39878843258cfafe9fc2e2e28a8d73d79",
+  "sha256": "6418074f32a0eff92c9690827a784234cede5dcb7c676027a6ae8d995a3557c9",
   "post_processing": [
     "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
     "WebP q86 (Pillow)"
@@ -75,6 +75,19 @@
         "cost": 0.068263668
       },
       "why": "the ground is the river stair's: large wet flagstones, not small cobbles (engine 03, the ground under a closeup is the room's)"
+    },
+    {
+      "date": "2027-01-01",
+      "what": "the net over the lodge member's eyes replaced by a black domino mask with eye holes, so that it reads as a mask and not as a blindfold",
+      "subject": "Repaint the attached image exactly as it is, change only one thing: the band of black net or lace over the man's eyes is replaced by a black domino mask: a stiff half-mask of matte black silk over card, covering the face from the brow down to the cheekbones and the bridge of the nose, with a clean firm edge and two almond-shaped eye holes cut in it, held by a thin black ribbon that runs back round the head. It reads at once as a mask, not as a blindfold, a bandage or a veil. Through the eye holes his closed eyelids are seen: he lies still with his eyes shut. The nose below the bridge, the mouth, the moustache and the beard stay uncovered and as they are. Everything else stays exactly as it is, at the same place and size: the man, his pose, the hood, the hair, the robe, the evening dress, the ribbon and badge, the gloves, the cane, the wet flagstones under him and the light. Nothing else added, nothing removed. Same painting, same grain, same darkness. No text.",
+      "refs": [
+        "(the picture itself)"
+      ],
+      "model": "google/nano-banana-3",
+      "post_processing": [
+        "only the face region of the edit blended back into the shipped picture through a feathered mask; every other pixel is the picture as it was (re-encoded WebP q86)"
+      ],
+      "cost": 0.0658
     }
   ]
 }
