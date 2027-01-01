@@ -242,6 +242,20 @@ export const Remains = z.strictObject({
   search: z.strictObject({ label: LocalizedText.optional(), position: ImagePosition.optional(), costMinutes: Minutes.default(2) }).prefault({}),
   /** Clues on every remains of this kind (a tattoo all of them wear); positions are points of the close view. */
   clues: z.array(RemainsClue).default([]),
+  /**
+   * One of this kind knocked out and bound, where he looks different from a body (wrists behind
+   * his back): his figure on the room's painting and his close view. Without it the body's are used.
+   */
+  bound: z.strictObject({ image: AssetPath.optional(), closeup: AssetPath.optional() }).optional(),
+  /**
+   * The close views on another floor than the kind's own: the kind falls in several rooms, and
+   * the ground under a close view is the room's. A fight names the one of its room
+   * (`remains.ground` of its enemies); `clues` are pictures of the kind's clues by clue id.
+   * The figure and every clue position are the same in all of them.
+   */
+  grounds: z
+    .record(Id, z.strictObject({ closeup: AssetPath.optional(), boundCloseup: AssetPath.optional(), clues: z.record(Id, AssetPath).default({}) }))
+    .default({}),
 });
 export type Remains = z.infer<typeof Remains>;
 

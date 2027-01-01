@@ -15,6 +15,9 @@
     description: { cs: "Leží na zádech, kabát rozhalený. Bez nože v ruce vypadá jako kdokoli z přístavu.", en: "He lies on his back, the coat fallen open. Without the knife in his hand he looks like anyone from the harbour." }
     image: images/enemies/enemy-cultist-fallen.png
     closeup: images/enemies/remains-cultist.webp
+    # He lies on bare boards (the reading room); on the stone flags of the cellar and the vault:
+    grounds:
+      flags: { closeup: images/enemies/remains-cultist--flags.webp, clues: { wrist: images/enemies/remains-cultist-wrist--flags.webp } }
     search: { label: { cs: "Prohledat kapsy", en: "Search the pockets" }, position: { x: 0.6, y: 0.74 } }
     clues:
       - id: wrist
@@ -51,6 +54,11 @@
     description: { cs: "Leží na zádech, klobouk se odkutálel k hlavě. Pršiplášť se rozevřel a pod ním je jen svetr a kapsy.", en: "He lies on his back, the hat rolled off beside his head. The slicker has fallen open, and under it there is only a jersey and pockets." }
     image: images/enemies/enemy-armed-cultist-fallen.png
     closeup: images/enemies/remains-armed-cultist.webp
+    # He lies on stone flags (the cellar, the vault); on the salted boards of the warehouse:
+    grounds:
+      salt-boards: { closeup: images/enemies/remains-armed-cultist--salt-boards.webp, boundCloseup: images/enemies/remains-armed-cultist-bound--salt-boards.webp, clues: { seal: images/enemies/remains-armed-cultist-seal--salt-boards.webp } }
+    # Bound, his arms are behind his back, not on his chest.
+    bound: { image: images/enemies/enemy-armed-cultist-bound.png, closeup: images/enemies/remains-armed-cultist-bound.webp }
     search: { label: { cs: "Prohledat kapsy", en: "Search the pockets" }, position: { x: 0.77, y: 0.53 } }
     clues:
       - id: seal
@@ -87,6 +95,10 @@
     description: { cs: "Leží na boku a vypadá menší než před chvílí. Zblízka je na něm špatně skoro všechno: lebka, klouby zadních nohou, kůže bez srsti.", en: "It lies on its side and looks smaller than a moment ago. Up close nearly everything about it is wrong: the skull, the joints of the hind legs, the hairless skin." }
     image: images/enemies/enemy-hound-fallen.png
     closeup: images/enemies/remains-hound.webp
+    # It lies on stone flags (the cellar); on the breakwater's granite and the wet floor of the stacks:
+    grounds:
+      breakwater: { closeup: images/enemies/remains-hound--breakwater.webp, clues: { neck: images/enemies/remains-hound-neck--breakwater.webp } }
+      stacks: { closeup: images/enemies/remains-hound--stacks.webp, clues: { neck: images/enemies/remains-hound-neck--stacks.webp } }
     clues:
       - id: neck
         label: { cs: "Krk", en: "Neck" }

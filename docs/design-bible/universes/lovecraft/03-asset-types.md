@@ -167,3 +167,37 @@ seen without him. The reading
 room got an edit pass so that it shows the twelve kerosene tins of the clue text (it had
 three churns), and the cans closeup was redrawn from it. Portraits (`*.png`) stay with
 stage 5. Cost: 6.42 USD.
+
+### Produced (2026-12-30): items, fallen figures and remains moved to Nano Banana
+
+The twelve item cut-outs, the three fallen figures and the six remains views were repainted
+from the OpenAI pictures themselves, the way Gaslight's were the same day; file names, sizes
+and the clue positions of `enemies.yaml` stayed. Two things differ here. The flat ground a
+cut-out is painted on is **magenta** (`#FF00FF`), not green: this world's accents are tide
+green and verdigris, which a green key eats. And the fallen figures were **darkened** after
+keying (alpha eroded by 2 px, gamma 1.25, gain 0.72): drawn onto the cellar, the vault and the
+warehouse the old ones were lighter than the floor around them, with a pale rim, and read as
+pasted on.
+
+**A closeup lies on the floor of its room.** The same kind falls in rooms with different
+floors, so a kind's remains carry one version of the close view and of its clue paintings per
+floor (`remains.grounds.<key>`), and the fight says which floor it is fought on
+(`enemies[].remains.ground`). The cultist: bare boards (the reading room) and stone flags
+(the cellar, the vault). The armed cultist: stone flags and the salted boards of the
+warehouse. The hound: stone flags, the breakwater's wet granite with weed, the wet concrete of
+the stacks. Each version is an edit pass on the kind's repainted closeup with a crop of the
+room's floor as the second reference ("the second image shows only what the ground is made of:
+take nothing else from it"); the body, its pose and the clue positions do not move. A new
+fight in a new room means a new key and a new set of pictures, not a reuse of the nearest one.
+The room decides the props too: the armed cultist's views had a kerosene lantern standing on
+the floor beside him, which neither the cellar, the vault nor the warehouse has there, so an
+edit pass took it out of all six and left the warm light from that side.
+
+**Bound, he looks bound.** The guard of the salt warehouse can be knocked out, bound and
+questioned; as a captive he showed the dead man's picture, arms flung wide. A kind may now
+carry a figure and a close view of its own for a bound captive (`remains.bound`, and
+`grounds.<key>.boundCloseup` for a floor): the armed cultist lies with a rope round his arms
+and chest and his hands behind his back, eyes closed, breathing. The clue marks sit where they
+sat. The plain cultist has no bound picture yet and shows the body's.
+
+Cost: 2.79 USD.

@@ -1,47 +1,73 @@
 {
-  "generated_at": "2026-12-20T00:17:46+00:00",
-  "tool": "openai-images-api",
-  "endpoint": "edits",
-  "model": "gpt-image-2.5-sunburst",
+  "generated_at": "2026-12-30T09:45:19+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
   "params": {
-    "size": "1536x1024",
-    "quality": "medium",
-    "output_format": "png"
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
   },
-  "style_file": "docs\\design-bible\\universes\\lovecraft\\style-block.md",
+  "style_file": "docs/design-bible/universes/lovecraft/style-block.md",
   "style": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.",
-  "subject": "A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.",
-  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nA very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.",
+  "light_file": "docs/design-bible/universes/lovecraft/light-block-nb.md",
+  "light": "MEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
+  "subject": "Repaint the first attached image, keeping its composition and everything in it exactly where it is: the figure, the face, every hand, fold, button, cord, board and stone stays in its place and at its size, nothing is added, nothing removed, nothing doubled, nothing moves; small marks and details on skin, cloth and metal stay as clear as they are. Keep its lighting, its darkness and its colour key exactly as they are. Render it in the illustration style described here and shown in the other attached images. Calm, no blood, no wounds. What the picture shows, for reference: A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.  No text.",
+  "prompt": "Shadows over Kingsport illustration style: a tinted charcoal and ink drawing on grainy paper with a thin cold grey-blue wash, like a toned photographic print. Soft smudged charcoal tone builds the forms, a few crisp dark ink accents mark edges where the light hits, edges are lost in fog and shadow, visible paper grain everywhere, matte, no clean vector line, no digital gloss, no photoreal rendering, no airbrush. Moderately stylised (5 of 10): realistic proportions, simplified but specific faces, medium detail density, nothing posed. Light: low-key, night or fog dusk, one small warm kerosene-lamp key light from the lower left with a soft halo, cold fog fill from above, fast fall-off into blue-grey silhouettes, low contrast, almost no pure white. Palette: wet slate #15181B, slate surface #1E2327, old paper #D9D2C3, fog grey #5B6B78, lamp brass #D8B36A, dried blood #B5493F, tide green #4C9C98; near-monochrome cold grey-sepia overall, saturation never above 55% except the lamp flame and one small tide-green accent reserved for what does not belong. Materials: wet wool, swollen wood, tarnished brass, wet slate and cobbles, brine-stained paper. Objects and creatures on a transparent background are charcoal studies on paper, cut out, in exactly the same medium as the portraits: matte, grainy, built from smudged tone with a few ink accents, edges lost on the shadow side, no 3D rendering, no wet gloss, no slime, no specular highlights, no painted glow or halo around the subject. 1920s New England, fishing town and university, period dress and objects; sober, quiet, no monsters filling the frame, no tentacles, no glowing eyes, no lens flare. EXCEPTION for icons: when the subject is an icon or icon sheet, draw it instead as a flat rubber-stamp mark: one motif per icon, one closed solid old-paper #D9D2C3 silhouette with at most two cuts inside it, no secondary elements, no texture detail, a subtle stamped edge, hard edges against a fully transparent background with no glow, bloom, halo or vignette, no wash, no gradients, no shading, at most two colours (old paper plus at most one small lamp-brass accent), readable at 16 px. Absolutely NO text, letters, numbers, runes, sigils that read as writing, logos, watermarks or signatures anywhere in the image. Single subject unless stated otherwise.\n\n--- SUBJECT ---\nRepaint the first attached image, keeping its composition and everything in it exactly where it is: the figure, the face, every hand, fold, button, cord, board and stone stays in its place and at its size, nothing is added, nothing removed, nothing doubled, nothing moves; small marks and details on skin, cloth and metal stay as clear as they are. Keep its lighting, its darkness and its colour key exactly as they are. Render it in the illustration style described here and shown in the other attached images. Calm, no blood, no wounds. What the picture shows, for reference: A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.  No text.\n\nThe attached images are STYLE REFERENCES ONLY: match their visual style (rendering, palette, line, lighting) but do NOT copy their content.\n\nMEDIUM, LIGHT AND MOOD, MANDATORY: a dark, heavily smudged charcoal drawing on coarse grainy paper, like an underexposed toned photograph, NOT an ink-and-watercolour illustration. Forms are built only from soft rubbed charcoal tone; there are no clean ink outlines, no drawn contour lines around figures, boards, stones or bricks, no hatching, no coloured watercolour wash, no cream paper showing. Coarse paper grain and charcoal dust cover the whole picture, also the lights. About two thirds of the picture are deep warm grey to near-black, shapes are dark silhouettes that melt into fog and shadow, detail is lost in the dark. Almost monochrome warm charcoal grey, as if drawn on grey-brown paper, with no blue, no slate-blue, no teal and no cold steel cast anywhere, also not in sky, fog or sea; the only colour is the small warm brass glow of one kerosene lamp with a soft grainy halo that lights only what is within a step or two. No bright grey sky, no pale daylight fog, no white highlights, no visible brown or green local colour. Drawn edge to edge: no paper border, no frame, no vignette.",
   "refs": [
     {
-      "path": "content\\universes\\lovecraft\\images\\enemies\\enemy-armed-cultist.png",
-      "sha256": "8a9bbbaf322f1ec6f7c0c55430c9697fb803d9f762ee17cc34a4b9f6258a592d"
+      "path": "(the OpenAI original of this picture, as in main before this change)",
+      "sha256": "5e34b4edc427d93846c50f010bf17c89588ed3647a53414139c47814694d2e57",
+      "role": "style"
     },
     {
-      "path": "the painting or close view rem-armed-cultist.png (as PNG)",
-      "sha256": "2bc44d19dffbe1ad3b5027aa51e6c753b7b247d69005a12651a3fb63a19c0e10"
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-1.webp",
+      "sha256": "c33960e725ad44c778ffd9d63d6c6f9864a7472b80c6bde1040ecbd380e9f5f0",
+      "role": "style"
+    },
+    {
+      "path": "docs/design-bible/universes/lovecraft/canon/style/nb-ref-2.webp",
+      "sha256": "d0f08f0eaaca5e7f9e673ba497a9ec58a3b30620b32cd96db5eae68e6b98e0a2",
+      "role": "style"
     }
   ],
   "usage": {
-    "input_tokens": 3383,
-    "input_tokens_details": {
-      "image_tokens": 2560,
-      "text_tokens": 823
-    },
-    "output_tokens": 343,
-    "output_tokens_details": {
-      "image_tokens": 343,
-      "text_tokens": 0
-    },
-    "total_tokens": 3726
+    "input_tokens": 4539,
+    "output_text_tokens": 2844,
+    "output_image_tokens": 1680,
+    "cost": 0.092393328
   },
-  "notes": "Detail of the clue \"seal\" on the armed cultist's remains, 2026-12-20. The seal came out as a round lead lump on a cord, blank on its face; accepted at first generation.",
+  "notes": "Repainted 2026-12-30 with Nano Banana from the OpenAI picture itself (stage 5 of the conversion): shape, pose and content kept. Clue positions unchanged. PNG master not committed.",
   "output": "remains-armed-cultist-seal.webp",
-  "sha256": "9a5b5357e11b99073b37d5c58c07106d854485457e40aa1a813d491019f63921",
-  "asset_type": "remains_detail",
+  "sha256_generated": "ee039ac169e28170379fa632faec5a30e6f7e6ca030abfb43276f7b48d92b04d",
+  "sha256": "3a74b6b7114bb093b74fca097bc5ffc14b6e586245e25fb6cea910a91ae47c61",
   "post_processing": [
-    "converted png -> webp quality 86 (Pillow)"
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
   ],
-  "shipped": "webp 1536x1024, quality 86",
-  "sha256_shipped": "5204af0abda313cf7277b21ce3c27be0687276c866a421e326a2b54e82d1d3a9"
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "original_subject": "A very close view from above of the throat and upper chest of a heavy man lying on his back on dark worn floorboards: the turned-up collar of a wet oilskin slicker and the ribbed neck of a dark wool jersey pulled aside, and on a length of tarred cord around his neck a lead crate seal of the kind that closes cargo crates in a harbour, a dull grey flattened lump of lead the size of a large coin pinched around the cord, its faces perfectly smooth and blank, never struck by any die: no mark, no emblem, no letters, no numbers on it. The seal lies in the hollow of the collar, heavy and plain, in the middle of the picture. Unshaven jaw at the top edge, the face out of frame. Clean, no blood, no wounds. Warm kerosene lamp light from the lower left across the seal, the rest falling into blue-grey shadow. The same man and dress as in the reference images. Landscape composition, floorboards to the edges. No text, letters or numbers anywhere.",
+  "original_model": "gpt-image-2.5-sunburst",
+  "edit_pass": [
+    {
+      "subject": "Repaint the first attached image exactly as it is, change only the ground under the man: instead of wooden floorboards it now lies on the floor shown in the second attached image: a cellar floor of large uneven dark stone flags, wet, with shallow puddles in the hollows and dark joints, a few grains of coarse white salt scattered on it. The light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The man's chin and throat, the collar of the slicker, the jersey, the cord and the lead seal exactly as drawn, and the lamp at the left edge stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+      "refs": [
+        "(the repaint, before this pass)",
+        "(a crop of the room's floor, for the ground only)"
+      ],
+      "usage": {
+        "input_tokens": 2436,
+        "output_text_tokens": 1343,
+        "output_image_tokens": 1680,
+        "cost": 0.075440313
+      },
+      "why": "the kind falls on stone flags (cellar, vault) more often than on boards, so its own close view lies on flags (engine 03, the ground under a closeup is the room's)"
+    },
+    {
+      "what": "the lantern on the floor beside him removed: no room he falls in has one there; the warm light from the left stays",
+      "cost": 0.0665
+    }
+  ]
 }

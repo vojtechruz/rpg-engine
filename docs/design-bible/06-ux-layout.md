@@ -177,6 +177,14 @@ nothing) and the clues every one of the kind carries; a fight adds clues only it
 carry and says where they lie. Time does not change remains. They are one level deep, like
 areas: they lie in the room, never inside another area.
 
+The close view shows the floor the body lies on, and one kind falls in rooms with different
+floors (2026-12-30). A kind may therefore carry its close view and its clue paintings once per
+floor (`remains.grounds.<key>: { closeup, boundCloseup, clues }`), and a fight names the floor
+it is fought on (`enemies[].remains.ground`); a fight that names none, or a floor the kind has
+no pictures for, shows the kind's own. A bound captive may have a figure and a close view of
+his own (`remains.bound: { image, closeup }`), so that a man tied up does not lie as the dead
+one does; without them he shows the body's.
+
 Knocked out (2026-12-30, after the sister game's blows with the flat, its rule A29): in a fight
 the acting character's actions carry a switch, "Strike with the flat" (N), off by default and
 kept until switched back. On, every attack up close reads "Knock out <enemy> · <weapon>" with the

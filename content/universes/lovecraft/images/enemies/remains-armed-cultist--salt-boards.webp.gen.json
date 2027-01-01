@@ -1,0 +1,43 @@
+{
+  "generated_at": "2026-12-30T09:57:14+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the first attached image exactly as it is, change only the ground under the man: instead of wet bare wooden floorboards it now lies on the floor shown in the second attached image: the dry worn plank floor of a salt warehouse, wide grey boards running one way, with drifts and scatterings of coarse white salt crystals lying on the boards and in the gaps between them. The light stays as it is. No trace of the old floor is left anywhere, also not in the corners or between limbs and folds. The second image shows only what the ground is made of and how it is lit: take nothing else from it, no objects, no walls. The man himself, his face, the sou'wester hat beside his head, the jersey, the cord and lead seal at his neck, the open slicker and its pockets, the hand on his chest, and the kerosene lamp at the left edge stays exactly where it is and as it is, at the same place and size, nothing added, nothing removed. Same drawing, same grain. No text.",
+  "refs": [
+    {
+      "path": "(the repaint of remains-armed-cultist.webp on floorboards)",
+      "role": "source"
+    },
+    {
+      "path": "(a crop of the room's floor, for the ground only)",
+      "role": "ground"
+    }
+  ],
+  "usage": {
+    "input_tokens": 2457,
+    "output_text_tokens": 2079,
+    "output_image_tokens": 1680,
+    "cost": 0.081971085
+  },
+  "notes": "The close view on the floor of another room the kind falls in (engine 03, the ground under a closeup is the room's). An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "14326d98dbf83f4e841887de6b63b1cff0b6680bd13be41280338db58decb6ab",
+  "output": "remains-armed-cultist--salt-boards.webp",
+  "sha256": "dcdd876ad45a0fcfbe9a131475ca7fd6fabd85e5432e048bed58c7343092a080",
+  "edit_pass": {
+    "what": "the lantern on the floor beside him removed: no room he falls in has one there; the warm light from the left stays",
+    "cost": 0.0668
+  }
+}

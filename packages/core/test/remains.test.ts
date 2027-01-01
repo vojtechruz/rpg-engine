@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, start, travel, type EngineContext, type GameState } from '../src/index.js';
+import { applyEffects, casebook, combatEnemyTurn, combatGuard, createContext, interact, locationView, remainsCloseup, remainsFigure, start, travel, type EngineContext, type GameState } from '../src/index.js';
 import { alternating, force, fx, high, loadExample, loadExampleSmallFight, low } from './helpers.js';
 
 // What a fallen enemy leaves (06 "Remains"): a cultist stays in the room as an area with clues of
@@ -84,6 +84,31 @@ describe('remains', () => {
     step = turn(step.state);
     expect(told(step)).toMatchObject({ kind: 'attack', weapon: { en: 'Revolver' }, empty: true, sound: 'firearm' });
     expect(told(turn(step.state))).toMatchObject({ kind: 'attack', weapon: { en: 'Pistol whip' }, sound: 'blunt' });
+  });
+
+  it('shows the fallen on the floor of the room the fight was in, and a bound captive as bound', () => {
+    const scenario = { ...loaded.scenario, combats: loaded.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) };
+    // The small fight drops what the cellar fight says about its cultists; the ground is read from the fight as written.
+    const full = loadExample();
+    const real = createContext(full.universe, { ...full.scenario, combats: full.scenario.combats.map((c) => ({ ...c, onVictory: [], onFlee: [] })) });
+    const state = combatGuard(real, drop(enterCombat(real))).state;
+    const view = locationView(real, state);
+    // The cellar fight names stone flags for its cultists: the body and its marks are the versions painted on them.
+    const cultist = loaded.universe.enemies.find((e) => e.id === 'cultist')!;
+    expect(view.areas.find((a) => a.area.id === BODY)!.area.image).toBe(cultist.remains!.grounds['flags']!.closeup);
+    expect(view.clues.find((c) => c.clue.id === `${BODY}-wrist`)!.clue.image).toBe(cultist.remains!.grounds['flags']!.clues['wrist']);
+    // A fight that names no ground, or one the kind has no picture for, keeps the kind's own views.
+    const armed = loaded.universe.enemies.find((e) => e.id === 'armed-cultist')!;
+    const body = state.remains!.find((r) => r.enemy === 'armed-cultist')!;
+    expect(remainsCloseup(real, body, armed)).toBe(armed.remains!.closeup);
+    expect(remainsFigure(body, armed)).toBe(armed.remains!.image);
+    // Bound, he has his own figure and close view; on a named floor the bound view of that floor wins.
+    const bound = { ...body, alive: 'bound' as const };
+    expect(remainsFigure(bound, armed)).toBe(armed.remains!.bound!.image);
+    expect(remainsCloseup(real, bound, armed)).toBe(armed.remains!.bound!.closeup);
+    const onBoards = createContext(loaded.universe, { ...scenario, combats: scenario.combats.map((c) => ({ ...c, enemies: c.enemies.map((g) => (g.enemy === 'armed-cultist' && g.remains ? { ...g, remains: { ...g.remains, ground: 'salt-boards' } } : g)) })) });
+    expect(remainsCloseup(onBoards, body, armed)).toBe(armed.remains!.grounds['salt-boards']!.closeup);
+    expect(remainsCloseup(onBoards, bound, armed)).toBe(armed.remains!.grounds['salt-boards']!.boundCloseup);
   });
 
   it('hands over as many pieces of loot as the kind carries', () => {

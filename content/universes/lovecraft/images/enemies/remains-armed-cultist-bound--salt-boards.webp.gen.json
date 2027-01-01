@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-30T09:59:43+00:00",
+  "tool": "fal-queue-api",
+  "endpoint": "google/nano-banana-3/edit",
+  "model": "google/nano-banana-3",
+  "params": {
+    "output_format": "png",
+    "resolution": "2K",
+    "aspect_ratio": "3:2",
+    "safety_tolerance": "4"
+  },
+  "subject": "Repaint the attached image exactly as it is, change only the man's arms: he is a bound captive now. The hand no longer lies on his chest and no arm is flung out: both arms are drawn back behind his body with the wrists tied together behind his back, so the hands are out of sight under him; his elbows stick out a little at his sides, and a few turns of thick hemp rope cross his upper arms and chest over the open slicker, knotted, holding the arms back. His chest and jersey are clear where the hand lay. Everything else stays exactly where it is and as it is: his face with closed eyes, the sou'wester hat beside his head, the jersey, the cord and the lead seal at his neck, the open slicker with its pocket at the right, the kerosene lamp at the left edge, the plank floor with its scattered salt. No text.",
+  "refs": [
+    {
+      "path": "images/enemies/remains-armed-cultist--salt-boards.webp",
+      "role": "source"
+    }
+  ],
+  "usage": {
+    "input_tokens": 1306,
+    "output_text_tokens": 1219,
+    "output_image_tokens": 1680,
+    "cost": 0.072352941
+  },
+  "notes": "The armed cultist as a bound captive: arms behind his back, rope across arms and chest; the body's picture showed a hand on his chest. An edit of the Nano Banana repaint (2026-12-30): only the named thing changed, figure and clue positions kept. PNG master not committed.",
+  "post_processing": [
+    "resized 2496 x 1664 -> 1536 x 1024 (Pillow LANCZOS)",
+    "WebP q86 (Pillow)"
+  ],
+  "asset_type": "remains_closeup",
+  "shipped": "webp q86, 1536 x 1024",
+  "sha256_generated": "f93a2f64a5512d9a2cd7186c715c796be65cd6ccd235b7633438b3ef8b8e7287",
+  "output": "remains-armed-cultist-bound--salt-boards.webp",
+  "sha256": "50bf00736304be50ea9d36bfd9a2b5dea80257bc73a57e62804eb87db72d116c",
+  "edit_pass": {
+    "what": "the lantern on the floor beside him removed: no room he falls in has one there; the warm light from the left stays",
+    "cost": 0.0671
+  }
+}

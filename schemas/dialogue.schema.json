@@ -564,6 +564,33 @@
             "properties": {
               "type": {
                 "type": "string",
+                "const": "enemyFate"
+              },
+              "remains": {
+                "type": "string",
+                "minLength": 1
+              },
+              "fate": {
+                "type": "string",
+                "enum": [
+                  "bind",
+                  "kill",
+                  "leave"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "remains",
+              "fate"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
                 "const": "startDialogue"
               },
               "dialogue": {
