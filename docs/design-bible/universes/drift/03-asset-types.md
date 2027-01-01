@@ -139,3 +139,23 @@ within a few points of the originals and nothing was graded. Clue positions are 
   both states; the drones' mark and the station's warning say it.
 
 Cost: 1.21 USD.
+
+### Produced (2026-12-30): items, fallen figures and remains moved to Nano Banana
+
+The ten item cut-outs, the two fallen figures and the four remains views were repainted from
+the OpenAI pictures themselves, as in the other two worlds the same day; file names, sizes and
+the clue positions of `enemies.yaml` stayed. A cut-out is painted on a flat **magenta** ground
+(`#FF00FF`) and keyed: the teal and cyan of this world's lights would not survive a green key.
+The pulse charges show eight cells, a full pack, and eight indicator lights (the repaint kept the original's six; an edit pass asked for "one more light" at a time and the result was counted). The fallen figures were darkened after keying
+(alpha eroded by 2 px, gamma 1.2, gain 0.68): the reactor section and the command deck are
+darker than the figures were drawn.
+
+**A closeup lies on the floor of its room.** All four remains views lay on an open grating of
+bars, which neither room has: the scavenger falls on the command deck and the drones in the
+reactor section, both floors of closed deck plates with inset panels of fine mesh and frost in
+the seams (the reactor's with a worn yellow line). Each view got an edit pass with a crop of
+its room's floor as the second reference; the figures and the clue positions did not move, and
+the descriptions now say "on the deck". Each kind falls in one room only, so one version of
+each view is enough; a fight in another room needs its own (`remains.grounds`).
+
+Cost: 1.62 USD.
